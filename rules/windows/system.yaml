@@ -1,0 +1,939 @@
+schema: 1
+rules:
+  - id: windows.system32
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{Windows}/System32"
+    stop_descend: true
+    facts:
+      required_by: system
+      user_data: false
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Windows 系統核心目錄（System32）
+        purpose: 存放 Windows 作業系統的核心執行檔、驅動程式與動態函式庫。
+        if_deleted: 作業系統將立即損毀並無法開機。
+        advice: 屬於作業系統本體，內部檔案不應修改或刪除。
+      en:
+        name: Windows Core System Directory (System32)
+        purpose: Stores core Windows OS binaries, drivers, and system libraries.
+        if_deleted: Windows will break and fail to boot.
+        advice: Part of the operating system itself; its files should not be modified or deleted.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.syswow64
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{Windows}/SysWOW64"
+    stop_descend: true
+    facts:
+      required_by: system
+      user_data: false
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Windows 32 位元相容系統目錄（SysWOW64）
+        purpose: 讓 64 位元 Windows 執行 32 位元程式所需的系統函式庫。
+        if_deleted: 大多數 32 位元應用程式與部分系統元件將無法運作。
+        advice: 屬於作業系統本體，應保持原狀。
+      en:
+        name: Windows 32-bit Subsystem Directory (SysWOW64)
+        purpose: Holds 32-bit system libraries required on 64-bit Windows.
+        if_deleted: 32-bit applications and system features will stop working.
+        advice: Part of the operating system itself; leave it unchanged.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/winprog64/file-system-redirector"
+        accessed: "2026-12-22"
+
+  - id: windows.installer-cache
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{Windows}/Installer"
+    stop_descend: true
+    facts:
+      required_by: system
+      user_data: false
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Windows 安裝程式中繼資料快取
+        purpose: 存放已安裝軟體的 MSI/MSP（Windows 安裝包與修補檔），供系統修復、更新或解除安裝時使用。
+        if_deleted: 未來更新或解除安裝既有軟體時可能失敗報錯。
+        advice: 移除軟體的正常方式是透過「已安裝的應用程式」解除安裝，而不是刪除這裡的檔案。
+      en:
+        name: Windows Installer Metadata Cache
+        purpose: Stores MSI/MSP installer packages used for app repair, updates, and uninstall.
+        if_deleted: Future updates or uninstalls of installed apps may fail.
+        advice: Software is removed normally through Installed apps, not by deleting files here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/msi/windows-installer-portal"
+        accessed: "2026-12-22"
+
+  - id: windows.user-temp
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Temp"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: 使用者暫存檔案夾（Temp）
+        purpose: 應用程式執行與安裝時產生的臨時暫存檔。
+        if_deleted: 程式之後需要時會建立新的暫存檔；執行中的程式或安裝作業若仍在使用某些檔案，移除可能導致錯誤。
+        advice: Windows 的「儲存空間感知」（自動管理磁碟空間的功能）提供暫存檔管理。
+      en:
+        name: User Temporary Files (Temp)
+        purpose: Temporary scratch files created by running apps and installers.
+        if_deleted: Apps create new temporary files as needed; removing files still used by a running app or installer may cause errors.
+        advice: Windows Storage Sense can manage temporary files.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppathw"
+        accessed: "2026-12-22"
+
+  - id: windows.crashdumps
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/CrashDumps"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: 程式當機後的除錯紀錄（CrashDumps）
+        purpose: 軟體當機時系統自動存下的錯誤診斷檔，供追查當機原因使用。
+        if_deleted: 軟體運作不依賴這些檔案，但刪除後無法再用它們分析先前的當機原因。
+        advice: 正在追查當機問題時需保留。
+      en:
+        name: Application Crash Dumps
+        purpose: Diagnostic dump files saved when applications crash.
+        if_deleted: Apps do not depend on these files, but past crashes can no longer be analysed with them.
+        advice: Keep them while a crash is being investigated.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/wer/collecting-user-mode-dumps"
+        accessed: "2026-12-22"
+
+  - id: windows.d3dscache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/D3DSCache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Windows 畫面加速暫存檔（D3DSCache）
+        purpose: Direct3D（Windows 的繪圖介面）著色器快取，用來加快遊戲和畫面顯示。
+        if_deleted: 之後開啟遊戲或程式時會重新產生，初次可能短暫卡頓。
+        advice: 遊戲或程式執行中時部分檔案可能被占用。
+      en:
+        name: Direct3D Shader Cache
+        purpose: Stores compiled Direct3D shaders to speed up app and game startup.
+        if_deleted: Automatically rebuilt on next launch; brief stutter may occur once.
+        advice: Some files may be locked while games or apps are running.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/direct3d12/direct3d-12-graphics"
+        accessed: "2026-12-22"
+
+  - id: windows.appdata-microsoft
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft"
+        - "{RoamingAppData}/Microsoft"
+    facts:
+      required_by: system
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Microsoft 與 Windows 使用者設定總目錄
+        purpose: 存放 Windows 系統功能、憑證、Edge、Office 與開始功能表捷徑等設定。
+        if_deleted: 可能導致系統設定重置、登入憑證遺失或 Office/Edge 異常。
+        advice: 子資料夾用途差異很大，需逐一確認性質，不能整包視為快取。
+      en:
+        name: Microsoft & Windows User Data Root
+        purpose: Stores Windows user settings, credentials, Office, Edge, and Start Menu shortcuts.
+        if_deleted: May reset Windows settings, lose credentials, or break Microsoft apps.
+        advice: Subfolders differ widely in purpose; the folder as a whole is not a cache.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.uwp-packages
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Packages"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft Store 應用程式資料區（Packages）
+        purpose: 存放內建與 Microsoft Store 下載的應用程式之設定、登入資訊與資料。
+        if_deleted: 相關商店 App 與內建工具（如終端機、相片、計算機）會異常或資料消失。
+        advice: 個別 App 可在 Windows 設定的「已安裝的應用程式」中重設或移除。
+      en:
+        name: Microsoft Store App Data (Packages)
+        purpose: Stores settings, login state, and local data for Store and built-in Windows apps.
+        if_deleted: Store apps and built-in tools may break or lose local data.
+        advice: Individual apps can be reset or removed under Windows Settings > Installed apps.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/apps/design/app-settings/store-and-retrieve-app-data"
+        accessed: "2026-12-22"
+
+  - id: windows.local-programs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Programs"
+    facts:
+      required_by: program
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: 個人使用者軟體安裝目錄（Programs）
+        purpose: 存放只安裝在目前帳號下的軟體本體（如 VS Code、Python 等）。
+        if_deleted: 安裝在此目錄的軟體將無法開啟，且會留下失效捷徑。
+        advice: 個別軟體可透過 Windows「已安裝的應用程式」解除安裝。
+      en:
+        name: Per-User Installed Programs
+        purpose: Holds program binaries installed for the current user (e.g. VS Code, Python).
+        if_deleted: Installed apps here will stop working and leave broken shortcuts.
+        advice: Individual apps can be uninstalled through Windows Settings.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.onedrive-sync-root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/OneDrive"
+        - "{UserProfile}/OneDrive - *"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OneDrive 雲端同步根目錄
+        purpose: 與微軟 OneDrive 雲端空間雙向同步的個人檔案夾。
+        if_deleted: 刪除動作會同步到雲端並影響你的其他電腦與手機裝置。
+        advice: 影響範圍取決於同步狀態，需先確認 OneDrive 是否正在同步此資料夾。
+      en:
+        name: OneDrive Cloud Sync Folder
+        purpose: Personal folder synced two-way with Microsoft OneDrive.
+        if_deleted: Deletions sync to the cloud and affect your other devices.
+        advice: The impact depends on sync status; check whether OneDrive is syncing this folder.
+    sources:
+      - url: "https://support.microsoft.com/en-us/office/save-disk-space-with-onedrive-files-on-demand-for-windows-0e6860d3-d9f3-4971-b321-7092438fb38e"
+        accessed: "2026-12-22"
+
+  - id: windows.saved-games
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SavedGames}"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 遊戲存檔資料夾（Saved Games）
+        purpose: Windows 標準的單機與連線遊戲進度存檔目錄。
+        if_deleted: 若遊戲沒有雲端存檔，本機遊戲進度將永久遺失。
+        advice: 需另有備份或各遊戲已同步雲端存檔，才能找回進度。
+      en:
+        name: Saved Games Folder
+        purpose: Standard Windows folder for game save files.
+        if_deleted: Local game progress will be lost if no cloud backup exists.
+        advice: Progress can only be recovered from a backup or a game's cloud save.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.programdata-microsoft
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Microsoft"
+    facts:
+      required_by: system
+      user_data: false
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 系統共用 Microsoft 資料目錄
+        purpose: 存放 Windows Defender、共用開始功能表與系統層級服務設定。
+        if_deleted: 可能導致系統防毒、更新或共用捷徑故障。
+        advice: 屬於系統與安全功能使用的資料。
+      en:
+        name: System-Wide Microsoft Data
+        purpose: Stores Windows Defender, all-user Start Menu, and system service data.
+        if_deleted: May break Windows security, updates, or shared shortcuts.
+        advice: Data used by system and security features.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.programdata-package-cache
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{ProgramData}/Package Cache"
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: false
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 系統套件安裝快取（Package Cache）
+        purpose: 存放 Visual C++、.NET、Visual Studio 等安裝程式的修復與移除所需檔案。
+        if_deleted: 日後修復、更新或解除安裝相關開發工具與執行環境可能失敗。
+        advice: 缺少這些檔案時，可能需要取得原始安裝程式才能修復。
+      en:
+        name: Package Cache (Installer Repair Cache)
+        purpose: Stores installer bundles needed to repair, update, or uninstall Visual Studio and runtimes.
+        if_deleted: Repairing or uninstalling affected programs may fail.
+        advice: Without these files, the original installer may be needed to repair the software.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/visualstudio/install/remove-visual-studio"
+        accessed: "2026-12-22"
+
+  - id: windows.user-appdata
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/AppData"
+    facts:
+      required_by: system
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 所有軟體的設定與資料總倉庫（AppData）
+        purpose: Windows 隱藏資料夾，多數軟體把你的設定、登入狀態和暫存放在裡面。
+        if_deleted: 許多軟體的設定和資料會遺失，部分軟體可能打不開。
+        advice: 裡面的 Local、LocalLow、Roaming 子資料夾再依軟體分類，各項用途不同。
+      en:
+        name: App Settings & Data Root (AppData)
+        purpose: Hidden Windows folder where almost all apps store settings, state, and caches.
+        if_deleted: Resets or breaks nearly all installed applications and user data.
+        advice: The Local, LocalLow and Roaming subfolders are organised by app, each with its own purpose.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.user-desktop
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Desktop}"
+        - "{UserProfile}/Desktop"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 桌面資料夾（Desktop）
+        purpose: 電腦桌面上看到的所有檔案、資料夾與捷徑都放在這裡。
+        if_deleted: 桌面上所有檔案都會消失。
+        advice: 刪除整個資料夾會連同裡面所有項目一併移除。
+      en:
+        name: Desktop Folder
+        purpose: Stores all files, folders, and shortcuts shown on your Windows desktop.
+        if_deleted: Deletes everything on your desktop.
+        advice: Deleting the folder removes every item in it.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.user-documents
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}"
+        - "{UserProfile}/Documents"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 我的文件（Documents）
+        purpose: Windows 預設存放個人文件，也是很多軟體和遊戲放存檔的標準位置。
+        if_deleted: 個人文件與部分軟體／遊戲存檔會全部不見。
+        advice: 裡面混合了個人文件與軟體資料，各子資料夾用途不同。
+      en:
+        name: Documents Folder
+        purpose: Default folder for personal documents and many app/game data folders.
+        if_deleted: Permanently removes personal documents and app saves inside.
+        advice: It mixes personal documents with app data; subfolders serve different purposes.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.user-downloads
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Downloads}"
+        - "{UserProfile}/Downloads"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 下載資料夾（Downloads）
+        purpose: 瀏覽器與通訊軟體下載下來的安裝檔、圖片、PDF 與壓縮檔預設都丟在這裡。
+        if_deleted: 裡面可能有你還沒歸檔的重要文件或收據，整包刪會一併消失。
+        advice: 裡面混合了可重新下載的安裝檔與個人文件，需逐一分辨。
+      en:
+        name: Downloads Folder
+        purpose: Default folder for files downloaded from browsers and messaging apps.
+        if_deleted: May delete important unfiled documents along with old installers.
+        advice: It mixes re-downloadable installers with personal documents, which have to be told apart individually.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.user-pictures
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/Pictures"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 圖片與截圖資料夾（Pictures）
+        purpose: 存放個人照片、螢幕截圖與相機匯入的圖片。
+        if_deleted: 個人照片與截圖將遺失。
+        advice: 沒有另行備份的照片刪除後難以找回。
+      en:
+        name: Pictures Folder
+        purpose: Stores personal photos, screenshots, and saved images.
+        if_deleted: Personal photos and screenshots will be lost.
+        advice: Photos without a separate backup are hard to get back once deleted.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.user-videos
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/Videos"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 影片與錄影資料夾（Videos）
+        purpose: 存放個人影片、螢幕錄影與遊戲錄影檔。
+        if_deleted: 個人影片與錄影檔會遺失。
+        advice: 影片檔通常較大；沒有另行備份的影片刪除後難以找回。
+      en:
+        name: Videos Folder
+        purpose: Stores personal videos, screen recordings, and game captures.
+        if_deleted: Personal videos and recordings will be lost.
+        advice: Video files are often large; those without a backup are hard to get back once deleted.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.user-music
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/Music"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 音樂資料夾（Music）
+        purpose: Windows 預設存放音樂與音訊檔的位置。
+        if_deleted: 裡面的個人音樂與錄音檔會遺失。
+        advice: 沒有另行備份的音訊檔刪除後難以找回。
+      en:
+        name: Music Folder
+        purpose: Default Windows folder for music and audio files.
+        if_deleted: Personal music and audio files inside will be lost.
+        advice: Audio files without a separate backup are hard to get back once deleted.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.user-shell-standard
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/Favorites"
+        - "{UserProfile}/Links"
+        - "{UserProfile}/Contacts"
+        - "{UserProfile}/Searches"
+    facts:
+      required_by: system
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Windows 預設個人功能資料夾
+        purpose: Windows 建立帳號時自動附帶的標準資料夾（我的最愛／連結／聯絡人／搜尋），平常大多是空的。
+        if_deleted: 系統標準捷徑可能出現錯誤，而且通常很快又會被系統建回來。
+        advice: 占用空間很小，由 Windows 建立。
+      en:
+        name: Standard Windows Profile Folder
+        purpose: Built-in profile folder (Favorites/Links/Contacts/Searches) created by Windows, usually empty.
+        if_deleted: May break shell shortcuts and is often recreated by Windows.
+        advice: Takes very little space and is created by Windows.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.virtualstore
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/VirtualStore"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 舊版軟體轉存設定區（VirtualStore）
+        purpose: 比較舊的軟體想把設定或存檔寫進 Program Files 卻沒有權限時，Windows 會自動改存到這裡。
+        if_deleted: 舊軟體或老遊戲的設定檔與存檔可能會消失。
+        advice: 裡面可能包含多個舊軟體各自的資料，影響需分別判斷。
+      en:
+        name: Legacy App VirtualStore
+        purpose: Redirected folder where Windows stores settings/saves for older apps without admin write access.
+        if_deleted: Settings or saves for legacy apps and older games may disappear.
+        advice: It may hold data for several older programs, so the impact differs for each.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/secauthz/user-account-control"
+        accessed: "2026-12-22"
+
+  - id: windows.connected-devices
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/ConnectedDevicesPlatform"
+    facts:
+      required_by: system
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Windows 活動紀錄與跨裝置快取
+        purpose: Windows 記錄最近開啟的檔案與跨裝置同步狀態的系統資料庫。
+        if_deleted: 檔案總管的「最近使用」紀錄會重置，系統之後會自動重建。
+        advice: 占用空間通常很小，由系統自行管理。
+      en:
+        name: Windows Activity History & Connected Devices Cache
+        purpose: System database tracking recent activity and cross-device features.
+        if_deleted: Resets recent activity history and is recreated by Windows.
+        advice: Usually very small and managed by the system.
+    sources:
+      - url: "https://support.microsoft.com/en-us/windows/windows-activity-history-and-your-privacy-2b279964-44ec-8c2f-e0c2-6779b07d2cbd"
+        accessed: "2026-12-22"
+
+  - id: windows.local-system-misc
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Comms"
+        - "{LocalAppData}/Publishers"
+        - "{LocalAppData}/PlaceholderTileLogoFolder"
+        - "{LocalAppData}/PeerDistRepub"
+        - "{LocalAppData}/speech"
+        - "{RoamingAppData}/Identities"
+    facts:
+      required_by: system
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Windows 內建背景功能資料夾
+        purpose: Windows 內建背景功能（圖示快取、語音、郵件同步、區網共用）自動建立的系統資料夾，通常占用很小。
+        if_deleted: 可能造成內建功能小異常，而且系統隨時會再建出來。
+        advice: 由系統元件建立與管理。
+      en:
+        name: Built-in Windows Background Feature Folder
+        purpose: Folder created automatically by built-in Windows components (speech, tiles, comms, BranchCache).
+        if_deleted: May cause minor built-in app glitches and is recreated by Windows.
+        advice: Created and managed by system components.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+
+  - id: windows.onedrive-local-app
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/OneDrive"
+    facts:
+      required_by: program
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: OneDrive 程式與更新快取
+        purpose: 存放 OneDrive 雲端硬碟桌面版的程式與更新元件。
+        if_deleted: OneDrive 同步程式會無法啟動（不會直接刪雲端檔案，但會中斷同步）。
+        advice: 不使用 OneDrive 時，可透過 Windows 設定解除安裝。
+      en:
+        name: OneDrive Client & Update Files
+        purpose: Stores OneDrive desktop client files and update components.
+        if_deleted: Stops OneDrive desktop client from launching.
+        advice: If OneDrive is not used, it can be uninstalled through Windows Settings.
+    sources:
+      - url: "https://support.microsoft.com/en-us/office/turn-off-disable-or-uninstall-onedrive-f32a17ce-3336-40fe-9c38-6efb09f944b0"
+        accessed: "2026-12-22"
+
+  - id: windows.local-package-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Package Cache"
+    facts:
+      required_by: program
+      user_data: false
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 個人軟體安裝修復快取（Package Cache）
+        purpose: 存放安裝在目前帳號下的軟體（如 Python）用來修復或解除安裝的原始安裝包。
+        if_deleted: 以後想正常移除或修復這些軟體時可能會失敗。
+        advice: 缺少這些檔案時，可能需要取得原始安裝程式才能修復或移除軟體。
+      en:
+        name: Per-User Installer Package Cache
+        purpose: Keeps original installer packages needed to repair or uninstall per-user software (e.g. Python).
+        if_deleted: Future uninstall or repair of affected apps may fail.
+        advice: Without these files, the original installer may be needed to repair or remove the software.
+    sources:
+      - url: "https://docs.python.org/3/using/windows.html"
+        accessed: "2026-12-22"
+
+  - id: windows.windows-old
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{SystemDrive}/Windows.old"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 舊版 Windows 備份（Windows.old）
+        purpose: 部分升級或重新安裝 Windows 後保留的舊版系統資料，用來退回先前版本，其中也可能有尚未搬到新系統的個人檔案。
+        if_deleted: 無法再退回先前的 Windows 版本，資料夾內尚未取出的個人檔案也會一併失去。
+        advice: Windows 升級後約 10 天會自動刪除其中大部分內容；需要的舊檔案（通常在 Users 子資料夾內）要在期限前另外保存。
+      en:
+        name: Previous Windows Installation (Windows.old)
+        purpose: Keeps data from the previous Windows installation after some upgrades or reinstalls, used to go back to that version. It may also hold personal files that were not moved to the new system.
+        if_deleted: You can no longer go back to the previous Windows version, and personal files not yet retrieved from this folder are lost with it.
+        advice: Windows automatically deletes most of its content about 10 days after an upgrade. Old files you need (usually under the Users subfolder) have to be saved elsewhere before then.
+    sources:
+      - url: "https://support.microsoft.com/en-us/windows/deployment/install-upgrade/delete-your-previous-version-of-windows"
+        accessed: "2026-12-22"
+      - url: "https://support.microsoft.com/en-us/windows/deployment/install-upgrade/retrieve-files-from-the-windows-old-folder-after-a-windows-upgrade"
+        accessed: "2026-12-22"
+
+  - id: windows.winsxs
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{Windows}/WinSxS"
+    stop_descend: true
+    facts:
+      required_by: system
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 元件存放區（WinSxS）
+        purpose: 存放組成 Windows 的各種元件與其不同版本，供系統更新、功能調整與故障復原使用。部分重要系統檔案只存在這裡。
+        if_deleted: 系統可能嚴重損壞，導致電腦無法開機，也無法再安裝更新。
+        advice: 檔案總管顯示的大小可能高於實際占用量，因為許多檔案是硬連結（同一份檔案同時出現在多個位置）。Windows 會透過內建機制管理這裡的大小。
+      en:
+        name: Windows Component Store (WinSxS)
+        purpose: Stores the components that make up Windows, including different versions, for updates, feature changes and recovery. Some important system files exist only here.
+        if_deleted: The system may be severely damaged, so the PC might not boot and can no longer be updated.
+        advice: File Explorer may report more space than is really used, because many files are hard links (one file appearing in several places). Windows manages the size of this folder with built-in mechanisms.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/clean-up-the-winsxs-folder"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/determine-the-actual-size-of-the-winsxs-folder"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/manage-the-component-store"
+        accessed: "2026-12-22"
+
+  - id: windows.software-distribution
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/SoftwareDistribution"
+    stop_descend: true
+    facts:
+      required_by: system
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Windows Update 工作資料夾（SoftwareDistribution）
+        purpose: Windows Update 使用的資料夾，包含下載的更新檔（Download）與更新資料庫（DataStore）。
+        if_deleted: 相關服務重新啟動後會建立新的資料夾，但已下載的更新與原有的更新資料不會原樣回來；更新進行中移除可能導致失敗。
+        advice: 微軟在排解 Windows Update 故障時，會把重設或改名這個資料夾列為步驟之一，而且需要先停止相關服務。
+      en:
+        name: Windows Update Working Folder (SoftwareDistribution)
+        purpose: Folder used by Windows Update, holding downloaded update files (Download) and the update database (DataStore).
+        if_deleted: A new folder is created when the related services restart, but downloaded updates and the previous update data do not come back as they were. Removing it during an update may cause the update to fail.
+        advice: Microsoft lists resetting or renaming this folder as one step for troubleshooting Windows Update problems, after the related services have been stopped.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update"
+        accessed: "2026-12-22"
+      - url: "https://techcommunity.microsoft.com/blog/coreinfrastructureandsecurityblog/unsticking-windows-updates-that-are-stuck-in-their-tracks/570743"
+        accessed: "2026-12-22"
+
+  - id: windows.recycle-bin
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{SystemDrive}/$Recycle.Bin"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 資源回收筒儲存區（$Recycle.Bin）
+        purpose: 存放系統磁碟上已移到資源回收筒、尚未永久刪除的檔案，各使用者帳號分開存放。
+        if_deleted: 其中的檔案無法再從資源回收筒還原，不能保證之後能用其他方式救回。
+        advice: 還原或清空的正常方式是透過桌面上的「資源回收筒」。Windows 的「儲存空間感知」（自動管理磁碟空間的功能）可能依設定自動刪除放置一段時間的項目。
+      en:
+        name: Recycle Bin Storage ($Recycle.Bin)
+        purpose: Holds files on the system drive that were moved to the Recycle Bin and not yet permanently deleted, kept separately for each user account.
+        if_deleted: The files can no longer be restored from the Recycle Bin, and recovering them by other means is not guaranteed.
+        advice: Files are normally restored or emptied through the Recycle Bin on the desktop. Windows Storage Sense (automatic disk space management) may delete items after a set time, depending on its settings.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/recycle-bin-corrupted"
+        accessed: "2026-12-22"
+      - url: "https://devblogs.microsoft.com/oldnewthing/20160405-00/?p=93263"
+        accessed: "2026-12-22"
+      - url: "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense"
+        accessed: "2026-12-22"
+      - url: "https://support.microsoft.com/en-us/windows/experience/backup-recovery/windows-file-recovery"
+        accessed: "2026-12-22"
+
+  - id: windows.system-volume-information
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{SystemDrive}/System Volume Information"
+    stop_descend: true
+    facts:
+      required_by: system
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: 磁碟區系統資訊（System Volume Information）
+        purpose: Windows 在磁碟根目錄保留的受保護資料夾，視系統功能是否啟用而定，可能存放系統還原點、磁碟區陰影複製（某個時間點的磁碟內容快照）等資料。
+        if_deleted: 可能失去還原點與舊版檔案快照，之後無法再回到那些時間點。
+        advice: 在 NTFS 磁碟上，一般帳號（包含系統管理員）預設無法開啟。系統還原點主要記錄系統狀態而非個人檔案，其占用空間上限可在「系統保護」設定中調整。
+      en:
+        name: System Volume Information
+        purpose: A protected folder that Windows keeps at the root of a drive; depending on enabled features, it may hold System Restore points and Volume Shadow Copies (point-in-time snapshots of drive content).
+        if_deleted: Restore points and earlier file snapshots may be lost, and you can no longer return to those points in time.
+        advice: On NTFS drives it cannot be opened by default, even by administrators. System Restore points cover system state rather than personal files, and their space limit can be changed in System Protection settings.
+    sources:
+      - url: "https://devblogs.microsoft.com/oldnewthing/20031120-00/?p=41753"
+        accessed: "2026-12-22"
+      - url: "https://support.microsoft.com/en-us/servicing/office/update/onedrive/kb5005357-delete-volume-shadow-copies"
+        accessed: "2026-12-22"
+      - url: "https://support.microsoft.com/en-us/windows/experience/backup-recovery/system-protection"
+        accessed: "2026-12-22"
+
+  - id: windows.upgrade-working-folder
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SystemDrive}/$WINDOWS.~BT"
+    stop_descend: true
+    facts:
+      required_by: system
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 升級暫存資料夾（$WINDOWS.~BT）
+        purpose: Windows 安裝程式在升級過程中使用的隱藏資料夾，包含安裝紀錄檔、退回紀錄，以及升級後退回舊版 Windows 所需的相關資料。
+        if_deleted: 升級後仍可退回舊版期間，移除此資料夾可能使退回功能失效；升級進行中移除可能導致升級出錯，也會失去排查升級問題所需的紀錄。
+        advice: 是否仍需要取決於升級是否完成、是否仍在可退回舊版期間，以及是否需要追查升級問題。
+      en:
+        name: Windows Upgrade Working Folder ($WINDOWS.~BT)
+        purpose: A hidden folder used by Windows Setup during an upgrade, containing setup logs, rollback records, and data needed to go back to the previous version of Windows.
+        if_deleted: While the option to go back to the previous Windows version is still available, removing this folder may break rollback. Removing it during an upgrade may cause errors and removes logs needed to diagnose issues.
+        advice: Whether it is still needed depends on whether the upgrade has finished, whether you still want the option to roll back, and whether upgrade problems are being investigated.
+    sources:
+      - url: "https://support.microsoft.com/en-us/windows/deployment/install-upgrade/go-back-to-the-previous-version-of-windows"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows/deployment/upgrade/log-files"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/use-windows-setup-compatibility-scan-logs-to-identify-blocking-issues"
+        accessed: "2026-12-22"
+
+  - id: windows.prefetch
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/Prefetch"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 預先讀取資料（Prefetch）
+        purpose: 記錄開機與程式啟動時讀取了哪些資料，供系統事先載入以縮短啟動時間。
+        if_deleted: 重新累積紀錄前，部分程式與開機啟動可能較慢。
+        advice: 這是系統自行維護的效能資料，實際運作會依系統設定與硬碟類型而異。
+      en:
+        name: Windows Prefetch Data
+        purpose: Records which data is read during boot and application launch so the system can load it ahead of time to shorten startup.
+        if_deleted: Boot and some application launches may be slower until records are accumulated again.
+        advice: This is performance data maintained by the system; exact behavior varies with system configuration and drive type.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/archive/msdn-magazine/2001/december/windows-xp-kernel-improvements-create-a-more-robust-powerful-and-scalable-os"
+        accessed: "2026-12-22"
+
+  - id: windows.defender-data
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{ProgramData}/Microsoft/Windows Defender"
+    stop_descend: true
+    facts:
+      required_by: system
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft Defender 防毒軟體資料
+        purpose: Windows 內建防毒軟體的資料夾，包含防毒平台程式（Platform）與診斷紀錄（Support）。
+        if_deleted: 防毒功能可能故障，電腦可能失去保護。
+        advice: Defender 會把攔下的檔案移到隔離區，並可從「Windows 安全性」查看或還原；此資料夾內可能包含隔離資料，不能假設全部內容都能重新下載。
+      en:
+        name: Microsoft Defender Antivirus Data
+        purpose: Folder of the antivirus built into Windows, containing the antimalware platform programs (Platform) and diagnostic logs (Support).
+        if_deleted: Antivirus protection may stop working, leaving the PC unprotected.
+        advice: Defender moves blocked files to quarantine, where they can be reviewed or restored through Windows Security; this folder may contain quarantined data, so do not assume all contents can be re-downloaded.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/defender-endpoint/collect-diagnostic-data"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/defender-endpoint/restore-quarantined-files-microsoft-defender-antivirus"
+        accessed: "2026-12-22"

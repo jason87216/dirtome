@@ -1,0 +1,527 @@
+schema: 1
+rules:
+  - id: discord.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Discord"
+    facts:
+      required_by: program
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Discord 應用程式本體
+        purpose: 存放 Discord 桌面版主程式與更新檔。
+        if_deleted: Discord 將無法開啟。
+        advice: 若不再使用，請從 Windows「已安裝的應用程式」解除安裝。
+      en:
+        name: Discord Application Binaries
+        purpose: Contains the Discord desktop executable and update files.
+        if_deleted: Discord will no longer launch.
+        advice: Uninstall via Windows Settings if no longer needed.
+    sources:
+      - url: "https://support.discord.com/hc/en-us/articles/115004307527"
+        accessed: "2026-12-22"
+
+  - id: discord.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/discord"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Discord 本機設定與登入資訊
+        purpose: 存放 Discord 桌面版登入工作階段、音效設定與介面快取（聊天紀錄存於雲端）。
+        if_deleted: 下次開啟 Discord 需重新登入帳號並重設本機偏好。
+        advice: 資料夾內的 Cache／Code Cache／GPUCache 子資料夾屬於快取，用途與登入資訊、偏好設定不同。
+      en:
+        name: Discord Local Settings & Session
+        purpose: Stores Discord login session, audio preferences, and caches (messages live in cloud).
+        if_deleted: Requires logging back into Discord and reconfiguring local settings.
+        advice: The Cache, Code Cache and GPUCache subfolders are caches, separate in purpose from the login session and preferences.
+    sources:
+      - url: "https://support.discord.com/hc/en-us/articles/115004307527"
+        accessed: "2026-12-22"
+
+  - id: discord.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/discord/Cache"
+        - "{RoamingAppData}/discord/Code Cache"
+        - "{RoamingAppData}/discord/GPUCache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Discord 圖片與介面快取
+        purpose: 暫存 Discord 頻道內看過的圖片、頭像與介面資源。
+        if_deleted: 下次瀏覽頻道時會重新下載；帳號與聊天紀錄保存在 Discord 伺服器，不在這些快取裡。
+        advice: Discord 執行中時部分檔案可能被占用，需先結束程式。
+      en:
+        name: Discord Media & UI Cache
+        purpose: Caches viewed channel images, avatars, and UI assets.
+        if_deleted: Downloaded again when you browse channels; your account and messages are kept on Discord's servers, not in these caches.
+        advice: Some files may be locked while Discord is running; quit it first.
+    sources:
+      - url: "https://support.discord.com/hc/en-us/articles/115004307527"
+        accessed: "2026-12-22"
+
+  - id: line.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/LINE"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: LINE 電腦版程式與本機紀錄
+        purpose: 存放 LINE 桌面版主程式、本機聊天快取、貼圖與已接收檔案。
+        if_deleted: LINE 會無法啟動，且僅保留在電腦端的舊圖片／聊天紀錄可能遺失。
+        advice: LINE 內建設定提供快取清理功能；移除整個程式可透過 Windows 解除安裝。
+      en:
+        name: LINE Desktop App & Local Data
+        purpose: Contains LINE desktop binaries, local chat cache, stickers, and downloaded media.
+        if_deleted: Breaks LINE desktop and may lose locally cached chat history/media.
+        advice: LINE settings offer a cache clearing option; the whole app can be removed through Windows uninstall.
+    sources:
+      - url: "https://help.line.me/line/win/"
+        accessed: "2026-12-22"
+
+  - id: wechat.files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/WeChat Files"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: WeChat（微信）電腦版聊天紀錄與檔案
+        purpose: 存放微信電腦版同步下來的聊天紀錄、圖片、影片與收發檔案。
+        if_deleted: 所有存在此電腦的微信聊天紀錄與檔案將永久遺失。
+        advice: 微信內建的「儲存空間管理」可分項檢視與移除內容；直接刪除整個資料夾會連同聊天紀錄一併移除。
+      en:
+        name: WeChat Desktop Chat History & Files
+        purpose: Stores local WeChat chat databases, photos, videos, and received files.
+        if_deleted: Local WeChat chat history and files will be permanently lost.
+        advice: WeChat's built-in Storage Management lists content by item; deleting the whole folder also removes chat history.
+    sources:
+      - url: "https://help.wechat.com/"
+        accessed: "2026-12-22"
+
+  - id: telegram.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Telegram Desktop"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Telegram 電腦版本機資料與媒體快取
+        purpose: 存放 Telegram 登入狀態與下載過的圖片／影片快取（一般對話存於雲端）。
+        if_deleted: 需重新登入 Telegram，本機已下載的媒體快取會一併移除。
+        advice: Telegram「設定 > 資料與儲存空間」提供快取管理功能。
+      en:
+        name: Telegram Desktop Local Data & Media Cache
+        purpose: Stores Telegram session and cached media (cloud chats remain on server).
+        if_deleted: Requires re-login and clears local cached media.
+        advice: Telegram offers cache management under Settings > Data and Storage.
+    sources:
+      - url: "https://telegram.org/faq"
+        accessed: "2026-12-22"
+
+  - id: slack.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Slack"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Slack 桌面版設定與快取
+        purpose: 存放 Slack 工作區登入資訊、通知設定與介面快取（訊息存於雲端）。
+        if_deleted: 下次開啟 Slack 需重新登入各工作區。
+        advice: Slack 的說明選單提供清除快取並重新啟動的功能。
+      en:
+        name: Slack Desktop Data & Cache
+        purpose: Stores Slack workspace sessions, preferences, and UI caches.
+        if_deleted: Requires signing back into Slack workspaces.
+        advice: Slack's Help menu offers a clear cache and restart option.
+    sources:
+      - url: "https://slack.com/help/articles/205138367"
+        accessed: "2026-12-22"
+
+  - id: spotify.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Spotify"
+        - "{RoamingAppData}/Spotify"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Spotify 本機音樂快取與設定
+        purpose: 存放 Spotify 帳號設定、串流音訊快取與離線下載歌曲。
+        if_deleted: 離線歌曲與設定會清除，需重新登入與下載（播放清單存於雲端）。
+        advice: Spotify 設定提供「清除快取」功能。
+      en:
+        name: Spotify Local Cache & Settings
+        purpose: Stores Spotify preferences, audio cache, and offline downloaded tracks.
+        if_deleted: Clears offline downloads and requires re-login (playlists stay in cloud).
+        advice: Spotify Settings offers a Clear Cache option.
+    sources:
+      - url: "https://support.spotify.com/us/article/storage-and-data-information/"
+        accessed: "2026-12-22"
+
+  - id: obsidian.app-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/obsidian"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Obsidian 程式設定與開啟紀錄
+        purpose: 記錄 Obsidian 視窗狀態與已知筆記庫（Vault，存放筆記的資料夾）位置清單；筆記本體存在你自選的資料夾。
+        if_deleted: 不會刪掉你的 Markdown 筆記，但重新開啟時需手動重新指定 Vault 位置。
+        advice: 這裡記錄的是程式狀態，不是筆記內容。
+      en:
+        name: Obsidian App State & Vault Registry
+        purpose: Stores Obsidian window state and list of vault paths (your notes live elsewhere).
+        if_deleted: Does not delete your Markdown notes, but you must re-open vaults manually.
+        advice: This folder records app state, not note content.
+    sources:
+      - url: "https://help.obsidian.md/Files+and+folders/How+Obsidian+stores+data"
+        accessed: "2026-12-22"
+
+  - id: notion.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Notion"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Notion 桌面版設定與快取
+        purpose: 存放 Notion 帳號登入狀態與本機頁面快取（資料主要存於雲端）。
+        if_deleted: 下次開啟 Notion 需重新登入。
+        advice: Notion 官方說明提供重設桌面版的方式；重設後需重新登入。
+      en:
+        name: Notion Desktop Settings & Cache
+        purpose: Stores Notion login state and local page cache (content lives in cloud).
+        if_deleted: Requires signing back into Notion on next launch.
+        advice: Notion's help pages describe how to reset the desktop app; you sign in again afterwards.
+    sources:
+      - url: "https://www.notion.so/help/reset-notion"
+        accessed: "2026-12-22"
+
+  - id: adobe.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Adobe"
+        - "{RoamingAppData}/Adobe"
+        - "{ProgramData}/Adobe"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Adobe 軟體設定、授權與媒體快取
+        purpose: 存放 Photoshop、Premiere、Acrobat 等 Adobe 軟體的設定檔、預設集與快取。
+        if_deleted: 可能導致 Adobe 軟體授權異常、自訂筆刷／預設集遺失。
+        advice: 媒體快取可在各 Adobe 軟體的偏好設定中管理；此資料夾同時包含設定與授權相關資料。
+      en:
+        name: Adobe App Data, Presets & Caches
+        purpose: Stores settings, licensing, presets, and caches for Adobe Creative Cloud and Acrobat.
+        if_deleted: May break Adobe licensing or delete custom presets/brushes.
+        advice: Media caches are managed in each Adobe app's Preferences; this folder also holds settings and licensing data.
+    sources:
+      - url: "https://helpx.adobe.com/premiere-pro/kb/clear-cache.html"
+        accessed: "2026-12-22"
+
+  - id: google-drive.drivefs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Google/DriveFS"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Google Drive 電腦版串流快取（DriveFS）
+        purpose: 存放 Google 雲端硬碟電腦版的離線快取、同步資料庫與帳號設定。
+        if_deleted: 需重新登入 Google Drive 並重新建立本機同步索引（未上傳檔案可能有風險）。
+        advice: 尚未上傳完成的檔案可能只存在本機快取，需先確認同步完成並結束 Google Drive。
+      en:
+        name: Google Drive for Desktop Cache (DriveFS)
+        purpose: Stores Google Drive streaming cache, sync metadata, and account config.
+        if_deleted: Requires re-signing in and rebuilding local sync index.
+        advice: Files still uploading may exist only in this local cache; confirm sync is complete and quit Google Drive first.
+    sources:
+      - url: "https://support.google.com/drive/answer/10838124"
+        accessed: "2026-12-22"
+
+  - id: microsoft-outlook.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/Outlook"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Outlook 本機郵件資料
+        purpose: 傳統版 Outlook 存放離線資料檔 OST（伺服器信箱在本機的同步副本）的位置，也可能有封存用的 PST（個人資料檔）。
+        if_deleted: OST 中已同步至伺服器的資料可在重新設定帳號後再次下載；但放在這裡的 PST 或未同步項目可能是信件與聯絡人的唯一副本，刪除後無法由伺服器取回。
+        advice: 先分清楚副檔名是 .ost 還是 .pst。目前使用的資料檔位置可在 Outlook 的帳戶設定中確認。
+      en:
+        name: Outlook Local Mail Data
+        purpose: Where classic Outlook keeps offline data files (OST, a local synchronized copy of a server mailbox). It may also hold archive PST (personal data) files.
+        if_deleted: Data synced to the server in an OST file can be downloaded again after the account is set up again. A PST file or unsynced item here may be the only copy of mail and contacts, and cannot be retrieved from the server.
+        advice: Check whether a file ends in .ost or .pst first. Outlook account settings can be used to confirm where the data file in use is located.
+    sources:
+      - url: "https://support.microsoft.com/en-us/outlook/create-an-outlook-data-file-pst-to-save-your-information"
+        accessed: "2026-12-22"
+      - url: "https://support.microsoft.com/en-us/outlook/open-and-find-items-in-an-outlook-data-file-pst"
+        accessed: "2026-12-22"
+      - url: "https://support.microsoft.com/en-us/outlook/open-or-import-items-from-an-offline-outlook-data-file-ost"
+        accessed: "2026-12-22"
+
+  - id: microsoft-outlook.pst-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Outlook Files"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Outlook 個人資料檔（PST）
+        purpose: Outlook 預設存放 PST（個人資料檔）的資料夾，內容可能是 POP（把郵件下載到本機的收信方式）帳號的郵件、封存的舊信、行事曆與聯絡人。
+        if_deleted: 沒有其他備份時，這些郵件與資料會永久遺失。
+        advice: POP 帳號的資料常只存在 PST 內，不會保留在郵件伺服器上。
+      en:
+        name: Outlook Personal Data Files (PST)
+        purpose: Default folder for Outlook PST (personal data) files, which may hold mail from POP accounts (an email method that downloads messages to the computer), archived messages, calendars and contacts.
+        if_deleted: Without another backup, this mail and data is permanently lost.
+        advice: For POP accounts, the data often exists only in the PST file rather than on the mail server.
+    sources:
+      - url: "https://support.microsoft.com/en-us/outlook/create-an-outlook-data-file-pst-to-save-your-information"
+        accessed: "2026-12-22"
+      - url: "https://support.microsoft.com/en-us/outlook/find-and-transfer-outlook-data-files-from-one-computer-to-another"
+        accessed: "2026-12-22"
+
+  - id: mozilla-thunderbird.profiles
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Thunderbird"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Thunderbird 郵件設定檔
+        purpose: 存放 Thunderbird 的設定檔資料夾（Profile，通常位於 Profiles 子目錄，保存個人資料），包含郵件、已儲存的密碼與偏好設定。
+        if_deleted: 帳號設定、密碼與本機郵件會遺失；仍保存在郵件伺服器上的信件可重新同步，只存在本機的信件無法取回。
+        advice: 郵件伺服器上的資料與使用中的設定檔都不等於備份；備份時需先關閉 Thunderbird。
+      en:
+        name: Thunderbird Mail Profiles
+        purpose: Holds Thunderbird profiles (usually under the Profiles subfolder, keeping personal data), including messages, saved passwords and preferences.
+        if_deleted: Account settings, passwords and local mail are lost. Mail still kept on the mail server can be synchronized again, but mail stored only on this computer cannot be retrieved.
+        advice: Neither the data on a mail server nor the profile in use counts as a backup. Thunderbird should be closed before backing up.
+    sources:
+      - url: "https://support.mozilla.org/en-US/kb/profiles-where-thunderbird-stores-user-data"
+        accessed: "2026-12-22"
+      - url: "https://support.mozilla.org/en-US/kb/moving-thunderbird-data-to-a-new-computer"
+        accessed: "2026-12-22"
+
+  - id: dropbox.sync-folder
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/Dropbox"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Dropbox 同步資料夾
+        purpose: Dropbox 在電腦上的預設同步資料夾，裡面的檔案會和雲端及其他已連結的裝置保持一致。
+        if_deleted: 在同步正常時刪除其中的檔案，刪除動作會同步到帳號與其他裝置；整個資料夾遺失則可能使同步中斷。能否復原取決於帳號方案的保留期限與同步狀態。
+        advice: 資料夾位置可以在 Dropbox 設定中更改，實際位置不一定是這裡。
+      en:
+        name: Dropbox Sync Folder
+        purpose: The default Dropbox folder on the computer. Its files are kept in step with the cloud and other linked devices.
+        if_deleted: Deleting files inside while sync is working removes them from your account and other devices; removing the entire folder may instead break synchronization. Recovery depends on plan retention limits and sync state.
+        advice: The folder location can be changed in Dropbox settings, so it is not always here.
+    sources:
+      - url: "https://help.dropbox.com/installs/locate-dropbox-folder"
+        accessed: "2026-12-22"
+      - url: "https://help.dropbox.com/delete-restore/delete-files"
+        accessed: "2026-12-22"
+      - url: "https://help.dropbox.com/delete-restore/deleted-files"
+        accessed: "2026-12-22"
+      - url: "https://help.dropbox.com/sync/files-not-syncing"
+        accessed: "2026-12-22"
+
+  - id: apple.icloud-drive
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/iCloud Drive"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: iCloud 雲碟同步資料夾
+        purpose: Windows 版 iCloud 的 iCloud 雲碟資料夾，裡面的檔案會和同一帳號下開啟 iCloud 雲碟的裝置同步。
+        if_deleted: 刪除或把項目移出這裡，會讓其他裝置上的 iCloud 雲碟也不再有該項目；能否復原取決於 iCloud 的保留期限與同步狀態。
+        advice: 新版 Windows 版 iCloud 允許改放到其他磁碟，實際位置不一定是這裡。
+      en:
+        name: iCloud Drive Sync Folder
+        purpose: The iCloud Drive folder of iCloud for Windows. Its files sync with devices on the same account that have iCloud Drive turned on.
+        if_deleted: Deleting items or moving them out of this folder also removes them from iCloud Drive on your other devices. Recovery depends on the iCloud retention period and sync state.
+        advice: Newer versions of iCloud for Windows allow another drive to be chosen, so the folder is not always here.
+    sources:
+      - url: "https://support.apple.com/guide/icloud-windows/set-up-icloud-drive-icw0144825a5/icloud"
+        accessed: "2026-12-22"
+      - url: "https://support.apple.com/guide/icloud-windows/view-add-or-remove-files-icwddbc813bd/icloud"
+        accessed: "2026-12-22"
+      - url: "https://support.apple.com/guide/icloud-windows/icw27848c5a3/icloud"
+        accessed: "2026-12-22"
+
+  - id: apple.icloud-photos
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/Pictures/iCloud Photos"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: iCloud 照片資料夾
+        purpose: Windows 版 iCloud 用來檢視與同步 iCloud 照片及影片的資料夾（實際照片通常在 Photos 子目錄）。
+        if_deleted: 在 Windows 版 iCloud 14 起，刪除這裡的照片或影片也會同步從其他裝置刪除（30 天內可能從資源回收筒或 iCloud.com 復原，逾期永久刪除）；較早版本可能只移除本機副本。
+        advice: Windows 版 iCloud 提供「釋放空間」功能，可移除電腦上的下載內容而保留雲端照片，這和刪除不同。
+      en:
+        name: iCloud Photos Folder
+        purpose: Folder used by iCloud for Windows to view and sync iCloud Photos pictures and videos (actual photos are usually under the Photos subfolder).
+        if_deleted: Starting with iCloud for Windows 14, deleting a photo or video here also deletes it from other devices (recoverable from the Recycle Bin or iCloud.com within 30 days, then permanently deleted); earlier versions may remove only the local copy.
+        advice: iCloud for Windows offers Free up space, which removes the downloaded copy from the PC while keeping the photo in iCloud. This is different from deleting.
+    sources:
+      - url: "https://support.apple.com/guide/icloud-windows/icw9f0ba665f/icloud"
+        accessed: "2026-12-22"
+      - url: "https://support.apple.com/guide/icloud-windows/delete-and-recover-photos-and-videos-icw5c1e2d1a7/icloud"
+        accessed: "2026-12-22"
+      - url: "https://support.apple.com/guide/icloud-windows/remove-files-downloaded-from-icloud-icw55f49dfab/icloud"
+        accessed: "2026-12-22"
+      - url: "https://support.apple.com/en-us/118445"
+        accessed: "2026-12-22"
+
+  - id: apple.mobile-device-backup
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{RoamingAppData}/Apple Computer/MobileSync/Backup"
+        - "{UserProfile}/Apple/MobileSync/Backup"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: iPhone／iPad 本機備份
+        purpose: 存放在這台電腦上的 iPhone、iPad 備份，可用來還原裝置或轉移到新裝置。
+        if_deleted: 被刪除的備份無法復原；若沒有其他備份，只在其中的手機資料會永久遺失。
+        advice: Apple 裝置 App 可管理這些備份，包括刪除與封存（保留一份不被之後的備份覆蓋）。
+      en:
+        name: iPhone and iPad Local Backups
+        purpose: iPhone and iPad backups stored on this computer, used to restore a device or move to a new one.
+        if_deleted: A deleted backup cannot be recovered. Without another backup, phone data kept only there is permanently lost.
+        advice: The Apple Devices app can manage these backups, including deleting and archiving them (keeping a copy that later backups do not replace).
+    sources:
+      - url: "https://support.apple.com/en-us/108809"
+        accessed: "2026-12-22"

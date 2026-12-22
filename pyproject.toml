@@ -1,0 +1,17 @@
+[project]
+name = "folderatlas-validator"
+version = "0.1.0"
+description = "FolderAtlas Stage 1 standalone read-only rule validator and scanner"
+requires-python = ">=3.12"
+dependencies = [
+    "PyYAML>=6.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

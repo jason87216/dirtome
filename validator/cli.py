@@ -1,0 +1,126 @@
+"""CLI entry point for FolderAtlas Stage 1 validator."""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+from validator.builder import build_dist
+from validator.derive import LIGHT_EMOJI, derive_light
+from validator.matcher import RuleMatcher
+from validator.scanner import run_readonly_scan, write_reports
+from validator.schema import load_rules_from_dir
+from validator.win_paths import resolve_known_folders
+
+
+def cmd_validate_rules(rules_dir: Path) -> int:
+    rules, errors = load_rules_from_dir(rules_dir, fail_closed=False)
+    if errors:
+        print(f"FAILED: {len(errors)} schema error(s) found:")
+        for err in errors:
+            print(f"  - {err}")
+        return 1
+
+    counts = {"red": 0, "yellow": 0, "green": 0, "white": 0}
+    for r in rules:
+        res = derive_light(r.facts)
+        counts[res.light.value] += 1
+
+    print(
+        f"OK: {len(rules)} active rules validated "
+        f"(🔴 {counts['red']} | 🟡 {counts['yellow']} | 🟢 {counts['green']} | ⚪ {counts['white']})"
+    )
+    return 0
+
+
+def cmd_scan(rules_dir: Path, out_dir: Path) -> int:
+    rules, errors = load_rules_from_dir(rules_dir, fail_closed=False)
+    if errors:
+        print(f"FAILED: cannot scan because {len(errors)} rule schema error(s) exist:")
+        for err in errors:
+            print(f"  - {err}")
+        return 1
+
+    known_folders = resolve_known_folders()
+    matcher = RuleMatcher(rules, known_folders)
+    report = run_readonly_scan(matcher, known_folders)
+    md_path, json_path = write_reports(report, out_dir)
+
+    core_zones = [
+        z for z in report.zones if z.zone in ("LocalAppData", "RoamingAppData", "UserProfile")
+    ]
+    core_total = sum(z.total_first_level for z in core_zones)
+    core_rule = sum(z.rule_matched for z in core_zones)
+    core_probe = sum(z.rule_or_probe_matched for z in core_zones)
+    rule_pct = (core_rule / core_total * 100.0) if core_total else 0.0
+    probe_pct = (core_probe / core_total * 100.0) if core_total else 0.0
+
+    all_entries = report.entries + report.anchored_deep_entries
+    green_hits = [e for e in all_entries if e.evaluation.light.value == "green"]
+    personal_hits = [
+        e
+        for e in report.entries
+        if e.zone_kind == "personal" and e.evaluation.primary_rule is not None
+    ]
+
+    print(f"Scan finished in {report.elapsed_ms:.1f} ms ({report.rules_loaded} rules)")
+    print(
+        f"Core 3 zones (LocalAppData/RoamingAppData/UserProfile): "
+        f"rules={core_rule}/{core_total} ({rule_pct:.1f}%), "
+        f"rules+LocalProbe={core_probe}/{core_total} ({probe_pct:.1f}%)"
+    )
+    print(f"Personal zones (Documents/Downloads) rule hits: {len(personal_hits)}")
+    print(f"Green hits to human-verify: {len(green_hits)}")
+    for e in green_hits:
+        rid = e.evaluation.primary_rule.id if e.evaluation.primary_rule else ""
+        print(f"  {LIGHT_EMOJI[e.evaluation.light]} {e.anon_path} [{rid}]")
+    print(f"Reports written:")
+    print(f"  Markdown: {md_path}")
+    print(f"  JSON:     {json_path}")
+    return 0
+
+
+def cmd_build(rules_dir: Path, out_dir: Path, revision: int) -> int:
+    try:
+        manifest_path, bundles = build_dist(rules_dir, out_dir, revision=revision)
+    except ValueError as exc:
+        print(f"FAILED: {exc}")
+        return 1
+    print(f"Built {len(bundles)} bundle(s) at revision {revision}:")
+    for b in bundles:
+        print(f"  - {b} ({b.stat().st_size} bytes)")
+    print(f"Manifest: {manifest_path}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, "reconfigure") and sys.stdout.encoding != "utf-8":
+        sys.stdout.reconfigure(errors="replace")
+    parser = argparse.ArgumentParser(prog="folderatlas-validator")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_val = sub.add_parser("validate-rules", help="Validate all rule YAML files strictly")
+    p_val.add_argument("--rules-dir", type=Path, default=Path("rules/windows"))
+
+    p_build = sub.add_parser("build", help="Compile rules into .json.gz bundles + manifest.json")
+    p_build.add_argument("--rules-dir", type=Path, default=Path("rules/windows"))
+    p_build.add_argument("--out-dir", type=Path, default=Path("dist"))
+    p_build.add_argument("--revision", type=int, default=1)
+
+    p_scan = sub.add_parser("scan", help="Run read-only Stage 1 verification scan on this PC")
+    p_scan.add_argument("--rules-dir", type=Path, default=Path("rules/windows"))
+    p_scan.add_argument("--out-dir", type=Path, default=Path("reports"))
+
+    args = parser.parse_args(argv)
+    if args.command == "validate-rules":
+        return cmd_validate_rules(args.rules_dir)
+    if args.command == "build":
+        return cmd_build(args.rules_dir, args.out_dir, args.revision)
+    if args.command == "scan":
+        return cmd_scan(args.rules_dir, args.out_dir)
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,141 @@
+"""Compile validated YAML rules into deterministic .json.gz bundles and manifest.json."""
+
+from __future__ import annotations
+
+import gzip
+import hashlib
+import io
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from validator.schema import Rule, load_rules_from_dir
+
+SUPPORTED_LOCALES = ("zh-TW", "en")
+
+
+def serialize_rule_for_bundle(rule: Rule, locale: str) -> dict[str, Any]:
+    """Serialize one active rule for a single-locale compiled bundle.
+
+    Intentionally omits derived `light` so clients always derive lights locally
+    from `facts`. All three `facts` values are serialized as strings
+    ("true"|"false"|"unknown", etc.) for clean strongly-typed C#/Kotlin parsing.
+    """
+    loc_text = rule.text.get(locale)
+    actual_locale = locale if loc_text is not None else "en"
+    if loc_text is None:
+        loc_text = rule.text["en"]
+
+    return {
+        "id": rule.id,
+        "applies_to": rule.applies_to,
+        "match": {
+            "paths": list(rule.match.paths),
+            "exclude_paths": list(rule.match.exclude_paths),
+            "parent_contains": list(rule.match.parent_contains),
+            "self_contains": list(rule.match.self_contains),
+        },
+        "stop_descend": rule.stop_descend,
+        "facts": {
+            "required_by": rule.facts.required_by,
+            "user_data": rule.facts.user_data,
+            "recovery": rule.facts.recovery,
+        },
+        "text": {
+            "name": loc_text.name,
+            "purpose": loc_text.purpose,
+            "if_deleted": loc_text.if_deleted,
+            "advice": loc_text.advice,
+            "locale": actual_locale,
+        },
+        "sources": [s.url for s in rule.sources],
+        "content_hash": rule.content_hash,
+    }
+
+
+def build_bundle_bytes(
+    rules: list[Rule],
+    *,
+    platform: str,
+    locale: str,
+    revision: int,
+) -> tuple[bytes, bytes]:
+    """Return (raw_json_bytes, deterministic_gzip_bytes) for one platform+locale bundle."""
+    platform_rules = sorted(
+        (
+            r for r in rules
+            if r.status == "active" and platform in r.platform and not r.disabled_fail_closed
+        ),
+        key=lambda r: r.id,
+    )
+    bundle = {
+        "schema": 1,
+        "revision": revision,
+        "platform": platform,
+        "locale": locale,
+        "rules": [serialize_rule_for_bundle(r, locale) for r in platform_rules],
+    }
+    raw_bytes = json.dumps(
+        bundle,
+        ensure_ascii=False,
+        separators=(",", ":"),
+        sort_keys=False,
+    ).encode("utf-8")
+
+    buf = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buf, mtime=0, compresslevel=9) as gz:
+        gz.write(raw_bytes)
+    gz_bytes = buf.getvalue()
+    return raw_bytes, gz_bytes
+
+
+def build_dist(
+    rules_dir: Path,
+    out_dir: Path,
+    *,
+    platform: str = "windows",
+    locales: tuple[str, ...] = SUPPORTED_LOCALES,
+    revision: int = 1,
+) -> tuple[Path, list[Path]]:
+    """Validate rules strictly and compile .json.gz bundles + single-track manifest.json."""
+    rules, errors = load_rules_from_dir(rules_dir, fail_closed=False)
+    if errors:
+        raise ValueError(f"Cannot build: {len(errors)} rule validation error(s): {errors[:3]}")
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    artifacts: list[dict[str, Any]] = []
+    written_bundles: list[Path] = []
+
+    for locale in locales:
+        raw_bytes, gz_bytes = build_bundle_bytes(
+            rules, platform=platform, locale=locale, revision=revision
+        )
+        filename = f"rules.{platform}.{locale}.v1.json.gz"
+        bundle_path = out_dir / filename
+        bundle_path.write_bytes(gz_bytes)
+        written_bundles.append(bundle_path)
+        artifacts.append(
+            {
+                "platform": platform,
+                "locale": locale,
+                "file": filename,
+                "gzip_bytes": len(gz_bytes),
+                "raw_bytes": len(raw_bytes),
+                "sha256": hashlib.sha256(gz_bytes).hexdigest(),
+            }
+        )
+
+    manifest = {
+        "manifest_schema": 1,
+        "schema": 1,
+        "revision": revision,
+        "min_app_version": "0.1.0",
+        "published_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "artifacts": artifacts,
+    }
+    manifest_path = out_dir / "manifest.json"
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return manifest_path, written_bundles

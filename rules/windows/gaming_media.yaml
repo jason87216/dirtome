@@ -1,0 +1,336 @@
+schema: 1
+rules:
+  - id: steam.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFilesX86}/Steam"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Steam 主程式與遊戲庫目錄
+        purpose: 存放 Steam 平台本體、已下載的遊戲檔案與本機存檔。
+        if_deleted: Steam 與安裝在此處的遊戲將全部移除，未同步的本機存檔也會遺失。
+        advice: 個別遊戲可在 Steam 介面中解除安裝。
+      en:
+        name: Steam Client & Game Library
+        purpose: Holds Steam binaries, installed games, and local user data.
+        if_deleted: Removes Steam, installed games here, and any unsynced local saves.
+        advice: Individual games can be uninstalled from inside Steam.
+    sources:
+      - url: "https://help.steampowered.com/en/faqs/view/3C73-90F9-F600-0266"
+        accessed: "2026-12-22"
+
+  - id: steam.userdata
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFilesX86}/Steam/userdata"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Steam 帳號設定、截圖與本機存檔（userdata）
+        purpose: 存放各 Steam 帳號的遊戲設定、截圖與部分遊戲本機存檔。
+        if_deleted: 本機未上傳雲端的遊戲存檔與截圖將永久遺失。
+        advice: 內含本機存檔，需另有備份或雲端同步才能找回。
+      en:
+        name: Steam User Data, Saves & Screenshots
+        purpose: Stores per-account Steam configs, screenshots, and local game saves.
+        if_deleted: Unsynced local game saves and screenshots will be permanently lost.
+        advice: Holds local saves that can only be recovered from a backup or cloud sync.
+    sources:
+      - url: "https://help.steampowered.com/en/faqs/view/3C73-90F9-F600-0266"
+        accessed: "2026-12-22"
+
+  - id: steam.htmlcache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Steam/htmlcache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Steam 商店網頁快取（htmlcache）
+        purpose: 暫存 Steam 商店與社群內嵌瀏覽器的圖片與網頁資源。
+        if_deleted: 下次開啟 Steam 時自動重建，不影響遊戲與存檔。
+        advice: Steam 執行中時部分檔案可能被占用，需先結束程式。
+      en:
+        name: Steam Browser HTML Cache
+        purpose: Caches web assets for Steam's embedded Store and Community browser.
+        if_deleted: Rebuilt automatically; games and saves are untouched.
+        advice: Some files may be locked while Steam is running; quit it first.
+    sources:
+      - url: "https://help.steampowered.com/en/faqs/view/3C73-90F9-F600-0266"
+        accessed: "2026-12-22"
+
+  - id: steam.library-common
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/steamapps/common"
+      exclude_paths:
+        - "{Windows}/steamapps/common"
+        - "{Windows}/*/steamapps/common"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Steam 遊戲安裝資料夾（common）
+        purpose: Steam 將遊戲安裝在這個遊戲庫的 common 子資料夾中。部分遊戲也會在自己的安裝目錄保存進度、自訂地圖或設定。
+        if_deleted: 這裡的遊戲會缺少執行所需的檔案。重新下載遊戲只能取回平台提供的內容，未另存的進度或自訂內容可能遺失。
+        advice: 每個遊戲庫都有自己的安裝位置，存檔是否跟著遊戲放在這裡則因遊戲而異。
+      en:
+        name: Steam Game Installations (common)
+        purpose: Steam installs games in the common folder of this library. Some games also keep saved progress, custom maps or settings in their installation folders.
+        if_deleted: Games installed here lose files needed to run. Downloading a game again restores only content provided through Steam. Progress or custom content without another copy may be lost.
+        advice: Each library has its own installation location. Whether saves are stored alongside the game depends on the game.
+    sources:
+      - url: "https://help.steampowered.com/en/faqs/view/4BD4-4528-6B2E-8327"
+        accessed: "2026-12-22"
+      - url: "https://partner.steamgames.com/doc/features/cloud"
+        accessed: "2026-12-22"
+
+  - id: epic.launcher-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/EpicGamesLauncher"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Epic Games Launcher 本機資料與快取
+        purpose: 存放 Epic 啟動器介面快取、日誌與設定。
+        if_deleted: 需重新登入 Epic 啟動器並重新建立快取（已安裝遊戲通常在另選路徑）。
+        advice: 網頁快取位於 Saved 底下名稱以 webcache 開頭的子資料夾。
+      en:
+        name: Epic Games Launcher Local Data
+        purpose: Stores Epic launcher web caches, logs, and settings.
+        if_deleted: Requires re-signing into Epic Games Launcher.
+        advice: The web cache sits in subfolders under Saved whose names start with webcache.
+    sources:
+      - url: "https://www.epicgames.com/help/en-US/c-Category_EpicGamesStore"
+        accessed: "2026-12-22"
+
+  - id: nvidia.root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/NVIDIA"
+        - "{LocalAppData}/NVIDIA Corporation"
+        - "{ProgramData}/NVIDIA Corporation"
+    facts:
+      required_by: program
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: NVIDIA 驅動與應用程式資料目錄
+        purpose: 存放 NVIDIA 顯示卡驅動程式元件、NVIDIA App 設定與著色器快取（預先準備好的繪圖程式暫存）。
+        if_deleted: 可能導致 NVIDIA 控制面板或覆蓋介面異常。
+        advice: DXCache／GLCache 子資料夾是著色器快取，其餘內容包含驅動與應用程式元件。
+      en:
+        name: NVIDIA Driver & App Data Root
+        purpose: Stores NVIDIA graphics driver components, app settings, and shader caches.
+        if_deleted: May disrupt NVIDIA App or overlay features.
+        advice: The DXCache and GLCache subfolders are shader caches; the rest includes driver and app components.
+    sources:
+      - url: "https://www.nvidia.com/en-us/support/"
+        accessed: "2026-12-22"
+
+  - id: nvidia.shader-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/NVIDIA/DXCache"
+        - "{LocalAppData}/NVIDIA/GLCache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: NVIDIA 顯卡畫面加速暫存（DXCache / GLCache）
+        purpose: NVIDIA 顯示卡的著色器快取（預先準備好的繪圖程式暫存），用來加快遊戲與畫面載入。
+        if_deleted: 之後執行遊戲時重新產生，初期可能載入較久或短暫卡頓；遊戲存檔不在這裡。
+        advice: 遊戲或程式執行中時部分檔案可能被占用。
+      en:
+        name: NVIDIA Shader Cache (DXCache / GLCache)
+        purpose: Stores precompiled DirectX and OpenGL shaders for NVIDIA GPUs.
+        if_deleted: Automatically rebuilt when games run; brief initial stutter may occur.
+        advice: Some files may be locked while games or apps are running.
+    sources:
+      - url: "https://www.nvidia.com/en-us/support/"
+        accessed: "2026-12-22"
+
+  - id: amd.root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/AMD"
+    facts:
+      required_by: program
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: AMD 顯示卡驅動與設定資料夾
+        purpose: 存放 AMD 顯示卡軟體設定與著色器快取（預先準備好的繪圖程式暫存）。
+        if_deleted: 可能導致 AMD 顯卡控制介面設定重置。
+        advice: DxCache／GLCache 子資料夾是著色器快取，其餘內容包含軟體設定。
+      en:
+        name: AMD Graphics Driver & App Data
+        purpose: Stores AMD graphics software settings and shader caches.
+        if_deleted: May reset AMD Radeon software preferences.
+        advice: The DxCache and GLCache subfolders are shader caches; the rest includes software settings.
+    sources:
+      - url: "https://www.amd.com/en/support"
+        accessed: "2026-12-22"
+
+  - id: amd.shader-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/AMD/DxCache"
+        - "{LocalAppData}/AMD/GLCache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: AMD 顯卡畫面加速暫存（DxCache / GLCache）
+        purpose: AMD 顯示卡的著色器快取（預先準備好的繪圖程式暫存），用來加快遊戲與畫面載入。
+        if_deleted: 之後執行遊戲時重新產生，初期可能載入較久或短暫卡頓；遊戲存檔不在這裡。
+        advice: 遊戲或程式執行中時部分檔案可能被占用。
+      en:
+        name: AMD Shader Cache (DxCache / GLCache)
+        purpose: Stores precompiled DirectX and OpenGL shaders for AMD GPUs.
+        if_deleted: Rebuilt when games run again; loading may be slower or stutter at first. Game saves are not stored here.
+        advice: Some files may be locked while games or apps are running.
+    sources:
+      - url: "https://www.amd.com/en/support"
+        accessed: "2026-12-22"
+
+  - id: minecraft.java-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/.minecraft"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Minecraft Java 版遊戲資料、世界存檔與模組
+        purpose: Minecraft Java 版預設把本機世界存檔放在 saves 子資料夾，也包含其他遊戲資料。使用 Fabric 或 Forge 等模組工具時，這裡也可能有模組（擴充遊戲內容的元件）及其設定。
+        if_deleted: 只存在這裡的世界、建築與遊戲進度會遺失。重新安裝遊戲也無法重現這些世界或個人調整過的模組設定。
+        advice: Fabric 的模組檔案預設放在 mods，Forge 的模組設定可放在 config，這些資料與 saves 中的世界存檔分開保存。
+      en:
+        name: Minecraft Java Edition Game Data, Worlds and Mods
+        purpose: Minecraft Java Edition saves local worlds in the saves subfolder by default along with other game data. With tools such as Fabric or Forge, this folder may also contain mods (extensions that change the game) and their settings.
+        if_deleted: Worlds, builds and progress stored only here are lost. Reinstalling the game cannot recreate those worlds or customized mod settings.
+        advice: Fabric mods go in mods by default, and Forge mod settings can be stored in config. Both are separate from the worlds in saves.
+    sources:
+      - url: "https://help.minecraft.net/hc/en-us/articles/360053272471-Transfer-a-Minecraft-Java-Edition-World-to-a-New-Device-"
+        accessed: "2026-12-22"
+      - url: "https://docs.fabricmc.net/players/installing-mods"
+        accessed: "2026-12-22"
+      - url: "https://docs.minecraftforge.net/en/latest/misc/config/"
+        accessed: "2026-12-22"
+
+  - id: obs.studio-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/obs-studio"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: OBS Studio 場景集合與直播錄影設定
+        purpose: 場景集合記錄畫面配置與來源（例如攝影機或螢幕畫面），設定檔則保存直播和錄影的輸出選項。plugin_config 子資料夾也可存放外掛設定。
+        if_deleted: 沒有其他副本的場景配置、輸出選項和外掛設定會遺失，直播或錄影時可能需要重新設定。
+        advice: 場景集合與設定檔分開保存，只匯出其中一種無法還原另一種；設定檔可能含有直播串流金鑰或帳號登入資訊。
+      en:
+        name: OBS Studio Scenes and Output Settings
+        purpose: Scene collections store layouts and sources (such as cameras or display captures). Profiles store streaming and recording output options. The plugin_config subfolder can also hold plugin settings.
+        if_deleted: Scene layouts, output options and plugin settings without another copy are lost. Streaming or recording may require setting them up again.
+        advice: Scene collections and profiles are stored separately. An export of one cannot restore the other, and profiles may contain stream keys or account sign-in data.
+    sources:
+      - url: "https://obsproject.com/kb/scene-collections"
+        accessed: "2026-12-22"
+      - url: "https://obsproject.com/kb/profiles"
+        accessed: "2026-12-22"
+      - url: "https://github.com/obsproject/obs-studio/blob/7778070cbd8e4689d91d90068091ced467c5fdef/frontend/OBSApp.cpp#L349-L358"
+        accessed: "2026-12-22"
+      - url: "https://github.com/obsproject/obs-studio/blob/7778070cbd8e4689d91d90068091ced467c5fdef/libobs/util/platform-windows.c#L498-L506"
+        accessed: "2026-12-22"
+
+  - id: blender.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Blender Foundation"
+      self_contains: ["Blender"]
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Blender 各版本偏好設定與附加元件
+        purpose: Blender 預設在 Blender 子資料夾中按版本存放個人偏好設定、自訂啟動檔（開啟時的預設版面與場景），以及附加元件（擴充軟體功能的小程式）。
+        if_deleted: 使用這裡資料的版本會失去原有設定。只存放在這裡的自訂啟動檔與附加元件也會遺失；自動儲存的復原檔也可能在此，刪除後無法用來找回未儲存的作品。
+        advice: 多個版本的設定可以並存。可攜版（把設定放在程式旁的版本）可能使用其他位置。
+      en:
+        name: Blender Preferences and Add-ons by Version
+        purpose: By default, Blender uses version folders under the Blender subfolder for preferences, custom startup files (default layout and scene on launch) and add-ons (small programs that extend Blender).
+        if_deleted: Versions using this location lose their settings. Custom startup files and add-ons stored only here are also lost; autosave files used to recover unsaved work may also be here and would be lost.
+        advice: Settings for multiple versions can coexist. Portable installations that keep settings beside the program may use a different location.
+    sources:
+      - url: "https://docs.blender.org/manual/en/latest/advanced/blender_directory_layout.html"
+        accessed: "2026-12-22"

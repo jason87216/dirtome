@@ -1,0 +1,1356 @@
+{
+  "fixture_schema": 1,
+  "description": "Cross-language Windows v1 contract test fixture shared by folderatlas-rules (Python) and folderatlas (C#/.NET 8).",
+  "known_folders": {
+    "LocalAppData": "C:/Users/TestUser/AppData/Local",
+    "LocalAppDataLow": "C:/Users/TestUser/AppData/LocalLow",
+    "RoamingAppData": "C:/Users/TestUser/AppData/Roaming",
+    "UserProfile": "C:/Users/TestUser",
+    "Documents": "D:/OneDrive/Documents",
+    "Downloads": "C:/Users/TestUser/Downloads",
+    "Desktop": "C:/Users/TestUser/Desktop",
+    "SavedGames": "C:/Users/TestUser/Saved Games",
+    "ProgramFiles": "C:/Program Files",
+    "ProgramFilesX86": "C:/Program Files (x86)",
+    "ProgramData": "C:/ProgramData",
+    "Windows": "C:/Windows",
+    "Temp": "C:/Users/TestUser/AppData/Local/Temp",
+    "SystemDrive": "C:"
+  },
+  "fs_children": {
+    "C:/Windows/WinSxS/test": [
+      "__pycache__"
+    ],
+    "C:/Windows.old/Users/proj": [
+      "package.json",
+      "node_modules"
+    ],
+    "C:/$Recycle.Bin/S-1-5-21-1": [
+      "__pycache__"
+    ],
+    "C:/Users/TestUser/.ssh": [
+      "__pycache__"
+    ],
+    "C:/Users/TestUser/AppData/Local/Google/Chrome/User Data/Default": [
+      "Preferences",
+      "Cache",
+      "Code Cache"
+    ],
+    "C:/Users/TestUser/AppData/Local/Google/Chrome/User Data/NoPrefs": [
+      "Cache"
+    ],
+    "C:/Users/TestUser/AppData/Roaming/Code": [
+      "User",
+      "Cache",
+      "CachedData"
+    ],
+    "D:/Projects/web-app": [
+      "package.json",
+      "node_modules",
+      ".git",
+      ".venv"
+    ],
+    "D:/Projects/web-app/.git": [
+      "HEAD",
+      "config"
+    ],
+    "D:/Projects/web-app/.venv": [
+      "pyvenv.cfg",
+      "Scripts"
+    ],
+    "D:/Projects/fake-app": [
+      "node_modules"
+    ],
+    "C:/Program Files": [
+      "package.json",
+      "node_modules"
+    ],
+    "D:/Projects/py-app/venv": [
+      "pyvenv.cfg",
+      "Scripts"
+    ],
+    "D:/Projects/py-plain/venv": [
+      "Scripts"
+    ],
+    "C:/Program Files/Tool": [
+      "Cargo.toml",
+      "target",
+      "venv"
+    ],
+    "C:/Program Files/Tool/venv": [
+      "pyvenv.cfg"
+    ],
+    "D:/Projects/rust-app": [
+      "Cargo.toml",
+      "target"
+    ],
+    "D:/Projects/plain-app": [
+      "target"
+    ],
+    "C:/Users/TestUser/AppData/Roaming/Blender Foundation": [
+      "Blender"
+    ],
+    "C:/Windows.old/Users/proj/.git": [
+      "HEAD",
+      "config"
+    ]
+  },
+  "unreadable_dirs": [],
+  "reparse_points": [
+    "C:/Users/TestUser/AppData/Local/Application Data"
+  ],
+  "truth_table_cases": [
+    {
+      "required_by": "none",
+      "user_data": "false",
+      "recovery": "automatic",
+      "expected_light": "green",
+      "expected_reason_code": "AUTO_REBUILD"
+    },
+    {
+      "required_by": "none",
+      "user_data": "false",
+      "recovery": "impossible",
+      "expected_light": "yellow",
+      "expected_reason_code": "NOT_RECOVERABLE"
+    },
+    {
+      "required_by": "none",
+      "user_data": "false",
+      "recovery": "manual",
+      "expected_light": "yellow",
+      "expected_reason_code": "MANUAL_REBUILD"
+    },
+    {
+      "required_by": "none",
+      "user_data": "false",
+      "recovery": "unknown",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "true",
+      "recovery": "automatic",
+      "expected_light": "yellow",
+      "expected_reason_code": "CONTRADICTORY_FACTS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "true",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "true",
+      "recovery": "manual",
+      "expected_light": "yellow",
+      "expected_reason_code": "RECOVERABLE_USER_DATA"
+    },
+    {
+      "required_by": "none",
+      "user_data": "true",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "unknown",
+      "recovery": "automatic",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "unknown",
+      "recovery": "impossible",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "unknown",
+      "recovery": "manual",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "unknown",
+      "recovery": "unknown",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "program",
+      "user_data": "false",
+      "recovery": "automatic",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "false",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "false",
+      "recovery": "manual",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "false",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "true",
+      "recovery": "automatic",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "true",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "true",
+      "recovery": "manual",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "true",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "unknown",
+      "recovery": "automatic",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "unknown",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "unknown",
+      "recovery": "manual",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "unknown",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "false",
+      "recovery": "automatic",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "false",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "false",
+      "recovery": "manual",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "false",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "true",
+      "recovery": "automatic",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "true",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "true",
+      "recovery": "manual",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "true",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "unknown",
+      "recovery": "automatic",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "unknown",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "unknown",
+      "recovery": "manual",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "unknown",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "false",
+      "recovery": "automatic",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "false",
+      "recovery": "impossible",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "false",
+      "recovery": "manual",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "false",
+      "recovery": "unknown",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "true",
+      "recovery": "automatic",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "true",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "true",
+      "recovery": "manual",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "true",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "unknown",
+      "recovery": "automatic",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "unknown",
+      "recovery": "impossible",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "unknown",
+      "recovery": "manual",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "unknown",
+      "recovery": "unknown",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    }
+  ],
+  "match_cases": [
+    {
+      "name": "chrome_cache_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Cache",
+      "expected_light": "green",
+      "expected_rule_id": "google-chrome.http-cache"
+    },
+    {
+      "name": "chrome_cache_missing_preferences_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Google\\Chrome\\User Data\\NoPrefs\\Cache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "chrome_cache_child_parent_hint",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Cache\\Cache_Data",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expect_parent_hint_contains": "請整包處理上層"
+    },
+    {
+      "name": "pip_cache_green",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\pip\\Cache",
+      "expected_light": "green",
+      "expected_rule_id": "python.pip-cache"
+    },
+    {
+      "name": "uv_cache_green",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\uv\\cache",
+      "expected_light": "green",
+      "expected_rule_id": "python.uv-cache"
+    },
+    {
+      "name": "vscode_cache_green",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Code\\Cache",
+      "expected_light": "green",
+      "expected_rule_id": "vscode.cache"
+    },
+    {
+      "name": "d3dscache_green",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\D3DSCache",
+      "expected_light": "green",
+      "expected_rule_id": "windows.d3dscache"
+    },
+    {
+      "name": "node_modules_positive",
+      "path": "D:\\Projects\\web-app\\node_modules",
+      "expected_light": "yellow",
+      "expected_rule_id": "nodejs.node-modules"
+    },
+    {
+      "name": "node_modules_missing_package_json",
+      "path": "D:\\Projects\\fake-app\\node_modules",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "node_modules_excluded_program_files",
+      "path": "C:\\Program Files\\node_modules",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "python_venv_positive",
+      "path": "D:\\Projects\\web-app\\.venv",
+      "expected_light": "yellow",
+      "expected_rule_id": "python.venv"
+    },
+    {
+      "name": "git_repo_red",
+      "path": "D:\\Projects\\web-app\\.git",
+      "expected_light": "red",
+      "expected_rule_id": "git.repo-metadata"
+    },
+    {
+      "name": "ssh_subtree_inherits_red",
+      "path": "C:\\Users\\TestUser\\.ssh\\subkeys",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "ssh.keys-dir"
+    },
+    {
+      "name": "system32_subtree_inherits_red",
+      "path": "C:\\Windows\\System32\\drivers\\etc",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.system32"
+    },
+    {
+      "name": "winsxs_subtree_overrides_pycache",
+      "path": "C:\\Windows\\WinSxS\\test\\__pycache__",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_rule_id": "windows.winsxs",
+      "expected_inherited_from": "windows.winsxs"
+    },
+    {
+      "name": "windows_old_subtree_overrides_node_modules",
+      "path": "C:\\Windows.old\\Users\\proj\\node_modules",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_rule_id": "windows.windows-old",
+      "expected_inherited_from": "windows.windows-old"
+    },
+    {
+      "name": "recycle_bin_subtree_overrides_pycache",
+      "path": "C:\\$Recycle.Bin\\S-1-5-21-1\\__pycache__",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_rule_id": "windows.recycle-bin",
+      "expected_inherited_from": "windows.recycle-bin"
+    },
+    {
+      "name": "ssh_subtree_overrides_pycache",
+      "path": "C:\\Users\\TestUser\\.ssh\\__pycache__",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_rule_id": "ssh.keys-dir",
+      "expected_inherited_from": "ssh.keys-dir"
+    },
+    {
+      "name": "yellow_parent_does_not_inherit_yellow",
+      "path": "C:\\Users\\TestUser\\.vscode\\unknown_sub",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expect_parent_hint_contains": "VS Code"
+    },
+    {
+      "name": "redirected_documents_wechat_red",
+      "path": "D:\\OneDrive\\Documents\\WeChat Files",
+      "expected_light": "red",
+      "expected_rule_id": "wechat.files"
+    },
+    {
+      "name": "personal_documents_folder_white",
+      "path": "D:\\OneDrive\\Documents\\Tax2026",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "personal_downloads_folder_white",
+      "path": "C:\\Users\\TestUser\\Downloads\\ClientPDFs",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "hard_protected_drive_root",
+      "path": "C:\\\\",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED"
+    },
+    {
+      "name": "hard_protected_windows_root",
+      "path": "C:\\Windows",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED"
+    },
+    {
+      "name": "reparse_point_skipped",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Application Data",
+      "expected_light": "white",
+      "expected_reason_code": "REPARSE_SKIPPED"
+    },
+    {
+      "name": "windows_old_positive",
+      "path": "C:\\Windows.old",
+      "expected_light": "red",
+      "expected_rule_id": "windows.windows-old"
+    },
+    {
+      "name": "windows_old_child_inherited",
+      "path": "C:\\Windows.old\\Users",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.windows-old"
+    },
+    {
+      "name": "windows_old_other_drive_negative",
+      "path": "D:\\Windows.old",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "winsxs_child_inherited",
+      "path": "C:\\Windows\\WinSxS\\amd64_component",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.winsxs"
+    },
+    {
+      "name": "winsxs_similar_name_negative",
+      "path": "C:\\Windows\\WinSxS2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "software_distribution_positive",
+      "path": "C:\\Windows\\SoftwareDistribution",
+      "expected_light": "red",
+      "expected_rule_id": "windows.software-distribution"
+    },
+    {
+      "name": "software_distribution_negative",
+      "path": "C:\\Windows\\SoftwareDistribution2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "recycle_bin_case_insensitive_child",
+      "path": "c:\\$RECYCLE.BIN\\S-1-5-21-1",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.recycle-bin"
+    },
+    {
+      "name": "recycle_bin_suffix_negative",
+      "path": "C:\\$Recycle.Bin.bak",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "svi_positive",
+      "path": "C:\\System Volume Information",
+      "expected_light": "red",
+      "expected_rule_id": "windows.system-volume-information"
+    },
+    {
+      "name": "svi_other_drive_negative",
+      "path": "D:\\System Volume Information",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "upgrade_bt_positive_red",
+      "path": "C:\\$WINDOWS.~BT",
+      "expected_light": "red",
+      "expected_rule_id": "windows.upgrade-working-folder"
+    },
+    {
+      "name": "upgrade_ws_negative",
+      "path": "C:\\$Windows.~WS",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "prefetch_positive_white",
+      "path": "C:\\Windows\\Prefetch",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "windows.prefetch"
+    },
+    {
+      "name": "prefetch_negative",
+      "path": "C:\\Windows\\Prefetch2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "defender_data_child_inherited",
+      "path": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.defender-data"
+    },
+    {
+      "name": "defender_atp_negative",
+      "path": "C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "outlook_local_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Outlook",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-outlook.local-data"
+    },
+    {
+      "name": "outlook_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Outlook2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "outlook_files_redirected_documents",
+      "path": "D:\\OneDrive\\Documents\\Outlook Files",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-outlook.pst-files"
+    },
+    {
+      "name": "outlook_files_negative",
+      "path": "D:\\OneDrive\\Documents\\Outlook Files Backup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "thunderbird_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Thunderbird",
+      "expected_light": "red",
+      "expected_rule_id": "mozilla-thunderbird.profiles"
+    },
+    {
+      "name": "thunderbird_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Thunderbird2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "dropbox_positive",
+      "path": "C:\\Users\\TestUser\\Dropbox",
+      "expected_light": "red",
+      "expected_rule_id": "dropbox.sync-folder"
+    },
+    {
+      "name": "dropbox_similar_name_negative",
+      "path": "C:\\Users\\TestUser\\Dropbox Backup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "icloud_drive_spaced_positive",
+      "path": "C:\\Users\\TestUser\\iCloud Drive",
+      "expected_light": "red",
+      "expected_rule_id": "apple.icloud-drive"
+    },
+    {
+      "name": "icloud_drive_unspaced_negative",
+      "path": "C:\\Users\\TestUser\\iCloudDrive",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "icloud_photos_positive",
+      "path": "C:\\Users\\TestUser\\Pictures\\iCloud Photos",
+      "expected_light": "red",
+      "expected_rule_id": "apple.icloud-photos"
+    },
+    {
+      "name": "icloud_photos_negative",
+      "path": "C:\\Users\\TestUser\\Pictures\\iCloud Photos Backup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "mobilesync_store_child_inherited",
+      "path": "C:\\Users\\TestUser\\Apple\\MobileSync\\Backup\\00008101-ABC",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "apple.mobile-device-backup"
+    },
+    {
+      "name": "mobilesync_classic_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Apple Computer\\MobileSync\\Backup",
+      "expected_light": "red",
+      "expected_rule_id": "apple.mobile-device-backup"
+    },
+    {
+      "name": "mobilesync_negative",
+      "path": "C:\\Users\\TestUser\\Apple\\MobileSync\\Backup2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "python_venv_plain_positive",
+      "path": "D:\\Projects\\py-app\\venv",
+      "expected_light": "yellow",
+      "expected_rule_id": "python.venv-plain"
+    },
+    {
+      "name": "python_venv_plain_missing_cfg_negative",
+      "path": "D:\\Projects\\py-plain\\venv",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "python_venv_plain_excluded_program_files",
+      "path": "C:\\Program Files\\Tool\\venv",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "rust_cargo_target_positive",
+      "path": "D:\\Projects\\rust-app\\target",
+      "expected_light": "yellow",
+      "expected_rule_id": "rust.cargo-target"
+    },
+    {
+      "name": "rust_cargo_target_missing_toml_negative",
+      "path": "D:\\Projects\\plain-app\\target",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "rust_cargo_target_excluded_program_files",
+      "path": "C:\\Program Files\\Tool\\target",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_sdk_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Android\\Sdk",
+      "expected_light": "red",
+      "expected_rule_id": "android.sdk"
+    },
+    {
+      "name": "android_sdk_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Android\\Sdk2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_dot_android_positive",
+      "path": "C:\\Users\\TestUser\\.android",
+      "expected_light": "red",
+      "expected_rule_id": "android.dot-android"
+    },
+    {
+      "name": "android_dot_android_negative",
+      "path": "C:\\Users\\TestUser\\.android-bak",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "maven_m2_positive",
+      "path": "C:\\Users\\TestUser\\.m2",
+      "expected_light": "red",
+      "expected_rule_id": "java.maven-m2"
+    },
+    {
+      "name": "maven_m2_negative",
+      "path": "C:\\Users\\TestUser\\.m2-bak",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "huggingface_cache_positive",
+      "path": "C:\\Users\\TestUser\\.cache\\huggingface",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ai.huggingface-cache"
+    },
+    {
+      "name": "huggingface_cache_negative",
+      "path": "C:\\Users\\TestUser\\.cache\\huggingface-bak",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "ollama_home_positive",
+      "path": "C:\\Users\\TestUser\\.ollama",
+      "expected_light": "red",
+      "expected_rule_id": "ai.ollama-home"
+    },
+    {
+      "name": "ollama_home_negative",
+      "path": "C:\\Users\\TestUser\\.ollama-bak",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "go_workspace_positive",
+      "path": "C:\\Users\\TestUser\\go",
+      "expected_light": "red",
+      "expected_rule_id": "go.workspace"
+    },
+    {
+      "name": "go_workspace_negative",
+      "path": "C:\\Users\\TestUser\\go-bak",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "wsl_data_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\wsl",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft.wsl-data"
+    },
+    {
+      "name": "wsl_data_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\wsl-bak",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "steam_library_common_positive",
+      "path": "D:\\SteamLibrary\\steamapps\\common",
+      "expected_light": "red",
+      "expected_rule_id": "steam.library-common"
+    },
+    {
+      "name": "steam_library_common_excluded_windows",
+      "path": "C:\\Windows\\steamapps\\common",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "steam_library_common_negative",
+      "path": "D:\\SteamLibrary\\steamapps\\common2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "minecraft_java_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\.minecraft",
+      "expected_light": "red",
+      "expected_rule_id": "minecraft.java-data"
+    },
+    {
+      "name": "minecraft_java_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\.minecraft-bak",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "obs_studio_config_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\obs-studio",
+      "expected_light": "red",
+      "expected_rule_id": "obs.studio-config"
+    },
+    {
+      "name": "obs_studio_config_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\obs-studio-bak",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "blender_config_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Blender Foundation",
+      "expected_light": "red",
+      "expected_rule_id": "blender.config"
+    },
+    {
+      "name": "blender_config_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Blender Foundation2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_old_direct_red_git_not_overridden",
+      "path": "C:\\Windows.old\\Users\\proj\\.git",
+      "expected_light": "red",
+      "expected_rule_id": "git.repo-metadata",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_inherited_from": null
+    }
+  ],
+  "fail_closed_cases": [
+    {
+      "name": "unknown_match_key_blocks_looser_green",
+      "bundle": {
+        "schema": 1,
+        "revision": 1,
+        "platform": "windows",
+        "locale": "zh-TW",
+        "rules": [
+          {
+            "id": "test.future-red",
+            "applies_to": "self",
+            "match": {
+              "paths": [
+                "{LocalAppData}/FutureApp/Cache"
+              ],
+              "unknown_future_key": [
+                "abc"
+              ]
+            },
+            "stop_descend": false,
+            "facts": {
+              "required_by": "none",
+              "user_data": "true",
+              "recovery": "impossible"
+            },
+            "text": {
+              "name": "Future",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          },
+          {
+            "id": "test.looser-green",
+            "applies_to": "self",
+            "match": {
+              "paths": [
+                "{LocalAppData}/FutureApp/Cache"
+              ]
+            },
+            "stop_descend": true,
+            "facts": {
+              "required_by": "none",
+              "user_data": "false",
+              "recovery": "automatic"
+            },
+            "text": {
+              "name": "Green",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          }
+        ]
+      },
+      "target_path": "C:\\Users\\TestUser\\AppData\\Local\\FutureApp\\Cache",
+      "expected_light": "white",
+      "expected_reason_code": "FAIL_CLOSED_RULE"
+    },
+    {
+      "name": "unreadable_condition_blocks_looser_green",
+      "bundle": {
+        "schema": 1,
+        "revision": 1,
+        "platform": "windows",
+        "locale": "zh-TW",
+        "rules": [
+          {
+            "id": "test.strict-check",
+            "applies_to": "self",
+            "match": {
+              "paths": [
+                "{LocalAppData}/LockedApp/Data"
+              ],
+              "self_contains": [
+                "secret.key"
+              ]
+            },
+            "stop_descend": false,
+            "facts": {
+              "required_by": "none",
+              "user_data": "true",
+              "recovery": "impossible"
+            },
+            "text": {
+              "name": "Secret",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          },
+          {
+            "id": "test.looser-green",
+            "applies_to": "self",
+            "match": {
+              "paths": [
+                "{LocalAppData}/LockedApp/Data"
+              ]
+            },
+            "stop_descend": true,
+            "facts": {
+              "required_by": "none",
+              "user_data": "false",
+              "recovery": "automatic"
+            },
+            "text": {
+              "name": "Green",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          }
+        ]
+      },
+      "unreadable_dirs": [
+        "C:/Users/TestUser/AppData/Local/LockedApp/Data"
+      ],
+      "target_path": "C:\\Users\\TestUser\\AppData\\Local\\LockedApp\\Data",
+      "expected_light": "white",
+      "expected_reason_code": "CONDITION_UNREADABLE"
+    },
+    {
+      "name": "nearest_red_subtree_and_specificity_tiebreak",
+      "bundle": {
+        "schema": 1,
+        "revision": 1,
+        "platform": "windows",
+        "locale": "zh-TW",
+        "rules": [
+          {
+            "id": "test.outer-subtree",
+            "applies_to": "subtree",
+            "match": {
+              "paths": [
+                "{UserProfile}/Vault"
+              ]
+            },
+            "stop_descend": true,
+            "facts": {
+              "required_by": "none",
+              "user_data": "true",
+              "recovery": "impossible"
+            },
+            "text": {
+              "name": "Outer",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          },
+          {
+            "id": "test.inner-generic",
+            "applies_to": "subtree",
+            "match": {
+              "paths": [
+                "**/Keys"
+              ]
+            },
+            "stop_descend": true,
+            "facts": {
+              "required_by": "none",
+              "user_data": "true",
+              "recovery": "impossible"
+            },
+            "text": {
+              "name": "Inner Generic",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          },
+          {
+            "id": "test.inner-specific",
+            "applies_to": "subtree",
+            "match": {
+              "paths": [
+                "**/Vault/Keys"
+              ]
+            },
+            "stop_descend": true,
+            "facts": {
+              "required_by": "none",
+              "user_data": "true",
+              "recovery": "impossible"
+            },
+            "text": {
+              "name": "Inner Specific",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          }
+        ]
+      },
+      "target_path": "C:\\Users\\TestUser\\Vault\\Keys\\Sub\\Data",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_rule_id": "test.inner-specific",
+      "expected_inherited_from": "test.inner-specific"
+    },
+    {
+      "name": "disabled_subtree_ancestor_does_not_inherit",
+      "bundle": {
+        "schema": 1,
+        "revision": 1,
+        "platform": "windows",
+        "locale": "zh-TW",
+        "rules": [
+          {
+            "id": "test.disabled-subtree",
+            "applies_to": "subtree",
+            "match": {
+              "paths": [
+                "{UserProfile}/FutureVault"
+              ],
+              "unknown_future_key": [
+                "x"
+              ]
+            },
+            "stop_descend": true,
+            "facts": {
+              "required_by": "none",
+              "user_data": "true",
+              "recovery": "impossible"
+            },
+            "text": {
+              "name": "Disabled Subtree",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          },
+          {
+            "id": "test.child-green",
+            "applies_to": "self",
+            "match": {
+              "paths": [
+                "**/Cache"
+              ]
+            },
+            "stop_descend": true,
+            "facts": {
+              "required_by": "none",
+              "user_data": "false",
+              "recovery": "automatic"
+            },
+            "text": {
+              "name": "Child Green",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          }
+        ]
+      },
+      "target_path": "C:\\Users\\TestUser\\FutureVault\\Cache",
+      "expected_light": "green",
+      "expected_reason_code": "AUTO_REBUILD",
+      "expected_rule_id": "test.child-green",
+      "expected_inherited_from": null
+    },
+    {
+      "name": "unreadable_subtree_ancestor_does_not_inherit",
+      "bundle": {
+        "schema": 1,
+        "revision": 1,
+        "platform": "windows",
+        "locale": "zh-TW",
+        "rules": [
+          {
+            "id": "test.cond-subtree",
+            "applies_to": "subtree",
+            "match": {
+              "paths": [
+                "{UserProfile}/LockedVault"
+              ],
+              "self_contains": [
+                "marker.key"
+              ]
+            },
+            "stop_descend": true,
+            "facts": {
+              "required_by": "none",
+              "user_data": "true",
+              "recovery": "impossible"
+            },
+            "text": {
+              "name": "Cond Subtree",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          },
+          {
+            "id": "test.child-green",
+            "applies_to": "self",
+            "match": {
+              "paths": [
+                "**/Cache"
+              ]
+            },
+            "stop_descend": true,
+            "facts": {
+              "required_by": "none",
+              "user_data": "false",
+              "recovery": "automatic"
+            },
+            "text": {
+              "name": "Child Green",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          }
+        ]
+      },
+      "unreadable_dirs": [
+        "C:/Users/TestUser/LockedVault"
+      ],
+      "target_path": "C:\\Users\\TestUser\\LockedVault\\Cache",
+      "expected_light": "green",
+      "expected_reason_code": "AUTO_REBUILD",
+      "expected_rule_id": "test.child-green",
+      "expected_inherited_from": null
+    }
+  ]
+}
