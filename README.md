@@ -1,5 +1,7 @@
 # FolderAtlas Rules（獨立開放資料夾知識資料庫）
 
+[![Validate and Release Rules](https://github.com/jason87216/folderatlas-rules/actions/workflows/ci-and-release.yml/badge.svg)](https://github.com/jason87216/folderatlas-rules/actions/workflows/ci-and-release.yml)
+
 > 獨立公開的常見資料夾知識庫（不綁定特定軟體），以白話說明與客觀事實記錄各作業系統與常見軟體資料夾的用途與影響，並內建唯讀資料驗證與 `.json.gz` 編譯工具。
 
 ## 授權條款
@@ -10,7 +12,8 @@
 ## 搭配專案
 
 - 本專案為**獨立開放的資料夾知識庫**（不綁定單一軟體，任何相容工具皆可直接讀取編譯後的 `.json.gz`）。
-- 首個搭配應用的檔案與資料夾備註軟體位於相鄰目錄：[folderatlas](../folderatlas/)（C# / .NET 8 + WPF，MIT）。
+- 首個搭配應用的檔案與資料夾備註軟體：[folderatlas](https://github.com/jason87216/folderatlas)（C# / .NET 8 + WPF，MIT）。
+- 每次推送 `v1-rev*` 標籤時，GitHub Actions 會自動驗證並發佈編譯後的 `manifest.json` 與 `.json.gz` 至 [Releases](https://github.com/jason87216/folderatlas-rules/releases)。
 
 ## 已驗證的安裝、執行與測試指令
 
