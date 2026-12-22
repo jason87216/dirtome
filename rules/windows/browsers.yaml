@@ -298,3 +298,154 @@ rules:
     sources:
       - url: "https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md"
         accessed: "2026-12-22"
+
+  - id: google-chrome.service-worker
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Google/Chrome/User Data/*/Service Worker"
+      parent_contains: ["Preferences"]
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Chrome 網站離線資料（Service Worker）
+        purpose: 存放網站的 Service Worker（網頁在背景執行的小程式，可支援離線使用）與 Cache Storage（網站自行保存的快取檔案）資料。
+        if_deleted: 網站的離線功能可能暫時失效，需重新連線載入；只保存在本機的內容是否能取回，視各網站而定。
+        advice: 安裝成應用程式的網頁服務，或需要離線使用的網站，可能依賴這裡的資料。
+      en:
+        name: Chrome Site Offline Data (Service Worker)
+        purpose: Holds websites' Service Worker data (small background scripts that can enable offline use) and Cache Storage (files that sites cache for themselves).
+        if_deleted: Offline features of websites may stop working until reloaded online. Whether content kept only on this computer can be recovered depends on each site.
+        advice: Web apps installed as applications, or sites used offline, may rely on this data.
+    sources:
+      - url: "https://github.com/chromium/chromium/blob/2165024f85e8ee05b923d0be2422499e5f9658cc/components/services/storage/public/cpp/constants.cc#L14-L25"
+        accessed: "2026-12-22"
+      - url: "https://web.dev/articles/storage-for-the-web"
+        accessed: "2026-12-22"
+
+  - id: google-chrome.indexed-db
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Google/Chrome/User Data/*/IndexedDB"
+      parent_contains: ["Preferences"]
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Chrome 網站本機資料庫（IndexedDB）
+        purpose: 存放網站與擴充功能透過 IndexedDB（瀏覽器內建的本機資料庫）保存的資料。
+        if_deleted: 網站或擴充功能保存在本機的資料會消失；沒有同步到伺服器或另外備份的內容可能無法取回。
+        advice: Chrome 把這類資料視為「Cookie 和其他網站資料」的一部分，可在 Chrome 設定中按網站管理。
+      en:
+        name: Chrome Site Local Database (IndexedDB)
+        purpose: Holds data that websites and extensions save through IndexedDB (the browser's built-in local database).
+        if_deleted: Data that sites or extensions saved on this computer is removed. Anything not synced to a server or backed up elsewhere may be unrecoverable.
+        advice: Chrome treats this as part of "Cookies and other site data", which can be managed per site in Chrome settings.
+    sources:
+      - url: "https://github.com/chromium/chromium/blob/2165024f85e8ee05b923d0be2422499e5f9658cc/components/services/storage/public/cpp/constants.cc#L14-L25"
+        accessed: "2026-12-22"
+      - url: "https://support.google.com/chrome/answer/2392709"
+        accessed: "2026-12-22"
+      - url: "https://developer.chrome.com/docs/extensions/develop/concepts/storage-and-cookies"
+        accessed: "2026-12-22"
+
+  - id: google-chrome.extensions
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Google/Chrome/User Data/*/Extensions"
+      parent_contains: ["Preferences"]
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Chrome 已安裝擴充功能
+        purpose: Chrome 安裝擴充功能（替瀏覽器增加功能的小工具）程式檔的位置；擴充功能的本機設定另外存放在 Local Extension Settings 等資料夾。
+        if_deleted: 已安裝的擴充功能可能無法運作，需要重新安裝；已下架或並非從線上商店取得的擴充功能不一定能重新取得。
+        advice: 擴充功能可在 Chrome 的擴充功能管理頁面中停用或移除。
+      en:
+        name: Chrome Installed Extensions
+        purpose: Where Chrome installs the program files of extensions (add-ons that give the browser extra features). Local extension settings are stored separately, in folders such as Local Extension Settings.
+        if_deleted: Installed extensions may stop working and need reinstalling. Extensions that were delisted or did not come from the online store may not be obtainable again.
+        advice: Extensions can be disabled or removed on Chrome's extension management page.
+    sources:
+      - url: "https://github.com/chromium/chromium/blob/2165024f85e8ee05b923d0be2422499e5f9658cc/extensions/common/constants.h#L78-L126"
+        accessed: "2026-12-22"
+
+  - id: vivaldi.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Vivaldi"
+        - "{LocalAppData}/Vivaldi/User Data"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vivaldi 瀏覽器資料
+        purpose: 存放 Vivaldi 的使用者設定檔（User Data 子資料夾，含偏好設定與個人資料）；只安裝給目前帳號時，程式本體也可能位於 Application 子資料夾。
+        if_deleted: 瀏覽器設定與個人資料會遺失；沒有同步或備份的內容可能無法取回。若為僅限目前帳號安裝，刪除整個 Vivaldi 資料夾也會移除程式本體。
+        advice: 實際的設定檔路徑可在 Vivaldi 的「關於」頁面查看；部分資料可透過 Vivaldi 的同步功能保存。
+      en:
+        name: Vivaldi Browser Data
+        purpose: Holds Vivaldi's user profile (the User Data subfolder, with preferences and personal data). For a current-user-only install, the program itself may also be in the Application subfolder.
+        if_deleted: Browser settings and personal data are lost, and unsynced or unbacked-up content may be unrecoverable. For a current-user-only install, deleting the outer Vivaldi folder also removes the program itself.
+        advice: The actual profile path is shown on Vivaldi's About page; some data can be preserved with Vivaldi's Sync feature.
+    sources:
+      - url: "https://help.vivaldi.com/desktop/privacy/preventing-vivaldi-profiles-from-being-uploaded-to-git-repositories/"
+        accessed: "2026-12-22"
+      - url: "https://help.vivaldi.com/desktop/install-update/full-reset-of-vivaldi/"
+        accessed: "2026-12-22"
+      - url: "https://help.vivaldi.com/desktop/install-update/uninstall-vivaldi-on-windows-10/"
+        accessed: "2026-12-22"
+
+  - id: opera.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Opera Software"
+        - "{RoamingAppData}/Opera Software/Opera Stable"
+        - "{RoamingAppData}/Opera Software/Opera GX Stable"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Opera 瀏覽器使用者資料
+        purpose: 存放 Opera 與 Opera GX 的使用者設定檔，包含書籤、瀏覽紀錄、設定與已存密碼等資料。
+        if_deleted: 瀏覽器會失去本機的個人資料；沒有透過 Opera 帳號同步或另外備份的內容可能無法取回。
+        advice: 實際的設定檔路徑可在 Opera 的「關於」頁面查看。
+      en:
+        name: Opera Browser User Data
+        purpose: Holds the Opera and Opera GX user profiles, including bookmarks, history, settings, and saved passwords.
+        if_deleted: The browser loses its local personal data. Content not synced to an Opera account or backed up elsewhere may be unrecoverable.
+        advice: The actual profile path is shown on Opera's About page.
+    sources:
+      - url: "https://github.com/mozilla-firefox/firefox/blob/ae994ef86327b6c3ddabc0c0999f776d533fe215/browser/components/migration/ChromeMigrationUtils.sys.mjs#L379-L381"
+        accessed: "2026-12-22"
+      - url: "https://blogs.opera.com/desktop/2023/08/resolving-profile-loss-issues-in-opera-version-102-0-4880-16/"
+        accessed: "2026-12-22"

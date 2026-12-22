@@ -93,6 +93,33 @@
     "C:/Windows.old/Users/proj/.git": [
       "HEAD",
       "config"
+    ],
+    "D:/Code/site": [
+      "package.json",
+      ".next"
+    ],
+    "D:/Code/site/.next": [
+      "BUILD_ID"
+    ],
+    "D:/Code/site-dev": [
+      "package.json",
+      ".next"
+    ],
+    "D:/Code/site-dev/.next": [
+      "cache"
+    ],
+    "D:/Code/no-pkg": [
+      ".next"
+    ],
+    "D:/Code/no-pkg/.next": [
+      "BUILD_ID"
+    ],
+    "C:/Program Files/Vendor/App": [
+      "package.json",
+      ".next"
+    ],
+    "C:/Program Files/Vendor/App/.next": [
+      "BUILD_ID"
     ]
   },
   "unreadable_dirs": [],
@@ -980,6 +1007,435 @@
       "expected_rule_id": "git.repo-metadata",
       "expected_reason_code": "USER_DATA_LOSS",
       "expected_inherited_from": null
+    },
+    {
+      "name": "windows_recovery_positive",
+      "path": "C:\\Recovery",
+      "expected_light": "red",
+      "expected_rule_id": "windows.recovery"
+    },
+    {
+      "name": "windows_recovery_child_inherited",
+      "path": "C:\\Recovery\\OEM",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.recovery"
+    },
+    {
+      "name": "windows_recovery_other_drive_negative",
+      "path": "D:\\Recovery",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_perflogs_positive",
+      "path": "C:\\PerfLogs",
+      "expected_light": "white",
+      "expected_rule_id": "windows.perflogs"
+    },
+    {
+      "name": "windows_perflogs_child_negative",
+      "path": "C:\\PerfLogs\\Admin",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_temp_positive",
+      "path": "C:\\Windows\\Temp",
+      "expected_light": "white",
+      "expected_rule_id": "windows.temp"
+    },
+    {
+      "name": "windows_temp_negative",
+      "path": "C:\\Windows\\Tmp",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_logs_positive",
+      "path": "C:\\Windows\\Logs",
+      "expected_light": "white",
+      "expected_rule_id": "windows.logs"
+    },
+    {
+      "name": "windows_logs_child_negative",
+      "path": "C:\\Windows\\Logs\\CBS",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_fonts_positive",
+      "path": "C:\\Windows\\Fonts",
+      "expected_light": "red",
+      "expected_rule_id": "windows.fonts"
+    },
+    {
+      "name": "windows_fonts_negative",
+      "path": "C:\\Windows\\Font",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_start_menu_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu",
+      "expected_light": "white",
+      "expected_rule_id": "windows.start-menu"
+    },
+    {
+      "name": "windows_start_menu_child_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "chrome_service_worker_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Service Worker",
+      "expected_light": "white",
+      "expected_rule_id": "google-chrome.service-worker"
+    },
+    {
+      "name": "chrome_service_worker_missing_prefs_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Google\\Chrome\\User Data\\NoPrefs\\Service Worker",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "chrome_indexed_db_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\IndexedDB",
+      "expected_light": "red",
+      "expected_rule_id": "google-chrome.indexed-db"
+    },
+    {
+      "name": "chrome_indexed_db_missing_prefs_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Google\\Chrome\\User Data\\NoPrefs\\IndexedDB",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "chrome_extensions_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Extensions",
+      "expected_light": "red",
+      "expected_rule_id": "google-chrome.extensions"
+    },
+    {
+      "name": "chrome_extensions_missing_prefs_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Google\\Chrome\\User Data\\NoPrefs\\Extensions",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "vivaldi_user_data_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Vivaldi\\User Data",
+      "expected_light": "red",
+      "expected_rule_id": "vivaldi.user-data"
+    },
+    {
+      "name": "vivaldi_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\VivaldiX",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "opera_user_data_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Opera Software\\Opera Stable",
+      "expected_light": "red",
+      "expected_rule_id": "opera.user-data"
+    },
+    {
+      "name": "opera_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Opera",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "outlook_signatures_child_inherited",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Signatures\\Work_files",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "microsoft-outlook.signatures"
+    },
+    {
+      "name": "outlook_signatures_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Signatures",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "office_templates_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Templates",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-office.templates"
+    },
+    {
+      "name": "office_templates_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Windows\\Templates",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "teams_package_data_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\MSTeams_8wekyb3d8bbwe",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-teams.package-data"
+    },
+    {
+      "name": "teams_package_data_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\MicrosoftTeams_8wekyb3d8bbwe",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "zoom_desktop_data_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Zoom",
+      "expected_light": "red",
+      "expected_rule_id": "zoom.desktop-data"
+    },
+    {
+      "name": "zoom_desktop_data_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Zoom",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "zoom_local_recordings_redirected_child_inherited",
+      "path": "D:\\OneDrive\\Documents\\Zoom\\2026-12-22 Meeting",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "zoom.local-recordings"
+    },
+    {
+      "name": "zoom_local_recordings_negative",
+      "path": "D:\\OneDrive\\Documents\\Zoom Notes",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "go_build_cache_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\go-build",
+      "expected_light": "white",
+      "expected_rule_id": "go.build-cache"
+    },
+    {
+      "name": "go_build_cache_roaming_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\go-build",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "yarn_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Yarn",
+      "expected_light": "red",
+      "expected_rule_id": "nodejs.yarn-classic"
+    },
+    {
+      "name": "yarn_roaming_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Yarn",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "conda_miniconda3_positive",
+      "path": "C:\\Users\\TestUser\\miniconda3",
+      "expected_light": "red",
+      "expected_rule_id": "conda.miniconda3"
+    },
+    {
+      "name": "conda_miniconda3_negative",
+      "path": "C:\\Users\\TestUser\\Tools\\miniconda3",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "conda_anaconda3_positive",
+      "path": "C:\\Users\\TestUser\\anaconda3",
+      "expected_light": "red",
+      "expected_rule_id": "conda.anaconda3"
+    },
+    {
+      "name": "conda_anaconda3_negative",
+      "path": "C:\\Users\\TestUser\\Tools\\anaconda3",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "nextjs_build_output_positive",
+      "path": "D:\\Code\\site\\.next",
+      "expected_light": "yellow",
+      "expected_rule_id": "nextjs.build-output"
+    },
+    {
+      "name": "nextjs_build_output_missing_build_id_negative",
+      "path": "D:\\Code\\site-dev\\.next",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "nextjs_build_output_missing_package_json_negative",
+      "path": "D:\\Code\\no-pkg\\.next",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "nextjs_build_output_excluded_program_files_nested",
+      "path": "C:\\Program Files\\Vendor\\App\\.next",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "chocolatey_installation_positive",
+      "path": "C:\\ProgramData\\chocolatey",
+      "expected_light": "red",
+      "expected_rule_id": "chocolatey.installation"
+    },
+    {
+      "name": "chocolatey_installation_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\chocolatey",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "lmstudio_home_positive",
+      "path": "C:\\Users\\TestUser\\.lmstudio",
+      "expected_light": "red",
+      "expected_rule_id": "ai.lmstudio-home"
+    },
+    {
+      "name": "lmstudio_home_negative",
+      "path": "D:\\Code\\.lmstudio",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "pytorch_cache_positive",
+      "path": "C:\\Users\\TestUser\\.cache\\torch",
+      "expected_light": "red",
+      "expected_rule_id": "ai.pytorch-cache"
+    },
+    {
+      "name": "pytorch_cache_negative",
+      "path": "C:\\Users\\TestUser\\torch",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "cursor_user_data_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Cursor",
+      "expected_light": "red",
+      "expected_rule_id": "cursor.user-data"
+    },
+    {
+      "name": "cursor_user_data_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Cursor",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "cursor_home_positive",
+      "path": "C:\\Users\\TestUser\\.cursor",
+      "expected_light": "red",
+      "expected_rule_id": "cursor.home"
+    },
+    {
+      "name": "cursor_home_project_negative",
+      "path": "D:\\Code\\site\\.cursor",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "games_my_games_redirected_positive",
+      "path": "D:\\OneDrive\\Documents\\My Games",
+      "expected_light": "red",
+      "expected_rule_id": "games.my-games"
+    },
+    {
+      "name": "games_my_games_unredirected_negative",
+      "path": "C:\\Users\\TestUser\\Documents\\My Games",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "battlenet_data_positive",
+      "path": "C:\\ProgramData\\Battle.net",
+      "expected_light": "white",
+      "expected_rule_id": "blizzard.battlenet-data"
+    },
+    {
+      "name": "battlenet_data_negative",
+      "path": "C:\\ProgramData\\Blizzard Entertainment",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "ea_games_positive",
+      "path": "C:\\Program Files\\EA Games",
+      "expected_light": "red",
+      "expected_rule_id": "ea.games"
+    },
+    {
+      "name": "ea_games_x86_negative",
+      "path": "C:\\Program Files (x86)\\EA Games",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "ubisoft_connect_positive",
+      "path": "C:\\Program Files (x86)\\Ubisoft\\Ubisoft Game Launcher",
+      "expected_light": "red",
+      "expected_rule_id": "ubisoft.connect"
+    },
+    {
+      "name": "ubisoft_connect_64_negative",
+      "path": "C:\\Program Files\\Ubisoft\\Ubisoft Game Launcher",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "adobe_documents_redirected_positive",
+      "path": "D:\\OneDrive\\Documents\\Adobe",
+      "expected_light": "red",
+      "expected_rule_id": "adobe.documents"
+    },
+    {
+      "name": "adobe_documents_unredirected_negative",
+      "path": "C:\\Users\\TestUser\\Documents\\Adobe",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "recent_items_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Windows\\Recent",
+      "expected_light": "white",
+      "expected_rule_id": "windows.recent-items"
+    },
+    {
+      "name": "recent_items_child_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\AutomaticDestinations",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "inetcache_positive",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\INetCache",
+      "expected_light": "white",
+      "expected_rule_id": "windows.inetcache"
+    },
+    {
+      "name": "inetcache_child_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\INetCache\\Content.Outlook",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "gemini_home_red",
+      "path": "C:\\Users\\TestUser\\.gemini",
+      "expected_light": "red",
+      "expected_rule_id": "google.gemini-cli"
+    },
+    {
+      "name": "gemini_project_folder_negative",
+      "path": "C:\\Users\\TestUser\\Projects\\.gemini",
+      "expected_light": "white",
+      "expected_rule_id": null
     }
   ],
   "fail_closed_cases": [

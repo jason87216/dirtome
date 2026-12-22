@@ -525,3 +525,142 @@ rules:
     sources:
       - url: "https://support.apple.com/en-us/108809"
         accessed: "2026-12-22"
+
+  - id: microsoft-outlook.signatures
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/Signatures"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Outlook 電子郵件簽名檔
+        purpose: 存放組成 Outlook 電子郵件簽名的各種檔案。
+        if_deleted: 存放在本機的簽名會遺失；沒有其他副本時可能需要重新製作。
+        advice: 換電腦時，這個資料夾是備份簽名的位置之一。
+      en:
+        name: Outlook Email Signatures
+        purpose: Holds the files that make up Outlook email signatures.
+        if_deleted: Signatures stored on this computer are lost and may need to be recreated if no other copy exists.
+        advice: When moving to a new computer, this folder is one of the places to back up signatures from.
+    sources:
+      - url: "https://support.microsoft.com/en-us/outlook/find-and-transfer-outlook-data-files-from-one-computer-to-another"
+        accessed: "2026-12-22"
+
+  - id: microsoft-office.templates
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/Templates"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft Office 範本
+        purpose: 存放 Office 範本，例如自行建立的 Outlook 範本，以及 Word 的全域範本 Normal.dotm（保存自訂樣式、巨集與自動圖文集等設定）。
+        if_deleted: Word 可重新建立預設的 Normal.dotm，但原本的自訂樣式、工具列、巨集（自動化指令）與自動圖文集會遺失；自行建立的範本沒有備份時可能無法取回。
+        advice: Microsoft 建議保留舊的全域範本檔案副本。
+      en:
+        name: Microsoft Office Templates
+        purpose: Holds Office templates, such as Outlook templates you created and Word's global template Normal.dotm (which keeps custom styles, macros, and AutoText).
+        if_deleted: Word can recreate a default Normal.dotm, but your custom styles, toolbars, macros (automation commands), and AutoText are lost. Templates you created may be unrecoverable without a backup.
+        advice: Microsoft recommends keeping a copy of the old global template file.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/word/issues-when-start-or-use-word"
+        accessed: "2026-12-22"
+      - url: "https://support.microsoft.com/en-us/outlook/find-and-transfer-outlook-data-files-from-one-computer-to-another"
+        accessed: "2026-12-22"
+
+  - id: microsoft-teams.package-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Packages/MSTeams_*"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft Teams（新版）應用程式資料
+        purpose: 存放新版 Microsoft Teams 的使用者設定與組態，也包含快取（為了加快速度而暫存的資料）。
+        if_deleted: Teams 可能無法正常運作，個人化設定會遺失；快取部分可重新建立，但整個資料夾的內容不一定能取回。
+        advice: Windows「已安裝的應用程式」提供 Teams 的重設功能；重設會刪除應用程式資料，包括個人化設定。
+      en:
+        name: Microsoft Teams (New) App Data
+        purpose: Stores user settings and configuration for the new Microsoft Teams, along with its cache (data kept temporarily to speed things up).
+        if_deleted: Teams may not work properly and personalization settings are lost. The cache part can be rebuilt, but not necessarily everything in the folder.
+        advice: Windows Installed apps offers a Reset option for Teams; Reset deletes app data, including personalization settings.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/microsoftteams/teams-client-vdi-requirements-deploy"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/clear-teams-cache"
+        accessed: "2026-12-22"
+
+  - id: zoom.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Zoom"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Zoom 桌面程式與資料
+        purpose: 存放只安裝給目前帳號的 Zoom 桌面程式，以及快取與 Cookie（網站或程式用來記住狀態的小檔案）等資料。
+        if_deleted: Zoom 可能無法啟動而需要重新安裝，登入狀態與本機資料不一定能取回。
+        advice: 不需要 Zoom 時，一般做法是透過「已安裝的應用程式」解除安裝。
+      en:
+        name: Zoom Desktop Program and Data
+        purpose: Holds the Zoom desktop program installed for the current user, along with data such as cache and cookies (small files used to remember state).
+        if_deleted: Zoom may fail to start and need reinstalling; sign-in state and local data may not be recoverable.
+        advice: When Zoom is no longer needed, the usual way is to uninstall it through Installed apps.
+    sources:
+      - url: "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0058758"
+        accessed: "2026-12-22"
+      - url: "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0058835"
+        accessed: "2026-12-22"
+
+  - id: zoom.local-recordings
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{Documents}/Zoom"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Zoom 本機會議錄影
+        purpose: Zoom 本機錄影（存在這台電腦、不是雲端的錄影）的預設儲存資料夾。
+        if_deleted: 本機錄影只存在建立它的電腦上，Zoom 不會保留副本；沒有自行備份時無法由 Zoom 找回。
+        advice: 實際錄影位置可在 Zoom 設定的「錄製」頁面查看；如果改過儲存位置，檔案可能在其他資料夾。
+      en:
+        name: Zoom Local Meeting Recordings
+        purpose: The default folder for Zoom local recordings (recordings saved on this computer rather than in the cloud).
+        if_deleted: Local recordings exist only on the computer where they were made and Zoom keeps no copy; without your own backup, Zoom cannot recover them.
+        advice: The actual recording location is shown on the Recording page in Zoom settings; if it was changed, the files may be in another folder.
+    sources:
+      - url: "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0083769"
+        accessed: "2026-12-22"

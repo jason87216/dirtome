@@ -334,3 +334,145 @@ rules:
     sources:
       - url: "https://docs.blender.org/manual/en/latest/advanced/blender_directory_layout.html"
         accessed: "2026-12-22"
+
+  - id: games.my-games
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/My Games"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 多款遊戲的本機存檔與設定（My Games）
+        purpose: 部分遊戲在「文件」的 My Games 下各自建立資料夾。例如《Sid Meier’s Railroads!》在這裡保存進度，《XCOM 2》也在這裡保存設定。
+        if_deleted: 多款遊戲可能同時失去本機存檔或設定。沒有其他副本的遊戲進度會遺失。
+        advice: 各款遊戲的資料不同，同一款遊戲的設定與暫存檔也可能分開存放。
+      en:
+        name: Local Saves and Settings for Multiple Games (My Games)
+        purpose: Some games have their own folders under My Games in Documents. For example, Sid Meier’s Railroads! saves progress here, and XCOM 2 also keeps settings here.
+        if_deleted: Several games may lose local saves or settings at once. Progress without another copy is lost.
+        advice: Contents vary by game. Even within one game, settings and temporary files may be stored separately.
+    sources:
+      - url: "https://support.2k.com/hc/en-us/articles/45804481993235-Sid-Meier-s-Railroads-FAQ"
+        accessed: "2026-12-22"
+      - url: "https://support.2k.com/hc/en-us/articles/217132417-XCOM-2-Basic-Tech-Troubleshooting"
+        accessed: "2026-12-22"
+
+  - id: blizzard.battlenet-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Battle.net"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Battle.net 啟動器共用資料
+        purpose: Battle.net 桌面程式使用這裡的資料來辨認電腦上已安裝的遊戲及其位置。
+        if_deleted: 啟動器可能找不到已安裝的遊戲，原本的「開始遊戲」按鈕可能改為顯示「安裝」。
+        advice: 即使遊戲檔案仍在原處，啟動器也可能需要重新確認安裝位置。
+      en:
+        name: Battle.net Launcher Shared Data
+        purpose: The Battle.net desktop app uses data here to recognize installed games and their locations on this computer.
+        if_deleted: The launcher may lose track of installed games and show Install instead of Play.
+        advice: The launcher may need to locate the games again even if their files are still in place.
+    sources:
+      - url: "https://support.activision.com/articles/clearing-cache-deleting-files"
+        accessed: "2026-12-22"
+      - url: "https://us.support.blizzard.com/en/article/34719"
+        accessed: "2026-12-22"
+
+  - id: ea.games
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/EA Games"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: EA app 遊戲安裝目錄
+        purpose: EA app（EA 的遊戲下載與啟動程式）可在這裡為每款遊戲建立個別資料夾，存放遊戲執行所需的檔案。
+        if_deleted: 安裝在這裡的遊戲會缺少執行檔案，可能需要還原遊戲檔案或重新下載才能遊玩。
+        advice: EA app 本身的預設安裝目錄與這個遊戲目錄分開。
+      en:
+        name: EA App Game Installations
+        purpose: The EA app (EA's game download and launch client) can store the files needed to run each game in a separate folder here.
+        if_deleted: Games installed here lose files needed to run. Playing them again may require restoring or downloading those files.
+        advice: The EA app itself has a separate default installation folder.
+    sources:
+      - url: "https://help.ea.com/en/articles/orders-and-rewards/ea-app-game-download-installation-loading-not-working/"
+        accessed: "2026-12-22"
+      - url: "https://help.ea.com/en/articles/platforms/ea-app-download-install-update/"
+        accessed: "2026-12-22"
+
+  - id: ubisoft.connect
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFilesX86}/Ubisoft/Ubisoft Game Launcher"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Ubisoft Connect 啟動器、遊戲與本機存檔
+        purpose: 這是 Ubisoft Connect 電腦版的預設安裝目錄。遊戲預設安裝在 games 子資料夾，savegames 子資料夾則可依帳號存放遊戲的本機存檔。
+        if_deleted: 安裝在這裡的啟動器與遊戲將無法執行，需重新安裝或下載。只保存在這裡的遊戲進度也會遺失。
+        advice: 能否找回進度取決於是否另有備份，或遊戲是否支援雲端存檔且已同步這份進度。
+      en:
+        name: Ubisoft Connect Launcher, Games and Local Saves
+        purpose: This is the default installation folder for Ubisoft Connect PC. Games are installed in the games subfolder by default, and the savegames subfolder can hold local game saves organized by account.
+        if_deleted: The launcher and games installed here stop working until reinstalled or downloaded again. Game progress stored only here is lost.
+        advice: Recovery depends on having a backup or on the game supporting cloud saves and having synced that progress.
+    sources:
+      - url: "https://www.ubisoft.com/en-gb/help/connectivity-and-performance/article/finding-the-installation-location-for-your-ubisoft-game/000063991"
+        accessed: "2026-12-22"
+      - url: "https://www.ubisoft.com/en-gb/help/connectivity-and-performance/article/manually-backing-up-ubisoft-connect-pc-save-files/000063179"
+        accessed: "2026-12-22"
+      - url: "https://www.ubisoft.com/en-gb/help/connectivity-and-performance/article/restoring-save-files-on-pc/000060537"
+        accessed: "2026-12-22"
+
+  - id: adobe.documents
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Adobe"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Adobe 應用程式專案與自訂預設集
+        purpose: 多款 Adobe 應用程式使用這個資料夾。例如 Character Animator（角色動畫軟體）的預設專案位於 Character Animator/Preview，Media Encoder（影音轉檔軟體）也可在這裡保存重新命名預設集（重複使用的檔名規則）。
+        if_deleted: 只存在這裡的專案內容與自訂預設集會遺失，可能同時影響多款應用程式。
+        advice: Character Animator 專案可另存於其他位置，專案引用的圖片及音訊也可能存放在專案資料夾外。
+      en:
+        name: Adobe Application Projects and Custom Presets
+        purpose: Several Adobe applications use this folder. For example, the default project for Character Animator (character animation software) is in Character Animator/Preview, and Media Encoder (media encoding software) can also store renaming presets (reusable file naming rules) here.
+        if_deleted: Project contents and custom presets stored only here are lost, potentially affecting several applications.
+        advice: Character Animator projects can be saved elsewhere. Images and audio used in a project may also be stored outside its folder.
+    sources:
+      - url: "https://helpx.adobe.com/adobe-character-animator/desktop/introduction/projects.html"
+        accessed: "2026-12-22"
+      - url: "https://helpx.adobe.com/media-encoder/desktop/encoding-quick-start-and-basics/using-preset-browser.html"
+        accessed: "2026-12-22"

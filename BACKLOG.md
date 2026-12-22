@@ -1,6 +1,6 @@
 # 待收集資料夾清單（Windows）
 
-建立日期：2026-12-22（最後更新：2026-12-22）。首批 **28 條**高價值規則已完成一手查證、跨模型獨立複核與契約測試入庫（目前全庫 **113 條**）；下列清單已以 ✅ 標記已收錄項目，其餘仍待查證。
+建立日期：2026-12-22（最後更新：2026-12-22）。Wave 1 可直接以官方文件／開源原始碼查證的項目已全部收錄（累計新增 **62 條**，目前全庫 **147 條**）；下方保留 Wave 1 待 E3 實測項目，並新增 **Wave 2（40 項）**下一輪高頻候選清單。
 
 > 未標記 ✅ 的路徑與來源方向都是**選題假設，尚未查證**。收錄時依 [WORKFLOW.md](WORKFLOW.md) 逐欄查證，查無實證的欄位填 `unknown`。部分項目位於現有總目錄規則底下（如 `{RoamingAppData}/Microsoft`），目的是補上更精確的子資料夾說明。
 
@@ -26,39 +26,39 @@
 | 4 | ✅ | `{SystemDrive}/$Recycle.Bin` | 資源回收筒（`windows.recycle-bin`） | 已收錄（E1 複核通過） |
 | 5 | ✅ | `{SystemDrive}/System Volume Information` | 還原點與磁碟中繼資料（`windows.system-volume-information`） | 已收錄（E1 複核通過） |
 | 6 | P1 | `{SystemDrive}/$WinREAgent`、`{SystemDrive}/$Windows.~WS`（✅ `$WINDOWS.~BT` 已收錄為 `windows.upgrade-working-folder`） | 升級與修復環境暫存 | Microsoft Learn（Windows 安裝、WinRE）或 E3 實測 |
-| 7 | P1 | `{SystemDrive}/Recovery` | 修復環境 | Microsoft Learn（WinRE） |
-| 8 | P1 | `{SystemDrive}/PerfLogs` | 效能記錄 | Microsoft Learn（效能監視器） |
-| 9 | P1 | `{Windows}/Temp` | 系統暫存 | Microsoft Learn（暫存路徑） |
+| 7 | ✅ | `{SystemDrive}/Recovery` | 修復環境自訂資料夾（`windows.recovery`） | 已收錄（E1 複核通過） |
+| 8 | ✅ | `{SystemDrive}/PerfLogs` | 效能記錄（`windows.perflogs`） | 已收錄（E1 複核通過） |
+| 9 | ✅ | `{Windows}/Temp` | 系統暫存（`windows.temp`） | 已收錄（E1 複核通過） |
 | 10 | ✅ | `{Windows}/Prefetch` | 啟動預先讀取資料（`windows.prefetch`，保守為 ⚪） | 已收錄（複核後保守標 ⚪；現代行為待補充） |
-| 11 | P1 | `{Windows}/Logs` | 系統記錄（含 CBS） | Microsoft Learn（服務記錄檔） |
-| 12 | P1 | `{Windows}/Fonts` | 系統字型 | Microsoft Learn（字型安裝） |
+| 11 | ✅ | `{Windows}/Logs` | 系統記錄含 CBS（`windows.logs`） | 已收錄（E1 複核通過） |
+| 12 | ✅ | `{Windows}/Fonts` | 系統字型（`windows.fonts`） | 已收錄（E1 複核通過） |
 | 12a | ✅ | `{ProgramData}/Microsoft/Windows Defender` | Microsoft Defender 防毒資料（`windows.defender-data`） | 已收錄（E1 複核通過） |
 
 ## 2. 系統使用者資料與 AppData（8）
 
 | # | P | 路徑樣式 | 項目 | 一手查證方向 |
 |---|---|---|---|---|
-| 13 | P0 | `{RoamingAppData}/Microsoft/Windows/Start Menu` | 開始功能表捷徑 | Microsoft Learn（已知資料夾） |
-| 14 | P1 | `{RoamingAppData}/Microsoft/Windows/Recent` | 最近使用項目 | Microsoft Learn（已知資料夾） |
-| 15 | P1 | `{LocalAppData}/Microsoft/Windows/Explorer` | 縮圖與圖示快取 | Microsoft Learn（縮圖快取） |
-| 16 | P1 | `{LocalAppData}/Microsoft/Windows/INetCache` | 系統網路快取 | Microsoft Learn（WinINet） |
-| 17 | P0 | `{RoamingAppData}/Microsoft/Signatures` | Outlook 簽名檔 | Microsoft 支援頁（Outlook） |
+| 13 | ✅ | `{RoamingAppData}/Microsoft/Windows/Start Menu` | 開始功能表捷徑（`windows.start-menu`） | 已收錄（E1 複核通過） |
+| 14 | ✅ | `{RoamingAppData}/Microsoft/Windows/Recent` | 最近使用項目（`windows.recent-items`） | 已收錄（E1 複核通過） |
+| 15 | P1 | `{LocalAppData}/Microsoft/Windows/Explorer` | 縮圖與圖示快取 | **需 E3 乾淨環境實測**（缺單一微軟文件明寫快取路徑） |
+| 16 | ✅ | `{LocalAppData}/Microsoft/Windows/INetCache` | 系統網路快取（`windows.inetcache`） | 已收錄（E1 複核通過） |
+| 17 | ✅ | `{RoamingAppData}/Microsoft/Signatures` | Outlook 簽名檔（`microsoft-outlook.signatures`） | 已收錄（E1 複核通過） |
 | 18 | ✅ | `{LocalAppData}/Microsoft/Outlook` | Outlook 離線資料檔 OST（`microsoft-outlook.local-data`） | 已收錄（E1 複核通過） |
 | 19 | ✅ | `{Documents}/Outlook Files` | Outlook 個人資料檔 PST（`microsoft-outlook.pst-files`） | 已收錄（E1 複核通過） |
-| 20 | P1 | `{RoamingAppData}/Microsoft/Templates` | Office 範本 | Microsoft 支援頁（Office 範本） |
+| 20 | ✅ | `{RoamingAppData}/Microsoft/Templates` | Office 範本（`microsoft-office.templates`） | 已收錄（E1 複核通過） |
 
 ## 3. 瀏覽器與通訊協作（10）
 
 | # | P | 路徑樣式 | 項目 | 一手查證方向 |
 |---|---|---|---|---|
-| 21 | P0 | `{LocalAppData}/Google/Chrome/User Data/*/Service Worker` | 網站離線資料 | Chromium 原始碼（commit permalink） |
-| 22 | P0 | `{LocalAppData}/Google/Chrome/User Data/*/IndexedDB` | 網站本機資料庫 | Chromium 原始碼 |
-| 23 | P1 | `{LocalAppData}/Google/Chrome/User Data/*/Extensions` | 已安裝擴充功能 | Chromium 原始碼與文件 |
-| 24 | P1 | `{LocalAppData}/Vivaldi` | Vivaldi 使用者資料 | Vivaldi 官方說明 |
-| 25 | P1 | `{RoamingAppData}/Opera Software` | Opera 使用者資料 | Opera 官方說明 |
-| 26 | P0 | `{LocalAppData}/Packages/MSTeams_*` | 新版 Microsoft Teams | Microsoft Learn（Teams） |
-| 27 | P0 | `{RoamingAppData}/Zoom` | Zoom 程式與設定 | Zoom 支援中心 |
-| 28 | P0 | `{Documents}/Zoom` | Zoom 本機會議錄影 | Zoom 支援中心（本機錄影） |
+| 21 | ✅ | `{LocalAppData}/Google/Chrome/User Data/*/Service Worker` | 網站離線資料（`google-chrome.service-worker`） | 已收錄（E2+E1 複核通過） |
+| 22 | ✅ | `{LocalAppData}/Google/Chrome/User Data/*/IndexedDB` | 網站本機資料庫（`google-chrome.indexed-db`） | 已收錄（E2+E1 複核通過） |
+| 23 | ✅ | `{LocalAppData}/Google/Chrome/User Data/*/Extensions` | 已安裝擴充功能（`google-chrome.extensions`） | 已收錄（E2 複核通過） |
+| 24 | ✅ | `{LocalAppData}/Vivaldi` | Vivaldi 使用者資料（`vivaldi.user-data`） | 已收錄（E1 複核通過） |
+| 25 | ✅ | `{RoamingAppData}/Opera Software` | Opera 使用者資料（`opera.user-data`） | 已收錄（E2+E1 複核通過） |
+| 26 | ✅ | `{LocalAppData}/Packages/MSTeams_*` | 新版 Microsoft Teams（`microsoft-teams.package-data`） | 已收錄（E1 複核通過） |
+| 27 | ✅ | `{RoamingAppData}/Zoom` | Zoom 程式與設定（`zoom.desktop-data`） | 已收錄（E1 複核通過） |
+| 28 | ✅ | `{Documents}/Zoom` | Zoom 本機會議錄影（`zoom.local-recordings`） | 已收錄（E1 複核通過） |
 | 29 | P1 | `{Documents}/xwechat_files` | 新版微信資料 | 騰訊官方說明或乾淨環境實測（E3） |
 | 30 | ✅ | `{RoamingAppData}/Thunderbird` | 郵件設定檔（`mozilla-thunderbird.profiles`） | 已收錄（E1 複核通過） |
 
@@ -71,25 +71,25 @@
 | 33 | ✅ | `{UserProfile}/.android` | 模擬器與偵錯金鑰（`android.dot-android`） | 已收錄（E1 複核通過） |
 | 34 | ✅ | `{UserProfile}/.m2` | Maven 本機庫與設定（`java.maven-m2`） | 已收錄（E1 複核通過） |
 | 35 | ✅ | `{UserProfile}/go` | Go 工作區與模組快取（`go.workspace`） | 已收錄（E1 複核通過） |
-| 36 | P1 | `{LocalAppData}/go-build` | Go 建置快取（已確認 Go 官方原始碼路徑） | Go 官方文件與原始碼（`src/cmd/go/internal/cache/default.go`） |
-| 37 | P1 | `{LocalAppData}/Yarn` | Yarn 快取與全域資料 | Yarn 官方文件與原始碼 |
-| 38 | P0 | `{UserProfile}/miniconda3`、`{UserProfile}/anaconda3` | Conda 安裝與環境 | Conda 官方文件 |
+| 36 | ✅ | `{LocalAppData}/go-build` | Go 建置快取（`go.build-cache`） | 已收錄（E1+E2 複核通過） |
+| 37 | ✅ | `{LocalAppData}/Yarn` | Yarn 快取與全域資料含 Berry（`nodejs.yarn-classic`） | 已收錄（E2+E1 複核通過） |
+| 38 | ✅ | `{UserProfile}/miniconda3`、`{UserProfile}/anaconda3` | Conda 安裝與環境（`conda.miniconda3`、`conda.anaconda3`） | 已收錄（E1 複核通過） |
 | 39 | ✅ | `**/venv`（需 `pyvenv.cfg`） | 非點開頭的虛擬環境（`python.venv-plain`） | 已收錄（E1 複核通過） |
 | 40 | ✅ | `**/target`（父層含 `Cargo.toml`） | Rust 建置輸出（`rust.cargo-target`） | 已收錄（E1 複核通過） |
-| 41 | P2 | `**/.next`（父層含 `package.json`） | Next.js 建置輸出 | Next.js 文件 |
-| 42 | P1 | `{ProgramData}/chocolatey` | Chocolatey 套件管理器 | Chocolatey 文件 |
+| 41 | ✅ | `**/.next`（父層含 `package.json`、自身含 `BUILD_ID`） | Next.js 建置輸出（`nextjs.build-output`） | 已收錄（E1 複核通過） |
+| 42 | ✅ | `{ProgramData}/chocolatey` | Chocolatey 套件管理器（`chocolatey.installation`） | 已收錄（E1 複核通過） |
 
 ## 5. AI 工具與模型（7）
 
 | # | P | 路徑樣式 | 項目 | 一手查證方向 |
 |---|---|---|---|---|
 | 43 | ✅ | `{UserProfile}/.ollama` | Ollama 模型與金鑰（`ai.ollama-home`） | 已收錄（E1+E2 複核通過） |
-| 44 | P0 | `{UserProfile}/.lmstudio` | LM Studio 模型與設定 | LM Studio 官方文件 |
+| 44 | ✅ | `{UserProfile}/.lmstudio` | LM Studio 模型、對話與設定（`ai.lmstudio-home`） | 已收錄（E1 複核通過） |
 | 45 | ✅ | `{UserProfile}/.cache/huggingface` | Hugging Face 快取與權杖（`ai.huggingface-cache`） | 已收錄（E1 複核通過） |
-| 46 | P1 | `{UserProfile}/.cache/torch` | PyTorch 下載模型 | PyTorch 文件 |
-| 47 | P1 | `{RoamingAppData}/Cursor` | Cursor 使用者資料 | Cursor 官方文件 |
-| 48 | P1 | `{UserProfile}/.cursor` | Cursor 擴充與設定 | Cursor 官方文件 |
-| 49 | P2 | `{UserProfile}/.gemini` | Gemini CLI／Antigravity 資料 | 官方文件與開源原始碼 |
+| 46 | ✅ | `{UserProfile}/.cache/torch` | PyTorch 模型與信任清單（`ai.pytorch-cache`） | 已收錄（E1+E2 複核通過） |
+| 47 | ✅ | `{RoamingAppData}/Cursor` | Cursor 使用者資料（`cursor.user-data`） | 已收錄（E1 複核通過） |
+| 48 | ✅ | `{UserProfile}/.cursor` | Cursor 外掛、技能與設定（`cursor.home`） | 已收錄（E1 複核通過） |
+| 49 | ✅ | `{UserProfile}/.gemini` | Gemini CLI／Antigravity 資料（`google.gemini-cli`） | 已收錄（E2+E1 複核通過） |
 
 ## 6. 遊戲與繪圖（8）
 
@@ -97,12 +97,12 @@
 |---|---|---|---|---|
 | 50 | ✅ | `**/steamapps/common` | 其他磁碟的 Steam 遊戲庫（`steam.library-common`） | 已收錄（E1 複核通過） |
 | 51 | P1 | `**/steamapps/shadercache` | Steam 著色器快取 | **需 E3 Windows 乾淨環境實測**（缺乏 Valve 官方 Windows E1 頁面） |
-| 52 | P0 | `{Documents}/My Games` | 遊戲存檔與設定 | 各遊戲官方支援頁或實測 |
+| 52 | ✅ | `{Documents}/My Games` | 遊戲存檔與設定（`games.my-games`） | 已收錄（E1 複核通過） |
 | 53 | ✅ | `{RoamingAppData}/.minecraft` | Minecraft 世界與設定（`minecraft.java-data`） | 已收錄（E1 複核通過） |
-| 54 | P1 | `{ProgramData}/Battle.net` | Battle.net 資料 | Blizzard 支援頁 |
-| 55 | P2 | `{ProgramFiles}/EA Games`、`{ProgramData}/EA Desktop` | EA 遊戲與啟動器 | EA Help |
-| 56 | P2 | `{ProgramFilesX86}/Ubisoft/Ubisoft Game Launcher` | Ubisoft Connect | Ubisoft 支援頁 |
-| 57 | P1 | `{SystemDrive}/NVIDIA`、`{SystemDrive}/AMD` | 顯示卡驅動解壓暫存 | NVIDIA／AMD 支援頁或實測 |
+| 54 | ✅ | `{ProgramData}/Battle.net` | Battle.net 資料（`blizzard.battlenet-data`） | 已收錄（E1 複核通過） |
+| 55 | ✅ | `{ProgramFiles}/EA Games`（`ea.games`；`EA Desktop` 待續補） | EA 遊戲安裝目錄 | 已收錄（E1 複核通過） |
+| 56 | ✅ | `{ProgramFilesX86}/Ubisoft/Ubisoft Game Launcher` | Ubisoft Connect（`ubisoft.connect`） | 已收錄（E1 複核通過） |
+| 57 | P1 | `{SystemDrive}/NVIDIA`、`{SystemDrive}/AMD` | 顯示卡驅動解壓暫存 | NVIDIA／AMD 支援頁或 E3 實測 |
 
 ## 7. 雲端同步、生產力與創作（7）
 
@@ -114,11 +114,88 @@
 | 61 | ✅ | `{RoamingAppData}/obs-studio` | OBS 場景與設定（`obs.studio-config`） | 已收錄（E1+E2 複核通過） |
 | 62 | P1 | `{LocalAppData}/CapCut` | CapCut 草稿與快取 | CapCut 說明或 E3 實測 |
 | 63 | ✅ | `{RoamingAppData}/Blender Foundation` | Blender 設定與附加元件（`blender.config`） | 已收錄（E1 複核通過） |
-| 64 | P2 | `{Documents}/Adobe` | Adobe 專案與預設集 | Adobe Help Center |
+| 64 | ✅ | `{Documents}/Adobe` | Adobe 專案與預設集（`adobe.documents`） | 已收錄（E1 複核通過） |
 
 ## 批次執行紀錄
 
 - **Batch 1（2026-12-22，已完成 ✅）**：原計畫試跑 10 條，實際擴大完成 **28 條**（全數通過 E1/E2 查證、Claude ↔ Codex 獨立複核、契約測試案例補齊與 `revision 2` 打包；`steam.shadercache` 因缺 Valve 官方 Windows E1 頁面退回待 E3 實測）。
+- **Batch 2（2026-12-22，已完成 ✅）**：完成 **34 條**（含最終 3 條 E1/E2 尾項 `windows.recent-items`、`windows.inetcache`、`google.gemini-cli`；跳過缺乏一手依據的 `Windows\Explorer` 縮圖快取改列 E3 實測），補齊 71 條新契約正反例、建立 GitHub Actions CI 並完成 `revision 3` 打包，全庫達 **147 條**。
+
+---
+
+## Wave 2：下一輪高頻 Windows 候選清單（40 項，尚未查證）
+
+> 以下全部為排除現有 147 條規則後的選題假設，收錄時依 [WORKFLOW.md](WORKFLOW.md) 逐欄查證 E1/E2/E3 一手來源。
+
+### W2-1. 常用工具與系統輔助（7）
+
+| # | P | 路徑樣式 | 項目 | 一手查證方向 |
+|---|---|---|---|---|
+| 65 | P0 | `{LocalAppData}/Microsoft/PowerToys` | Microsoft PowerToys 設定與模組 | Microsoft Learn / GitHub `microsoft/PowerToys` |
+| 66 | P1 | `{RoamingAppData}/Everything` | voidtools Everything 索引與設定 | voidtools 官方文件 |
+| 67 | P1 | `{Documents}/ShareX` | ShareX 截圖與設定 | ShareX 官方文件 / GitHub 原始碼 |
+| 68 | P1 | `{RoamingAppData}/WinRAR` | WinRAR 個人設定與主題 | RARLAB 官方說明 |
+| 69 | P1 | `{RoamingAppData}/FileZilla` | FileZilla 站台管理員與設定 | FileZilla Wiki / 原始碼 |
+| 70 | P1 | `{RoamingAppData}/WinSCP`、`{LocalAppData}/WinSCP` | WinSCP 連線與暫存設定 | WinSCP 官方文件 |
+| 71 | P2 | `{RoamingAppData}/Microsoft/Windows/SendTo` | 右鍵「傳送到」選單項目 | Microsoft Learn（`FOLDERID_SendTo`） |
+
+### W2-2. 辦公、筆記與閱讀（6）
+
+| # | P | 路徑樣式 | 項目 | 一手查證方向 |
+|---|---|---|---|---|
+| 72 | P0 | `{RoamingAppData}/LibreOffice` | LibreOffice 設定檔、範本與巨集 | The Document Foundation Wiki |
+| 73 | P0 | `{RoamingAppData}/Anki2` | Anki 記憶卡牌組與媒體檔 | Anki Manual / GitHub 原始碼 |
+| 74 | P1 | `{UserProfile}/Calibre Library`、`{RoamingAppData}/calibre` | Calibre 電子書庫與設定 | Calibre User Manual / 原始碼 |
+| 75 | P1 | `{UserProfile}/.logseq` | Logseq 本機設定與外掛 | Logseq 官方文件 / GitHub 原始碼 |
+| 76 | P1 | `{LocalAppData}/SumatraPDF` | SumatraPDF 閱讀紀錄與設定 | SumatraPDF 官方文件 / GitHub 原始碼 |
+| 77 | P2 | `{RoamingAppData}/Foxit Software` | Foxit PDF Reader/Editor 設定 | Foxit 支援文件 |
+
+### W2-3. 通訊、遠端與雲端同步（6）
+
+| # | P | 路徑樣式 | 項目 | 一手查證方向 |
+|---|---|---|---|---|
+| 78 | P0 | `{RoamingAppData}/Signal` | Signal 桌面版加密訊息資料庫 | `signalapp/Signal-Desktop` GitHub 原始碼 |
+| 79 | P0 | `{LocalAppData}/Packages/*WhatsApp*` | WhatsApp Windows 版資料 | WhatsApp Help / E3 實測 |
+| 80 | P0 | `{LocalAppData}/SynologyDrive` | Synology Drive 同步設定與資料庫 | Synology 知識中心 |
+| 81 | P1 | `{LocalAppData}/MEGAsync` | MEGA 同步設定與本機快取 | MEGA Help / `meganz/MEGAsync` 原始碼 |
+| 82 | P1 | `{RoamingAppData}/Nextcloud` | Nextcloud 桌面用戶端設定 | Nextcloud 官方文件 / GitHub 原始碼 |
+| 83 | P1 | `{ProgramData}/Tailscale`、`{LocalAppData}/Tailscale` | Tailscale 節點金鑰與設定 | Tailscale 官方文件 / GitHub 原始碼 |
+
+### W2-4. 影音、圖像與創作（7）
+
+| # | P | 路徑樣式 | 項目 | 一手查證方向 |
+|---|---|---|---|---|
+| 84 | P0 | `{RoamingAppData}/Blackmagic Design` | DaVinci Resolve 專案資料庫與設定 | DaVinci Resolve 手冊 / 支援頁 |
+| 85 | P1 | `{RoamingAppData}/GIMP` | GIMP 筆刷、外掛與偏好設定 | GIMP 官方文件 / 原始碼 |
+| 86 | P1 | `{RoamingAppData}/audacity` | Audacity 音訊設定、巨集與外掛 | Audacity Manual / GitHub 原始碼 |
+| 87 | P1 | `{RoamingAppData}/krita` | Krita 筆刷資源與設定 | Krita Manual / 原始碼 |
+| 88 | P1 | `{RoamingAppData}/inkscape` | Inkscape 範本、擴充功能與設定 | Inkscape 官方文件 / 原始碼 |
+| 89 | P2 | `{RoamingAppData}/HandBrake` | HandBrake 轉檔預設集與紀錄 | HandBrake 官方文件 / GitHub 原始碼 |
+| 90 | P2 | `{RoamingAppData}/vlc` | VLC 媒體播放器設定與快取 | VideoLAN 文件 / 原始碼 |
+
+### W2-5. 開發、雲端憑證與虛擬化（8）
+
+| # | P | 路徑樣式 | 項目 | 一手查證方向 |
+|---|---|---|---|---|
+| 91 | P0 | `{UserProfile}/.aws` | AWS CLI 設定與存取金鑰憑證 | AWS CLI 官方文件 |
+| 92 | P0 | `{UserProfile}/.kube` | Kubernetes `kubeconfig` 叢集憑證 | Kubernetes 官方文件 |
+| 93 | P0 | `{UserProfile}/.azure` | Azure CLI 登入憑證與設定 | Microsoft Learn（Azure CLI） |
+| 94 | P0 | `{UserProfile}/.VirtualBox`、`{UserProfile}/VirtualBox VMs` | VirtualBox 虛擬機磁碟與設定 | Oracle VirtualBox Manual |
+| 95 | P0 | `{Documents}/Virtual Machines`、`{RoamingAppData}/VMware` | VMware Workstation 虛擬機與設定 | VMware / Broadcom 文件 |
+| 96 | P0 | `{RoamingAppData}/DBeaverData` | DBeaver 資料庫連線與工作區 | DBeaver 官方文件 / GitHub 原始碼 |
+| 97 | P1 | `{RoamingAppData}/Postman` | Postman 工作區快取與本機資料 | Postman Learning Center |
+| 98 | P1 | `{UserProfile}/.npm`、`{UserProfile}/.yarn` | 舊版或跨平台環境下常見的使用者根目錄套件快取 | npm / Yarn 官方文件 |
+
+### W2-6. 遊戲平台與硬體周邊（6）
+
+| # | P | 路徑樣式 | 項目 | 一手查證方向 |
+|---|---|---|---|---|
+| 99 | P1 | `{SystemDrive}/Riot Games`、`{LocalAppData}/Riot Games` | Riot Client 與遊戲檔案／設定 | Riot Games Support |
+| 100 | P1 | `{ProgramData}/GOG.com`、`{LocalAppData}/GOG.com` | GOG Galaxy 啟動器資料與遊戲庫 | GOG Support |
+| 101 | P1 | `{LocalAppData}/LGHUB`、`{ProgramData}/LGHUB` | Logitech G HUB 巨集與周邊設定檔 | Logitech Support |
+| 102 | P2 | `{ProgramData}/Razer`、`{LocalAppData}/Razer` | Razer Synapse 燈效與巨集設定 | Razer Support |
+| 103 | P2 | `{ProgramData}/ASUS` | ASUS Armoury Crate 服務與設定 | ASUS 支援頁 |
+| 104 | P2 | `{ProgramFilesX86}/MSI Afterburner` | MSI Afterburner 超頻設定檔（Profiles） | MSI 官方文件 / E3 實測 |
 
 ## 架構與既有規則待複核
 

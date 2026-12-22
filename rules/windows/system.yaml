@@ -937,3 +937,242 @@ rules:
         accessed: "2026-12-22"
       - url: "https://learn.microsoft.com/en-us/defender-endpoint/restore-quarantined-files-microsoft-defender-antivirus"
         accessed: "2026-12-22"
+
+  - id: windows.recovery
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{SystemDrive}/Recovery"
+    stop_descend: true
+    facts:
+      required_by: system
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 復原自訂資料夾（Recovery）
+        purpose: 供 Windows「重設此電腦」功能讀取，電腦製造商或系統管理者可在此放置重設後要還原的自訂內容，例如自訂指令檔與佈建套件（預先打包好的系統設定檔）。
+        if_deleted: 放在這裡的自訂內容在重設電腦時無法被套用；沒有另外保留副本時，不一定能取回原本的內容。
+        advice: Windows 修復環境（WinRE，開機失敗時使用的修復工具）的映像檔通常放在獨立的復原磁碟分割區，不一定在這個資料夾。
+      en:
+        name: Windows Recovery Customization Folder (Recovery)
+        purpose: Read by the Windows "Reset this PC" feature. PC makers or administrators can place customizations here to be restored after a reset, such as custom scripts and provisioning packages (prepackaged system settings).
+        if_deleted: Customizations stored here cannot be applied during a reset. Without a separate copy, the original content may not be retrievable.
+        advice: The Windows Recovery Environment (WinRE, the repair tools used when startup fails) image usually sits on a separate recovery partition and is not necessarily in this folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/recovery-strategy-for-common-customizations"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/add-a-script-to-push-button-reset-features"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-recovery-environment--windows-re--technical-reference"
+        accessed: "2026-12-22"
+
+  - id: windows.perflogs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SystemDrive}/PerfLogs"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 效能監視器記錄資料夾（PerfLogs）
+        purpose: Windows 效能監視器（記錄處理器、記憶體、磁碟等使用狀況的內建工具）存放收集結果的位置。
+        if_deleted: 先前收集的效能記錄會遺失，之後無法再用來比對或分析問題。
+        advice: 正在排查電腦效能問題，或技術支援人員要求提供記錄時，這裡的檔案可能仍需要。
+      en:
+        name: Performance Monitor Logs (PerfLogs)
+        purpose: Where Windows Performance Monitor (the built-in tool that records CPU, memory, and disk activity) stores collected data.
+        if_deleted: Previously collected performance logs are lost and can no longer be used to compare or analyze problems.
+        advice: Files here may still be needed while a performance problem is being investigated or when support staff ask for logs.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/troubleshoot-issues-performance-monitor"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/troubleshoot-performance-problems-in-windows"
+        accessed: "2026-12-22"
+
+  - id: windows.temp
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/Temp"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 系統暫存資料夾（Windows Temp）
+        purpose: 以系統帳戶（LocalSystem，Windows 背景服務常用的內建帳戶）執行的程式所使用的暫存檔位置。
+        if_deleted: 執行中的安裝、更新或服務如果仍在使用裡面的檔案，可能發生錯誤或中斷。
+        advice: 這裡和使用者自己的暫存資料夾是不同位置；裡面的檔案不一定都已經用完。
+      en:
+        name: Windows System Temporary Folder (Windows Temp)
+        purpose: Temporary file location for programs running as LocalSystem (a built-in account commonly used by Windows background services).
+        if_deleted: Installations, updates, or services still using files here may fail or be interrupted.
+        advice: This is a different location from each user's own temporary folder, and the files here are not necessarily finished with.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-exclusions-overview"
+        accessed: "2026-12-22"
+
+  - id: windows.logs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/Logs"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 系統記錄檔資料夾（Logs）
+        purpose: 存放 Windows 元件的記錄檔。例如 CBS 子資料夾的 CBS.log，記錄系統檔案檢查工具（SFC）的檢查與修復結果，以及 Windows 模組安裝程式（安裝更新與選用功能的服務）的活動。
+        if_deleted: 過去的檢查、修復與安裝紀錄會遺失，之後排查問題時缺少線索。
+        advice: 系統更新失敗或系統檔案損壞時，這些記錄常用來找原因。
+      en:
+        name: Windows System Log Folder (Logs)
+        purpose: Holds log files from Windows components. For example, CBS.log in the CBS subfolder records System File Checker (SFC) verification and repair results, plus activity of the Windows Modules Installer (the service that installs updates and optional features).
+        if_deleted: Past verification, repair, and installation records are lost, leaving fewer clues for later troubleshooting.
+        advice: These logs are commonly used to find the cause of failed updates or damaged system files.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/analyze-sfc-program-log-file-entries"
+        accessed: "2026-12-22"
+
+  - id: windows.fonts
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/Fonts"
+    stop_descend: true
+    facts:
+      required_by: system
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 字型資料夾（Fonts）
+        purpose: 存放 Windows 與應用程式顯示文字所用的字型，包含 Windows 介面的系統字型 Segoe UI。
+        if_deleted: 系統介面與程式可能出現文字顯示異常；後來自行安裝的字型若沒有原始檔，不一定能取回。
+        advice: Windows 內建字型屬於作業系統的一部分；管理字型通常透過系統設定的「字型」頁面進行。
+      en:
+        name: Windows Fonts Folder
+        purpose: Holds the fonts Windows and applications use to display text, including Segoe UI, the system font of the Windows interface.
+        if_deleted: Text in the system interface and applications may display incorrectly. Fonts you installed yourself may not be recoverable without their original files.
+        advice: Built-in Windows fonts are part of the operating system; fonts are normally managed through Windows Fonts settings.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/typography/fonts/windows_11_font_list"
+        accessed: "2026-12-22"
+
+  - id: windows.start-menu
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/Windows/Start Menu"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 目前使用者的開始功能表項目
+        purpose: 存放目前帳號的開始功能表項目（通常是程式捷徑），Programs 子資料夾對應程式清單。
+        if_deleted: 只屬於目前帳號的部分開始功能表項目可能消失；自行整理的資料夾與捷徑不一定能自動還原。
+        advice: 這裡放的通常是指向程式的捷徑，刪除捷徑並不等於解除安裝程式。
+      en:
+        name: Current User's Start Menu Items
+        purpose: Holds Start menu items (usually program shortcuts) for the current account; the Programs subfolder corresponds to the program list.
+        if_deleted: Some Start menu items that belong only to this account may disappear. Folders and shortcuts you arranged yourself may not come back automatically.
+        advice: Entries here are usually shortcuts pointing to programs; deleting a shortcut does not uninstall the program.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-22"
+
+  - id: windows.recent-items
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/Windows/Recent"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 最近使用的項目資料夾（Recent）
+        purpose: 存放最近開啟過的文件等項目的捷徑（.lnk，只記錄目標位置的小檔案）。例如透過檔案總管或 Windows 通用的開啟／儲存視窗使用檔案時，系統可能在這裡新增一筆紀錄，程式也能自行登記。
+        if_deleted: 刪除這裡的捷徑不會刪除它指向的原始檔案，只會讓「最近使用的項目」清單失去這些紀錄。過去的清單不一定能找回。
+        advice: 這些捷徑會透露使用過哪些檔案；此資料夾除了單一捷徑檔外，也可能包含系統維護最近使用清單所需的輔助檔案。
+      en:
+        name: Windows Recent Items Folder (Recent)
+        purpose: Holds shortcuts (.lnk, small files that only record where a target is) to recently used documents and other items. For example, using a file through File Explorer or the common Windows Open and Save dialogs can add an entry here, and programs can also register items themselves.
+        if_deleted: Deleting a shortcut here does not delete the original file it points to; only the entry in the Recent Items list is lost. A previous list may not be recoverable.
+        advice: These shortcuts reveal which files have been used; besides individual shortcut files, the folder may also hold auxiliary files used to maintain recent item lists.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shaddtorecentdocs"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/links"
+        accessed: "2026-12-22"
+
+  - id: windows.inetcache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/Windows/INetCache"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 網路暫存檔資料夾（INetCache）
+        purpose: Windows 內建網路元件 WinINet（程式向網路取得資料時使用的系統功能）與使用它的應用程式共用的暫存位置，保存取得過的網路內容供下次使用。部分 Outlook 版本開啟郵件附件時，也會在子資料夾放暫存副本。
+        if_deleted: 之後需要同樣的網路內容時可能得重新下載。如果曾直接在 Outlook 附件的暫存副本上修改，且沒有另存到別處，這些修改可能一併遺失。
+        advice: WinINet 本身有清理快取的機制。附件仍開啟時，相關暫存檔可能無法刪除。
+      en:
+        name: Windows Internet Cache Folder (INetCache)
+        purpose: A shared temporary location for WinINet (the built-in Windows feature programs use to fetch data from the network) and the applications that use it, keeping retrieved content for later use. Some Outlook versions also place temporary copies of opened email attachments in a subfolder.
+        if_deleted: The same network content may need to be downloaded again. Changes made directly to a temporary copy of an Outlook attachment and not saved elsewhere may be lost as well.
+        advice: WinINet has its own cache cleanup mechanism. Temporary files for attachments that are still open may not be deletable.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/uwp/api/windows.storage.appdatapaths.internetcache"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/outlook/performance/outlook-could-not-create-the-work-file-error-when-starting"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/wininet/caching"
+        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/previous-versions/troubleshoot/outlook/attachments-issues-outlook"
+        accessed: "2026-12-22"

@@ -1028,3 +1028,382 @@ rules:
         accessed: "2026-12-22"
       - url: "https://learn.microsoft.com/en-us/windows/wsl/basic-commands"
         accessed: "2026-12-22"
+
+  - id: go.build-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/go-build"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Go 編譯與測試快取
+        purpose: Go 預設在這裡保留編譯結果（把程式碼轉成可供電腦使用的檔案）與測試結果，供後續重複使用。
+        if_deleted: 只要該位置允許寫入，Go 下次需要快取時會建立資料夾。先前快取的部分要重新編譯或測試，可能花較久時間。
+        advice: GOCACHE 設定可變更位置。這裡也可能有模糊測試（自動嘗試不同輸入）的樣本，遺失後可能暫時降低測試效果。
+      en:
+        name: Go Build and Test Cache
+        purpose: By default, Go keeps compiled output (files produced from source code) and test results here for reuse.
+        if_deleted: Go creates the folder when it next needs the cache if the location is writable. Recompiling or retesting previously cached work may take longer.
+        advice: The GOCACHE setting can change the location. Losing samples kept here for fuzz testing (automatically trying different inputs) may temporarily make those tests less effective.
+    sources:
+      - url: "https://pkg.go.dev/cmd/go#hdr-Build_and_test_caching"
+        accessed: "2026-12-22"
+      - url: "https://github.com/golang/go/blob/3901409b5d0fb7c85a3e6730a59943cc93b2835c/src/os/file.go#L474-L495"
+        accessed: "2026-12-22"
+      - url: "https://github.com/golang/go/blob/3901409b5d0fb7c85a3e6730a59943cc93b2835c/src/cmd/go/internal/cache/default.go#L36-L103"
+        accessed: "2026-12-22"
+
+  - id: nodejs.yarn-classic
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Yarn"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Yarn 套件快取與全域工具
+        purpose: Yarn（JavaScript 套件管理工具）在 Windows 上通常把第 1 版（Classic）下載的套件放在 Cache、全域套件（可跨專案使用的工具）裝在 Data/global；新版 Yarn（第 2 版以後）的共用資料也可能放在 Berry 子資料夾。
+        if_deleted: 使用這裡套件的全域工具會失效。再次安裝套件時，Yarn 會逐步補回所需的快取。
+        advice: 快取和全域套件可分別指定位置。快取重新建立時，不會一併還原原本安裝的全域工具。
+      en:
+        name: Yarn Package Cache and Global Tools
+        purpose: On Windows, Yarn (a JavaScript package manager) normally caches version 1 (Classic) packages in Cache and installs global packages (tools shared across projects) in Data/global. Newer Yarn releases (version 2 onward) may also keep shared data in the Berry subfolder.
+        if_deleted: Global tools that use packages here stop working. Yarn repopulates the cache as packages are installed again.
+        advice: The cache and global package locations can be set separately. Rebuilding the cache does not restore previously installed global tools.
+    sources:
+      - url: "https://github.com/yarnpkg/yarn/blob/740c38c3a962c30ddb344a919bbfb7065620714b/src/util/user-dirs.js#L9-L54"
+        accessed: "2026-12-22"
+      - url: "https://github.com/yarnpkg/yarn/blob/740c38c3a962c30ddb344a919bbfb7065620714b/src/constants.js#L47-L64"
+        accessed: "2026-12-22"
+      - url: "https://github.com/yarnpkg/yarn/blob/740c38c3a962c30ddb344a919bbfb7065620714b/src/config.js#L347-L377"
+        accessed: "2026-12-22"
+      - url: "https://github.com/yarnpkg/yarn/blob/740c38c3a962c30ddb344a919bbfb7065620714b/src/cli/commands/global.js#L46-L178"
+        accessed: "2026-12-22"
+      - url: "https://github.com/yarnpkg/berry/blob/195744d1cae6ff97a12374f0d8c1694f6b7ef8a5/packages/yarnpkg-core/sources/folderUtils.ts#L4-L15"
+        accessed: "2026-12-22"
+      - url: "https://classic.yarnpkg.com/en/docs/cli/cache/"
+        accessed: "2026-12-22"
+      - url: "https://classic.yarnpkg.com/en/docs/cli/global/"
+        accessed: "2026-12-22"
+
+  - id: conda.miniconda3
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/miniconda3"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Miniconda 安裝目錄與開發環境
+        purpose: 這裡存放 Miniconda（精簡版安裝包，內含管理 Python 套件與環境的工具 conda）的程式檔案。envs 子資料夾可存放多個 conda 環境（各自使用不同 Python 版本與套件的獨立空間）。
+        if_deleted: 這份 Miniconda 和其中的環境將無法使用。若環境裡有啟用環境時自動套用的自訂設定，只存於此的設定也會遺失。
+        advice: 先前匯出的環境清單可用來重建套件組合。另存於安裝目錄外的環境有自己的存放位置。
+      en:
+        name: Miniconda Installation and Environments
+        purpose: This folder holds the program files for Miniconda (a minimal installer that includes conda, a tool for managing Python packages and environments). Its envs subfolder can hold multiple conda environments (isolated spaces with their own Python versions and packages).
+        if_deleted: This Miniconda installation and the environments inside it become unavailable. Custom settings applied when activating those environments are lost if stored only here.
+        advice: A previously exported environment file can help recreate the package selection. Environments created outside the installation folder have separate locations.
+    sources:
+      - url: "https://www.anaconda.com/docs/getting-started/working-with-conda/environments"
+        accessed: "2026-12-22"
+      - url: "https://www.anaconda.com/docs/getting-started/miniconda/uninstall"
+        accessed: "2026-12-22"
+      - url: "https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#saving-environment-variables"
+        accessed: "2026-12-22"
+
+  - id: conda.anaconda3
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/anaconda3"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Anaconda Distribution 安裝目錄與開發環境
+        purpose: 這裡存放 Anaconda Distribution（內含 Python、conda 管理工具與多種資料分析套件的安裝包）的程式檔案。envs 子資料夾可存放多個 conda 環境（各自使用不同 Python 版本與套件的獨立空間）。
+        if_deleted: 這份 Anaconda Distribution 和其中的環境將無法使用。若環境裡有啟用環境時自動套用的自訂設定，只存於此的設定也會遺失。
+        advice: 先前匯出的環境清單可用來重建套件組合。另存於安裝目錄外的環境有自己的存放位置。
+      en:
+        name: Anaconda Distribution Installation and Environments
+        purpose: This folder holds the program files for Anaconda Distribution (a bundle with Python, the conda manager and many data analysis packages). Its envs subfolder can hold multiple conda environments (isolated spaces with their own Python versions and packages).
+        if_deleted: This Anaconda Distribution installation and the environments inside it become unavailable. Custom settings applied when activating those environments are lost if stored only here.
+        advice: A previously exported environment file can help recreate the package selection. Environments created outside the installation folder have separate locations.
+    sources:
+      - url: "https://www.anaconda.com/docs/getting-started/working-with-conda/environments"
+        accessed: "2026-12-22"
+      - url: "https://www.anaconda.com/docs/getting-started/anaconda/uninstall"
+        accessed: "2026-12-22"
+      - url: "https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#saving-environment-variables"
+        accessed: "2026-12-22"
+
+  - id: nextjs.build-output
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.next"
+      exclude_paths:
+        - "{Windows}/.next"
+        - "{Windows}/*/.next"
+        - "{Windows}/*/*/.next"
+        - "{Windows}/*/*/*/.next"
+        - "{Windows}/*/*/*/*/.next"
+        - "{ProgramFiles}/.next"
+        - "{ProgramFiles}/*/.next"
+        - "{ProgramFiles}/*/*/.next"
+        - "{ProgramFiles}/*/*/*/.next"
+        - "{ProgramFiles}/*/*/*/*/.next"
+        - "{ProgramFilesX86}/.next"
+        - "{ProgramFilesX86}/*/.next"
+        - "{ProgramFilesX86}/*/*/.next"
+        - "{ProgramFilesX86}/*/*/*/.next"
+        - "{ProgramFilesX86}/*/*/*/*/.next"
+        - "{ProgramData}/.next"
+        - "{ProgramData}/*/.next"
+        - "{ProgramData}/*/*/.next"
+        - "{ProgramData}/*/*/*/.next"
+        - "{ProgramData}/*/*/*/*/.next"
+      parent_contains: ["package.json"]
+      self_contains: ["BUILD_ID"]
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Next.js 網站正式版建置輸出（.next）
+        purpose: Next.js（製作網站的工具）預設把建置結果（由專案程式碼產生的網站檔案）放在 .next。BUILD_ID 檔案記錄這次建置的識別碼。
+        if_deleted: 使用這份建置結果的網站伺服器將無法以正式模式（供實際使用者瀏覽的執行方式）啟動。若有原始專案和所需套件，可重新建置。
+        advice: 專案可指定其他輸出位置；裡面也可能混有開發期間產生的檔案。
+      en:
+        name: Next.js Production Build Output (.next)
+        purpose: Next.js (a tool for building websites) uses .next by default for build output (website files produced from project code). The BUILD_ID file identifies the build.
+        if_deleted: A web server relying on this build cannot start in production mode (the mode used to serve actual visitors). The site can be rebuilt with the original project and required packages.
+        advice: Projects can specify a different output location, and the folder may also contain files produced during development.
+    sources:
+      - url: "https://nextjs.org/docs/app/api-reference/config/next-config-js/distDir"
+        accessed: "2026-12-22"
+      - url: "https://nextjs.org/docs/messages/production-start-no-build-id"
+        accessed: "2026-12-22"
+      - url: "https://nextjs.org/docs/app/getting-started/installation"
+        accessed: "2026-12-22"
+      - url: "https://nextjs.org/docs/app/api-reference/adapters/testing-adapters"
+        accessed: "2026-12-22"
+
+  - id: chocolatey.installation
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/chocolatey"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Chocolatey 主程式、套件與設定
+        purpose: 這是 Chocolatey（Windows 軟體套件管理工具）的預設安裝位置，包含主程式、套件與設定。lib 子資料夾也可能放有可攜式軟體（不必另外安裝就能使用的程式）。
+        if_deleted: 這份 Chocolatey 和放在這裡的可攜式軟體會無法使用，只保存在這裡的自訂設定也會遺失。
+        advice: Chocolatey 的安裝位置可以變更。透過它安裝的軟體也可能有各自的安裝目錄。
+      en:
+        name: Chocolatey Installation, Packages and Settings
+        purpose: This is the default location for Chocolatey (a Windows software package manager), its packages and settings. The lib subfolder may also hold portable applications (programs that run without a separate installation).
+        if_deleted: This copy of Chocolatey and portable applications stored here stop working. Custom settings stored only here are lost.
+        advice: The Chocolatey installation location can be changed. Applications installed through it may also have their own installation folders.
+    sources:
+      - url: "https://docs.chocolatey.org/en-us/choco/uninstallation/"
+        accessed: "2026-12-22"
+      - url: "https://docs.chocolatey.org/en-us/faqs/"
+        accessed: "2026-12-22"
+      - url: "https://docs.chocolatey.org/en-us/configuration/"
+        accessed: "2026-12-22"
+
+  - id: ai.lmstudio-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.lmstudio"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LM Studio 本機模型、對話紀錄與預設集
+        purpose: LM Studio（在自己電腦執行 AI 模型的程式）可在 models 子資料夾存放下載或匯入的模型，conversations 子資料夾保存對話紀錄，config-presets 則保存自訂預設集（可在不同對話中重複使用的指示與模型設定）。
+        if_deleted: LM Studio 無法再從這裡載入模型。只保存在這裡的對話紀錄與預設集也會遺失，重新下載模型無法還原這些資料。
+        advice: 模型可改放在其他位置。即使這裡沒有模型，仍可能有個人對話紀錄與預設集。
+      en:
+        name: LM Studio Models, Chats and Presets
+        purpose: LM Studio (an application for running AI models locally) can store downloaded or imported models in models, chat history in conversations, and custom presets (instructions and model settings reusable across chats) in config-presets.
+        if_deleted: LM Studio can no longer load models from here. Chat history and presets stored only here are lost, and downloading models again does not restore them.
+        advice: Models can be stored elsewhere. Personal chat history and presets may remain here even when there are no models.
+    sources:
+      - url: "https://lmstudio.ai/docs/app/advanced/import-model"
+        accessed: "2026-12-22"
+      - url: "https://lmstudio.ai/docs/app/basics/download-model"
+        accessed: "2026-12-22"
+      - url: "https://lmstudio.ai/docs/app/basics/chat"
+        accessed: "2026-12-22"
+      - url: "https://lmstudio.ai/docs/app/presets"
+        accessed: "2026-12-22"
+
+  - id: ai.pytorch-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cache/torch"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PyTorch 模型快取與信任清單
+        purpose: PyTorch Hub（載入現成 AI 模型的工具）預設在 hub/checkpoints 保存下載的模型權重（模型訓練後得到的數值）。hub 也可能保存使用者信任的程式碼來源清單。
+        if_deleted: 再次載入時可能需要重新下載模型，離線時可能無法載入。若程式會檢查信任清單，使用者可能要再次確認來源。
+        advice: 預設位置是使用者目錄下的 .cache/torch。環境變數（系統提供給程式讀取的設定值）TORCH_HOME、XDG_CACHE_HOME，或程式本身的設定，都可能改變實際位置。
+      en:
+        name: PyTorch Model Cache and Trust List
+        purpose: PyTorch Hub (a tool for loading ready-made AI models) stores downloaded model weights (values learned during training) in hub/checkpoints by default. The hub folder can also hold a list of code sources the user trusts.
+        if_deleted: Loading a model again may require a download and may fail offline. Programs that check the trust list may ask the user to confirm the source again.
+        advice: The default location is .cache/torch under the user folder. The TORCH_HOME and XDG_CACHE_HOME environment variables (settings programs read from the system) or application settings can change it.
+    sources:
+      - url: "https://docs.pytorch.org/docs/2.7/hub.html"
+        accessed: "2026-12-22"
+      - url: "https://github.com/pytorch/pytorch/blob/e2d141dbde55c2a4370fac5165b0561b6af4798b/torch/hub.py#L139-L146"
+        accessed: "2026-12-22"
+      - url: "https://github.com/pytorch/pytorch/blob/e2d141dbde55c2a4370fac5165b0561b6af4798b/torch/hub.py#L309-L356"
+        accessed: "2026-12-22"
+      - url: "https://github.com/pytorch/pytorch/blob/e2d141dbde55c2a4370fac5165b0561b6af4798b/torch/hub.py#L854-L871"
+        accessed: "2026-12-22"
+      - url: "https://docs.python.org/3/library/os.path.html#os.path.expanduser"
+        accessed: "2026-12-22"
+
+  - id: cursor.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Cursor"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cursor 編輯器偏好設定與工作區資料
+        purpose: 此處保存 Cursor 編輯器的使用者設定和工作區資料（與開啟的專案相關的本機狀態）。
+        if_deleted: 編輯器會失去這裡的偏好設定和工作區狀態。只存在此處的個人調整可能需要重新設定。
+        advice: 編輯器程式與這些資料分開存放。使用者目錄下的 .cursor 也可保存跨專案共用的工具設定。
+      en:
+        name: Cursor Editor Preferences and Workspace Data
+        purpose: Cursor stores user settings and workspace data (local state associated with opened projects) here.
+        if_deleted: The editor loses preferences and workspace state stored here. Personal adjustments kept only here may need to be made again.
+        advice: The editor program is stored separately. The .cursor folder under the user folder can also hold tool settings shared across projects.
+    sources:
+      - url: "https://cursor.com/docs/enterprise/endpoint-security"
+        accessed: "2026-12-22"
+      - url: "https://cursor.com/guides/coding-agent-mcp"
+        accessed: "2026-12-22"
+
+  - id: cursor.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cursor"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cursor 個人外掛與跨專案設定（.cursor）
+        purpose: Cursor 可在 plugins/local 保存本機外掛（擴充功能的小程式），在 skills 保存個人技能（可重複使用的工作指示），並透過 mcp.json 設定跨專案使用的外部工具。
+        if_deleted: 只存於此的外掛、技能和工具設定會遺失。原本靠這些設定連接外部工具的專案可能都會受影響。
+        advice: 專案內同名的 .cursor 資料夾可另有該專案專用的工具設定。
+      en:
+        name: Cursor Personal Plugins and Shared Settings (.cursor)
+        purpose: Cursor can store local plugins (small programs that add features) in plugins/local and personal skills (reusable task instructions) in skills. The mcp.json file configures external tools across projects.
+        if_deleted: Plugins, skills and tool settings stored only here are lost. All projects that rely on these settings to connect to external tools may be affected.
+        advice: A separate .cursor folder inside a project can hold tool settings specific to that project.
+    sources:
+      - url: "https://cursor.com/docs/plugins"
+        accessed: "2026-12-22"
+      - url: "https://cursor.com/docs/context/skills"
+        accessed: "2026-12-22"
+      - url: "https://cursor.com/guides/coding-agent-mcp"
+        accessed: "2026-12-22"
+
+  - id: google.gemini-cli
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.gemini"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Gemini CLI 與 Antigravity 使用者資料夾（.gemini）
+        purpose: Gemini CLI（Google 在終端機裡使用的 AI 助理工具）在這裡保存使用者設定（settings.json）、給 AI 的個人指示（GEMINI.md）、登入憑證，以及各專案的對話與指令紀錄。Google Antigravity（另一套 AI 開發工具）也在此保存個人規則、技能與外部工具設定。
+        if_deleted: 只存在此處的設定、個人指示與對話紀錄會遺失，可能需要重新登入。共用此資料夾的 Antigravity 個人設定也會受影響。
+        advice: 內含登入憑證，Gemini CLI 的 Google 登入資料預設以一般文字檔保存，備份或分享時需注意保密。GEMINI_CLI_HOME 環境變數（程式啟動時讀取的系統設定值）可改變 Gemini CLI 的資料位置。
+      en:
+        name: Gemini CLI and Antigravity User Folder (.gemini)
+        purpose: Gemini CLI (Google's AI assistant tool used in a terminal) keeps user settings (settings.json), personal instructions for the AI (GEMINI.md), sign-in credentials, and per-project chat and command history here. Google Antigravity (another AI development tool) also keeps personal rules, skills and external tool settings here.
+        if_deleted: Settings, personal instructions and chat history stored only here are lost, and signing in again may be required. Antigravity personal settings sharing this folder are affected too.
+        advice: Contains sign-in credentials; Gemini CLI stores Google sign-in data in a plain text file by default, so keep backups and shared copies confidential. The GEMINI_CLI_HOME environment variable (a system setting a program reads at startup) can change where Gemini CLI keeps its data.
+    sources:
+      - url: "https://github.com/google-gemini/gemini-cli/blob/153967b395520a79fb9c1839eaa47c0fb73764c0/packages/core/src/config/storage.ts#L54-L135"
+        accessed: "2026-12-22"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/153967b395520a79fb9c1839eaa47c0fb73764c0/packages/core/src/config/storage.ts#L480-L482"
+        accessed: "2026-12-22"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/153967b395520a79fb9c1839eaa47c0fb73764c0/packages/core/src/code_assist/oauth2.ts#L828-L890"
+        accessed: "2026-12-22"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/153967b395520a79fb9c1839eaa47c0fb73764c0/docs/reference/configuration.md?plain=1#L2696-L2703"
+        accessed: "2026-12-22"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/153967b395520a79fb9c1839eaa47c0fb73764c0/docs/cli/session-management.md?plain=1#L18-L20"
+        accessed: "2026-12-22"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/153967b395520a79fb9c1839eaa47c0fb73764c0/docs/cli/gemini-md.md?plain=1#L20"
+        accessed: "2026-12-22"
+      - url: "https://antigravity.google/docs/customization-discovery/"
+        accessed: "2026-12-22"
+      - url: "https://antigravity.google/docs/mcp/"
+        accessed: "2026-12-22"
