@@ -1,4 +1,4 @@
-"""Deterministic 48-combination truth table for FolderAtlas safety lights.
+"""Deterministic 48-combination truth table for DirTome safety lights.
 
 AI results and user notes are intentionally absent from these types so that
 neither can ever alter derived safety lights.

@@ -120,6 +120,7 @@
 
 - **Batch 1（2026-12-22，已完成 ✅）**：原計畫試跑 10 條，實際擴大完成 **28 條**（全數通過 E1/E2 查證、Claude ↔ Codex 獨立複核、契約測試案例補齊與 `revision 2` 打包；`steam.shadercache` 因缺 Valve 官方 Windows E1 頁面退回待 E3 實測）。
 - **Batch 2（2026-12-22，已完成 ✅）**：完成 **34 條**（含最終 3 條 E1/E2 尾項 `windows.recent-items`、`windows.inetcache`、`google.gemini-cli`；跳過缺乏一手依據的 `Windows\Explorer` 縮圖快取改列 E3 實測），補齊 71 條新契約正反例、建立 GitHub Actions CI 並完成 `revision 3` 打包，全庫達 **147 條**。
+- **早期規則品質翻修與 CI 整併（2026-12-23，已完成 ✅）**：翻修全 5 份 YAML 共 **68 條**早期規則（收緊 8 條過度寬鬆綠燈、升級 9 條含個人設定／憑證／主程式規則為 🔴、修正 OneDrive 路徑、替換數十個首頁／轉址／不對題來源），整併重複 CI 工作流並鎖定 `uv.lock`，完成 `revision 4` 打包（連同新增的 3 條 `windows.users-*` 規則，全庫 **150 條**）。
 
 ---
 
@@ -199,9 +200,10 @@
 
 ## 架構與既有規則待複核
 
-- ✅ **紅燈 `subtree` 祖先與萬用規則優先序已解決**。依[契約第 3 節第 5 點](CONTRACT.md)，最近的紅燈 `subtree` 祖先優先於子層非紅燈直接匹配，子層直接紅燈仍保留。（未來考量：目前 11 條 `subtree` 規則皆無條件，停用或條件不可讀祖先依契約不繼承；若日後新增帶條件 `subtree` 規則或需讓未知鍵停用 `subtree` 向下傳遞 ⚪，再另行評估。）
-- `generic.user-dot-cache`：子目錄 `huggingface` 已被證實含登入權杖（`user_data: true`），父層 `user_data: false` 需複核。
-- `nodejs.pnpm-store`：`{LocalAppData}/pnpm` 可能也是 pnpm 全域工具的位置，`recovery` 與名稱需查證。
-- `jetbrains.cache`：系統目錄已確認含 Local History，`user_data: false` 需複核。
-- `python.uv-root`：`{RoamingAppData}/uv` 與 `{LocalAppData}/uv` 的實際內容需分開查證。
-- 多條既有規則 `sources` 只指到首頁、支援中心入口或不相干頁面（如 `wechat.files`、`nvidia.*`、`amd.*`、`microsoft-edge.user-data`、`generic.user-dot-*`），需換成能支持事實的頁面。
+- ✅ **紅燈 `subtree` 祖先與萬用規則優先序已解決**。依[契約第 3 節第 5 點](CONTRACT.md)，最近的紅燈 `subtree` 祖先優先於子層非紅燈直接匹配，子層直接紅燈仍保留。（未來考量：目前 `subtree` 規則皆無條件，停用或條件不可讀祖先依契約不繼承；若日後新增帶條件 `subtree` 規則或需讓未知鍵停用 `subtree` 向下傳遞 ⚪，再另行評估。）
+- ✅ **`generic.user-dot-cache`、`nodejs.pnpm-store`、`jetbrains.cache`、`python.uv-root` 與多數弱來源已於 2026-12-23 翻修完成**。
+- **後續細化項目**：
+  - `nodejs.pnpm-store`：目前涵蓋 `PNPM_HOME` 與純 `pnpm-store` 兩路徑（保守標 🔴），後續可拆出純 `pnpm-store` 規則（🟡）。
+  - `windows.local-system-misc`：六個系統子路徑缺乏逐一完整一手依據，建議後續拆分逐條查證。
+  - `windows.users-defaultuser0`：現行來源為通用 OOBE 文件，尚未找到直接提及 `defaultuser0` 之微軟一手文件，需決定補 E3 實測或改保守為 ⚪。
+  - `line.desktop-data`、`wechat.files`、`spotify.data`、`steam.htmlcache`：尚缺官方明文路徑頁，可於 E3 實測批次補證。

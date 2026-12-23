@@ -39,18 +39,20 @@ rules:
       recovery: impossible
     text:
       zh-TW:
-        name: Steam 帳號設定、截圖與本機存檔（userdata）
-        purpose: 存放各 Steam 帳號的遊戲設定、截圖與部分遊戲本機存檔。
+        name: Steam 帳號設定與本機存檔（userdata）
+        purpose: 依 Steam 帳號分開存放雲端存檔的本機副本與用戶端設定。
         if_deleted: 本機未上傳雲端的遊戲存檔與截圖將永久遺失。
         advice: 內含本機存檔，需另有備份或雲端同步才能找回。
       en:
-        name: Steam User Data, Saves & Screenshots
-        purpose: Stores per-account Steam configs, screenshots, and local game saves.
+        name: Steam User Data & Local Saves (userdata)
+        purpose: Holds local copies of Steam Cloud files and client settings, organized by Steam account.
         if_deleted: Unsynced local game saves and screenshots will be permanently lost.
         advice: Holds local saves that can only be recovered from a backup or cloud sync.
     sources:
+      - url: "https://help.steampowered.com/en/faqs/view/68D2-35AB-09A9-7678"
+        accessed: "2026-12-23"
       - url: "https://help.steampowered.com/en/faqs/view/3C73-90F9-F600-0266"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
 
   - id: steam.htmlcache
     platform: [windows]
@@ -61,23 +63,23 @@ rules:
         - "{LocalAppData}/Steam/htmlcache"
     stop_descend: true
     facts:
-      required_by: none
-      user_data: false
-      recovery: automatic
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
     text:
       zh-TW:
-        name: Steam 商店網頁快取（htmlcache）
-        purpose: 暫存 Steam 商店與社群內嵌瀏覽器的圖片與網頁資源。
-        if_deleted: 下次開啟 Steam 時自動重建，不影響遊戲與存檔。
+        name: Steam 內嵌瀏覽器資料（htmlcache）
+        purpose: Steam 用戶端內嵌瀏覽器（顯示商店與社群頁面）的網頁資料資料夾。
+        if_deleted: 影響視裡面保存的內容而定，可能需要重新載入頁面或重新登入。
         advice: Steam 執行中時部分檔案可能被占用，需先結束程式。
       en:
-        name: Steam Browser HTML Cache
-        purpose: Caches web assets for Steam's embedded Store and Community browser.
-        if_deleted: Rebuilt automatically; games and saves are untouched.
+        name: Steam Embedded Browser Data (htmlcache)
+        purpose: Web data folder for the browser built into the Steam client, which shows Store and Community pages.
+        if_deleted: The effect depends on what is stored here; pages may need to reload or you may need to sign in again.
         advice: Some files may be locked while Steam is running; quit it first.
     sources:
       - url: "https://help.steampowered.com/en/faqs/view/3C73-90F9-F600-0266"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
 
   - id: steam.library-common
     platform: [windows]
@@ -118,23 +120,25 @@ rules:
       paths:
         - "{LocalAppData}/EpicGamesLauncher"
     facts:
-      required_by: none
-      user_data: false
-      recovery: manual
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
     text:
       zh-TW:
         name: Epic Games Launcher 本機資料與快取
-        purpose: 存放 Epic 啟動器介面快取、日誌與設定。
-        if_deleted: 需重新登入 Epic 啟動器並重新建立快取（已安裝遊戲通常在另選路徑）。
+        purpose: 存放 Epic Games Launcher 的本機資料，例如網頁快取與日誌。
+        if_deleted: 啟動器的本機資料會移除，可能需要重新登入或重新設定。
         advice: 網頁快取位於 Saved 底下名稱以 webcache 開頭的子資料夾。
       en:
         name: Epic Games Launcher Local Data
-        purpose: Stores Epic launcher web caches, logs, and settings.
-        if_deleted: Requires re-signing into Epic Games Launcher.
+        purpose: Holds Epic Games Launcher local data, such as web cache and logs.
+        if_deleted: The launcher's local data is removed; you may need to sign in or set it up again.
         advice: The web cache sits in subfolders under Saved whose names start with webcache.
     sources:
-      - url: "https://www.epicgames.com/help/en-US/c-Category_EpicGamesStore"
-        accessed: "2026-12-22"
+      - url: "https://www.epicgames.com/help/en-US/c-Category_EpicGamesStore/c-EpicGamesStore_LauncherSupport/how-do-i-clear-the-launcher-cache-on-pc-a000086158"
+        accessed: "2026-12-23"
+      - url: "https://epicgames.com/help/en-US/c-Category_AlanWakeRemastered/c-AlanWakeRemastered_TechnicalSupport/a000084789"
+        accessed: "2026-12-23"
 
   - id: nvidia.root
     platform: [windows]
@@ -147,22 +151,22 @@ rules:
         - "{ProgramData}/NVIDIA Corporation"
     facts:
       required_by: program
-      user_data: false
-      recovery: manual
+      user_data: unknown
+      recovery: unknown
     text:
       zh-TW:
-        name: NVIDIA 驅動與應用程式資料目錄
-        purpose: 存放 NVIDIA 顯示卡驅動程式元件、NVIDIA App 設定與著色器快取（預先準備好的繪圖程式暫存）。
-        if_deleted: 可能導致 NVIDIA 控制面板或覆蓋介面異常。
-        advice: DXCache／GLCache 子資料夾是著色器快取，其餘內容包含驅動與應用程式元件。
+        name: NVIDIA 顯示卡相關資料目錄
+        purpose: NVIDIA 顯示卡相關軟體存放資料的位置；DXCache／GLCache 子資料夾是著色器快取（預先準備好的繪圖程式暫存）。
+        if_deleted: 可能導致 NVIDIA 相關軟體功能異常或設定遺失。
+        advice: DXCache／GLCache 以外的內容可能屬於驅動或應用程式元件。
       en:
-        name: NVIDIA Driver & App Data Root
-        purpose: Stores NVIDIA graphics driver components, app settings, and shader caches.
-        if_deleted: May disrupt NVIDIA App or overlay features.
-        advice: The DXCache and GLCache subfolders are shader caches; the rest includes driver and app components.
+        name: NVIDIA Graphics Data Folder
+        purpose: Where NVIDIA graphics software keeps data; the DXCache and GLCache subfolders are shader caches (prepared graphics code).
+        if_deleted: May disrupt NVIDIA software features or lose settings.
+        advice: Content other than DXCache and GLCache may belong to driver or application components.
     sources:
-      - url: "https://www.nvidia.com/en-us/support/"
-        accessed: "2026-12-22"
+      - url: "https://nvidia.custhelp.com/app/answers/detail/a_id/5735/~/deleting-nvidia-shader-cache-files"
+        accessed: "2026-12-23"
 
   - id: nvidia.shader-cache
     platform: [windows]
@@ -189,8 +193,8 @@ rules:
         if_deleted: Automatically rebuilt when games run; brief initial stutter may occur.
         advice: Some files may be locked while games or apps are running.
     sources:
-      - url: "https://www.nvidia.com/en-us/support/"
-        accessed: "2026-12-22"
+      - url: "https://nvidia.custhelp.com/app/answers/detail/a_id/5735/~/deleting-nvidia-shader-cache-files"
+        accessed: "2026-12-23"
 
   - id: amd.root
     platform: [windows]
@@ -201,22 +205,24 @@ rules:
         - "{LocalAppData}/AMD"
     facts:
       required_by: program
-      user_data: false
-      recovery: manual
+      user_data: unknown
+      recovery: unknown
     text:
       zh-TW:
-        name: AMD 顯示卡驅動與設定資料夾
-        purpose: 存放 AMD 顯示卡軟體設定與著色器快取（預先準備好的繪圖程式暫存）。
-        if_deleted: 可能導致 AMD 顯卡控制介面設定重置。
-        advice: DxCache／GLCache 子資料夾是著色器快取，其餘內容包含軟體設定。
+        name: AMD 顯示卡相關資料夾
+        purpose: AMD 顯示卡相關軟體存放資料的位置；DxCache／GLCache 子資料夾是著色器快取（預先準備好的繪圖程式暫存）。
+        if_deleted: 可能導致 AMD 相關軟體功能異常或設定遺失。
+        advice: DxCache／GLCache 以外的內容可能屬於驅動或應用程式元件。
       en:
-        name: AMD Graphics Driver & App Data
-        purpose: Stores AMD graphics software settings and shader caches.
-        if_deleted: May reset AMD Radeon software preferences.
-        advice: The DxCache and GLCache subfolders are shader caches; the rest includes software settings.
+        name: AMD Graphics Data Folder
+        purpose: Where AMD graphics software keeps data; the DxCache and GLCache subfolders are shader caches (prepared graphics code).
+        if_deleted: May disrupt AMD software features or lose settings.
+        advice: Content other than DxCache and GLCache may belong to driver or application components.
     sources:
-      - url: "https://www.amd.com/en/support"
-        accessed: "2026-12-22"
+      - url: "https://gpuopen.com/learn/ryzen-performance/"
+        accessed: "2026-12-23"
+      - url: "https://www.amd.com/en/resources/support-articles/faqs/DH3-012.html"
+        accessed: "2026-12-23"
 
   - id: amd.shader-cache
     platform: [windows]
@@ -230,21 +236,23 @@ rules:
     facts:
       required_by: none
       user_data: false
-      recovery: automatic
+      recovery: unknown
     text:
       zh-TW:
         name: AMD 顯卡畫面加速暫存（DxCache / GLCache）
         purpose: AMD 顯示卡的著色器快取（預先準備好的繪圖程式暫存），用來加快遊戲與畫面載入。
-        if_deleted: 之後執行遊戲時重新產生，初期可能載入較久或短暫卡頓；遊戲存檔不在這裡。
-        advice: 遊戲或程式執行中時部分檔案可能被占用。
+        if_deleted: 之後執行遊戲時可能需要重新編譯著色器，初期可能載入較久或短暫卡頓；遊戲存檔不在這裡。
+        advice: AMD 驅動軟體內提供重設著色器快取的選項；遊戲或程式執行中時部分檔案可能被占用。
       en:
         name: AMD Shader Cache (DxCache / GLCache)
         purpose: Stores precompiled DirectX and OpenGL shaders for AMD GPUs.
-        if_deleted: Rebuilt when games run again; loading may be slower or stutter at first. Game saves are not stored here.
-        advice: Some files may be locked while games or apps are running.
+        if_deleted: Games may need to recompile shaders on later runs, which can cause slower loading or brief initial stutter. Game saves are not stored here.
+        advice: AMD driver software includes an option to reset the shader cache, and some files may be locked while games or apps are running.
     sources:
-      - url: "https://www.amd.com/en/support"
-        accessed: "2026-12-22"
+      - url: "https://gpuopen.com/learn/ryzen-performance/"
+        accessed: "2026-12-23"
+      - url: "https://www.amd.com/en/resources/support-articles/faqs/DH3-012.html"
+        accessed: "2026-12-23"
 
   - id: minecraft.java-data
     platform: [windows]

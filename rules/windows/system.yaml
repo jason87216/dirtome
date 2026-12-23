@@ -16,16 +16,18 @@ rules:
       zh-TW:
         name: Windows 系統核心目錄（System32）
         purpose: 存放 Windows 作業系統的核心執行檔、驅動程式與動態函式庫。
-        if_deleted: 作業系統將立即損毀並無法開機。
+        if_deleted: 系統功能與應用程式可能失效，嚴重時 Windows 無法啟動。
         advice: 屬於作業系統本體，內部檔案不應修改或刪除。
       en:
         name: Windows Core System Directory (System32)
         purpose: Stores core Windows OS binaries, drivers, and system libraries.
-        if_deleted: Windows will break and fail to boot.
+        if_deleted: System features and applications may fail, and Windows may be unable to start.
         advice: Part of the operating system itself; its files should not be modified or deleted.
     sources:
       - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/wfp/about-windows-file-protection"
+        accessed: "2026-12-23"
 
   - id: windows.syswow64
     platform: [windows]
@@ -70,16 +72,16 @@ rules:
       zh-TW:
         name: Windows 安裝程式中繼資料快取
         purpose: 存放已安裝軟體的 MSI/MSP（Windows 安裝包與修補檔），供系統修復、更新或解除安裝時使用。
-        if_deleted: 未來更新或解除安裝既有軟體時可能失敗報錯。
+        if_deleted: 日後更新、修復或解除安裝相關軟體時可能失敗。
         advice: 移除軟體的正常方式是透過「已安裝的應用程式」解除安裝，而不是刪除這裡的檔案。
       en:
         name: Windows Installer Metadata Cache
         purpose: Stores MSI/MSP installer packages used for app repair, updates, and uninstall.
-        if_deleted: Future updates or uninstalls of installed apps may fail.
+        if_deleted: Future updates, repairs, or uninstalls of affected software may fail.
         advice: Software is removed normally through Installed apps, not by deleting files here.
     sources:
-      - url: "https://learn.microsoft.com/en-us/windows/win32/msi/windows-installer-portal"
-        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/missing-windows-installer-cache"
+        accessed: "2026-12-23"
 
   - id: windows.user-temp
     platform: [windows]
@@ -90,23 +92,25 @@ rules:
         - "{LocalAppData}/Temp"
     stop_descend: true
     facts:
-      required_by: none
-      user_data: false
-      recovery: automatic
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
     text:
       zh-TW:
-        name: 使用者暫存檔案夾（Temp）
-        purpose: 應用程式執行與安裝時產生的臨時暫存檔。
-        if_deleted: 程式之後需要時會建立新的暫存檔；執行中的程式或安裝作業若仍在使用某些檔案，移除可能導致錯誤。
-        advice: Windows 的「儲存空間感知」（自動管理磁碟空間的功能）提供暫存檔管理。
+        name: 使用者暫存資料夾（Temp）
+        purpose: 目前帳號的程式和安裝程式常用這裡存放工作期間需要的臨時檔案。
+        if_deleted: 仍在使用這些檔案的程式或安裝作業可能中斷。之後產生的新暫存檔未必能還原原有內容。
+        advice: 暫存位置可以變更，資料夾內的檔案也可能仍在使用中。
       en:
-        name: User Temporary Files (Temp)
-        purpose: Temporary scratch files created by running apps and installers.
-        if_deleted: Apps create new temporary files as needed; removing files still used by a running app or installer may cause errors.
-        advice: Windows Storage Sense can manage temporary files.
+        name: User Temporary Folder (Temp)
+        purpose: Applications and installers running under the current account often keep temporary working files here.
+        if_deleted: Programs or installations still using these files may be interrupted. New temporary files may not restore the original contents.
+        advice: The temporary location can be changed, and files in this folder may still be in use.
     sources:
+      - url: "https://learn.microsoft.com/en-us/windows/deployment/usmt/usmt-recognized-environment-variables"
+        accessed: "2026-12-23"
       - url: "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppathw"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
 
   - id: windows.crashdumps
     platform: [windows]
@@ -118,22 +122,24 @@ rules:
     stop_descend: true
     facts:
       required_by: none
-      user_data: false
-      recovery: automatic
+      user_data: unknown
+      recovery: impossible
     text:
       zh-TW:
-        name: 程式當機後的除錯紀錄（CrashDumps）
-        purpose: 軟體當機時系統自動存下的錯誤診斷檔，供追查當機原因使用。
-        if_deleted: 軟體運作不依賴這些檔案，但刪除後無法再用它們分析先前的當機原因。
-        advice: 正在追查當機問題時需保留。
+        name: 程式當機診斷檔（CrashDumps）
+        purpose: 啟用本機當機紀錄後，Windows 錯誤報告功能預設會在這裡保存傾印檔（程式當機時的記憶體和執行狀態紀錄）。
+        if_deleted: 會失去分析該次當機的線索。日後即使再產生傾印檔，記錄的也是另一次當機。
+        advice: 完整傾印檔可包含程式當時使用的全部記憶體，可能含有私人資訊。
       en:
-        name: Application Crash Dumps
-        purpose: Diagnostic dump files saved when applications crash.
-        if_deleted: Apps do not depend on these files, but past crashes can no longer be analysed with them.
-        advice: Keep them while a crash is being investigated.
+        name: Application Crash Dumps (CrashDumps)
+        purpose: When local crash reporting is enabled, Windows Error Reporting stores dump files (records of application memory and state at the time of a crash) here by default.
+        if_deleted: Evidence for diagnosing that crash is lost. Any future dump records a different crash.
+        advice: A full dump can include the application's entire memory space and may contain private information.
     sources:
       - url: "https://learn.microsoft.com/en-us/windows/win32/wer/collecting-user-mode-dumps"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/user-mode-dump-files"
+        accessed: "2026-12-23"
 
   - id: windows.d3dscache
     platform: [windows]
@@ -144,23 +150,25 @@ rules:
         - "{LocalAppData}/D3DSCache"
     stop_descend: true
     facts:
-      required_by: none
+      required_by: unknown
       user_data: false
-      recovery: automatic
+      recovery: unknown
     text:
       zh-TW:
-        name: Windows 畫面加速暫存檔（D3DSCache）
-        purpose: Direct3D（Windows 的繪圖介面）著色器快取，用來加快遊戲和畫面顯示。
-        if_deleted: 之後開啟遊戲或程式時會重新產生，初次可能短暫卡頓。
-        advice: 遊戲或程式執行中時部分檔案可能被占用。
+        name: Direct3D 著色器快取（D3DSCache）
+        purpose: Direct3D（Windows 的繪圖介面）可在磁碟上暫存已編譯的著色器（產生畫面效果的小程式），加快之後的畫面處理。
+        if_deleted: 失去快取後，遊戲或程式可能需要重新處理著色器，載入畫面可能變慢。
+        advice: 快取的使用與重建方式取決於程式和顯示卡驅動程式。
       en:
-        name: Direct3D Shader Cache
-        purpose: Stores compiled Direct3D shaders to speed up app and game startup.
-        if_deleted: Automatically rebuilt on next launch; brief stutter may occur once.
-        advice: Some files may be locked while games or apps are running.
+        name: Direct3D Shader Cache (D3DSCache)
+        purpose: Direct3D (a Windows graphics interface) can cache compiled shaders (small programs that produce visual effects) on disk to speed up later rendering.
+        if_deleted: Without the cache, games or applications may need to process shaders again, which can slow loading.
+        advice: Cache use and rebuilding depend on the application and graphics driver.
     sources:
-      - url: "https://learn.microsoft.com/en-us/windows/win32/direct3d12/direct3d-12-graphics"
-        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/api/d3d12/ne-d3d12-d3d12_shader_cache_support_flags"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/api/d3d12/ne-d3d12-d3d12_shader_cache_flags"
+        accessed: "2026-12-23"
 
   - id: windows.appdata-microsoft
     platform: [windows]
@@ -176,18 +184,20 @@ rules:
       recovery: impossible
     text:
       zh-TW:
-        name: Microsoft 與 Windows 使用者設定總目錄
-        purpose: 存放 Windows 系統功能、憑證、Edge、Office 與開始功能表捷徑等設定。
-        if_deleted: 可能導致系統設定重置、登入憑證遺失或 Office/Edge 異常。
-        advice: 子資料夾用途差異很大，需逐一確認性質，不能整包視為快取。
+        name: Microsoft 與 Windows 使用者資料
+        purpose: Windows 在這裡保存目前帳號的資料，例如 Roaming 下的開始功能表捷徑與最近使用的項目，以及 Local 下的應用程式捷徑。
+        if_deleted: 本機捷徑、使用紀錄和個人設定可能遺失，部分系統功能或 Microsoft 應用程式可能異常。
+        advice: 不同子資料夾可能分別存放個人資料、程式元件或快取。
       en:
-        name: Microsoft & Windows User Data Root
-        purpose: Stores Windows user settings, credentials, Office, Edge, and Start Menu shortcuts.
-        if_deleted: May reset Windows settings, lose credentials, or break Microsoft apps.
-        advice: Subfolders differ widely in purpose; the folder as a whole is not a cache.
+        name: Microsoft and Windows User Data
+        purpose: Windows stores data for the current account here, including Start menu shortcuts and recent items under Roaming and application shortcuts under Local.
+        if_deleted: Local shortcuts, activity records, and personal settings may be lost. Some system features or Microsoft apps may malfunction.
+        advice: Subfolders may hold personal data, application components, or caches.
     sources:
       - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/sharepoint/deploy-on-windows"
+        accessed: "2026-12-23"
 
   - id: windows.uwp-packages
     platform: [windows]
@@ -202,18 +212,20 @@ rules:
       recovery: unknown
     text:
       zh-TW:
-        name: Microsoft Store 應用程式資料區（Packages）
-        purpose: 存放內建與 Microsoft Store 下載的應用程式之設定、登入資訊與資料。
-        if_deleted: 相關商店 App 與內建工具（如終端機、相片、計算機）會異常或資料消失。
-        advice: 個別 App 可在 Windows 設定的「已安裝的應用程式」中重設或移除。
+        name: Windows 應用程式資料（Packages）
+        purpose: 部分 Windows 應用程式在這裡各有自己的子資料夾，存放個人設定、本機資料與暫存檔。
+        if_deleted: 應用程式可能無法正常運作，僅保存在這裡的資料和設定可能遺失。
+        advice: 各應用程式保存的內容不同，重新安裝未必能還原原有資料。
       en:
-        name: Microsoft Store App Data (Packages)
-        purpose: Stores settings, login state, and local data for Store and built-in Windows apps.
-        if_deleted: Store apps and built-in tools may break or lose local data.
-        advice: Individual apps can be reset or removed under Windows Settings > Installed apps.
+        name: Windows App Data (Packages)
+        purpose: Some Windows apps have their own subfolders here for personal settings, local data, and temporary files.
+        if_deleted: Apps may stop working properly, and data and settings kept only here may be lost.
+        advice: Contents vary by app. Reinstalling an app may not restore its previous data.
     sources:
-      - url: "https://learn.microsoft.com/en-us/windows/apps/design/app-settings/store-and-retrieve-app-data"
-        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows/uwp/get-started/fileio-learning-track"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows/apps/develop/data/store-and-retrieve-app-data"
+        accessed: "2026-12-23"
 
   - id: windows.local-programs
     platform: [windows]
@@ -229,17 +241,19 @@ rules:
     text:
       zh-TW:
         name: 個人使用者軟體安裝目錄（Programs）
-        purpose: 存放只安裝在目前帳號下的軟體本體（如 VS Code、Python 等）。
+        purpose: 存放只安裝在目前帳號下的軟體本體（例如個人安裝的 VS Code）。
         if_deleted: 安裝在此目錄的軟體將無法開啟，且會留下失效捷徑。
         advice: 個別軟體可透過 Windows「已安裝的應用程式」解除安裝。
       en:
         name: Per-User Installed Programs
-        purpose: Holds program binaries installed for the current user (e.g. VS Code, Python).
+        purpose: Holds program binaries installed for the current user (such as a per-user VS Code installation).
         if_deleted: Installed apps here will stop working and leave broken shortcuts.
         advice: Individual apps can be uninstalled through Windows Settings.
     sources:
       - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
+      - url: "https://code.visualstudio.com/docs/setup/windows"
+        accessed: "2026-12-23"
 
   - id: windows.onedrive-sync-root
     platform: [windows]
@@ -257,16 +271,16 @@ rules:
       zh-TW:
         name: OneDrive 雲端同步根目錄
         purpose: 與微軟 OneDrive 雲端空間雙向同步的個人檔案夾。
-        if_deleted: 刪除動作會同步到雲端並影響你的其他電腦與手機裝置。
+        if_deleted: 同步中的檔案若被刪除，雲端和其他同步裝置上的副本也可能一併移除。
         advice: 影響範圍取決於同步狀態，需先確認 OneDrive 是否正在同步此資料夾。
       en:
         name: OneDrive Cloud Sync Folder
         purpose: Personal folder synced two-way with Microsoft OneDrive.
-        if_deleted: Deletions sync to the cloud and affect your other devices.
+        if_deleted: Deleting synced files may also remove copies in the cloud and on other synced devices.
         advice: The impact depends on sync status; check whether OneDrive is syncing this folder.
     sources:
-      - url: "https://support.microsoft.com/en-us/office/save-disk-space-with-onedrive-files-on-demand-for-windows-0e6860d3-d9f3-4971-b321-7092438fb38e"
-        accessed: "2026-12-22"
+      - url: "https://support.microsoft.com/en-us/onedrive/save-disk-space-with-onedrive-files-on-demand-for-windows"
+        accessed: "2026-12-23"
 
   - id: windows.saved-games
     platform: [windows]
@@ -303,22 +317,24 @@ rules:
         - "{ProgramData}/Microsoft"
     facts:
       required_by: system
-      user_data: false
-      recovery: impossible
+      user_data: unknown
+      recovery: unknown
     text:
       zh-TW:
-        name: 系統共用 Microsoft 資料目錄
-        purpose: 存放 Windows Defender、共用開始功能表與系統層級服務設定。
-        if_deleted: 可能導致系統防毒、更新或共用捷徑故障。
-        advice: 屬於系統與安全功能使用的資料。
+        name: Microsoft 全機共用資料
+        purpose: 存放 Microsoft Defender 防毒程式元件，以及所有帳號共用的開始功能表捷徑等資料。
+        if_deleted: 防毒功能可能失效，共用捷徑也可能消失。
+        advice: 這裡的變更可能影響同一台電腦的多個帳號。
       en:
-        name: System-Wide Microsoft Data
-        purpose: Stores Windows Defender, all-user Start Menu, and system service data.
-        if_deleted: May break Windows security, updates, or shared shortcuts.
-        advice: Data used by system and security features.
+        name: Machine-Wide Microsoft Data
+        purpose: Holds Microsoft Defender Antivirus components and data such as Start menu shortcuts shared by all accounts.
+        if_deleted: Antivirus protection may stop working and shared shortcuts may disappear.
+        advice: Changes here can affect multiple accounts on the same computer.
     sources:
       - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus"
+        accessed: "2026-12-23"
 
   - id: windows.programdata-package-cache
     platform: [windows]
@@ -331,21 +347,27 @@ rules:
     facts:
       required_by: program
       user_data: false
-      recovery: impossible
+      recovery: unknown
     text:
       zh-TW:
-        name: 系統套件安裝快取（Package Cache）
-        purpose: 存放 Visual C++、.NET、Visual Studio 等安裝程式的修復與移除所需檔案。
-        if_deleted: 日後修復、更新或解除安裝相關開發工具與執行環境可能失敗。
-        advice: 缺少這些檔案時，可能需要取得原始安裝程式才能修復。
+        name: 全機共用軟體安裝套件快取（Package Cache）
+        purpose: 使用 WiX Burn（軟體安裝工具）為整台電腦安裝軟體時，安裝程式可在這裡保留安裝套件。
+        if_deleted: 日後修復或解除安裝相關軟體時，若找不到所需套件，作業可能失敗。
+        advice: 能否重新取得套件取決於安裝程式與原始來源是否仍可用。
       en:
-        name: Package Cache (Installer Repair Cache)
-        purpose: Stores installer bundles needed to repair, update, or uninstall Visual Studio and runtimes.
-        if_deleted: Repairing or uninstalling affected programs may fail.
-        advice: Without these files, the original installer may be needed to repair the software.
+        name: Machine-Wide Installer Package Cache
+        purpose: Installers built with WiX Burn (a software installation tool) can keep packages here for software installed machine-wide.
+        if_deleted: Repairing or uninstalling affected software may fail if the required packages cannot be found.
+        advice: Whether packages can be retrieved again depends on the installer and the availability of the original source.
     sources:
-      - url: "https://learn.microsoft.com/en-us/visualstudio/install/remove-visual-studio"
-        accessed: "2026-12-22"
+      - url: "https://github.com/wixtoolset/wix/blob/2ff75ae8837ddc5957a175ade87df5cd67e7b6f3/src/burn/engine/cache.cpp#L7"
+        accessed: "2026-12-23"
+      - url: "https://github.com/wixtoolset/wix/blob/2ff75ae8837ddc5957a175ade87df5cd67e7b6f3/src/burn/engine/cache.cpp#L186-L218"
+        accessed: "2026-12-23"
+      - url: "https://github.com/wixtoolset/wix/blob/2ff75ae8837ddc5957a175ade87df5cd67e7b6f3/src/burn/engine/exeengine.cpp#L514-L549"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/visualstudio/install/disable-or-move-the-package-cache?view=visualstudio"
+        accessed: "2026-12-23"
 
   - id: windows.user-appdata
     platform: [windows]
@@ -360,18 +382,20 @@ rules:
       recovery: impossible
     text:
       zh-TW:
-        name: 所有軟體的設定與資料總倉庫（AppData）
-        purpose: Windows 隱藏資料夾，多數軟體把你的設定、登入狀態和暫存放在裡面。
-        if_deleted: 許多軟體的設定和資料會遺失，部分軟體可能打不開。
-        advice: 裡面的 Local、LocalLow、Roaming 子資料夾再依軟體分類，各項用途不同。
+        name: 應用程式設定與資料（AppData）
+        purpose: Windows 使用者資料夾中供程式保存個人設定、執行狀態和快取的位置。
+        if_deleted: 許多程式的本機資料和設定可能遺失，部分程式可能無法啟動。
+        advice: Local、LocalLow 和 Roaming 子資料夾中，各程式保存的內容不同。
       en:
-        name: App Settings & Data Root (AppData)
-        purpose: Hidden Windows folder where almost all apps store settings, state, and caches.
-        if_deleted: Resets or breaks nearly all installed applications and user data.
-        advice: The Local, LocalLow and Roaming subfolders are organised by app, each with its own purpose.
+        name: Application Settings and Data (AppData)
+        purpose: Part of the Windows user profile where applications store personal settings, runtime state, and caches.
+        if_deleted: Many applications may lose local data and settings, and some may fail to start.
+        advice: What each application stores in Local, LocalLow, and Roaming varies.
     sources:
       - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows/apps/develop/data/store-and-retrieve-app-data"
+        accessed: "2026-12-23"
 
   - id: windows.user-desktop
     platform: [windows]
@@ -387,18 +411,18 @@ rules:
       recovery: impossible
     text:
       zh-TW:
-        name: 桌面資料夾（Desktop）
-        purpose: 電腦桌面上看到的所有檔案、資料夾與捷徑都放在這裡。
-        if_deleted: 桌面上所有檔案都會消失。
-        advice: 刪除整個資料夾會連同裡面所有項目一併移除。
+        name: 個人桌面資料夾（Desktop）
+        purpose: 保存目前帳號的桌面檔案、資料夾與捷徑。
+        if_deleted: 只保存在這裡的檔案和捷徑會遺失。
+        advice: 桌面上也可能顯示來自公用桌面的項目，這些項目另有存放位置。
       en:
-        name: Desktop Folder
-        purpose: Stores all files, folders, and shortcuts shown on your Windows desktop.
-        if_deleted: Deletes everything on your desktop.
-        advice: Deleting the folder removes every item in it.
+        name: Personal Desktop Folder
+        purpose: Holds desktop files, folders, and shortcuts for the current account.
+        if_deleted: Files and shortcuts kept only here are lost.
+        advice: The desktop can also display items stored separately in the Public Desktop folder.
     sources:
       - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
 
   - id: windows.user-documents
     platform: [windows]
@@ -543,23 +567,23 @@ rules:
         - "{UserProfile}/Contacts"
         - "{UserProfile}/Searches"
     facts:
-      required_by: system
-      user_data: false
-      recovery: manual
+      required_by: none
+      user_data: true
+      recovery: unknown
     text:
       zh-TW:
-        name: Windows 預設個人功能資料夾
-        purpose: Windows 建立帳號時自動附帶的標準資料夾（我的最愛／連結／聯絡人／搜尋），平常大多是空的。
-        if_deleted: 系統標準捷徑可能出現錯誤，而且通常很快又會被系統建回來。
-        advice: 占用空間很小，由 Windows 建立。
+        name: Windows 個人收藏、連結、聯絡人或搜尋資料
+        purpose: Windows 為目前帳號提供的標準資料夾，依名稱分別保存我的最愛、捷徑、聯絡人或已儲存的搜尋條件。
+        if_deleted: 保存在這裡的個人項目可能遺失，即使重新建立同名資料夾也不會還原原有內容。
+        advice: 實際內容取決於使用過的 Windows 功能與應用程式。
       en:
-        name: Standard Windows Profile Folder
-        purpose: Built-in profile folder (Favorites/Links/Contacts/Searches) created by Windows, usually empty.
-        if_deleted: May break shell shortcuts and is often recreated by Windows.
-        advice: Takes very little space and is created by Windows.
+        name: Windows Favorites, Links, Contacts or Saved Searches
+        purpose: Standard folders for the current account that hold favorites, shortcuts, contacts, or saved searches, depending on the folder name.
+        if_deleted: Personal items stored here may be lost. Recreating a folder with the same name does not restore its contents.
+        advice: Contents depend on the Windows features and applications used.
     sources:
       - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
 
   - id: windows.virtualstore
     platform: [windows]
@@ -575,17 +599,17 @@ rules:
     text:
       zh-TW:
         name: 舊版軟體轉存設定區（VirtualStore）
-        purpose: 比較舊的軟體想把設定或存檔寫進 Program Files 卻沒有權限時，Windows 會自動改存到這裡。
+        purpose: 部分舊版程式沒有權限寫入 Program Files 時，Windows 可能將設定或存檔轉存到這裡。
         if_deleted: 舊軟體或老遊戲的設定檔與存檔可能會消失。
         advice: 裡面可能包含多個舊軟體各自的資料，影響需分別判斷。
       en:
         name: Legacy App VirtualStore
-        purpose: Redirected folder where Windows stores settings/saves for older apps without admin write access.
+        purpose: Windows may redirect settings or saves here when some older applications lack permission to write to Program Files.
         if_deleted: Settings or saves for legacy apps and older games may disappear.
         advice: It may hold data for several older programs, so the impact differs for each.
     sources:
-      - url: "https://learn.microsoft.com/en-us/windows/win32/secauthz/user-account-control"
-        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/dxtecharts/user-account-control-for-game-developers"
+        accessed: "2026-12-23"
 
   - id: windows.connected-devices
     platform: [windows]
@@ -595,23 +619,23 @@ rules:
       paths:
         - "{LocalAppData}/ConnectedDevicesPlatform"
     facts:
-      required_by: system
-      user_data: false
-      recovery: manual
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
     text:
       zh-TW:
-        name: Windows 活動紀錄與跨裝置快取
-        purpose: Windows 記錄最近開啟的檔案與跨裝置同步狀態的系統資料庫。
-        if_deleted: 檔案總管的「最近使用」紀錄會重置，系統之後會自動重建。
-        advice: 占用空間通常很小，由系統自行管理。
+        name: Windows 已連線裝置平台資料
+        purpose: Windows 的已連線裝置平台可讓目前帳號連接及管理其他裝置。這個資料夾可能存放相關的本機狀態。
+        if_deleted: 若移除仍在使用的資料，相關裝置連線或跨裝置功能可能受影響。
+        advice: 實際內容與能否還原取決於 Windows 版本及使用的功能。
       en:
-        name: Windows Activity History & Connected Devices Cache
-        purpose: System database tracking recent activity and cross-device features.
-        if_deleted: Resets recent activity history and is recreated by Windows.
-        advice: Usually very small and managed by the system.
+        name: Windows Connected Devices Platform Data
+        purpose: The Windows Connected Devices Platform lets the current account connect to and manage other devices. This folder may hold related local state.
+        if_deleted: Removing data still in use may affect device connections or cross-device features.
+        advice: Contents and recovery depend on the Windows version and features used.
     sources:
-      - url: "https://support.microsoft.com/en-us/windows/windows-activity-history-and-your-privacy-2b279964-44ec-8c2f-e0c2-6779b07d2cbd"
-        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/windows/application-management/per-user-services-in-windows"
+        accessed: "2026-12-23"
 
   - id: windows.local-system-misc
     platform: [windows]
@@ -626,23 +650,25 @@ rules:
         - "{LocalAppData}/speech"
         - "{RoamingAppData}/Identities"
     facts:
-      required_by: system
-      user_data: false
-      recovery: manual
+      required_by: unknown
+      user_data: true
+      recovery: unknown
     text:
       zh-TW:
-        name: Windows 內建背景功能資料夾
-        purpose: Windows 內建背景功能（圖示快取、語音、郵件同步、區網共用）自動建立的系統資料夾，通常占用很小。
-        if_deleted: 可能造成內建功能小異常，而且系統隨時會再建出來。
-        advice: 由系統元件建立與管理。
+        name: Windows 元件與應用程式資料
+        purpose: 這些使用者資料夾的用途各異。例如 Publishers 子資料夾可保存 Microsoft Teams 的共用設定。
+        if_deleted: 相關程式的本機設定或資料可能遺失，部分功能可能受影響。
+        advice: 影響取決於資料夾名稱、Windows 版本和使用的程式。重新建立資料夾未必能還原設定。
       en:
-        name: Built-in Windows Background Feature Folder
-        purpose: Folder created automatically by built-in Windows components (speech, tiles, comms, BranchCache).
-        if_deleted: May cause minor built-in app glitches and is recreated by Windows.
-        advice: Created and managed by system components.
+        name: Windows Component and Application Data
+        purpose: These user folders serve different purposes. For example, the Publishers folder can hold shared Microsoft Teams settings.
+        if_deleted: Local application settings or data may be lost, and some features may be affected.
+        advice: The impact depends on the folder name, Windows version, and applications used. Recreating the folder may not restore settings.
     sources:
-      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
-        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/microsoftteams/teams-client-vdi-requirements-deploy"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows/apps/develop/data/store-and-retrieve-app-data"
+        accessed: "2026-12-23"
 
   - id: windows.onedrive-local-app
     platform: [windows]
@@ -650,25 +676,27 @@ rules:
     applies_to: self
     match:
       paths:
-        - "{LocalAppData}/OneDrive"
+        - "{LocalAppData}/Microsoft/OneDrive"
     facts:
       required_by: program
-      user_data: false
-      recovery: manual
+      user_data: unknown
+      recovery: unknown
     text:
       zh-TW:
-        name: OneDrive 程式與更新快取
-        purpose: 存放 OneDrive 雲端硬碟桌面版的程式與更新元件。
-        if_deleted: OneDrive 同步程式會無法啟動（不會直接刪雲端檔案，但會中斷同步）。
-        advice: 不使用 OneDrive 時，可透過 Windows 設定解除安裝。
+        name: OneDrive 個人安裝程式目錄
+        purpose: OneDrive 只為目前帳號安裝時，通常在這裡保存同步程式和相關元件。
+        if_deleted: 同步程式可能無法啟動，這台電腦的檔案變更也可能停止同步。
+        advice: 這是程式安裝位置，與存放同步文件的 OneDrive 資料夾不同。全機安裝的程式位置也不同。
       en:
-        name: OneDrive Client & Update Files
-        purpose: Stores OneDrive desktop client files and update components.
-        if_deleted: Stops OneDrive desktop client from launching.
-        advice: If OneDrive is not used, it can be uninstalled through Windows Settings.
+        name: OneDrive Per-User Installation
+        purpose: When OneDrive is installed for the current account only, the sync app and its components usually reside here.
+        if_deleted: The sync app may fail to start, and file changes on this computer may stop syncing.
+        advice: This installation directory is separate from the OneDrive folder containing synced documents. Machine-wide installations also use a different location.
     sources:
-      - url: "https://support.microsoft.com/en-us/office/turn-off-disable-or-uninstall-onedrive-f32a17ce-3336-40fe-9c38-6efb09f944b0"
-        accessed: "2026-12-22"
+      - url: "https://learn.microsoft.com/en-us/sharepoint/deploy-on-windows"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/sharepoint/per-machine-installation"
+        accessed: "2026-12-23"
 
   - id: windows.local-package-cache
     platform: [windows]
@@ -680,21 +708,27 @@ rules:
     facts:
       required_by: program
       user_data: false
-      recovery: impossible
+      recovery: unknown
     text:
       zh-TW:
-        name: 個人軟體安裝修復快取（Package Cache）
-        purpose: 存放安裝在目前帳號下的軟體（如 Python）用來修復或解除安裝的原始安裝包。
-        if_deleted: 以後想正常移除或修復這些軟體時可能會失敗。
-        advice: 缺少這些檔案時，可能需要取得原始安裝程式才能修復或移除軟體。
+        name: 個人軟體安裝套件快取（Package Cache）
+        purpose: 使用 WiX Burn（軟體安裝工具）為目前帳號安裝軟體時，安裝程式可在這裡保留安裝套件。
+        if_deleted: 日後修復或解除安裝相關軟體時，若找不到所需套件，作業可能失敗。
+        advice: 能否重新取得套件取決於安裝程式與原始來源是否仍可用。
       en:
         name: Per-User Installer Package Cache
-        purpose: Keeps original installer packages needed to repair or uninstall per-user software (e.g. Python).
-        if_deleted: Future uninstall or repair of affected apps may fail.
-        advice: Without these files, the original installer may be needed to repair or remove the software.
+        purpose: Installers built with WiX Burn (a software installation tool) can keep packages here for software installed for the current account.
+        if_deleted: Repairing or uninstalling affected software may fail if the required packages cannot be found.
+        advice: Whether packages can be retrieved again depends on the installer and the availability of the original source.
     sources:
-      - url: "https://docs.python.org/3/using/windows.html"
-        accessed: "2026-12-22"
+      - url: "https://github.com/wixtoolset/wix/blob/2ff75ae8837ddc5957a175ade87df5cd67e7b6f3/src/burn/engine/cache.cpp#L7"
+        accessed: "2026-12-23"
+      - url: "https://github.com/wixtoolset/wix/blob/2ff75ae8837ddc5957a175ade87df5cd67e7b6f3/src/burn/engine/cache.cpp#L223-L230"
+        accessed: "2026-12-23"
+      - url: "https://github.com/wixtoolset/wix/blob/2ff75ae8837ddc5957a175ade87df5cd67e7b6f3/src/burn/engine/exeengine.cpp#L514-L549"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/visualstudio/install/disable-or-move-the-package-cache?view=visualstudio"
+        accessed: "2026-12-23"
 
   - id: windows.windows-old
     platform: [windows]
@@ -1176,3 +1210,87 @@ rules:
         accessed: "2026-12-22"
       - url: "https://learn.microsoft.com/en-us/previous-versions/troubleshoot/outlook/attachments-issues-outlook"
         accessed: "2026-12-22"
+
+  - id: windows.users-public
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SystemDrive}/Users/Public"
+    stop_descend: false
+    facts:
+      required_by: system
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Windows 公用使用者資料夾（Public）
+        purpose: 這台電腦所有帳號共用的資料夾，存放共用文件、圖片、下載與所有帳號桌面上共通的程式捷徑（許多軟體安裝時會把桌面捷徑放在這裡的 Public Desktop）。
+        if_deleted: 共用資料與所有帳號桌面上共用的程式捷徑會消失，且部分軟體讀取共用位置時可能發生錯誤。
+        advice: 屬於 Windows 內建公用資料夾，內含所有帳號共用的結構與檔案；子資料夾中的個人共用檔案與資料夾本體的性質不同。
+      en:
+        name: Windows Public User Folder (Public)
+        purpose: Shared folder accessible to all accounts on this PC, holding shared documents, pictures, downloads, and common desktop shortcuts installed for all users.
+        if_deleted: Shared files and all-users desktop shortcuts will disappear, and some programs reading shared paths may encounter errors.
+        advice: Built-in Windows shared folder holding structure and files shared across all accounts; personal shared files inside differ in nature from the folder itself.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-23"
+
+  - id: windows.users-default
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{SystemDrive}/Users/Default"
+    stop_descend: true
+    facts:
+      required_by: system
+      user_data: false
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Windows 新帳號預設範本資料夾（Default）
+        purpose: Windows 內建的隱藏範本資料夾；在這台電腦建立新使用者帳號時，系統會複製這裡的預設結構與設定。
+        if_deleted: 未來在這台電腦新增使用者帳號時，可能無法建立設定檔或無法正常登入。
+        advice: 屬於 Windows 內建的新帳號系統範本目錄。
+      en:
+        name: Windows Default User Profile Template (Default)
+        purpose: Hidden Windows template folder copied whenever a new user account is created on this PC.
+        if_deleted: Creating new user accounts on this PC may fail or produce broken profiles.
+        advice: Core Windows template directory used when creating new accounts.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/customize-the-default-user-profile-by-using-copyprofile"
+        accessed: "2026-12-23"
+
+  - id: windows.users-defaultuser0
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SystemDrive}/Users/defaultuser0"
+        - "{SystemDrive}/Users/defaultuser0.*"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Windows 初次開機設定暫存帳號（defaultuser0）
+        purpose: Windows 全新安裝或重設後執行首次開機設定流程（OOBE）時建立的系統暫存帳號資料夾；若曾重跑設定或改過電腦名稱，後方可能帶電腦名稱（例如 defaultuser0.DESKTOP-XXXX）。
+        if_deleted: 一般已正常使用的電腦通常不會因此無法開機，但直接移除資料夾可能讓系統設定檔清單留下殘留紀錄，且不會自動復原。
+        advice: 這個資料夾通常占用空間不大；在 Windows 中管理或移除舊的使用者設定檔通常透過系統的「使用者設定檔」介面進行。
+      en:
+        name: Windows Initial Setup Temporary Profile (defaultuser0)
+        purpose: Temporary system account folder created by Windows during the initial setup flow (Out-Of-Box Experience, OOBE); may include a computer-name suffix (such as defaultuser0.DESKTOP-XXXX) if setup ran more than once.
+        if_deleted: Normal daily use is typically unaffected, but manually removing the folder can leave orphan entries in the Windows profile list and is not restored automatically.
+        advice: This folder usually takes little space; managing or removing old user profiles in Windows is normally done through Windows User Profiles settings.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/customize/desktop/customize-oobe"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/customize/desktop/unattend/microsoft-windows-shell-setup-oobe"
+        accessed: "2026-12-23"

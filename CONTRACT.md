@@ -1,6 +1,6 @@
-# FolderAtlas Rules 知識庫輸出介面契約（v1）
+# DirTome 知識庫輸出介面契約（v1）
 
-本文件定義獨立資料夾知識庫 `folderatlas-rules` 的唯一資料輸出格式，供所有相容客戶端（首個應用為相鄰的檔案與資料夾備註軟體 `folderatlas` Windows 版，以及未來 Android 端或第三方工具）讀取。任何客戶端只要遵守本契約並通過 `tests/fixtures/windows-v1-cases.json`，即可與本資料庫完全解耦。
+本文件定義獨立資料夾知識庫 `dirtome` 的唯一資料輸出格式，供所有相容客戶端（首個應用為檔案與資料夾備註軟體 `dirtome-desktop` Windows 版，以及未來 Android 端或第三方工具）讀取。任何客戶端只要遵守本契約並通過 `tests/fixtures/windows-v1-cases.json`，即可與本資料庫完全解耦。
 
 ---
 

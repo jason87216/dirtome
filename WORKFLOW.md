@@ -8,7 +8,7 @@
 
 ## 0. 與下游軟體的職責分工
 
-| 事項 | 本庫 `folderatlas-rules` | 下游 [`folderatlas`](../folderatlas/) 或其他相容客戶端 |
+| 事項 | 本庫 `dirtome` | 下游 [`dirtome-desktop`](https://github.com/jason87216/dirtome-desktop) 或其他相容客戶端 |
 |---|---|---|
 | 收集、查證、撰寫、翻譯規則 | 負責 | 不負責 |
 | 規則格式驗證、編譯打包 | 負責 | 依契約讀取 |

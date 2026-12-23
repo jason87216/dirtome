@@ -261,7 +261,7 @@ def write_reports(report: ScanReport, out_dir: Path) -> tuple[Path, Path]:
     conflicts = [e for e in all_entries if e.evaluation.conflicts]
 
     lines: list[str] = [
-        "# FolderAtlas Stage 1 真機唯讀驗證報告（已去識別化）",
+        "# DirTome 真機唯讀驗證報告（已去識別化）",
         "",
         f"- 產生時間（UTC）：`{report.generated_utc}`",
         f"- 載入規則數：`{report.rules_loaded}`",

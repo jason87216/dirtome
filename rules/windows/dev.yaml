@@ -20,16 +20,16 @@ rules:
       zh-TW:
         name: Node.js 專案相依套件（node_modules）
         purpose: 存放此 JavaScript/TypeScript 專案透過 npm、pnpm、yarn（套件管理工具）安裝的第三方套件。
-        if_deleted: 該專案暫時無法執行，需重新安裝相依套件才能還原。
+        if_deleted: 依賴這些套件的專案功能可能無法執行，直到重新安裝所需套件。
         advice: 能否還原出相同版本，取決於專案是否保有 lock 檔（記錄套件確切版本的檔案），以及套件來源是否仍可下載。
       en:
         name: Node.js Project Dependencies (node_modules)
-        purpose: Holds third-party packages installed for this JS/TS project.
-        if_deleted: The project cannot run until its dependencies are installed again.
+        purpose: Holds third-party packages installed for this JavaScript or TypeScript project by package managers such as npm, pnpm, or Yarn.
+        if_deleted: Features that depend on these packages may stop working until the dependencies are reinstalled.
         advice: Restoring the same versions depends on the project having a lockfile and the packages still being downloadable.
     sources:
-      - url: "https://docs.npmjs.com/cli/v10/configuring-npm/folders"
-        accessed: "2026-12-22"
+      - url: "https://docs.npmjs.com/cli/v10/configuring-npm/folders/"
+        accessed: "2026-12-23"
 
   - id: nodejs.npm-cache
     platform: [windows]
@@ -56,8 +56,12 @@ rules:
         if_deleted: Packages are downloaded again on later installs.
         advice: Re-downloading may be impossible when offline or if a package was removed from its source.
     sources:
-      - url: "https://docs.npmjs.com/cli/v10/commands/npm-cache"
-        accessed: "2026-12-22"
+      - url: "https://docs.npmjs.com/cli/v10/commands/npm-cache/"
+        accessed: "2026-12-23"
+      - url: "https://docs.npmjs.com/cli/v10/configuring-npm/folders/"
+        accessed: "2026-12-23"
+      - url: "https://docs.npmjs.com/cli/v6/using-npm/config/"
+        accessed: "2026-12-23"
 
   - id: nodejs.npm-global
     platform: [windows]
@@ -82,8 +86,8 @@ rules:
         if_deleted: Those tool commands stop working until installed again.
         advice: Items inside correspond to the individual tools installed earlier.
     sources:
-      - url: "https://docs.npmjs.com/cli/v10/configuring-npm/folders"
-        accessed: "2026-12-22"
+      - url: "https://docs.npmjs.com/cli/v10/configuring-npm/folders/"
+        accessed: "2026-12-23"
 
   - id: nodejs.pnpm-store
     platform: [windows]
@@ -96,22 +100,30 @@ rules:
     stop_descend: true
     facts:
       required_by: none
-      user_data: false
-      recovery: manual
+      user_data: true
+      recovery: unknown
     text:
       zh-TW:
-        name: pnpm 共用套件儲存庫
-        purpose: pnpm（JavaScript 套件管理工具）的共用套件庫，讓多個專案透過硬連結（多個位置指向同一份實體檔案）共用套件。
-        if_deleted: 之後安裝或重建專案時需重新下載套件。
-        advice: 多個專案共用這裡的內容，影響範圍不只一個專案；此位置也可能包含以 pnpm 全域安裝的工具。
+        name: pnpm 工具、設定與共用套件
+        purpose: Windows 上的 pnpm 主目錄（PNPM_HOME）通常位於 AppData/Local/pnpm，可存放全域工具（global）及其執行檔（bin）、共用套件庫（store）和個人設定（config/config.yaml）。
+        if_deleted: 移除主目錄可能讓工具失效並遺失設定。若只移除套件庫，之後安裝時可能需要重新下載套件。
+        advice: 套件庫位置可以另行指定。若 pnpm-store 只用作套件庫，工具和設定可能存放在其他位置。
       en:
-        name: pnpm Content-Addressable Store
-        purpose: Shared local package store used by pnpm across projects.
-        if_deleted: Packages must be downloaded again when projects are installed or rebuilt.
-        advice: Several projects share this content, so more than one is affected; tools installed globally with pnpm may also live here.
+        name: pnpm Tools, Settings and Shared Packages
+        purpose: On Windows, the pnpm home directory (PNPM_HOME) is typically AppData/Local/pnpm. It can hold global tools (global), their executables (bin), shared packages (store), and user settings (config/config.yaml).
+        if_deleted: Removing the home directory may break tools and lose settings. Removing only the store may require downloading packages again during future installations.
+        advice: The store location is configurable. If pnpm-store is used only for packages, tools and settings may reside elsewhere.
     sources:
+      - url: "https://pnpm.io/cli/setup"
+        accessed: "2026-12-23"
+      - url: "https://pnpm.io/settings/other"
+        accessed: "2026-12-23"
+      - url: "https://pnpm.io/settings/store"
+        accessed: "2026-12-23"
+      - url: "https://pnpm.io/cli/config"
+        accessed: "2026-12-23"
       - url: "https://pnpm.io/cli/store"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
 
   - id: python.pip-cache
     platform: [windows]
@@ -160,12 +172,16 @@ rules:
         advice: 若曾將 uv 設定為以符號連結（指向快取內原檔的捷徑）方式安裝，移除快取會使相關環境失效。
       en:
         name: uv Package Manager Cache
-        purpose: Stores cached Python packages for fast virtual environment creation.
-        if_deleted: Automatically re-fetched by uv when needed.
+        purpose: Stores downloaded and built packages to speed up environment creation.
+        if_deleted: uv downloads or builds packages again as needed.
         advice: If uv was configured to install using symlinks, removing the cache breaks the environments that point into it.
     sources:
+      - url: "https://docs.astral.sh/uv/reference/storage/"
+        accessed: "2026-12-23"
       - url: "https://docs.astral.sh/uv/concepts/cache/"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
+      - url: "https://docs.astral.sh/uv/reference/settings/"
+        accessed: "2026-12-23"
 
   - id: python.venv
     platform: [windows]
@@ -263,18 +279,20 @@ rules:
       recovery: impossible
     text:
       zh-TW:
-        name: Visual Studio Code 使用者設定與狀態
-        purpose: 存放 VS Code 偏好設定、快捷鍵、程式碼片段與工作區狀態。
-        if_deleted: 未開啟 Settings Sync（設定同步功能）的本機設定與歷史狀態會遺失。
-        advice: 快取子資料夾（Cache／CachedData／GPUCache）與個人設定分開存放。
+        name: Visual Studio Code 使用者設定
+        purpose: VS Code 預設在 User 子資料夾保存個人設定、快捷鍵與程式碼片段。
+        if_deleted: 只保存在本機的設定和程式碼片段會遺失。
+        advice: 已開啟設定同步的項目可能有其他副本。同步範圍取決於個人設定。
       en:
-        name: Visual Studio Code User Data
-        purpose: Stores VS Code settings, keybindings, snippets, and workspace state.
-        if_deleted: Local settings not synced via Settings Sync will be lost.
-        advice: Cache subfolders (Cache, CachedData, GPUCache) are stored separately from personal settings.
+        name: Visual Studio Code User Settings
+        purpose: VS Code stores personal settings, keyboard shortcuts, and code snippets in the User subfolder by default.
+        if_deleted: Settings and snippets kept only on this computer are lost.
+        advice: Items covered by Settings Sync may have other copies. What gets synced depends on user preferences.
     sources:
-      - url: "https://code.visualstudio.com/docs/getstarted/settings"
-        accessed: "2026-12-22"
+      - url: "https://code.visualstudio.com/docs/configure/settings"
+        accessed: "2026-12-23"
+      - url: "https://code.visualstudio.com/docs/configure/settings-sync"
+        accessed: "2026-12-23"
 
   - id: vscode.cache
     platform: [windows]
@@ -290,21 +308,25 @@ rules:
     facts:
       required_by: none
       user_data: false
-      recovery: automatic
+      recovery: unknown
     text:
       zh-TW:
-        name: VS Code 介面與渲染快取
-        purpose: 暫存 VS Code 介面資源與編譯快取（介面以 Electron 製作，這是用網頁技術做桌面程式的框架）。
-        if_deleted: 下次開啟 VS Code 會自動重建，不影響設定與擴充功能。
-        advice: VS Code 執行中時部分檔案可能被占用，需先關閉程式。
+        name: VS Code 介面與程式碼快取
+        purpose: VS Code 暫存介面資源和處理過的程式碼，供之後開啟時重複使用。
+        if_deleted: 下次開啟時可能需要重新載入資源或處理程式碼，啟動時間可能變長。
+        advice: 快取的使用方式因版本與啟動設定而異，程式執行時可能仍在使用部分檔案。
       en:
-        name: VS Code UI & Renderer Cache
-        purpose: Stores Electron UI and bytecode caches for VS Code.
-        if_deleted: Automatically rebuilt when VS Code restarts.
-        advice: Some files may be locked while VS Code is running; close it first.
+        name: VS Code Interface and Code Caches
+        purpose: VS Code caches interface resources and processed code for reuse on later launches.
+        if_deleted: VS Code may need to reload resources or process code again, which can slow startup.
+        advice: Cache use varies with the version and startup settings. Some files may be in use while VS Code is running.
     sources:
-      - url: "https://code.visualstudio.com/docs/getstarted/settings"
-        accessed: "2026-12-22"
+      - url: "https://github.com/microsoft/vscode/blob/19e0f9e681ecb8e5c09d8784acaa601316ca4571/src/main.ts#L601-L620"
+        accessed: "2026-12-23"
+      - url: "https://github.com/microsoft/vscode/blob/19e0f9e681ecb8e5c09d8784acaa601316ca4571/src/main.ts#L187-L197"
+        accessed: "2026-12-23"
+      - url: "https://www.electronjs.org/docs/latest/api/app#appgetpathname"
+        accessed: "2026-12-23"
 
   - id: vscode.extensions
     platform: [windows]
@@ -315,22 +337,26 @@ rules:
         - "{UserProfile}/.vscode"
     facts:
       required_by: none
-      user_data: false
-      recovery: manual
+      user_data: true
+      recovery: unknown
     text:
       zh-TW:
-        name: VS Code 已安裝擴充功能（.vscode）
-        purpose: 存放你安裝的 VS Code 擴充功能與 CLI（命令列工具）元件。
-        if_deleted: 所有擴充功能會消失，需於 VS Code 重新安裝或透過帳號同步恢復。
-        advice: 擴充功能可在 VS Code 內逐一解除安裝。
+        name: VS Code 擴充功能與啟動設定（.vscode）
+        purpose: VS Code 預設將擴充功能安裝在 extensions 子資料夾，並可在 argv.json 保存顯示語言等啟動設定。
+        if_deleted: 這裡的擴充功能需要重新安裝或透過設定同步還原，只存在本機的啟動設定也會遺失。
+        advice: 同步範圍依使用者選擇而定，部分擴充功能可能未納入。
       en:
-        name: VS Code Installed Extensions (.vscode)
-        purpose: Stores installed VS Code extensions for the current user.
-        if_deleted: Extensions must be reinstalled or restored via Settings Sync.
-        advice: Extensions can be uninstalled one by one inside VS Code.
+        name: VS Code Extensions and Startup Settings (.vscode)
+        purpose: By default, VS Code installs extensions in the extensions subfolder and can keep startup settings such as the display language in argv.json.
+        if_deleted: Extensions here need to be reinstalled or restored through Settings Sync. Local-only startup settings are lost.
+        advice: What gets synced depends on user preferences and may exclude some extensions.
     sources:
-      - url: "https://code.visualstudio.com/docs/editor/extension-marketplace"
-        accessed: "2026-12-22"
+      - url: "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace"
+        accessed: "2026-12-23"
+      - url: "https://code.visualstudio.com/docs/configure/locales"
+        accessed: "2026-12-23"
+      - url: "https://code.visualstudio.com/docs/configure/settings-sync"
+        accessed: "2026-12-23"
 
   - id: rust.cargo
     platform: [windows]
@@ -341,22 +367,22 @@ rules:
         - "{UserProfile}/.cargo"
     facts:
       required_by: none
-      user_data: false
-      recovery: manual
+      user_data: true
+      recovery: unknown
     text:
       zh-TW:
-        name: Rust Cargo 套件快取與工具（.cargo）
-        purpose: 存放 Cargo（Rust 的套件與建置工具）下載的 crate（Rust 套件）原始碼快取、索引，以及透過 Cargo 安裝的執行檔。
-        if_deleted: 下次編譯 Rust 專案需重新下載套件，透過 Cargo 安裝的工具會消失。
-        advice: registry/cache 子資料夾是下載快取，bin 子資料夾是已安裝的工具，兩者性質不同。
+        name: Rust Cargo 套件、工具與個人設定（.cargo）
+        purpose: Cargo（Rust 套件管理工具）在這裡保存下載的套件、索引和已安裝的工具，也可能保存個人設定與套件網站的登入憑證。
+        if_deleted: 已安裝的工具和本機設定會遺失，建置專案時可能需要重新下載套件，存取私人套件時可能需要重新登入。
+        advice: registry/cache 是下載快取，config.toml 和 credentials.toml 則可能包含個人設定及敏感資料。
       en:
-        name: Rust Cargo Home (.cargo)
-        purpose: Stores Cargo crate caches, index, and binaries installed via cargo install.
-        if_deleted: Crates must be re-downloaded and installed Cargo binaries are removed.
-        advice: The registry/cache subfolder is a download cache while bin holds installed tools; they differ in nature.
+        name: Rust Cargo Packages, Tools and Settings (.cargo)
+        purpose: Cargo (the Rust package manager) stores downloaded packages, indexes, and installed tools here. It may also save personal settings and package registry credentials.
+        if_deleted: Installed tools and local settings are lost. Building projects may require downloading packages again, and private packages may require signing in again.
+        advice: The registry/cache folder is a download cache. The config.toml and credentials.toml files may contain personal settings and sensitive data.
     sources:
       - url: "https://doc.rust-lang.org/cargo/guide/cargo-home.html"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
 
   - id: rust.rustup
     platform: [windows]
@@ -426,17 +452,17 @@ rules:
     text:
       zh-TW:
         name: JetBrains 開發工具設定與外掛
-        purpose: 存放 IntelliJ IDEA、PyCharm、Rider 等 IDE（整合開發環境，寫程式用的軟體）的個人設定、授權與外掛。
-        if_deleted: IDE 設定、自訂快捷鍵與本機外掛會遺失。
+        purpose: 存放 IntelliJ IDEA 等開發工具的個人設定、自訂快捷鍵與外掛。
+        if_deleted: 只存在這裡的設定、快捷鍵與外掛會遺失。
         advice: 快取另外存放在 LocalAppData/JetBrains。
       en:
         name: JetBrains IDE Settings & Plugins
-        purpose: Stores settings, keymaps, and plugins for JetBrains IDEs.
-        if_deleted: Local IDE settings and plugins will be lost.
+        purpose: Stores personal settings, keyboard shortcuts, and plugins for development tools such as IntelliJ IDEA.
+        if_deleted: Settings, shortcuts, and plugins stored only here are lost.
         advice: Caches are stored separately under LocalAppData/JetBrains.
     sources:
       - url: "https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
 
   - id: jetbrains.cache
     platform: [windows]
@@ -447,22 +473,24 @@ rules:
         - "{LocalAppData}/JetBrains"
     facts:
       required_by: none
-      user_data: false
-      recovery: manual
+      user_data: true
+      recovery: impossible
     text:
       zh-TW:
-        name: JetBrains IDE 索引與本機快取
-        purpose: 存放 JetBrains 系列 IDE（整合開發環境）的專案索引、日誌與舊版本快取。
-        if_deleted: 下次開啟 IDE 會重新建立專案索引（大型專案可能需數分鐘）。
-        advice: 舊版本的子資料夾可能在解除安裝後仍留著；此處也可能保存 Local History（本機的檔案修改紀錄），刪除後無法重建。
+        name: JetBrains 開發工具快取與本機修改紀錄
+        purpose: IntelliJ IDEA 等開發工具按產品和版本存放索引快取、日誌及 Local History（本機檔案修改紀錄）。
+        if_deleted: 索引可以重新建立，但只保存在 LocalHistory 子資料夾的舊版本會遺失，無法再用這些紀錄還原修改或刪除的檔案。
+        advice: 本機修改紀錄可能包含從未提交到版本控制系統的變更。
       en:
-        name: JetBrains IDE Caches & Indexes
-        purpose: Stores project indexes, logs, and caches for JetBrains IDEs.
-        if_deleted: IDEs will re-index projects on next launch (may take several minutes).
-        advice: Folders of old versions may remain after uninstall; Local History (local file change records) may also be kept here and cannot be rebuilt.
+        name: JetBrains IDE Caches and Local History
+        purpose: Development tools such as IntelliJ IDEA store index caches, logs, and Local History (a record of local file changes) by product and version.
+        if_deleted: Indexes can be rebuilt, but revisions stored only in the LocalHistory subfolder are lost and can no longer be used to restore changed or deleted files.
+        advice: Local History can include changes never committed to version control.
     sources:
       - url: "https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
+      - url: "https://www.jetbrains.com/help/idea/local-history.html"
+        accessed: "2026-12-23"
 
   - id: docker.desktop-data
     platform: [windows]
@@ -477,18 +505,20 @@ rules:
       recovery: impossible
     text:
       zh-TW:
-        name: Docker Desktop 映像檔與資料卷（WSL 虛擬碟）
-        purpose: 存放 Docker 容器映像檔、WSL2（Windows 內執行 Linux 的子系統）虛擬硬碟（ext4.vhdx），以及 Volume（容器保存資料用的儲存空間）資料。
-        if_deleted: 本機的 Docker 容器、映像檔與未備份的資料庫 Volume 將遺失。
-        advice: 映像檔、容器與 Volume 可能合併存放在虛擬硬碟檔內，直接刪除檔案無法只移除其中一部分。
+        name: Docker Desktop 本機資料
+        purpose: 使用 WSL 2（Windows 的 Linux 子系統）時，Docker Desktop 預設可在這裡存放虛擬硬碟，裡面可能有容器、映像檔和容器保存的資料。
+        if_deleted: 若虛擬硬碟一併移除，只保存在其中的資料可能無法找回。
+        advice: 實際位置依執行環境和設定而異，多個容器可能共用同一個虛擬硬碟。
       en:
-        name: Docker Desktop Images & Volumes
-        purpose: Stores Docker WSL2 virtual disks, images, containers, and local volumes.
-        if_deleted: All local images, containers, and unbacked-up volume data will be lost.
-        advice: Images, containers and volumes may be stored together inside virtual disk files, so deleting files cannot remove only part of them.
+        name: Docker Desktop Local Data
+        purpose: With WSL 2 (Windows Subsystem for Linux), Docker Desktop can keep its virtual disk here by default. It may contain containers, images, and data saved by containers.
+        if_deleted: If the virtual disk is removed, data stored only inside it may be lost permanently.
+        advice: The location depends on the backend and settings. Several containers may share one virtual disk.
     sources:
+      - url: "https://docs.docker.com/desktop/settings-and-maintenance/backup-and-restore/"
+        accessed: "2026-12-23"
       - url: "https://docs.docker.com/desktop/settings-and-maintenance/settings/"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
 
   - id: android.gradle-home
     platform: [windows]
@@ -499,22 +529,24 @@ rules:
         - "{UserProfile}/.gradle"
     facts:
       required_by: none
-      user_data: false
-      recovery: manual
+      user_data: true
+      recovery: unknown
     text:
       zh-TW:
-        name: Gradle 建置與套件快取（.gradle）
-        purpose: 存放 Java/Kotlin/Android 專案下載的相依函式庫，以及 Gradle Wrapper（讓專案使用指定版本建置工具 Gradle 的機制）下載的內容。
-        if_deleted: 下次建置專案需重新下載所有相依套件與建置快取。
-        advice: caches 子資料夾是下載與建置快取；此資料夾也可能放有使用者自訂設定（如 gradle.properties）。
+        name: Gradle 建置快取與個人設定（.gradle）
+        purpose: Gradle（用來建置 Java、Kotlin 和 Android 專案的工具）在這裡保存下載的套件、工具版本、個人設定和自訂啟動指令檔。
+        if_deleted: 建置時可能需要重新下載套件與工具。只存在這裡的設定和指令檔會遺失，可能影響多個專案。
+        advice: caches 存放快取，gradle.properties 和 init.d 則可包含使用者自訂內容。
       en:
-        name: Gradle Home & Build Cache (.gradle)
-        purpose: Stores Gradle wrapper distributions and downloaded Java/Android dependencies.
-        if_deleted: Next Gradle build will re-download dependencies and rebuild caches.
-        advice: The caches subfolder holds downloads and build caches; custom settings such as gradle.properties may also be here.
+        name: Gradle Build Caches and User Settings (.gradle)
+        purpose: Gradle (a build tool for Java, Kotlin, and Android projects) stores downloaded packages, tool versions, personal settings, and custom initialization scripts here.
+        if_deleted: Builds may need to download packages and tools again. Settings and scripts stored only here are lost, potentially affecting several projects.
+        advice: The caches folder stores cached files. The gradle.properties file and init.d folder can contain user customizations.
     sources:
       - url: "https://docs.gradle.org/current/userguide/directory_layout.html"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
+      - url: "https://docs.gradle.org/current/userguide/build_environment.html"
+        accessed: "2026-12-23"
 
   - id: ssh.keys-dir
     platform: [windows]
@@ -552,22 +584,32 @@ rules:
         - "{UserProfile}/.cache"
     facts:
       required_by: none
-      user_data: false
-      recovery: manual
+      user_data: true
+      recovery: unknown
     text:
       zh-TW:
-        name: 跨工具共用快取目錄（.cache）
-        purpose: 多種開發與 AI 工具（如 HuggingFace 模型、瀏覽器自動化工具 Playwright、提交前檢查工具 pre-commit）共用的下載快取。
-        if_deleted: 相關工具下次執行需重新下載大型模型或瀏覽器核心，可能耗費大量時間與流量。
-        advice: 各子資料夾屬於不同工具，影響需分別判斷。
+        name: 開發工具快取與帳號資料（.cache）
+        purpose: 多種工具共用的資料夾。除了下載的模型，huggingface 子資料夾可能存有登入權杖（用來驗證身分的憑證），torch 子資料夾也可能存有使用者信任的程式碼來源清單。
+        if_deleted: 模型可能需要重新下載，離線時可能無法使用。原本靠權杖存取的內容可能需要重新登入，先前的信任選擇也可能遺失。
+        advice: 各工具可另行指定儲存位置，重新下載模型不會還原憑證或信任清單。
       en:
-        name: Shared Tool Cache (.cache)
-        purpose: Cache directory shared by dev and AI tools (HuggingFace models, Playwright, etc.).
-        if_deleted: Tools will need to re-download large models or runtimes on next use.
-        advice: Each subfolder belongs to a different tool, so the impact differs for each.
+        name: Developer Tool Caches and Account Data (.cache)
+        purpose: Several tools share this folder. Alongside downloaded models, huggingface may store a login token (an identity credential), and torch may store a list of code sources the user trusts.
+        if_deleted: Models may need to be downloaded again and may be unavailable offline. Content accessed with a stored token may require signing in again, and previous trust choices may be lost.
+        advice: Tools can use other locations. Downloading models again does not restore credentials or trust lists.
     sources:
-      - url: "https://specifications.freedesktop.org/basedir-spec/latest/"
-        accessed: "2026-12-22"
+      - url: "https://huggingface.co/docs/huggingface_hub/en/package_reference/environment_variables"
+        accessed: "2026-12-23"
+      - url: "https://docs.pytorch.org/docs/2.7/hub.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pytorch/pytorch/blob/e2d141dbde55c2a4370fac5165b0561b6af4798b/torch/hub.py#L139-L146"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pytorch/pytorch/blob/e2d141dbde55c2a4370fac5165b0561b6af4798b/torch/hub.py#L309-L356"
+        accessed: "2026-12-23"
+      - url: "https://docs.python.org/3/library/os.path.html#os.path.expanduser"
+        accessed: "2026-12-23"
+      - url: "https://github.com/cli/go-gh/blob/23185debd028cc1336f7c99f05cebd2401ef0c4b/pkg/config/config.go#L321-L331"
+        accessed: "2026-12-23"
 
   - id: generic.user-dot-config
     platform: [windows]
@@ -582,18 +624,22 @@ rules:
       recovery: impossible
     text:
       zh-TW:
-        name: 跨平台工具的個人設定集中區（.config）
-        purpose: 許多跨平台軟體與命令列工具（如終端機、編輯器）統一存放個人設定檔的地方。
-        if_deleted: 相關工具的個人設定與偏好會全部重置。
-        advice: 各子資料夾屬於不同工具。
+        name: 跨平台工具個人設定（.config）
+        purpose: 多種工具可在這裡保存個人設定，例如 Git 的設定檔與忽略清單。Windows 上的 GitHub CLI（gh）在沒有指定設定位置且 AppData 環境變數未設定時，也會使用這裡的 gh 子資料夾。
+        if_deleted: 只存在這裡的設定與自訂清單會遺失，相關工具的行為可能改變。
+        advice: 各子資料夾屬於不同工具。Windows 上的 gh 通常另用 AppData/Roaming/GitHub CLI。
       en:
-        name: Cross-Platform App Config Directory (.config)
-        purpose: Standard directory where cross-platform apps and CLI tools save user configuration.
-        if_deleted: Resets user preferences and settings for those tools.
-        advice: Each subfolder belongs to a different tool.
+        name: Cross-Platform Tool Settings (.config)
+        purpose: Tools can keep personal settings here, including Git configuration and ignore lists. On Windows, GitHub CLI (gh) also uses the gh subfolder when no configuration location is specified and the AppData environment variable is unset.
+        if_deleted: Settings and custom lists stored only here are lost, which may change how the tools behave.
+        advice: Subfolders belong to different tools. On Windows, gh normally uses AppData/Roaming/GitHub CLI instead.
     sources:
-      - url: "https://specifications.freedesktop.org/basedir-spec/latest/"
-        accessed: "2026-12-22"
+      - url: "https://git-scm.com/docs/git-config"
+        accessed: "2026-12-23"
+      - url: "https://cli.github.com/manual/gh_help_environment"
+        accessed: "2026-12-23"
+      - url: "https://github.com/cli/go-gh/blob/23185debd028cc1336f7c99f05cebd2401ef0c4b/pkg/config/config.go#L273-L287"
+        accessed: "2026-12-23"
 
   - id: generic.user-dot-local
     platform: [windows]
@@ -604,22 +650,24 @@ rules:
         - "{UserProfile}/.local"
     facts:
       required_by: none
-      user_data: false
-      recovery: manual
+      user_data: unknown
+      recovery: unknown
     text:
       zh-TW:
-        name: 個人命令列工具安裝區（.local）
-        purpose: 存放 uv、pipx（安裝 Python 命令列工具的程式）等開發工具為你安裝的執行檔與共用資料。
-        if_deleted: 裝在這裡的命令列工具會消失，需要手動重裝。
-        advice: 內容依安裝過的工具而定。
+        name: 使用者工具與本機資料（.local）
+        purpose: 在 Windows 上，uv（Python 套件與版本管理工具）可將工具和 Python 的執行檔放在 bin 子資料夾。找不到其他指定位置及 LocalAppData 時，GitHub CLI 也可在這裡保存狀態與資料。
+        if_deleted: 指向這裡的工具指令可能失效，其他程式存在這裡的本機資料也可能遺失。
+        advice: 各子資料夾用途不同，重新安裝工具未必能還原原有資料。
       en:
-        name: User Local Tool Directory (.local)
-        purpose: Holds user-installed CLI binaries and data (e.g. uv, pipx tools).
-        if_deleted: Installed CLI tools here stop working until reinstalled.
-        advice: Contents depend on which tools were installed.
+        name: User Tools and Local Data (.local)
+        purpose: On Windows, uv (a Python package and version manager) can place tool and Python executables in bin. GitHub CLI can also store state and data here if no other location is specified and LocalAppData is unavailable.
+        if_deleted: Commands pointing here may stop working, and local data stored here by other programs may be lost.
+        advice: Subfolders serve different purposes. Reinstalling tools may not restore previous data.
     sources:
-      - url: "https://specifications.freedesktop.org/basedir-spec/latest/"
-        accessed: "2026-12-22"
+      - url: "https://docs.astral.sh/uv/reference/storage/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/cli/go-gh/blob/23185debd028cc1336f7c99f05cebd2401ef0c4b/pkg/config/config.go#L291-L319"
+        accessed: "2026-12-23"
 
   - id: python.pip-root
     platform: [windows]
@@ -657,22 +705,26 @@ rules:
         - "{RoamingAppData}/uv"
     facts:
       required_by: none
-      user_data: false
-      recovery: manual
+      user_data: true
+      recovery: unknown
     text:
       zh-TW:
-        name: Python uv 快取與 Python 版本區
-        purpose: 存放 uv（Python 套件與版本管理工具）下載的套件快取，以及由 uv 安裝的 Python 直譯器。
-        if_deleted: 快取與由 uv 安裝的 Python 版本會被移除；依賴這些版本的虛擬環境會失效，需重新安裝與建立。
-        advice: cache 子資料夾是套件快取；Python 直譯器存放在另外的子資料夾，性質不同。
+        name: uv 套件快取、個人設定與 Python 安裝
+        purpose: uv（Python 套件與版本管理工具）預設在 AppData/Local/uv/cache 暫存套件，在 AppData/Roaming/uv 保存個人設定 uv.toml，並在其 data/python 子資料夾安裝由 uv 管理的 Python 版本。
+        if_deleted: 移除 Local 下的快取後，套件可能需要重新下載或建置。移除 Roaming 下的資料會失去其中的設定和 Python 版本，依賴這些版本的環境可能無法執行。
+        advice: 儲存位置可以變更。以符號連結（指向原始檔案的連結）使用快取的環境也可能因快取消失而失效。
       en:
-        name: Python uv Cache & Managed Pythons
-        purpose: Stores uv package caches and uv-managed Python installations.
-        if_deleted: Removes caches and uv-installed Pythons; virtual environments that rely on them stop working until rebuilt.
-        advice: The cache subfolder holds package caches; Python interpreters sit in a separate subfolder and differ in nature.
+        name: uv Package Cache, User Settings and Python Installations
+        purpose: By default, uv (a Python package and version manager) caches packages in AppData/Local/uv/cache, stores user settings in AppData/Roaming/uv/uv.toml, and installs managed Python versions in AppData/Roaming/uv/data/python.
+        if_deleted: Removing the Local cache may require downloading or building packages again. Removing the Roaming data loses the settings and Python installations there and may break environments that depend on those versions.
+        advice: Storage locations can change. Environments using symbolic links (links to original files) into the cache may also break if the cache disappears.
     sources:
-      - url: "https://docs.astral.sh/uv/concepts/cache/"
-        accessed: "2026-12-22"
+      - url: "https://docs.astral.sh/uv/reference/storage/"
+        accessed: "2026-12-23"
+      - url: "https://docs.astral.sh/uv/concepts/configuration-files/"
+        accessed: "2026-12-23"
+      - url: "https://docs.astral.sh/uv/reference/settings/"
+        accessed: "2026-12-23"
 
   - id: github.cli-config
     platform: [windows]
@@ -684,22 +736,24 @@ rules:
         - "{RoamingAppData}/GitHub CLI"
     facts:
       required_by: none
-      user_data: false
-      recovery: manual
+      user_data: true
+      recovery: unknown
     text:
       zh-TW:
-        name: GitHub 命令列工具設定（GitHub CLI）
-        purpose: 存放 GitHub 命令列工具（gh）的帳號登入狀態、偏好設定與快取。
-        if_deleted: 下次使用時需要重新登入 GitHub 帳號。
-        advice: 占用空間通常很小。
+        name: GitHub 命令列工具設定與本機資料
+        purpose: GitHub CLI（gh）預設在 AppData/Roaming/GitHub CLI 保存設定，在 AppData/Local/GitHub CLI 保存狀態、資料與快取。
+        if_deleted: 這裡的設定或本機狀態會遺失。若登入權杖（用來驗證身分的憑證）也存在這裡，可能需要重新登入。
+        advice: gh 優先使用系統的憑證儲存功能。若無法使用，權杖可能以明文存入設定檔。
       en:
-        name: GitHub CLI Config & Cache
-        purpose: Stores gh CLI authentication settings, preferences, and cache.
-        if_deleted: You have to sign in to GitHub again next time.
-        advice: Usually takes very little space.
+        name: GitHub CLI Settings and Local Data
+        purpose: By default, GitHub CLI (gh) stores configuration in AppData/Roaming/GitHub CLI and state, data, and caches in AppData/Local/GitHub CLI.
+        if_deleted: Settings or local state kept here are lost. If a login token (an identity credential) is stored here, signing in again may be necessary.
+        advice: gh prefers the system credential store. If it is unavailable, the token may be saved in plain text in a configuration file.
     sources:
-      - url: "https://cli.github.com/manual/gh_help_environment"
-        accessed: "2026-12-22"
+      - url: "https://github.com/cli/go-gh/blob/23185debd028cc1336f7c99f05cebd2401ef0c4b/pkg/config/config.go#L273-L331"
+        accessed: "2026-12-23"
+      - url: "https://cli.github.com/manual/gh_auth_login"
+        accessed: "2026-12-23"
 
   - id: claude.desktop-and-cli
     platform: [windows]
@@ -716,18 +770,26 @@ rules:
       recovery: impossible
     text:
       zh-TW:
-        name: Claude 桌面版與 Claude Code 設定／紀錄
-        purpose: 存放 Claude 的個人設定、自訂指令／技能、登入資訊與本機對話紀錄。
-        if_deleted: 本機對話紀錄、自訂規則與設定將會遺失且無法復原。
-        advice: 內含對話紀錄與自訂設定，沒有另行備份就無法找回。
+        name: Claude Code 與桌面版本機資料
+        purpose: Claude Code 預設在 .claude 保存個人設定、登入憑證（.credentials.json）和本機對話紀錄。Claude 桌面版可在 AppData/Roaming/Claude 保存外部工具連線設定，在 AppData/Local/Claude 保存診斷紀錄。
+        if_deleted: 只保存在這裡的設定、登入憑證和紀錄會遺失，可能需要重新登入，也無法接續先前的本機對話或連上原本的工具。
+        advice: 實際內容因版本與位置而異，登入憑證、對話和診斷紀錄可能含有私人或機密資訊。
       en:
-        name: Claude Desktop & Claude Code Data
-        purpose: Stores Claude settings, custom skills/rules, session state, and local transcripts.
-        if_deleted: Local conversation history and custom settings will be permanently lost.
-        advice: Holds transcripts and custom settings that cannot be recovered without a separate backup.
+        name: Claude Code and Desktop Local Data
+        purpose: Claude Code stores personal settings, sign-in credentials (.credentials.json) and local transcripts in .claude by default. Claude Desktop can store external tool connection settings in AppData/Roaming/Claude and diagnostic logs in AppData/Local/Claude.
+        if_deleted: Settings, credentials and records kept only here are lost; signing in again may be required, and resuming previous local conversations or connecting to previously configured tools may no longer work.
+        advice: Contents vary by version and location. Credentials, conversations and diagnostic logs can contain private or sensitive information.
     sources:
-      - url: "https://docs.anthropic.com/en/docs/claude-code/overview"
-        accessed: "2026-12-22"
+      - url: "https://code.claude.com/docs/en/settings"
+        accessed: "2026-12-23"
+      - url: "https://code.claude.com/docs/en/authentication"
+        accessed: "2026-12-23"
+      - url: "https://code.claude.com/docs/en/how-claude-code-works"
+        accessed: "2026-12-23"
+      - url: "https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers"
+        accessed: "2026-12-23"
+      - url: "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop"
+        accessed: "2026-12-23"
 
   - id: openai.codex-cli
     platform: [windows]
@@ -743,17 +805,17 @@ rules:
     text:
       zh-TW:
         name: OpenAI Codex CLI 設定與紀錄（.codex）
-        purpose: 存放 Codex 工具的登入憑證、個人設定檔與本機工作紀錄。
-        if_deleted: 本機設定與歷史工作紀錄會遺失，且需重新登入。
-        advice: 內含登入憑證，備份或分享時需注意保密。
+        purpose: Codex 預設在這裡保存個人設定（config.toml），啟用本機歷史紀錄時也會保存對話紀錄。
+        if_deleted: 只存在這裡的設定與紀錄會遺失。若登入憑證存放在 auth.json，可能需要重新登入。
+        advice: CODEX_HOME 可以指定其他資料夾。登入憑證也可存放在系統的憑證管理工具中。
       en:
-        name: OpenAI Codex CLI Config & History (.codex)
-        purpose: Stores Codex CLI configuration, auth state, and local session logs.
-        if_deleted: Local config and session history will be lost and require re-login.
-        advice: Contains sign-in credentials; keep it confidential when backing up or sharing.
+        name: OpenAI Codex CLI Settings and History (.codex)
+        purpose: By default, Codex stores user settings (config.toml) here and saves conversations when local history is enabled.
+        if_deleted: Settings and history stored only here are lost. Signing in again may be necessary if credentials were saved in auth.json.
+        advice: CODEX_HOME can specify another folder. Credentials can also be stored in the system credential manager.
     sources:
-      - url: "https://github.com/openai/codex"
-        accessed: "2026-12-22"
+      - url: "https://learn.chatgpt.com/docs/config-file/config-advanced"
+        accessed: "2026-12-23"
 
   - id: python.venv-plain
     platform: [windows]

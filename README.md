@@ -1,6 +1,6 @@
-# FolderAtlas Rules（獨立開放資料夾知識資料庫）
+# DirTome（獨立開放資料夾知識資料庫）
 
-[![Validate and Release Rules](https://github.com/jason87216/folderatlas-rules/actions/workflows/ci-and-release.yml/badge.svg)](https://github.com/jason87216/folderatlas-rules/actions/workflows/ci-and-release.yml)
+[![Validate and Release Rules](https://github.com/jason87216/dirtome/actions/workflows/ci-and-release.yml/badge.svg)](https://github.com/jason87216/dirtome/actions/workflows/ci-and-release.yml)
 
 > 獨立公開的常見資料夾知識庫（不綁定特定軟體），以白話說明與客觀事實記錄各作業系統與常見軟體資料夾的用途與影響，並內建唯讀資料驗證與 `.json.gz` 編譯工具。
 
@@ -12,8 +12,8 @@
 ## 搭配專案
 
 - 本專案為**獨立開放的資料夾知識庫**（不綁定單一軟體，任何相容工具皆可直接讀取編譯後的 `.json.gz`）。
-- 首個搭配應用的檔案與資料夾備註軟體：[folderatlas](https://github.com/jason87216/folderatlas)（C# / .NET 8 + WPF，MIT）。
-- 每次推送 `v1-rev*` 標籤時，GitHub Actions 會自動驗證並發佈編譯後的 `manifest.json` 與 `.json.gz` 至 [Releases](https://github.com/jason87216/folderatlas-rules/releases)。
+- 首個搭配應用的檔案與資料夾備註軟體：[DirTome-Desktop](https://github.com/jason87216/dirtome-desktop)（C# / .NET 8 + WPF，MIT）。
+- 每次推送 `v1-rev*` 標籤時，GitHub Actions 會自動驗證並發佈編譯後的 `manifest.json` 與 `.json.gz` 至 [Releases](https://github.com/jason87216/dirtome/releases)。
 
 ## 已驗證的安裝、執行與測試指令
 
@@ -37,12 +37,12 @@ uv sync
 ## 工作流程與跨語言資料輸出契約
 
 - **資料收集、一手查證與入庫流程**：詳見 [WORKFLOW.md](WORKFLOW.md)；待收集候選清單見 [BACKLOG.md](BACKLOG.md)。
-- **跨語言輸出契約**：所有相容軟體（含檔案與資料夾備註軟體 `folderatlas` 及未來 Android／第三方工具）的唯一資料對接格式詳見 [CONTRACT.md](CONTRACT.md)，跨語言共用測試案例集位於 [windows-v1-cases.json](tests/fixtures/windows-v1-cases.json)。
+- **跨語言輸出契約**：所有相容軟體（含檔案與資料夾備註軟體 `dirtome-desktop` 及未來 Android／第三方工具）的唯一資料對接格式詳見 [CONTRACT.md](CONTRACT.md)，跨語言共用測試案例集位於 [windows-v1-cases.json](tests/fixtures/windows-v1-cases.json)。
 
 ## 目錄結構
 
 ```text
-folderatlas-rules/
+dirtome/
 ├── CONTRACT.md              # 規則包 .json.gz 與 manifest.json 介面契約（v1）
 ├── WORKFLOW.md              # 資料收集、淨室一手查證、驗證與發布標準流程
 ├── BACKLOG.md               # Windows 高頻資料夾待收集候選清單（依分類與優先級）

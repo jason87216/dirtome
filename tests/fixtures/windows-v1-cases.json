@@ -1,6 +1,6 @@
 {
   "fixture_schema": 1,
-  "description": "Cross-language Windows v1 contract test fixture shared by folderatlas-rules (Python) and folderatlas (C#/.NET 8).",
+  "description": "Cross-language Windows v1 contract test fixture shared by dirtome (Python) and dirtome-desktop (C#/.NET 8).",
   "known_folders": {
     "LocalAppData": "C:/Users/TestUser/AppData/Local",
     "LocalAppDataLow": "C:/Users/TestUser/AppData/LocalLow",
@@ -497,15 +497,17 @@
       "expected_rule_id": "python.uv-cache"
     },
     {
-      "name": "vscode_cache_green",
+      "name": "vscode_cache_conservative_white",
       "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Code\\Cache",
-      "expected_light": "green",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
       "expected_rule_id": "vscode.cache"
     },
     {
-      "name": "d3dscache_green",
+      "name": "d3dscache_conservative_white",
       "path": "C:\\Users\\TestUser\\AppData\\Local\\D3DSCache",
-      "expected_light": "green",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
       "expected_rule_id": "windows.d3dscache"
     },
     {
@@ -1436,6 +1438,31 @@
       "path": "C:\\Users\\TestUser\\Projects\\.gemini",
       "expected_light": "white",
       "expected_rule_id": null
+    },
+    {
+      "name": "users_public_red",
+      "path": "C:\\Users\\Public",
+      "expected_light": "red",
+      "expected_rule_id": "windows.users-public"
+    },
+    {
+      "name": "users_default_template_subtree_red",
+      "path": "C:\\Users\\Default\\AppData",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.users-default"
+    },
+    {
+      "name": "users_defaultuser0_yellow",
+      "path": "C:\\Users\\defaultuser0",
+      "expected_light": "yellow",
+      "expected_rule_id": "windows.users-defaultuser0"
+    },
+    {
+      "name": "users_defaultuser0_suffix_yellow",
+      "path": "C:\\Users\\defaultuser0.DESKTOP-TEST01",
+      "expected_light": "yellow",
+      "expected_rule_id": "windows.users-defaultuser0"
     }
   ],
   "fail_closed_cases": [

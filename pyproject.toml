@@ -1,7 +1,7 @@
 [project]
-name = "folderatlas-validator"
+name = "dirtome-validator"
 version = "0.1.0"
-description = "FolderAtlas Stage 1 standalone read-only rule validator and scanner"
+description = "DirTome standalone read-only folder knowledge validator and compiler"
 requires-python = ">=3.12"
 dependencies = [
     "PyYAML>=6.0.2",

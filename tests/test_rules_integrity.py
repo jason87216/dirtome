@@ -98,7 +98,9 @@ def test_synthetic_windows_corpus_against_real_rules() -> None:
     assert matcher.evaluate(r"C:\Users\TestUser\AppData\Local\pip\Cache").light == Light.GREEN
     assert matcher.evaluate(r"C:\Users\TestUser\AppData\Local\uv\cache").light == Light.GREEN
     assert matcher.evaluate(r"C:\Users\TestUser\AppData\Local\NVIDIA\DXCache").light == Light.GREEN
-    assert matcher.evaluate(r"C:\Users\TestUser\AppData\Roaming\Code\Cache").light == Light.GREEN
+
+    # Conservative WHITE check: VS Code Cache lacks single official auto-rebuild guarantee
+    assert matcher.evaluate(r"C:\Users\TestUser\AppData\Roaming\Code\Cache").light == Light.WHITE
 
     # Negative check: Chrome Cache without Preferences must NOT be green
     assert matcher.evaluate(r"C:\Users\TestUser\AppData\Local\Google\Chrome\User Data\FakeProfile\Cache").light == Light.WHITE
@@ -106,9 +108,9 @@ def test_synthetic_windows_corpus_against_real_rules() -> None:
     # Positive YELLOW checks
     assert matcher.evaluate(r"D:\Code\my-web-app\node_modules").light == Light.YELLOW
     assert matcher.evaluate(r"D:\Code\my-web-app\.venv").light == Light.YELLOW
-    assert matcher.evaluate(r"C:\Users\TestUser\.vscode").light == Light.YELLOW
 
-    # Positive RED checks (including subtree inheritance on .ssh and System32)
+    # Positive RED checks (including .vscode startup config argv.json, and subtree inheritance on .ssh and System32)
+    assert matcher.evaluate(r"C:\Users\TestUser\.vscode").light == Light.RED
     assert matcher.evaluate(r"D:\Code\my-web-app\.git").light == Light.RED
     assert matcher.evaluate(r"C:\Users\TestUser\.ssh\keys").light == Light.RED
     assert matcher.evaluate(r"C:\Windows\System32\spool").light == Light.RED

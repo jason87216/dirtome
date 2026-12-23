@@ -23,8 +23,10 @@ rules:
         if_deleted: Discord will no longer launch.
         advice: Uninstall via Windows Settings if no longer needed.
     sources:
-      - url: "https://support.discord.com/hc/en-us/articles/115004307527"
-        accessed: "2026-12-22"
+      - url: "https://support.discord.com/hc/en-us/articles/115004307527--Windows-Corrupt-Installation"
+        accessed: "2026-12-23"
+      - url: "https://support.discord.com/hc/en-us/articles/209099387--Windows-Installer-Errors"
+        accessed: "2026-12-23"
 
   - id: discord.user-data
     platform: [windows]
@@ -49,8 +51,12 @@ rules:
         if_deleted: Requires logging back into Discord and reconfiguring local settings.
         advice: The Cache, Code Cache and GPUCache subfolders are caches, separate in purpose from the login session and preferences.
     sources:
-      - url: "https://support.discord.com/hc/en-us/articles/115004307527"
-        accessed: "2026-12-22"
+      - url: "https://support.discord.com/hc/en-us/articles/115004307527--Windows-Corrupt-Installation"
+        accessed: "2026-12-23"
+      - url: "https://support.discord.com/hc/en-us/articles/209099387--Windows-Installer-Errors"
+        accessed: "2026-12-23"
+      - url: "https://support.discord.com/hc/en-us/articles/31623498041623-Discord-Troubleshooting-Guide"
+        accessed: "2026-12-23"
 
   - id: discord.cache
     platform: [windows]
@@ -65,21 +71,21 @@ rules:
     facts:
       required_by: none
       user_data: false
-      recovery: automatic
+      recovery: unknown
     text:
       zh-TW:
         name: Discord 圖片與介面快取
         purpose: 暫存 Discord 頻道內看過的圖片、頭像與介面資源。
-        if_deleted: 下次瀏覽頻道時會重新下載；帳號與聊天紀錄保存在 Discord 伺服器，不在這些快取裡。
+        if_deleted: 圖片與介面資源可能需要重新下載；帳號與聊天紀錄保存在 Discord 伺服器，不在這些快取裡。
         advice: Discord 執行中時部分檔案可能被占用，需先結束程式。
       en:
         name: Discord Media & UI Cache
         purpose: Caches viewed channel images, avatars, and UI assets.
-        if_deleted: Downloaded again when you browse channels; your account and messages are kept on Discord's servers, not in these caches.
+        if_deleted: Images and interface assets may need to be downloaded again. Your account and messages are kept on Discord's servers, not in these caches.
         advice: Some files may be locked while Discord is running; quit it first.
     sources:
-      - url: "https://support.discord.com/hc/en-us/articles/115004307527"
-        accessed: "2026-12-22"
+      - url: "https://support.discord.com/hc/en-us/articles/31623498041623-Discord-Troubleshooting-Guide"
+        accessed: "2026-12-23"
 
   - id: line.desktop-data
     platform: [windows]
@@ -91,21 +97,21 @@ rules:
     facts:
       required_by: program
       user_data: true
-      recovery: impossible
+      recovery: unknown
     text:
       zh-TW:
         name: LINE 電腦版程式與本機紀錄
         purpose: 存放 LINE 桌面版主程式、本機聊天快取、貼圖與已接收檔案。
-        if_deleted: LINE 會無法啟動，且僅保留在電腦端的舊圖片／聊天紀錄可能遺失。
+        if_deleted: LINE 會無法啟動。電腦版與手機版的聊天紀錄分開保存，電腦版紀錄超過 LINE 未公開的保存期限後就會刪除；只留在這台電腦的圖片或檔案可能無法取回。
         advice: LINE 內建設定提供快取清理功能；移除整個程式可透過 Windows 解除安裝。
       en:
         name: LINE Desktop App & Local Data
         purpose: Contains LINE desktop binaries, local chat cache, stickers, and downloaded media.
-        if_deleted: Breaks LINE desktop and may lose locally cached chat history/media.
+        if_deleted: LINE desktop stops working. PC and smartphone chat histories are kept separately, and PC history is deleted after a retention period LINE does not disclose. Pictures or files kept only on this computer may be unrecoverable.
         advice: LINE settings offer a cache clearing option; the whole app can be removed through Windows uninstall.
     sources:
-      - url: "https://help.line.me/line/win/"
-        accessed: "2026-12-22"
+      - url: "https://help.line.me/line/desktop/pc?lang=en&contentId=20023289"
+        accessed: "2026-12-23"
 
   - id: wechat.files
     platform: [windows]
@@ -121,17 +127,19 @@ rules:
     text:
       zh-TW:
         name: WeChat（微信）電腦版聊天紀錄與檔案
-        purpose: 存放微信電腦版同步下來的聊天紀錄、圖片、影片與收發檔案。
-        if_deleted: 所有存在此電腦的微信聊天紀錄與檔案將永久遺失。
-        advice: 微信內建的「儲存空間管理」可分項檢視與移除內容；直接刪除整個資料夾會連同聊天紀錄一併移除。
+        purpose: 存放微信電腦版保存在這台電腦上的聊天紀錄、圖片、影片與收發檔案。
+        if_deleted: 存在此電腦的微信聊天紀錄與檔案會遺失；微信伺服器不保存聊天紀錄，沒有其他副本時無法取回。
+        advice: 換裝置時聊天紀錄不會自動轉移，微信提供聊天紀錄遷移與備份功能。
       en:
         name: WeChat Desktop Chat History & Files
-        purpose: Stores local WeChat chat databases, photos, videos, and received files.
-        if_deleted: Local WeChat chat history and files will be permanently lost.
-        advice: WeChat's built-in Storage Management lists content by item; deleting the whole folder also removes chat history.
+        purpose: Stores the chat history, photos, videos and transferred files that WeChat desktop keeps on this computer.
+        if_deleted: WeChat history and files on this computer are lost. WeChat does not store chat logs on its servers, so without another copy they cannot be retrieved.
+        advice: Chat history does not move to a new device automatically; WeChat offers chat migration and backup features.
     sources:
-      - url: "https://help.wechat.com/"
-        accessed: "2026-12-22"
+      - url: "https://cs.help.wechat.com/hc/en-us/articles/11917906787855-Where-is-my-chat-history-stored"
+        accessed: "2026-12-23"
+      - url: "https://cs.help.wechat.com/hc/en-us/articles/11917953676431-Why-Doesn-t-My-Previous-Chat-History-Appear-When-Using-a-New-Device"
+        accessed: "2026-12-23"
 
   - id: telegram.desktop-data
     platform: [windows]
@@ -141,23 +149,27 @@ rules:
       paths:
         - "{RoamingAppData}/Telegram Desktop"
     facts:
-      required_by: none
+      required_by: program
       user_data: false
       recovery: manual
     text:
       zh-TW:
-        name: Telegram 電腦版本機資料與媒體快取
-        purpose: 存放 Telegram 登入狀態與下載過的圖片／影片快取（一般對話存於雲端）。
-        if_deleted: 需重新登入 Telegram，本機已下載的媒體快取會一併移除。
-        advice: Telegram「設定 > 資料與儲存空間」提供快取管理功能。
+        name: Telegram 電腦版程式與本機資料
+        purpose: Telegram 電腦版安裝程式的預設安裝位置，包含主程式、更新程式，以及存放本機資料的 tdata 子資料夾。
+        if_deleted: Telegram 將無法開啟，需重新安裝並登入，本機快取也會移除；雲端對話仍保存在 Telegram 伺服器。
+        advice: Telegram 內建快取管理功能；移除整個程式可透過 Windows 解除安裝。
       en:
-        name: Telegram Desktop Local Data & Media Cache
-        purpose: Stores Telegram session and cached media (cloud chats remain on server).
-        if_deleted: Requires re-login and clears local cached media.
-        advice: Telegram offers cache management under Settings > Data and Storage.
+        name: Telegram Desktop Program & Local Data
+        purpose: The default installation folder used by the Telegram Desktop installer, holding the program, its updater and the tdata subfolder for local data.
+        if_deleted: Telegram no longer opens until reinstalled and signed in again, and local cache is removed. Cloud chats remain on Telegram's servers.
+        advice: Telegram has built-in cache management; the whole app can be removed through Windows uninstall.
     sources:
+      - url: "https://github.com/telegramdesktop/tdesktop/blob/5e55ded4e627aca9772e8603290ce7db61dca204/Telegram/build/setup.iss#L21"
+        accessed: "2026-12-23"
+      - url: "https://github.com/telegramdesktop/tdesktop/blob/5e55ded4e627aca9772e8603290ce7db61dca204/Telegram/build/setup.iss#L97-L113"
+        accessed: "2026-12-23"
       - url: "https://telegram.org/faq"
-        accessed: "2026-12-22"
+        accessed: "2026-12-23"
 
   - id: slack.desktop-data
     platform: [windows]
@@ -182,8 +194,10 @@ rules:
         if_deleted: Requires signing back into Slack workspaces.
         advice: Slack's Help menu offers a clear cache and restart option.
     sources:
-      - url: "https://slack.com/help/articles/205138367"
-        accessed: "2026-12-22"
+      - url: "https://slack.com/help/articles/360048367814-Update-the-Slack-desktop-app"
+        accessed: "2026-12-23"
+      - url: "https://slack.com/help/articles/205138367-Troubleshoot-connection-issues"
+        accessed: "2026-12-23"
 
   - id: spotify.data
     platform: [windows]
@@ -194,23 +208,25 @@ rules:
         - "{LocalAppData}/Spotify"
         - "{RoamingAppData}/Spotify"
     facts:
-      required_by: none
-      user_data: false
-      recovery: manual
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
     text:
       zh-TW:
-        name: Spotify 本機音樂快取與設定
-        purpose: 存放 Spotify 帳號設定、串流音訊快取與離線下載歌曲。
-        if_deleted: 離線歌曲與設定會清除，需重新登入與下載（播放清單存於雲端）。
-        advice: Spotify 設定提供「清除快取」功能。
+        name: Spotify 本機資料
+        purpose: 存放 Spotify 在這台電腦上的資料，可能包含播放快取與下載供離線播放的內容。
+        if_deleted: 下載供離線播放的音樂與節目需要重新下載，本機設定也可能需要重新設定。
+        advice: Spotify 設定中的「儲存空間」提供清除快取功能；處理整個資料夾前，可先確認裡面是否含有程式本體。
       en:
-        name: Spotify Local Cache & Settings
-        purpose: Stores Spotify preferences, audio cache, and offline downloaded tracks.
-        if_deleted: Clears offline downloads and requires re-login (playlists stay in cloud).
-        advice: Spotify Settings offers a Clear Cache option.
+        name: Spotify Local Data
+        purpose: Holds Spotify's data on this computer, which may include playback cache and content downloaded for offline use.
+        if_deleted: Music and podcasts downloaded for offline use need to be downloaded again, and local settings may need to be set up again.
+        advice: Storage in Spotify Settings offers Clear cache. Before handling the whole folder, check whether it also contains the program itself.
     sources:
-      - url: "https://support.spotify.com/us/article/storage-and-data-information/"
-        accessed: "2026-12-22"
+      - url: "https://support.spotify.com/us/article/storage-information/"
+        accessed: "2026-12-23"
+      - url: "https://support.spotify.com/us/article/reinstall-spotify/"
+        accessed: "2026-12-23"
 
   - id: obsidian.app-config
     platform: [windows]
@@ -226,17 +242,19 @@ rules:
     text:
       zh-TW:
         name: Obsidian 程式設定與開啟紀錄
-        purpose: 記錄 Obsidian 視窗狀態與已知筆記庫（Vault，存放筆記的資料夾）位置清單；筆記本體存在你自選的資料夾。
-        if_deleted: 不會刪掉你的 Markdown 筆記，但重新開啟時需手動重新指定 Vault 位置。
+        purpose: 存放 Obsidian 的全域設定與本機資料庫；筆記本體存在你自選的筆記庫（Vault，存放筆記的資料夾）。
+        if_deleted: 不會刪掉筆記庫裡的 Markdown 筆記，但程式設定需重新建立，也可能需要重新指定筆記庫位置。
         advice: 這裡記錄的是程式狀態，不是筆記內容。
       en:
         name: Obsidian App State & Vault Registry
-        purpose: Stores Obsidian window state and list of vault paths (your notes live elsewhere).
-        if_deleted: Does not delete your Markdown notes, but you must re-open vaults manually.
+        purpose: Holds Obsidian's global settings and local database; your notes live in the vaults (note folders) you choose.
+        if_deleted: Markdown notes in your vaults are not deleted, but app settings have to be set up again and you may need to point Obsidian at your vaults again.
         advice: This folder records app state, not note content.
     sources:
-      - url: "https://help.obsidian.md/Files+and+folders/How+Obsidian+stores+data"
-        accessed: "2026-12-22"
+      - url: "https://obsidian.md/help/data-storage"
+        accessed: "2026-12-23"
+      - url: "https://github.com/obsidianmd/obsidian-help/blob/881b04e3eb67cd115fecdf098465b39a7abde580/en/Files%20and%20folders/How%20Obsidian%20stores%20data.md"
+        accessed: "2026-12-23"
 
   - id: notion.desktop-data
     platform: [windows]
@@ -247,22 +265,24 @@ rules:
         - "{RoamingAppData}/Notion"
     facts:
       required_by: none
-      user_data: false
+      user_data: unknown
       recovery: manual
     text:
       zh-TW:
         name: Notion 桌面版設定與快取
         purpose: 存放 Notion 帳號登入狀態與本機頁面快取（資料主要存於雲端）。
-        if_deleted: 下次開啟 Notion 需重新登入。
-        advice: Notion 官方說明提供重設桌面版的方式；重設後需重新登入。
+        if_deleted: 下次開啟 Notion 需重新登入；使用離線功能時尚未同步的變更可能遺失。
+        advice: 用過離線功能時，可先連上網路讓變更同步完成。Notion 官方說明提供重設桌面版的方式。
       en:
         name: Notion Desktop Settings & Cache
         purpose: Stores Notion login state and local page cache (content lives in cloud).
-        if_deleted: Requires signing back into Notion on next launch.
-        advice: Notion's help pages describe how to reset the desktop app; you sign in again afterwards.
+        if_deleted: Requires signing back into Notion on next launch. Changes made offline that have not synced yet may be lost.
+        advice: If you have used offline mode, go online first so changes finish syncing. Notion's help pages describe how to reset the desktop app.
     sources:
-      - url: "https://www.notion.so/help/reset-notion"
-        accessed: "2026-12-22"
+      - url: "https://www.notion.com/help/reset-notion"
+        accessed: "2026-12-23"
+      - url: "https://www.notion.com/help/use-pages-offline"
+        accessed: "2026-12-23"
 
   - id: adobe.data
     platform: [windows]
@@ -289,8 +309,12 @@ rules:
         if_deleted: May break Adobe licensing or delete custom presets/brushes.
         advice: Media caches are managed in each Adobe app's Preferences; this folder also holds settings and licensing data.
     sources:
-      - url: "https://helpx.adobe.com/premiere-pro/kb/clear-cache.html"
-        accessed: "2026-12-22"
+      - url: "https://helpx.adobe.com/premiere/desktop/troubleshooting/media-issues/delete-media-cache-files-manually.html"
+        accessed: "2026-12-23"
+      - url: "https://helpx.adobe.com/photoshop/desktop/apply-painting-techniques/brushes-presets/photoshop-presets-locations.html"
+        accessed: "2026-12-23"
+      - url: "https://helpx.adobe.com/download-install/apps/troubleshoot/login-issues/creative-cloud-apps-sign-in-loop-2018-and-earlier.html"
+        accessed: "2026-12-23"
 
   - id: google-drive.drivefs
     platform: [windows]

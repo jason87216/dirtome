@@ -1,4 +1,4 @@
-"""CLI entry point for FolderAtlas Stage 1 validator."""
+"""CLI entry point for DirTome validator."""
 
 from __future__ import annotations
 
@@ -97,7 +97,7 @@ def cmd_build(rules_dir: Path, out_dir: Path, revision: int) -> int:
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure") and sys.stdout.encoding != "utf-8":
         sys.stdout.reconfigure(errors="replace")
-    parser = argparse.ArgumentParser(prog="folderatlas-validator")
+    parser = argparse.ArgumentParser(prog="dirtome-validator")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_val = sub.add_parser("validate-rules", help="Validate all rule YAML files strictly")
