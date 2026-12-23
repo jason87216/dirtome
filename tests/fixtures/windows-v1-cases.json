@@ -1463,6 +1463,580 @@
       "path": "C:\\Users\\defaultuser0.DESKTOP-TEST01",
       "expected_light": "yellow",
       "expected_rule_id": "windows.users-defaultuser0"
+    },
+    {
+      "name": "windows_send_to_white",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Windows\\SendTo",
+      "expected_light": "white",
+      "expected_rule_id": "windows.send-to"
+    },
+    {
+      "name": "windows_send_to_wrong_parent_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\SendTo",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "powertoys_user_data_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\PowerToys",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-powertoys.user-data"
+    },
+    {
+      "name": "powertoys_roaming_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\PowerToys",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "everything_user_settings_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Everything",
+      "expected_light": "red",
+      "expected_rule_id": "voidtools-everything.user-settings"
+    },
+    {
+      "name": "everything_settings_wrong_root_negative",
+      "path": "D:\\Tools\\Everything",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "everything_index_white",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Everything",
+      "expected_light": "white",
+      "expected_rule_id": "voidtools-everything.index"
+    },
+    {
+      "name": "everything_index_programdata_negative",
+      "path": "C:\\ProgramData\\Everything",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "sharex_personal_folder_red",
+      "path": "D:\\OneDrive\\Documents\\ShareX",
+      "expected_light": "red",
+      "expected_rule_id": "sharex.personal-folder"
+    },
+    {
+      "name": "sharex_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ShareX",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "winrar_user_config_white",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\WinRAR",
+      "expected_light": "white",
+      "expected_rule_id": "rarlab-winrar.user-config"
+    },
+    {
+      "name": "winrar_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\WinRAR",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "filezilla_settings_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\FileZilla",
+      "expected_light": "red",
+      "expected_rule_id": "filezilla-client.settings"
+    },
+    {
+      "name": "filezilla_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\FileZilla",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "winscp_root_white",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\WinSCP",
+      "expected_light": "white",
+      "expected_rule_id": "winscp.user-extensions"
+    },
+    {
+      "name": "winscp_extensions_white",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\WinSCP\\Extensions",
+      "expected_light": "white",
+      "expected_rule_id": "winscp.user-extensions"
+    },
+    {
+      "name": "winscp_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\WinSCP",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "libreoffice_root_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\LibreOffice",
+      "expected_light": "red",
+      "expected_rule_id": "libreoffice.user-profile"
+    },
+    {
+      "name": "libreoffice_profile_user_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\LibreOffice\\4\\user",
+      "expected_light": "red",
+      "expected_rule_id": "libreoffice.user-profile"
+    },
+    {
+      "name": "libreoffice_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\LibreOffice",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "anki_user_data_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Anki2",
+      "expected_light": "red",
+      "expected_rule_id": "anki.user-data"
+    },
+    {
+      "name": "anki_user_data_subtree_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Anki2\\User 1\\collection.media",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "anki.user-data"
+    },
+    {
+      "name": "anki_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Anki2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "calibre_library_red",
+      "path": "C:\\Users\\TestUser\\Calibre Library",
+      "expected_light": "red",
+      "expected_rule_id": "calibre.library"
+    },
+    {
+      "name": "calibre_library_subtree_red",
+      "path": "C:\\Users\\TestUser\\Calibre Library\\Author Name\\Book Title",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "calibre.library"
+    },
+    {
+      "name": "calibre_library_other_drive_negative",
+      "path": "D:\\Books\\Calibre Library",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "calibre_config_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\calibre",
+      "expected_light": "red",
+      "expected_rule_id": "calibre.config"
+    },
+    {
+      "name": "calibre_config_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\calibre",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "calibre_cache_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\calibre-cache",
+      "expected_light": "red",
+      "expected_rule_id": "calibre.cache"
+    },
+    {
+      "name": "calibre_cache_roaming_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\calibre-cache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "logseq_app_config_red",
+      "path": "C:\\Users\\TestUser\\.logseq",
+      "expected_light": "red",
+      "expected_rule_id": "logseq.app-config"
+    },
+    {
+      "name": "logseq_nested_project_negative",
+      "path": "C:\\Users\\TestUser\\Notes\\.logseq",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "sumatrapdf_program_and_settings_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\SumatraPDF",
+      "expected_light": "red",
+      "expected_rule_id": "sumatrapdf.program-and-settings"
+    },
+    {
+      "name": "sumatrapdf_roaming_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\SumatraPDF",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "foxit_pdf_user_data_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Foxit Software",
+      "expected_light": "red",
+      "expected_rule_id": "foxit.pdf-user-data"
+    },
+    {
+      "name": "foxit_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Foxit Software",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "signal_desktop_data_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Signal",
+      "expected_light": "red",
+      "expected_rule_id": "signal.desktop-data"
+    },
+    {
+      "name": "signal_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Signal",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "synology_drive_client_data_white",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\SynologyDrive",
+      "expected_light": "white",
+      "expected_rule_id": "synology-drive.client-data"
+    },
+    {
+      "name": "synology_drive_roaming_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\SynologyDrive",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "mega_desktop_program_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\MEGAsync",
+      "expected_light": "red",
+      "expected_rule_id": "mega.desktop-program"
+    },
+    {
+      "name": "mega_program_roaming_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MEGAsync",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "mega_desktop_data_white",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Mega Limited\\MEGAsync",
+      "expected_light": "white",
+      "expected_rule_id": "mega.desktop-data"
+    },
+    {
+      "name": "mega_data_roaming_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Mega Limited\\MEGAsync",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "nextcloud_desktop_config_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Nextcloud",
+      "expected_light": "red",
+      "expected_rule_id": "nextcloud.desktop-config"
+    },
+    {
+      "name": "nextcloud_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Nextcloud",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "tailscale_node_state_white",
+      "path": "C:\\ProgramData\\Tailscale",
+      "expected_light": "white",
+      "expected_rule_id": "tailscale.node-state"
+    },
+    {
+      "name": "tailscale_roaming_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Tailscale",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "tailscale_user_local_data_white",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Tailscale",
+      "expected_light": "white",
+      "expected_rule_id": "tailscale.user-local-data"
+    },
+    {
+      "name": "tailscale_user_profile_negative",
+      "path": "C:\\Users\\TestUser\\Tailscale",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "aws_cli_home_red",
+      "path": "C:\\Users\\TestUser\\.aws",
+      "expected_light": "red",
+      "expected_rule_id": "aws.cli-home"
+    },
+    {
+      "name": "aws_project_negative",
+      "path": "D:\\Projects\\app\\.aws",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "kubernetes_kube_home_red",
+      "path": "C:\\Users\\TestUser\\.kube",
+      "expected_light": "red",
+      "expected_rule_id": "kubernetes.kube-home"
+    },
+    {
+      "name": "kubernetes_project_negative",
+      "path": "D:\\Projects\\infra\\.kube",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "azure_cli_home_red",
+      "path": "C:\\Users\\TestUser\\.azure",
+      "expected_light": "red",
+      "expected_rule_id": "azure.cli-home"
+    },
+    {
+      "name": "azure_project_negative",
+      "path": "D:\\Projects\\cloud\\.azure",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "virtualbox_global_config_red",
+      "path": "C:\\Users\\TestUser\\.VirtualBox",
+      "expected_light": "red",
+      "expected_rule_id": "virtualbox.global-config"
+    },
+    {
+      "name": "virtualbox_global_other_negative",
+      "path": "D:\\VMs\\.VirtualBox",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "virtualbox_machines_red",
+      "path": "C:\\Users\\TestUser\\VirtualBox VMs",
+      "expected_light": "red",
+      "expected_rule_id": "virtualbox.machines"
+    },
+    {
+      "name": "virtualbox_machines_subtree_red",
+      "path": "C:\\Users\\TestUser\\VirtualBox VMs\\Ubuntu24\\Snapshots",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "virtualbox.machines"
+    },
+    {
+      "name": "virtualbox_machines_other_drive_negative",
+      "path": "D:\\VirtualBox VMs",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "vmware_workstation_machines_red",
+      "path": "D:\\OneDrive\\Documents\\Virtual Machines",
+      "expected_light": "red",
+      "expected_rule_id": "vmware.workstation-machines"
+    },
+    {
+      "name": "vmware_workstation_machines_subtree_red",
+      "path": "D:\\OneDrive\\Documents\\Virtual Machines\\Win11Lab",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "vmware.workstation-machines"
+    },
+    {
+      "name": "vmware_machines_other_drive_negative",
+      "path": "D:\\Virtual Machines",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "dbeaver_data_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\DBeaverData",
+      "expected_light": "red",
+      "expected_rule_id": "dbeaver.data"
+    },
+    {
+      "name": "dbeaver_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\DBeaverData",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "postman_roaming_data_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Postman",
+      "expected_light": "red",
+      "expected_rule_id": "postman.data"
+    },
+    {
+      "name": "postman_local_data_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Postman",
+      "expected_light": "red",
+      "expected_rule_id": "postman.data"
+    },
+    {
+      "name": "postman_userprofile_negative",
+      "path": "C:\\Users\\TestUser\\Postman",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "davinci_resolve_user_data_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Blackmagic Design",
+      "expected_light": "red",
+      "expected_rule_id": "davinci.resolve-user-data"
+    },
+    {
+      "name": "davinci_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Blackmagic Design",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "gimp_config_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\GIMP",
+      "expected_light": "red",
+      "expected_rule_id": "gimp.config"
+    },
+    {
+      "name": "gimp_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\GIMP",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "audacity_app_data_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\audacity",
+      "expected_light": "red",
+      "expected_rule_id": "audacity.app-data"
+    },
+    {
+      "name": "audacity_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\audacity",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "krita_resources_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\krita",
+      "expected_light": "red",
+      "expected_rule_id": "krita.resources"
+    },
+    {
+      "name": "krita_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\krita",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "inkscape_user_config_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\inkscape",
+      "expected_light": "red",
+      "expected_rule_id": "inkscape.user-config"
+    },
+    {
+      "name": "inkscape_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\inkscape",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "handbrake_app_data_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\HandBrake",
+      "expected_light": "red",
+      "expected_rule_id": "handbrake.app-data"
+    },
+    {
+      "name": "handbrake_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\HandBrake",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "vlc_app_data_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\vlc",
+      "expected_light": "red",
+      "expected_rule_id": "vlc.app-data"
+    },
+    {
+      "name": "vlc_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\vlc",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "gog_galaxy_local_data_white",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\GOG.com",
+      "expected_light": "white",
+      "expected_rule_id": "gog.galaxy-local-data"
+    },
+    {
+      "name": "gog_galaxy_roaming_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\GOG.com",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "gog_galaxy_program_data_white",
+      "path": "C:\\ProgramData\\GOG.com",
+      "expected_light": "white",
+      "expected_rule_id": "gog.galaxy-program-data"
+    },
+    {
+      "name": "gog_galaxy_userprofile_negative",
+      "path": "C:\\Users\\TestUser\\GOG.com",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "logitech_ghub_settings_red",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\LGHUB",
+      "expected_light": "red",
+      "expected_rule_id": "logitech.ghub-settings"
+    },
+    {
+      "name": "logitech_ghub_roaming_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\LGHUB",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "logitech_ghub_program_data_white",
+      "path": "C:\\ProgramData\\LGHUB",
+      "expected_light": "white",
+      "expected_rule_id": "logitech.ghub-program-data"
+    },
+    {
+      "name": "logitech_ghub_userprofile_negative",
+      "path": "C:\\Users\\TestUser\\LGHUB",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "razer_local_data_white",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Razer",
+      "expected_light": "white",
+      "expected_rule_id": "razer.local-data"
+    },
+    {
+      "name": "razer_roaming_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Razer",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "asus_program_data_white",
+      "path": "C:\\ProgramData\\ASUS",
+      "expected_light": "white",
+      "expected_rule_id": "asus.program-data"
+    },
+    {
+      "name": "asus_local_negative",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ASUS",
+      "expected_light": "white",
+      "expected_rule_id": null
     }
   ],
   "fail_closed_cases": [

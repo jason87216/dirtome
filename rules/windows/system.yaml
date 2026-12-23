@@ -1294,3 +1294,31 @@ rules:
         accessed: "2026-12-23"
       - url: "https://learn.microsoft.com/en-us/windows-hardware/customize/desktop/unattend/microsoft-windows-shell-setup-oobe"
         accessed: "2026-12-23"
+
+  - id: windows.send-to
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/Windows/SendTo"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 右鍵「傳送到」選單項目（SendTo）
+        purpose: 存放目前帳號右鍵選單中「傳送到」子選單的項目，每位使用者各有一份。
+        if_deleted: 「傳送到」選單中對應的項目可能消失；自行加入的項目不一定能自動還原。
+        advice: 這裡的內容決定「傳送到」選單列出哪些項目，其中可能有自己或其他程式加入的項目。
+      en:
+        name: Right-click "Send to" Menu Items (SendTo)
+        purpose: Holds the entries of the "Send to" submenu in the right-click menu for the current account; each user has a separate copy.
+        if_deleted: The matching entries may disappear from the "Send to" menu. Entries you added yourself may not come back automatically.
+        advice: The contents of this folder determine what the "Send to" menu lists, and may include entries added by you or by other programs.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-23"

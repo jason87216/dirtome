@@ -484,3 +484,379 @@ rules:
         accessed: "2026-12-22"
       - url: "https://helpx.adobe.com/media-encoder/desktop/encoding-quick-start-and-basics/using-preset-browser.html"
         accessed: "2026-12-22"
+
+  - id: davinci.resolve-user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Blackmagic Design"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DaVinci Resolve 與 Fusion 使用者資料
+        purpose: Blackmagic Design 的影片剪輯軟體 DaVinci Resolve 和特效軟體 Fusion 會讀取這裡的個人內容，例如自製的 Fusion 巨集（把多個特效步驟組成一個可重複使用的工具），以及標題、轉場和效果範本。
+        if_deleted: 只存放在這裡的自製巨集與範本會遺失，軟體的效果清單中也不會再出現這些項目。若專案庫也位於這裡，其中的剪輯專案會一併遺失。
+        advice: 專案庫（保存剪輯專案的資料庫）的位置可在 DaVinci Resolve 的專案管理員查看；它可能位於其他資料夾，也可能就在這裡。
+      en:
+        name: DaVinci Resolve and Fusion User Data
+        purpose: Blackmagic Design's video editor DaVinci Resolve and effects software Fusion read personal content from here, such as Fusion macros you made (several effect steps combined into one reusable tool) and templates for titles, transitions and effects.
+        if_deleted: Macros and templates stored only here are lost and no longer appear in the software's effects lists. If a project library is also located here, the editing projects in it are lost as well.
+        advice: The location of a project library (the database that holds editing projects) is shown in the DaVinci Resolve Project Manager. It may be in another folder, or it may be here.
+    sources:
+      - url: "https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_20_Reference_Manual.pdf#page=1371"
+        accessed: "2026-12-23"
+      - url: "https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_20_Reference_Manual.pdf#page=1375"
+        accessed: "2026-12-23"
+      - url: "https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_20_Reference_Manual.pdf#page=85"
+        accessed: "2026-12-23"
+
+  - id: gimp.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/GIMP"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GIMP 個人設定、筆刷與外掛
+        purpose: 影像編輯軟體 GIMP 按版本在這裡建立設定資料夾，存放偏好設定，以及使用者自行加入的筆刷、圖樣、漸層和外掛（擴充功能的小程式）。
+        if_deleted: GIMP 下次啟動時會重新建立一份初始設定，但原本的偏好設定，以及只存放在這裡的筆刷、圖樣和外掛不會跟著回來。
+        advice: 不同版本使用各自的子資料夾，例如 3.2。暫存檔預設也放在這裡，大型圖片編輯期間可能占用較多空間。
+      en:
+        name: GIMP Personal Settings, Brushes and Plug-ins
+        purpose: The image editor GIMP creates a settings folder here for each version. It holds preferences along with brushes, patterns, gradients and plug-ins (small programs that extend GIMP) added by the user.
+        if_deleted: GIMP creates a fresh set of initial settings the next time it starts, but earlier preferences and any brushes, patterns or plug-ins stored only here do not come back with it.
+        advice: Each version uses its own subfolder, such as 3.2. Temporary files are also kept here by default and can take up more space while large images are being edited.
+    sources:
+      - url: "https://docs.gimp.org/3.2/en/gimp-fire-up.html"
+        accessed: "2026-12-23"
+      - url: "https://docs.gimp.org/3.2/en/gimp-prefs-folders-data.html"
+        accessed: "2026-12-23"
+      - url: "https://docs.gimp.org/3.2/en/gimp-scripting.html"
+        accessed: "2026-12-23"
+      - url: "https://docs.gimp.org/3.0/en/gimp-prefs-folders.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/GNOME/gimp/blob/15e9804ffb7e36e1f352b47e3f2d6c30f1ea46c9/libgimpbase/gimpenv.c#L357-L361"
+        accessed: "2026-12-23"
+
+  - id: audacity.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/audacity"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Audacity 設定、巨集與外掛
+        purpose: 錄音與音訊編輯軟體 Audacity 在這裡保存偏好設定，以及使用者建立的巨集（可一次執行多個編輯步驟的清單）。LADSPA 格式的音效外掛也可放在這裡。
+        if_deleted: 原有的偏好設定會消失。只存放在這裡的巨集和外掛也會遺失。
+        advice: 巨集可以從 Audacity 匯出成檔案另外保存。可攜式用法會把設定放在程式旁的 Portable Settings 資料夾，而不是這裡。
+      en:
+        name: Audacity Settings, Macros and Plug-ins
+        purpose: The audio recorder and editor Audacity keeps its preferences here, along with macros created by the user (lists that run several editing steps in one go). Audio effect plug-ins in the LADSPA format can also be placed here.
+        if_deleted: Existing preferences are lost. Macros and plug-ins stored only here are lost too.
+        advice: Macros can be exported from Audacity to separate files. A portable setup keeps settings in a Portable Settings folder beside the program instead of here.
+    sources:
+      - url: "https://manual.audacityteam.org/man/preferences.html"
+        accessed: "2026-12-23"
+      - url: "https://manual.audacityteam.org/man/macros.html"
+        accessed: "2026-12-23"
+      - url: "https://support.audacityteam.org/basics/customizing-audacity/installing-plugins"
+        accessed: "2026-12-23"
+
+  - id: krita.resources
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/krita"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Krita 筆刷與繪圖資源
+        purpose: 繪圖軟體 Krita 的預設資源資料夾。使用者新建的筆刷預設集、圖樣等繪圖資源會存到這裡；Krita 另用一份資料庫記錄資源的標籤與分類，其位置可單獨設定。
+        if_deleted: 只存放在這裡的自製筆刷和其他資源會遺失；若標籤資料庫也在這裡，為資源加上的標籤也會消失。
+        advice: 資源資料夾的位置可在 Krita 的偏好設定中更改，Microsoft Store 版也使用其他位置。介面等一般設定存放在另一處的 kritarc 檔案。
+      en:
+        name: Krita Brushes and Painting Resources
+        purpose: The default resource folder for the painting software Krita. Brush presets, patterns and other painting resources created by the user are saved here. Krita also uses a database to record resource tags and how they are grouped; its location can be set separately.
+        if_deleted: Custom brushes and other resources stored only here are lost. If the tag database is also here, tags added to resources are lost too.
+        advice: The resource folder can be moved in Krita's preferences, and the Microsoft Store version also uses a different location. General settings such as the interface are kept elsewhere in a file named kritarc.
+    sources:
+      - url: "https://docs.krita.org/en/reference_manual/resource_management.html"
+        accessed: "2026-12-23"
+      - url: "https://docs.krita.org/en/reference_manual/preferences/general_settings.html"
+        accessed: "2026-12-23"
+      - url: "https://docs.krita.org/en/KritaFAQ.html"
+        accessed: "2026-12-23"
+
+  - id: inkscape.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/inkscape"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Inkscape 設定、範本與擴充功能
+        purpose: 向量繪圖軟體 Inkscape 的個人設定資料夾，存放偏好設定，以及使用者自行加入的擴充功能、調色盤、文件範本、符號集和圖示集。
+        if_deleted: 偏好設定會回到預設值。只存放在這裡的擴充功能、範本和調色盤等內容會遺失。
+        advice: 實際使用的位置會顯示在 Inkscape 偏好設定的「系統」頁面。
+      en:
+        name: Inkscape Settings, Templates and Extensions
+        purpose: The personal settings folder for the vector drawing software Inkscape. It holds preferences along with extensions, palettes, document templates, symbol sets and icon sets added by the user.
+        if_deleted: Preferences return to their defaults. Extensions, templates, palettes and similar content stored only here are lost.
+        advice: The location in use is shown on the System page of Inkscape's preferences.
+    sources:
+      - url: "https://inkscape.org/learn/faq/"
+        accessed: "2026-12-23"
+      - url: "https://wiki.inkscape.org/wiki/Preferences_subsystem"
+        accessed: "2026-12-23"
+
+  - id: handbrake.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/HandBrake"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: HandBrake 轉檔預設集、設定與紀錄
+        purpose: 影片轉檔軟體 HandBrake 在這裡保存轉檔預設集（事先存好的一組轉檔選項）和程式設定，logs 子資料夾則存放每次轉檔的紀錄。
+        if_deleted: 使用者自建且沒有匯出的預設集會遺失，程式設定和過去的轉檔紀錄也會消失。
+        advice: 預設集可以從 HandBrake 匯出成檔案另外保存。可攜版可能把這些資料放在其他位置。
+      en:
+        name: HandBrake Presets, Settings and Logs
+        purpose: The video converter HandBrake keeps its presets (saved groups of conversion options) and program settings here. The logs subfolder holds a record of each conversion.
+        if_deleted: Presets created by the user and not exported are lost, along with program settings and past conversion logs.
+        advice: Presets can be exported from HandBrake to separate files. Portable copies may keep this data in another location.
+    sources:
+      - url: "https://handbrake.fr/docs/en/latest/advanced/custom-presets.html"
+        accessed: "2026-12-23"
+      - url: "https://handbrake.fr/docs/en/latest/help/activity-log.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/HandBrake/HandBrake/blob/524fc2853631fb7e2c5d6f7be5795fb20c293498/win/CS/HandBrake.App.Core/Utilities/DirectoryUtilities.cs#L29-L50"
+        accessed: "2026-12-23"
+      - url: "https://github.com/HandBrake/HandBrake/blob/524fc2853631fb7e2c5d6f7be5795fb20c293498/win/CS/HandBrakeWPF/Services/UserSettingService.cs#L41"
+        accessed: "2026-12-23"
+
+  - id: vlc.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/vlc"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VLC 播放器設定、媒體庫與封面圖
+        purpose: 影音播放器 VLC 在這裡保存偏好設定（vlcrc 檔案）和媒體庫清單（ml.xspf 檔案），art 子資料夾則存放專輯封面圖的快取（方便下次顯示的副本）。
+        if_deleted: 自訂的偏好設定和媒體庫清單會消失。
+        advice: 媒體庫清單只記錄影音檔案的位置，影片與音樂本身通常存放在其他資料夾。
+      en:
+        name: VLC Player Settings, Media Library and Cover Art
+        purpose: The media player VLC keeps its preferences (the vlcrc file) and media library list (the ml.xspf file) here. The art subfolder holds cached album covers (copies kept for quicker display).
+        if_deleted: Customized preferences and the media library list are lost.
+        advice: The media library list only records where media files are. The videos and music themselves are usually stored in other folders.
+    sources:
+      - url: "https://wiki.videolan.org/Preferences/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/videolan/vlc/blob/6de05adcbaf2e8b85fe86aad4169393098628119/src/win32/dirs.c#L281-L303"
+        accessed: "2026-12-23"
+      - url: "https://github.com/videolan/vlc/blob/6de05adcbaf2e8b85fe86aad4169393098628119/src/playlist/loadsave.c#L179-L199"
+        accessed: "2026-12-23"
+      - url: "https://github.com/videolan/vlc/blob/6de05adcbaf2e8b85fe86aad4169393098628119/src/playlist/art.c#L61-L78"
+        accessed: "2026-12-23"
+
+  - id: gog.galaxy-local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/GOG.com"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GOG Galaxy 使用者資料夾與平台整合外掛
+        purpose: 遊戲啟動器 GOG Galaxy 在目前使用者帳號下的資料夾。已安裝的平台整合外掛（讓啟動器連接其他遊戲平台的小程式）會放在這裡。
+        if_deleted: 啟動器會找不到裝在這裡的整合外掛，相關遊戲平台可能需要重新連接。
+        advice: 目前查得的官方資料只說明外掛的存放位置，其他內容的用途未有記載。
+      en:
+        name: GOG Galaxy User Folder and Platform Integrations
+        purpose: A folder used by the game launcher GOG Galaxy under the current user account. Installed platform integrations (small programs that connect the launcher to other game platforms) are placed here.
+        if_deleted: The launcher can no longer find integrations installed here, and the related game platforms may need to be connected again.
+        advice: The official material found so far only describes where integrations are kept. The purpose of other contents is not documented there.
+    sources:
+      - url: "https://github.com/gogcom/galaxy-integrations-python-api/blob/6e483edd92222b77b1abc51095df237ff6e73e28/README.md?plain=1#L77-L88"
+        accessed: "2026-12-23"
+
+  - id: gog.galaxy-program-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/GOG.com"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GOG Galaxy 共用資料與紀錄檔
+        purpose: 遊戲啟動器 GOG Galaxy 供整台電腦共用的資料夾，其中 Galaxy/logs 子資料夾存放啟動器與整合外掛的紀錄檔（程式運作過程的文字記錄）。
+        if_deleted: 過去的紀錄檔會消失，查找啟動器問題時可用的線索會變少。其他內容消失後的影響目前沒有官方說明。
+        advice: 這裡除了紀錄檔，也可能有啟動器使用的其他資料。
+      en:
+        name: GOG Galaxy Shared Data and Logs
+        purpose: A folder used by the game launcher GOG Galaxy for the whole computer. Its Galaxy/logs subfolder holds log files (text records of what a program did) from the launcher and its integrations.
+        if_deleted: Past log files are lost, leaving fewer clues when looking into launcher problems. The effect of losing other contents is not officially documented.
+        advice: Besides logs, this folder may also hold other data used by the launcher.
+    sources:
+      - url: "https://github.com/gogcom/galaxy-integrations-python-api/blob/6e483edd92222b77b1abc51095df237ff6e73e28/README.md?plain=1#L94-L99"
+        accessed: "2026-12-23"
+
+  - id: logitech.ghub-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/LGHUB"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Logitech G HUB 個人設定
+        purpose: 羅技電競周邊的設定軟體 G HUB 在這裡保存使用者的設定，主要存放在 settings.db 檔案。
+        if_deleted: G HUB 中的個人設定會遺失，滑鼠、鍵盤等裝置可能需要重新調整。
+        advice: 羅技的說明指出，想保留設定時需先另存一份 settings.db。
+      en:
+        name: Logitech G HUB Personal Settings
+        purpose: G HUB, the settings software for Logitech gaming devices, keeps the user's settings here, mainly in the settings.db file.
+        if_deleted: Personal settings in G HUB are lost, and devices such as mice and keyboards may need to be set up again.
+        advice: Logitech notes that keeping the settings requires a separate copy of settings.db made beforehand.
+    sources:
+      - url: "https://support.logi.com/hc/en-001/articles/360048161973-Logitech-G-logo-loops-when-attempting-to-run-G-HUB"
+        accessed: "2026-12-23"
+
+  - id: logitech.ghub-program-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/LGHUB"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Logitech G HUB 共用程式資料
+        purpose: 羅技電競周邊設定軟體 G HUB 供整台電腦共用的程式資料。
+        if_deleted: G HUB 會失去這裡的程式資料。羅技只在完整重裝的步驟中提到移除這個資料夾，沒有說明單獨刪除的影響。
+        advice: 使用者的個人設定主要存放在另一個位於使用者帳號下的 LGHUB 資料夾。
+      en:
+        name: Logitech G HUB Shared Program Data
+        purpose: Program data shared across the computer by G HUB, the settings software for Logitech gaming devices.
+        if_deleted: G HUB loses the program data kept here. Logitech mentions removing this folder only as part of a complete reinstall and does not describe the effect of deleting it on its own.
+        advice: Personal settings are mainly kept in a separate LGHUB folder under the user account.
+    sources:
+      - url: "https://support.logi.com/hc/en-001/articles/35644239794839-How-do-I-completely-uninstall-and-reinstall-G-HUB-on-Windows-and-macOS"
+        accessed: "2026-12-23"
+      - url: "https://support.logi.com/hc/en-001/articles/360048161973-Logitech-G-logo-loops-when-attempting-to-run-G-HUB"
+        accessed: "2026-12-23"
+
+  - id: razer.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Razer"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Razer 軟體使用者資料夾
+        purpose: Razer（雷蛇）軟體在目前使用者帳號下的資料夾。例如遊戲輔助軟體 Razer Cortex 會在這裡存放紀錄檔，以及遠端遊玩功能的元件、快取（暫存副本）和遊戲封面圖。
+        if_deleted: Razer Cortex 的遠端遊玩功能可能無法使用，過去的紀錄檔也會消失。其他 Razer 軟體受到的影響取決於這裡存有哪些資料。
+        advice: 不同 Razer 軟體可能各有子資料夾。燈光效果與巨集設定是否存放在這裡，尚未查得官方說明。
+      en:
+        name: Razer Software User Folder
+        purpose: A folder used by Razer software under the current user account. For example, the gaming utility Razer Cortex keeps log files here, along with components, cache (temporary copies) and game cover images for its remote play feature.
+        if_deleted: Remote play in Razer Cortex may stop working, and past log files are lost. The effect on other Razer software depends on what is stored here.
+        advice: Different Razer programs may each have a subfolder. No official statement has been found on whether lighting effects and macro settings are stored here.
+    sources:
+      - url: "https://github.com/razerofficial/Cortex-PC-Remote-Play-Client/blob/1816497847582c5e17e9d6b7ead081b1448bdb13/app/path.cpp#L74-L90"
+        accessed: "2026-12-23"
+      - url: "https://github.com/razerofficial/Cortex-PC-Remote-Play-Host/blob/336e7fe11f4130d7379a33ace986439e7cd2b92e/README.md?plain=1#L48-L51"
+        accessed: "2026-12-23"
+
+  - id: asus.program-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/ASUS"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ASUS 軟體共用資料
+        purpose: 華碩軟體供整台電腦共用的資料夾。例如顯示卡調校工具 GPU Tweak II 會在這裡放置設定檔。
+        if_deleted: 影響取決於電腦裝了哪些華碩軟體。以 GPU Tweak II 為例，它的設定檔會消失，先前保存的顯示卡超頻（提高運作速度）設定可能需要重新調整。
+        advice: 不同華碩軟體可能在這裡各有子資料夾，其他子資料夾的內容尚未查得官方說明。
+      en:
+        name: ASUS Software Shared Data
+        purpose: A folder shared across the computer by ASUS software. For example, the graphics card tuning tool GPU Tweak II places its configuration file here.
+        if_deleted: The effect depends on which ASUS programs are installed. With GPU Tweak II, for example, its configuration file is lost, and saved graphics card overclocking settings (running it at higher speeds) may need to be adjusted again.
+        advice: Different ASUS programs may each have a subfolder here. No official description of the other subfolders has been found.
+    sources:
+      - url: "https://www.asus.com/support/faq/1043747/"
+        accessed: "2026-12-23"

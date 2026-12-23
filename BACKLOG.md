@@ -1,6 +1,6 @@
 # 待收集資料夾清單（Windows）
 
-建立日期：2026-12-22（最後更新：2026-12-22）。Wave 1 可直接以官方文件／開源原始碼查證的項目已全部收錄（累計新增 **62 條**，目前全庫 **147 條**）；下方保留 Wave 1 待 E3 實測項目，並新增 **Wave 2（40 項）**下一輪高頻候選清單。
+建立日期：2026-12-22（最後更新：2026-12-23）。Wave 1 與 Wave 2 可直接以官方文件／開源原始碼查證的項目皆已完成收錄與獨立複核（目前全庫 **194 條**有效 Windows 規則）；下方保留尚待 E3 乾淨環境實測項目與後續細化追蹤清單。
 
 > 未標記 ✅ 的路徑與來源方向都是**選題假設，尚未查證**。收錄時依 [WORKFLOW.md](WORKFLOW.md) 逐欄查證，查無實證的欄位填 `unknown`。部分項目位於現有總目錄規則底下（如 `{RoamingAppData}/Microsoft`），目的是補上更精確的子資料夾說明。
 
@@ -121,82 +121,83 @@
 - **Batch 1（2026-12-22，已完成 ✅）**：原計畫試跑 10 條，實際擴大完成 **28 條**（全數通過 E1/E2 查證、Claude ↔ Codex 獨立複核、契約測試案例補齊與 `revision 2` 打包；`steam.shadercache` 因缺 Valve 官方 Windows E1 頁面退回待 E3 實測）。
 - **Batch 2（2026-12-22，已完成 ✅）**：完成 **34 條**（含最終 3 條 E1/E2 尾項 `windows.recent-items`、`windows.inetcache`、`google.gemini-cli`；跳過缺乏一手依據的 `Windows\Explorer` 縮圖快取改列 E3 實測），補齊 71 條新契約正反例、建立 GitHub Actions CI 並完成 `revision 3` 打包，全庫達 **147 條**。
 - **早期規則品質翻修與 CI 整併（2026-12-23，已完成 ✅）**：翻修全 5 份 YAML 共 **68 條**早期規則（收緊 8 條過度寬鬆綠燈、升級 9 條含個人設定／憑證／主程式規則為 🔴、修正 OneDrive 路徑、替換數十個首頁／轉址／不對題來源），整併重複 CI 工作流並鎖定 `uv.lock`，完成 `revision 4` 打包（連同新增的 3 條 `windows.users-*` 規則，全庫 **150 條**）。
+- **Wave 2 擴充（2026-12-23，已完成 ✅）**：以 4 組 Claude Opus 5.6 分區平行查證撰寫並由 2 組獨立複核代理交叉複核全部 113 個來源網址與三欄事實，共新增 **44 條**有效規則（覆蓋 40 項候選中之 36 項，含多路徑拆分；另修訂 11 條複核建議，零未實證綠燈），補齊 **95 條**契約測試正反例與 `subtree` 繼承案例（累計 **257 條** `match_cases`），完成 `revision 5` 打包，全庫達 **194 條**。剩餘缺官方明文路徑之項目（`#79` WhatsApp、`#95` `{RoamingAppData}/VMware`、`#99` Riot Games、`#102` `{ProgramData}/Razer`、`#104` MSI Afterburner）轉列待 E3／人工核對；`#98`（`.npm`/`.yarn`）經一手來源確認非 Windows 預設且已有既有規則涵蓋，不收錄。
 
 ---
 
-## Wave 2：下一輪高頻 Windows 候選清單（40 項，尚未查證）
+## Wave 2：第二輪高頻 Windows 清單（40 項，E1/E2 可查證項已收錄）
 
-> 以下全部為排除現有 147 條規則後的選題假設，收錄時依 [WORKFLOW.md](WORKFLOW.md) 逐欄查證 E1/E2/E3 一手來源。
+> 以下為第二輪 40 項查證與收錄狀態（共新增 **44 條**規則）；未標記 ✅ 之剩餘項目轉列 E3 乾淨環境實測或結案不收錄。
 
 ### W2-1. 常用工具與系統輔助（7）
 
-| # | P | 路徑樣式 | 項目 | 一手查證方向 |
+| # | P | 路徑樣式 | 項目 | 一手查證結果 |
 |---|---|---|---|---|
-| 65 | P0 | `{LocalAppData}/Microsoft/PowerToys` | Microsoft PowerToys 設定與模組 | Microsoft Learn / GitHub `microsoft/PowerToys` |
-| 66 | P1 | `{RoamingAppData}/Everything` | voidtools Everything 索引與設定 | voidtools 官方文件 |
-| 67 | P1 | `{Documents}/ShareX` | ShareX 截圖與設定 | ShareX 官方文件 / GitHub 原始碼 |
-| 68 | P1 | `{RoamingAppData}/WinRAR` | WinRAR 個人設定與主題 | RARLAB 官方說明 |
-| 69 | P1 | `{RoamingAppData}/FileZilla` | FileZilla 站台管理員與設定 | FileZilla Wiki / 原始碼 |
-| 70 | P1 | `{RoamingAppData}/WinSCP`、`{LocalAppData}/WinSCP` | WinSCP 連線與暫存設定 | WinSCP 官方文件 |
-| 71 | P2 | `{RoamingAppData}/Microsoft/Windows/SendTo` | 右鍵「傳送到」選單項目 | Microsoft Learn（`FOLDERID_SendTo`） |
+| 65 | ✅ | `{LocalAppData}/Microsoft/PowerToys` | Microsoft PowerToys 設定與自訂內容（`microsoft-powertoys.user-data`） | 已收錄（E1+E2 複核通過） |
+| 66 | ✅ | `{RoamingAppData}/Everything`、`{LocalAppData}/Everything` | voidtools Everything 設定紀錄與索引（`voidtools-everything.user-settings`、`voidtools-everything.index`） | 已收錄（E1 複核通過，拆為兩條） |
+| 67 | ✅ | `{Documents}/ShareX` | ShareX 截圖與設定（`sharex.personal-folder`） | 已收錄（E2 複核通過） |
+| 68 | ✅ | `{RoamingAppData}/WinRAR` | WinRAR 個人設定資料夾（`rarlab-winrar.user-config`，保守 ⚪） | 已收錄（E1 複核通過；主題路徑待 E3） |
+| 69 | ✅ | `{RoamingAppData}/FileZilla` | FileZilla 站台與設定（`filezilla-client.settings`） | 已收錄（E1 複核通過） |
+| 70 | ✅ | `{RoamingAppData}/WinSCP`、`…/WinSCP/Extensions`（`{LocalAppData}/WinSCP` 待 E3） | WinSCP 使用者安裝的擴充功能（`winscp.user-extensions`，保守 ⚪） | 已收錄（E1+E2 複核通過；`{LocalAppData}/WinSCP` 查無來源） |
+| 71 | ✅ | `{RoamingAppData}/Microsoft/Windows/SendTo` | 右鍵「傳送到」選單項目（`windows.send-to`，保守 ⚪） | 已收錄（E1 複核通過） |
 
 ### W2-2. 辦公、筆記與閱讀（6）
 
-| # | P | 路徑樣式 | 項目 | 一手查證方向 |
+| # | P | 路徑樣式 | 項目 | 一手查證結果 |
 |---|---|---|---|---|
-| 72 | P0 | `{RoamingAppData}/LibreOffice` | LibreOffice 設定檔、範本與巨集 | The Document Foundation Wiki |
-| 73 | P0 | `{RoamingAppData}/Anki2` | Anki 記憶卡牌組與媒體檔 | Anki Manual / GitHub 原始碼 |
-| 74 | P1 | `{UserProfile}/Calibre Library`、`{RoamingAppData}/calibre` | Calibre 電子書庫與設定 | Calibre User Manual / 原始碼 |
-| 75 | P1 | `{UserProfile}/.logseq` | Logseq 本機設定與外掛 | Logseq 官方文件 / GitHub 原始碼 |
-| 76 | P1 | `{LocalAppData}/SumatraPDF` | SumatraPDF 閱讀紀錄與設定 | SumatraPDF 官方文件 / GitHub 原始碼 |
-| 77 | P2 | `{RoamingAppData}/Foxit Software` | Foxit PDF Reader/Editor 設定 | Foxit 支援文件 |
+| 72 | ✅ | `{RoamingAppData}/LibreOffice`、`…/LibreOffice/*/user` | LibreOffice 使用者設定檔（`libreoffice.user-profile`） | 已收錄（E1 複核通過） |
+| 73 | ✅ | `{RoamingAppData}/Anki2` | Anki 記憶卡與學習資料（`anki.user-data`，`subtree`） | 已收錄（E1+E2 複核通過） |
+| 74 | ✅ | `{UserProfile}/Calibre Library`、`{RoamingAppData}/calibre`、`{LocalAppData}/calibre-cache` | Calibre 書庫、設定與快取（`calibre.library`、`calibre.config`、`calibre.cache`） | 已收錄（E1+E2 複核通過，拆為三條） |
+| 75 | ✅ | `{UserProfile}/.logseq` | Logseq 全域設定與外掛（`logseq.app-config`） | 已收錄（E2 複核通過） |
+| 76 | ✅ | `{LocalAppData}/SumatraPDF` | SumatraPDF 程式與閱讀紀錄（`sumatrapdf.program-and-settings`） | 已收錄（E1 複核通過） |
+| 77 | ✅ | `{RoamingAppData}/Foxit Software` | Foxit PDF 軟體個人資料（`foxit.pdf-user-data`） | 已收錄（E1 複核通過；Editor 進階路徑待 E3） |
 
 ### W2-3. 通訊、遠端與雲端同步（6）
 
-| # | P | 路徑樣式 | 項目 | 一手查證方向 |
+| # | P | 路徑樣式 | 項目 | 一手查證結果 |
 |---|---|---|---|---|
-| 78 | P0 | `{RoamingAppData}/Signal` | Signal 桌面版加密訊息資料庫 | `signalapp/Signal-Desktop` GitHub 原始碼 |
-| 79 | P0 | `{LocalAppData}/Packages/*WhatsApp*` | WhatsApp Windows 版資料 | WhatsApp Help / E3 實測 |
-| 80 | P0 | `{LocalAppData}/SynologyDrive` | Synology Drive 同步設定與資料庫 | Synology 知識中心 |
-| 81 | P1 | `{LocalAppData}/MEGAsync` | MEGA 同步設定與本機快取 | MEGA Help / `meganz/MEGAsync` 原始碼 |
-| 82 | P1 | `{RoamingAppData}/Nextcloud` | Nextcloud 桌面用戶端設定 | Nextcloud 官方文件 / GitHub 原始碼 |
-| 83 | P1 | `{ProgramData}/Tailscale`、`{LocalAppData}/Tailscale` | Tailscale 節點金鑰與設定 | Tailscale 官方文件 / GitHub 原始碼 |
+| 78 | ✅ | `{RoamingAppData}/Signal` | Signal 電腦版訊息與設定（`signal.desktop-data`） | 已收錄（E2 複核通過） |
+| 79 | P0 | `{LocalAppData}/Packages/*WhatsApp*` | WhatsApp Windows 版資料 | **需 E3 乾淨環境實測**（官方網域無記載 `Packages` 路徑） |
+| 80 | ✅ | `{LocalAppData}/SynologyDrive` | Synology Drive 用戶端本機資料（`synology-drive.client-data`，保守 ⚪） | 已收錄（E1 複核通過；`log` 以外行為待 E3） |
+| 81 | ✅ | `{LocalAppData}/MEGAsync`、`{LocalAppData}/Mega Limited/MEGAsync` | MEGA 程式本體與帳號同步設定（`mega.desktop-program`、`mega.desktop-data`） | 已收錄（E2 複核通過，拆為兩條） |
+| 82 | ✅ | `{RoamingAppData}/Nextcloud` | Nextcloud 電腦版設定（`nextcloud.desktop-config`） | 已收錄（E1+E2 複核通過，複核收緊為 🔴） |
+| 83 | ✅ | `{ProgramData}/Tailscale`、`{LocalAppData}/Tailscale` | Tailscale 裝置狀態與使用者本機資料（`tailscale.node-state`、`tailscale.user-local-data`，保守 ⚪） | 已收錄（E1+E2 複核通過） |
 
 ### W2-4. 影音、圖像與創作（7）
 
-| # | P | 路徑樣式 | 項目 | 一手查證方向 |
+| # | P | 路徑樣式 | 項目 | 一手查證結果 |
 |---|---|---|---|---|
-| 84 | P0 | `{RoamingAppData}/Blackmagic Design` | DaVinci Resolve 專案資料庫與設定 | DaVinci Resolve 手冊 / 支援頁 |
-| 85 | P1 | `{RoamingAppData}/GIMP` | GIMP 筆刷、外掛與偏好設定 | GIMP 官方文件 / 原始碼 |
-| 86 | P1 | `{RoamingAppData}/audacity` | Audacity 音訊設定、巨集與外掛 | Audacity Manual / GitHub 原始碼 |
-| 87 | P1 | `{RoamingAppData}/krita` | Krita 筆刷資源與設定 | Krita Manual / 原始碼 |
-| 88 | P1 | `{RoamingAppData}/inkscape` | Inkscape 範本、擴充功能與設定 | Inkscape 官方文件 / 原始碼 |
-| 89 | P2 | `{RoamingAppData}/HandBrake` | HandBrake 轉檔預設集與紀錄 | HandBrake 官方文件 / GitHub 原始碼 |
-| 90 | P2 | `{RoamingAppData}/vlc` | VLC 媒體播放器設定與快取 | VideoLAN 文件 / 原始碼 |
+| 84 | ✅ | `{RoamingAppData}/Blackmagic Design` | DaVinci Resolve 與 Fusion 使用者資料（`davinci.resolve-user-data`） | 已收錄（E1 複核通過） |
+| 85 | ✅ | `{RoamingAppData}/GIMP` | GIMP 個人設定、筆刷與外掛（`gimp.config`） | 已收錄（E1+E2 複核通過） |
+| 86 | ✅ | `{RoamingAppData}/audacity` | Audacity 設定、巨集與外掛（`audacity.app-data`） | 已收錄（E1 複核通過） |
+| 87 | ✅ | `{RoamingAppData}/krita` | Krita 筆刷與繪圖資源（`krita.resources`） | 已收錄（E1 複核通過） |
+| 88 | ✅ | `{RoamingAppData}/inkscape` | Inkscape 設定、範本與擴充功能（`inkscape.user-config`） | 已收錄（E1 複核通過） |
+| 89 | ✅ | `{RoamingAppData}/HandBrake` | HandBrake 轉檔預設集、設定與紀錄（`handbrake.app-data`） | 已收錄（E1+E2 複核通過） |
+| 90 | ✅ | `{RoamingAppData}/vlc` | VLC 播放器設定、媒體庫與封面圖（`vlc.app-data`） | 已收錄（E1+E2 複核通過） |
 
 ### W2-5. 開發、雲端憑證與虛擬化（8）
 
-| # | P | 路徑樣式 | 項目 | 一手查證方向 |
+| # | P | 路徑樣式 | 項目 | 一手查證結果 |
 |---|---|---|---|---|
-| 91 | P0 | `{UserProfile}/.aws` | AWS CLI 設定與存取金鑰憑證 | AWS CLI 官方文件 |
-| 92 | P0 | `{UserProfile}/.kube` | Kubernetes `kubeconfig` 叢集憑證 | Kubernetes 官方文件 |
-| 93 | P0 | `{UserProfile}/.azure` | Azure CLI 登入憑證與設定 | Microsoft Learn（Azure CLI） |
-| 94 | P0 | `{UserProfile}/.VirtualBox`、`{UserProfile}/VirtualBox VMs` | VirtualBox 虛擬機磁碟與設定 | Oracle VirtualBox Manual |
-| 95 | P0 | `{Documents}/Virtual Machines`、`{RoamingAppData}/VMware` | VMware Workstation 虛擬機與設定 | VMware / Broadcom 文件 |
-| 96 | P0 | `{RoamingAppData}/DBeaverData` | DBeaver 資料庫連線與工作區 | DBeaver 官方文件 / GitHub 原始碼 |
-| 97 | P1 | `{RoamingAppData}/Postman` | Postman 工作區快取與本機資料 | Postman Learning Center |
-| 98 | P1 | `{UserProfile}/.npm`、`{UserProfile}/.yarn` | 舊版或跨平台環境下常見的使用者根目錄套件快取 | npm / Yarn 官方文件 |
+| 91 | ✅ | `{UserProfile}/.aws` | AWS CLI 設定與登入憑證（`aws.cli-home`） | 已收錄（E1 複核通過） |
+| 92 | ✅ | `{UserProfile}/.kube` | Kubernetes 叢集連線設定（`kubernetes.kube-home`） | 已收錄（E1+E2 複核通過） |
+| 93 | ✅ | `{UserProfile}/.azure` | Azure CLI 設定與登入資料（`azure.cli-home`） | 已收錄（E1+E2 複核通過） |
+| 94 | ✅ | `{UserProfile}/.VirtualBox`、`{UserProfile}/VirtualBox VMs` | VirtualBox 全域設定與虛擬機磁碟（`virtualbox.global-config`、`virtualbox.machines`） | 已收錄（E1 複核通過，拆為兩條） |
+| 95 | ✅／P0 | `{Documents}/Virtual Machines`（✅ `vmware.workstation-machines`）；`{RoamingAppData}/VMware`（待 E3） | VMware Workstation 虛擬機與設定 | 虛擬機資料夾已收錄（E1 複核通過）；`{RoamingAppData}/VMware` 待 E3／人工核對 |
+| 96 | ✅ | `{RoamingAppData}/DBeaverData` | DBeaver 資料庫連線與工作區（`dbeaver.data`） | 已收錄（E1+E2 複核通過） |
+| 97 | ✅ | `{RoamingAppData}/Postman`、`{LocalAppData}/Postman` | Postman 本機資料（`postman.data`） | 已收錄（E1 複核通過） |
+| 98 | ⏹️ | `{UserProfile}/.npm`、`{UserProfile}/.yarn` | 非 Windows 預設套件快取路徑 | **結案不收錄**（一手來源確認 Windows 預設為 `{LocalAppData}/npm-cache` 與 `{LocalAppData}/Yarn`，既有規則已涵蓋） |
 
 ### W2-6. 遊戲平台與硬體周邊（6）
 
-| # | P | 路徑樣式 | 項目 | 一手查證方向 |
+| # | P | 路徑樣式 | 項目 | 一手查證結果 |
 |---|---|---|---|---|
-| 99 | P1 | `{SystemDrive}/Riot Games`、`{LocalAppData}/Riot Games` | Riot Client 與遊戲檔案／設定 | Riot Games Support |
-| 100 | P1 | `{ProgramData}/GOG.com`、`{LocalAppData}/GOG.com` | GOG Galaxy 啟動器資料與遊戲庫 | GOG Support |
-| 101 | P1 | `{LocalAppData}/LGHUB`、`{ProgramData}/LGHUB` | Logitech G HUB 巨集與周邊設定檔 | Logitech Support |
-| 102 | P2 | `{ProgramData}/Razer`、`{LocalAppData}/Razer` | Razer Synapse 燈效與巨集設定 | Razer Support |
-| 103 | P2 | `{ProgramData}/ASUS` | ASUS Armoury Crate 服務與設定 | ASUS 支援頁 |
-| 104 | P2 | `{ProgramFilesX86}/MSI Afterburner` | MSI Afterburner 超頻設定檔（Profiles） | MSI 官方文件 / E3 實測 |
+| 99 | P1 | `{SystemDrive}/Riot Games`、`{LocalAppData}/Riot Games` | Riot Client 與遊戲檔案／設定 | **需 E3 實測或人工核對**（Riot 支援站連線受限無法讀取原文） |
+| 100 | ✅ | `{LocalAppData}/GOG.com`、`{ProgramData}/GOG.com` | GOG Galaxy 使用者與共用資料（`gog.galaxy-local-data`、`gog.galaxy-program-data`，保守 ⚪） | 已收錄（E2 複核通過） |
+| 101 | ✅ | `{LocalAppData}/LGHUB`、`{ProgramData}/LGHUB` | Logitech G HUB 個人設定與共用資料（`logitech.ghub-settings`、`logitech.ghub-program-data`；`{RoamingAppData}/LGHUB` 可列後續候選） | 已收錄（E1 複核通過） |
+| 102 | ✅／P2 | `{LocalAppData}/Razer`（✅ `razer.local-data`，保守 ⚪）；`{ProgramData}/Razer`（待 E3） | Razer 軟體資料 | `LocalAppData/Razer` 已收錄（E2 複核通過）；`ProgramData/Razer` 因支援站瀏覽器檢測轉待 E3／人工核對 |
+| 103 | ✅ | `{ProgramData}/ASUS` | ASUS 軟體共用資料（`asus.program-data`，保守 ⚪） | 已收錄（E1 複核通過；目前僅證實 GPU Tweak II） |
+| 104 | P2 | `{ProgramFilesX86}/MSI Afterburner` | MSI Afterburner 超頻設定檔（Profiles） | **需 E3 乾淨環境實測**（官方頁 403 且無官方明文路徑） |
 
 ## 架構與既有規則待複核
 

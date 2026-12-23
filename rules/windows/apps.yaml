@@ -688,3 +688,671 @@ rules:
     sources:
       - url: "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0083769"
         accessed: "2026-12-22"
+
+  - id: microsoft-powertoys.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/PowerToys"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft PowerToys 設定與自訂內容
+        purpose: 存放 PowerToys（微軟的 Windows 輔助工具集）各項工具的設定與記錄檔，也包含 FancyZones 自訂的視窗版面，以及 New+ 預設存放的檔案範本。
+        if_deleted: 各項工具的設定、自訂視窗版面，以及放在預設位置的 New+ 範本會遺失；另外備份過的設定可以還原，但 New+ 範本是自己放入的檔案，沒有其他副本時可能無法取回。
+        advice: PowerToys 的「一般」設定頁提供備份與還原功能，可指定設定備份的存放位置。New+ 範本的位置可以更改，實際檔案不一定在這裡。
+      en:
+        name: Microsoft PowerToys Settings and Custom Content
+        purpose: Holds settings and log files for the tools in PowerToys (Microsoft's set of Windows utilities), including custom window layouts from FancyZones and, by default, the file templates used by New+.
+        if_deleted: Tool settings, custom window layouts, and any New+ templates kept in the default location are lost. Settings you backed up elsewhere can be restored, but New+ templates are files you put there yourself and may be unrecoverable without another copy.
+        advice: The General page in PowerToys settings offers backup and restore, with a choice of where the settings backup is kept. The New+ template location can be changed, so those files may not be here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/powertoys/newplus"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows/powertoys/fancyzones"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows/powertoys/general"
+        accessed: "2026-12-23"
+      - url: "https://github.com/microsoft/PowerToys/blob/9c158304dc9e30ab2cc28c7e3c86a089a8db6fd2/doc/devdocs/core/settings/settings-implementation.md"
+        accessed: "2026-12-23"
+      - url: "https://github.com/microsoft/PowerToys/blob/9c158304dc9e30ab2cc28c7e3c86a089a8db6fd2/doc/devdocs/development/logging.md"
+        accessed: "2026-12-23"
+
+  - id: voidtools-everything.user-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Everything"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Everything 搜尋工具的設定與紀錄
+        purpose: 存放檔案搜尋工具 Everything 的個人設定（Everything.ini），以及啟用後的搜尋紀錄與執行紀錄。
+        if_deleted: 個人設定、搜尋紀錄與執行紀錄會遺失，沒有備份時不一定能取回；被搜尋的檔案本身不存放在這裡。
+        advice: 只有啟用「將設定與資料存放在 %APPDATA%\Everything」時才會使用這個位置；停用時，這些檔案與 Everything 主程式放在一起。索引資料庫預設在另一個資料夾。
+      en:
+        name: Everything Search Settings and History
+        purpose: Holds personal settings (Everything.ini), search history (if enabled), and run history for the file search tool Everything.
+        if_deleted: Personal settings, search history, and run history are lost and may not be recoverable without a backup. The files you search for are not stored here.
+        advice: This location is used only when storing settings and data in %APPDATA%\Everything is enabled; otherwise these files sit next to the Everything program. The index database is kept in a different folder by default.
+    sources:
+      - url: "https://www.voidtools.com/support/everything/ini/"
+        accessed: "2026-12-23"
+      - url: "https://www.voidtools.com/support/everything/search_history/"
+        accessed: "2026-12-23"
+      - url: "https://www.voidtools.com/support/everything/run_history/"
+        accessed: "2026-12-23"
+
+  - id: voidtools-everything.index
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Everything"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Everything 檔名索引資料庫
+        purpose: 檔案搜尋工具 Everything 預設存放索引資料庫（Everything.db，記錄檔案與資料夾名稱以便快速搜尋）的位置。Everything 1.5 啟用異動記錄時，記錄檔預設也存放在其中的 Logs 子資料夾。
+        if_deleted: 索引需要重新建立，完成前搜尋結果可能不完整；重建索引不會找回這些記錄檔。索引記錄的是名稱，不是檔案內容，原本的檔案不在這裡。
+        advice: Everything 的「索引」選項頁提供強制重建功能。資料庫位置可以更改，實際檔案不一定在這裡。
+      en:
+        name: Everything File Name Index
+        purpose: The default location for the index database of the file search tool Everything (Everything.db, a record of file and folder names that makes searching fast). In Everything 1.5, if journal logging is turned on, its log files are also kept in the Logs subfolder by default.
+        if_deleted: The index has to be rebuilt, and search results may be incomplete until that finishes. Rebuilding the index does not bring back those log files. The index records names rather than file contents, and the original files are not kept here.
+        advice: The Indexes page in Everything's options offers a forced rebuild. The database location can be changed, so the file may not be here.
+    sources:
+      - url: "https://www.voidtools.com/support/everything/indexes/"
+        accessed: "2026-12-23"
+      - url: "https://www.voidtools.com/support/everything/ini/"
+        accessed: "2026-12-23"
+      - url: "https://www.voidtools.com/faq/"
+        accessed: "2026-12-23"
+
+  - id: sharex.personal-folder
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/ShareX"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ShareX 截圖與設定
+        purpose: 截圖工具 ShareX 預設的個人資料夾，存放螢幕截圖（Screenshots 子資料夾）、擷取紀錄、程式設定、快速鍵與上傳服務設定，也包含設定的備份與記錄檔。
+        if_deleted: 存放在這裡的截圖、擷取紀錄與各項設定會遺失；設定的自動備份也在同一個資料夾內，會一併消失，沒有其他副本時可能無法取回。
+        advice: 個人資料夾與截圖的位置都可以在 ShareX 中更改，實際檔案不一定在這裡。
+      en:
+        name: ShareX Screenshots and Settings
+        purpose: The default personal folder of the screenshot tool ShareX. It holds screenshots (in the Screenshots subfolder), capture history, program settings, hotkeys, and upload service settings, along with settings backups and log files.
+        if_deleted: Screenshots, capture history, and settings stored here are lost. Automatic settings backups are kept in the same folder and go with it, so recovery may not be possible without another copy.
+        advice: Both the personal folder and the screenshot location can be changed in ShareX, so the files may not be here.
+    sources:
+      - url: "https://github.com/ShareX/ShareX/blob/9a806cad31da045b8d474f406a2ddc20280a86df/ShareX/Infrastructure/AppPaths.cs"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ShareX/ShareX/blob/9a806cad31da045b8d474f406a2ddc20280a86df/ShareX/SettingManager.cs"
+        accessed: "2026-12-23"
+
+  - id: rarlab-winrar.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/WinRAR"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WinRAR 個人設定資料夾
+        purpose: 壓縮軟體 WinRAR 會讀取的個人設定位置之一，可放置 rar.ini（記錄命令列參數預設值的文字檔）。
+        if_deleted: 如果其中有 rar.ini，裡面設定的預設參數會失效；目前查得的官方公開資料沒有說明其他內容，整體影響尚不明確。
+        advice: rar.ini 也可以放在 WinRAR 程式所在的資料夾，因此這裡不一定有這個檔案。
+      en:
+        name: WinRAR Personal Configuration Folder
+        purpose: One of the places the archiving program WinRAR reads personal configuration from. It can hold rar.ini (a text file with default values for command line options).
+        if_deleted: If rar.ini is present, the default options set in it no longer apply. The official public material found so far does not describe other contents, so the overall effect is unclear.
+        advice: The rar.ini file can also be kept in the WinRAR program folder, so it may not be present here.
+    sources:
+      - url: "https://www.win-rar.com/singlenewsview.html?L=0&tx_ttnews%5Btt_news%5D=129&cHash=cc089b4212d8480a6e79aa894d335bd9"
+        accessed: "2026-12-23"
+
+  - id: filezilla-client.settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/FileZilla"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: FileZilla 站台與設定
+        purpose: 存放檔案傳輸軟體 FileZilla 用戶端的設定，以及已儲存的站台（連線到伺服器所需的資料）。
+        if_deleted: 所有設定與已儲存的站台都會遺失，沒有事先備份就無法取回；伺服器上的檔案不存放在這裡。
+        advice: 重新安裝 FileZilla 不會改變這裡的設定。這個資料夾屬於用戶端，不是 FileZilla Server 的設定位置。
+      en:
+        name: FileZilla Sites and Settings
+        purpose: Holds settings for the FileZilla client (a file transfer program) and its saved sites (the details used to connect to servers).
+        if_deleted: All settings and saved sites are lost and cannot be recovered without an earlier backup. Files on the servers are not stored here.
+        advice: Reinstalling FileZilla does not change the settings kept here. This folder belongs to the client and is not where FileZilla Server keeps its settings.
+    sources:
+      - url: "https://wiki.filezilla-project.org/FAQ"
+        accessed: "2026-12-23"
+
+  - id: winscp.user-extensions
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/WinSCP"
+        - "{RoamingAppData}/WinSCP/Extensions"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WinSCP 使用者安裝的擴充功能
+        purpose: 檔案傳輸軟體 WinSCP 的應用程式資料夾，其中 Extensions 子資料夾存放使用者自行安裝的擴充功能（為程式增加功能的指令檔）。
+        if_deleted: 自行安裝的擴充功能會無法使用；仍有原始檔案或下載來源的可以重新加入，自己撰寫且沒有副本的可能無法取回。
+        advice: 安裝版的連線站台與設定預設存在 Windows 登錄檔（系統集中保存設定的資料庫），不在這個資料夾；改用 INI 設定檔時，檔案預設也是放在這個資料夾之外。
+      en:
+        name: WinSCP User-Installed Extensions
+        purpose: The application data folder of the file transfer program WinSCP. Its Extensions subfolder holds extensions you installed (scripts that add features to the program).
+        if_deleted: Extensions you installed stop being available. Those with an original file or download source can be added again, but ones you wrote yourself may be unrecoverable without a copy.
+        advice: The installed version keeps saved sites and settings in the Windows registry (the system's central settings database) by default, not in this folder. When an INI configuration file is used instead, that file is also kept outside this folder by default.
+    sources:
+      - url: "https://winscp.net/eng/docs/extension"
+        accessed: "2026-12-23"
+      - url: "https://winscp.net/eng/docs/config"
+        accessed: "2026-12-23"
+      - url: "https://github.com/winscp/winscp/blob/d31fc6439c75e538b100c0b316c3ba21cba31f43/source/windows/WinConfiguration.cpp"
+        accessed: "2026-12-23"
+
+  - id: libreoffice.user-profile
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/LibreOffice"
+        - "{RoamingAppData}/LibreOffice/*/user"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LibreOffice 使用者設定檔
+        purpose: 存放 LibreOffice 的使用者設定檔（個人資料與偏好的集合），包含自訂範本、巨集（自動執行操作的小程式）、自訂字典、自動校正表、圖庫與自行安裝的擴充功能。
+        if_deleted: LibreOffice 下次啟動會建立一份原廠設定的新設定檔，但原本的自訂範本、巨集、字典、擴充功能與偏好會遺失，沒有備份時可能無法取回。
+        advice: 官方建議在更動使用者設定檔之前先備份。啟用「永遠建立備份副本」時，文件的備份副本也會放在其中的 backup 子資料夾。
+      en:
+        name: LibreOffice User Profile
+        purpose: Holds the LibreOffice user profile (your personal data and preferences), including custom templates, macros (small programs that automate actions), custom dictionaries, AutoCorrect tables, gallery items, and extensions you installed.
+        if_deleted: LibreOffice creates a new profile with factory settings the next time it starts, but your custom templates, macros, dictionaries, extensions, and preferences are lost and may be unrecoverable without a backup.
+        advice: The official guidance is to back up the user profile before changing it. If the option to always create a backup copy is on, backup copies of documents are also kept in its backup subfolder.
+    sources:
+      - url: "https://wiki.documentfoundation.org/UserProfile"
+        accessed: "2026-12-23"
+
+  - id: anki.user-data
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{RoamingAppData}/Anki2"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Anki 記憶卡與學習資料
+        purpose: 存放記憶卡軟體 Anki 的全部個人資料，每個使用者檔案各有一個資料夾，包含筆記、牌組與卡片（collection.anki2）、圖片與音訊（collection.media）及自動備份，另有偏好設定與附加元件。
+        if_deleted: 本機的牌組、卡片、媒體檔與設定會遺失，自動備份也在同一個資料夾內，會一併消失；曾同步到 AnkiWeb（Anki 的雲端同步服務）或另外匯出備份的部分才可能取回。
+        advice: Anki 的自動備份不包含圖片與音訊。官方提醒不要在 Anki 開啟時複製或移動資料，也不要自行移動或修改資料夾內的其他檔案。
+      en:
+        name: Anki Cards and Study Data
+        purpose: Holds all personal data for the flashcard program Anki. Each profile has its own folder with notes, decks, and cards (collection.anki2), images and audio (collection.media), and automatic backups; preferences and add-ons are kept here too.
+        if_deleted: Decks, cards, media, and settings on this computer are lost. Automatic backups are in the same folder and go with them, so only what was synced to AnkiWeb (Anki's online sync service) or exported elsewhere may be recoverable.
+        advice: Anki's automatic backups do not include images and audio. The official manual warns against copying or moving the collection while Anki is open, and against moving or modifying the other files in the folder.
+    sources:
+      - url: "https://docs.ankiweb.net/manual/files"
+        accessed: "2026-12-23"
+      - url: "https://docs.ankiweb.net/manual/backups"
+        accessed: "2026-12-23"
+      - url: "https://docs.ankiweb.net/manual/syncing"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ankitects/anki/blob/fd8bcb46cefe2f8178b28b181c06e73e36d994ec/qt/aqt/profiles.py"
+        accessed: "2026-12-23"
+
+  - id: calibre.library
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{UserProfile}/Calibre Library"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Calibre 電子書庫
+        purpose: 電子書管理軟體 calibre 預設的書庫資料夾，存放加入書庫的電子書（依作者與書名分資料夾），以及記錄書籍資訊的資料庫 metadata.db。
+        if_deleted: 書庫中的電子書、書籍資訊、自訂欄位與儲存的搜尋都會遺失；calibre 加入書籍時會另外複製一份，原始檔案若還留在別處可以重新加入，但整理過的資訊沒有備份時可能無法取回。
+        advice: 官方說明備份時需複製整個書庫資料夾與所有子資料夾。資料夾內容由 calibre 自動管理，手動放入的檔案可能會被自動刪除。書庫位置與名稱可以自訂，介面語言不同時預設名稱也可能不同。
+      en:
+        name: Calibre E-book Library
+        purpose: The default library folder of the e-book manager calibre. It holds the books added to the library (sorted into folders by author and title) and metadata.db, the database of book details.
+        if_deleted: Books in the library, their details, custom columns, and saved searches are lost. calibre makes its own copy when a book is added, so originals still kept elsewhere can be added again, but the details you organized may be unrecoverable without a backup.
+        advice: The official manual says a backup needs the entire library folder with all its subfolders. calibre manages the contents automatically, and files placed here by hand may be deleted automatically. The library location and name can be customized, and the default name may differ with the interface language.
+    sources:
+      - url: "https://manual.calibre-ebook.com/faq.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kovidgoyal/calibre/blob/ea9b549a5a5733185ae7ea6ff97159a99c53eb77/src/calibre/gui2/wizard/__init__.py"
+        accessed: "2026-12-23"
+
+  - id: calibre.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/calibre"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Calibre 設定、外掛與閱讀標註
+        purpose: 存放電子書管理軟體 calibre 的偏好設定與外掛（額外安裝的功能），以及內建閱讀器保存的標註資料。
+        if_deleted: 偏好設定、外掛與只存在這裡的閱讀標註會遺失，沒有備份時可能無法取回；電子書本身存放在書庫資料夾，不在這裡。
+        advice: 官方說明可以自行備份這個資料夾，但還原設定資料夾不在正式支援範圍內，多數情況下可行。閱讀器也可能把標註另外存進 EPUB 檔案。
+      en:
+        name: Calibre Settings, Plugins, and Reading Annotations
+        purpose: Holds preferences and plugins (added features) for the e-book manager calibre, along with annotations saved by its built-in viewer.
+        if_deleted: Preferences, plugins, and any reading annotations kept only here are lost and may be unrecoverable without a backup. The books themselves are in the library folder, not here.
+        advice: The official manual says you can back up this folder yourself; restoring it is not officially supported but should work in most cases. The viewer may also save annotations inside EPUB files.
+    sources:
+      - url: "https://manual.calibre-ebook.com/faq.html"
+        accessed: "2026-12-23"
+      - url: "https://manual.calibre-ebook.com/viewer.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kovidgoyal/calibre/blob/ea9b549a5a5733185ae7ea6ff97159a99c53eb77/src/calibre/constants.py"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kovidgoyal/calibre/blob/ea9b549a5a5733185ae7ea6ff97159a99c53eb77/src/calibre/gui2/viewer/config.py"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kovidgoyal/calibre/blob/ea9b549a5a5733185ae7ea6ff97159a99c53eb77/src/calibre/gui2/viewer/annotations.py"
+        accessed: "2026-12-23"
+
+  - id: calibre.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/calibre-cache"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Calibre 快取資料
+        purpose: 電子書管理軟體 calibre 存放快取（為了加快速度而保留的資料）的位置，其中也包含內容伺服器（透過瀏覽器看書的功能）記錄的最近閱讀位置。
+        if_deleted: 資料夾本身會在需要時重新建立，但並非所有內容都確定能恢復，例如內容伺服器記錄的最近閱讀位置可能遺失；電子書與書庫資料庫不在這裡。
+        advice: 可攜版 calibre 或自行指定快取位置時，不會使用這個資料夾。
+      en:
+        name: Calibre Cache Data
+        purpose: Where the e-book manager calibre keeps its cache (data kept to speed things up). It also includes recent reading positions recorded by the content server (the feature for reading books in a browser).
+        if_deleted: The folder itself is created again when needed, but not everything in it is certain to come back; for example, recent reading positions recorded by the content server may be lost. Books and the library database are not kept here.
+        advice: The portable version of calibre, or a setup with a custom cache location, does not use this folder.
+    sources:
+      - url: "https://github.com/kovidgoyal/calibre/blob/ea9b549a5a5733185ae7ea6ff97159a99c53eb77/src/calibre/constants.py"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kovidgoyal/calibre/blob/ea9b549a5a5733185ae7ea6ff97159a99c53eb77/src/calibre/srv/last_read.py"
+        accessed: "2026-12-23"
+      - url: "https://manual.calibre-ebook.com/customize.html"
+        accessed: "2026-12-23"
+
+  - id: logseq.app-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.logseq"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Logseq 全域設定與外掛
+        purpose: 存放筆記軟體 Logseq 桌面版的全域設定（套用到所有筆記庫的設定）、偏好、已安裝的外掛，以及外掛的設定與資料。
+        if_deleted: 資料夾會重新建立，但自訂的全域設定、外掛與外掛保存的資料會遺失；外掛可以重新安裝，自行撰寫的設定與外掛資料沒有備份時可能無法取回。
+        advice: 目前版本的資料庫型筆記庫預設存放在使用者資料夾下的 logseq/graphs（名稱前面沒有點），與這個資料夾不同。
+      en:
+        name: Logseq Global Settings and Plugins
+        purpose: Holds global configuration (settings applied to all graphs, Logseq's note collections), preferences, installed plugins, and plugin settings and data for the desktop version of the note-taking app Logseq.
+        if_deleted: The folder is created again, but your custom global configuration, plugins, and data saved by plugins are lost. Plugins can be reinstalled, while configuration you wrote and plugin data may be unrecoverable without a backup.
+        advice: In the current version, database graphs are stored by default in logseq/graphs under your user folder (no leading dot), which is separate from this folder.
+    sources:
+      - url: "https://github.com/logseq/docs/blob/90ca0d224c44e57d75bba75d2cc83f4aef46dae5/pages/Global%20configuration.md"
+        accessed: "2026-12-23"
+      - url: "https://github.com/logseq/docs/blob/90ca0d224c44e57d75bba75d2cc83f4aef46dae5/pages/plugins.edn.md"
+        accessed: "2026-12-23"
+      - url: "https://github.com/logseq/logseq/blob/c3470ebf10900344e92bbcabc0fc01b56672cce4/src/electron/electron/utils.cljs"
+        accessed: "2026-12-23"
+      - url: "https://github.com/logseq/logseq/blob/c3470ebf10900344e92bbcabc0fc01b56672cce4/src/main/logseq/api/plugin.cljs"
+        accessed: "2026-12-23"
+      - url: "https://github.com/logseq/logseq/blob/c3470ebf10900344e92bbcabc0fc01b56672cce4/deps/common/src/logseq/common/config.cljs"
+        accessed: "2026-12-23"
+
+  - id: sumatrapdf.program-and-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/SumatraPDF"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SumatraPDF 程式與閱讀紀錄
+        purpose: 文件閱讀軟體 SumatraPDF 只安裝給目前帳號時的預設程式位置，同時存放設定檔 SumatraPDF-settings.txt，內容包含偏好設定、開啟過的文件紀錄、上次閱讀位置與我的最愛。
+        if_deleted: 安裝在這裡的 SumatraPDF 將無法開啟，需要重新安裝；設定檔會以預設值重新建立，但原本的閱讀紀錄、我的最愛與自訂設定不一定能取回。PDF 文件本身不存放在這裡。
+        advice: 安裝給所有使用者時，程式位於 Program Files，但設定檔仍在這裡；可攜版的設定檔則與程式放在一起。
+      en:
+        name: SumatraPDF Program and Reading History
+        purpose: The default program location when the document reader SumatraPDF is installed for the current user only. It also holds the settings file SumatraPDF-settings.txt, with preferences, the list of opened documents, last reading positions, and favorites.
+        if_deleted: A copy of SumatraPDF installed here no longer opens and needs reinstalling. The settings file is created again with default values, but earlier reading history, favorites, and custom settings may not be recoverable. The PDF documents themselves are not stored here.
+        advice: When installed for all users, the program is in Program Files but the settings file is still here. The portable version keeps its settings file next to the program.
+    sources:
+      - url: "https://www.sumatrapdfreader.org/docs/Installer-cmd-line-arguments"
+        accessed: "2026-12-23"
+      - url: "https://www.sumatrapdfreader.org/settings/settings"
+        accessed: "2026-12-23"
+      - url: "https://www.sumatrapdfreader.org/docs/Advanced-options-settings"
+        accessed: "2026-12-23"
+
+  - id: foxit.pdf-user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Foxit Software"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Foxit PDF 軟體個人資料
+        purpose: 存放 Foxit PDF Reader 的個人資料，例如放在 UserStamps 子資料夾的圖章檔（蓋在 PDF 上的標記圖樣），以及由管理者配置的數位簽章憑證設定。
+        if_deleted: 放在這裡的圖章檔與簽章相關設定會遺失，沒有其他副本時可能無法取回；其他內容的影響尚無完整的官方說明。
+        advice: 企業環境中的簽章設定可能由資訊人員統一配置，遺失後需要由他們重新提供。
+      en:
+        name: Foxit PDF Personal Data
+        purpose: Holds personal data for Foxit PDF Reader, such as stamp files in the UserStamps subfolder (marks placed on PDFs) and digital ID settings for signing that an administrator has set up.
+        if_deleted: Stamp files and signing settings kept here are lost and may be unrecoverable without another copy. There is no complete official description of how other contents are affected.
+        advice: In a company environment, signing settings may be set up by IT staff, who would need to provide them again.
+    sources:
+      - url: "https://cdn01.foxitsoftware.com/pub/foxit/manual/reader/en_us/foxit-pdf-reader-user-manual-2026.1.pdf"
+        accessed: "2026-12-23"
+
+  - id: signal.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Signal"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Signal 電腦版訊息與設定
+        purpose: 存放 Signal 電腦版在這台電腦上的加密訊息資料庫、附件、貼圖、草稿與設定。
+        if_deleted: 這台電腦上的 Signal 訊息與附件會消失，也可能需要重新連結手機；過去的訊息不一定能取回。
+        advice: 資料庫的金鑰（開啟加密資料所需的密碼資料）記錄在同一資料夾的 config.json；只留下資料庫而缺少金鑰時，無法讀取訊息。
+      en:
+        name: Signal Desktop Messages & Settings
+        purpose: Stores Signal Desktop's encrypted message database, attachments, stickers, drafts and settings on this computer.
+        if_deleted: Signal messages and attachments on this computer are lost, and you may need to link your phone again. Past messages may not be recoverable.
+        advice: The database key (the secret needed to open the encrypted data) is recorded in config.json in the same folder; with only the database and no key, the messages cannot be read.
+    sources:
+      - url: "https://github.com/signalapp/Signal-Desktop/blob/2ad75a9dd52da7ff64b042232400183c406ed4a3/app/user_config.main.ts#L54-L61"
+        accessed: "2026-12-23"
+      - url: "https://github.com/signalapp/Signal-Desktop/blob/2ad75a9dd52da7ff64b042232400183c406ed4a3/app/main.main.ts#L1804-L1903"
+        accessed: "2026-12-23"
+      - url: "https://github.com/signalapp/Signal-Desktop/blob/2ad75a9dd52da7ff64b042232400183c406ed4a3/ts/sql/Server.node.ts#L1107-L1112"
+        accessed: "2026-12-23"
+      - url: "https://github.com/signalapp/Signal-Desktop/blob/2ad75a9dd52da7ff64b042232400183c406ed4a3/app/attachments.node.ts#L21-L29"
+        accessed: "2026-12-23"
+      - url: "https://github.com/signalapp/Signal-Desktop/blob/2ad75a9dd52da7ff64b042232400183c406ed4a3/package.json#L4-L5"
+        accessed: "2026-12-23"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-23"
+
+  - id: synology-drive.client-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/SynologyDrive"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Synology Drive 用戶端本機資料
+        purpose: Synology Drive 用戶端（讓電腦與 Synology 網路儲存設備同步檔案的程式）在這台電腦上使用的資料夾，其中的 log 子資料夾存放執行紀錄。
+        if_deleted: 供查修問題用的執行紀錄會消失；其他內容的用途與能否復原，目前沒有足夠的官方說明可確認。
+        advice: 不再使用 Synology Drive 用戶端時，可從 Windows「已安裝的應用程式」解除安裝；官方說明指出，解除安裝不會刪除電腦上的同步資料夾。
+      en:
+        name: Synology Drive Client Local Data
+        purpose: Folder used on this computer by Synology Drive Client, the program that syncs files between a PC and a Synology network storage device. Its log subfolder holds activity logs.
+        if_deleted: Logs used for troubleshooting are lost. There is not enough official documentation to confirm what the other contents are for or whether they can be recovered.
+        advice: If you no longer use Synology Drive Client, it can be uninstalled from Installed apps in Windows; Synology states that uninstalling does not delete the sync folder on the computer.
+    sources:
+      - url: "https://kb.synology.com/en-us/DSM/tutorial/Why_are_files_not_synced_between_Synology_Drive_and_Drive_desktop_application"
+        accessed: "2026-12-23"
+      - url: "https://kb.synology.com/en-us/DSM/tutorial/How_to_delete_Drive_Client"
+        accessed: "2026-12-23"
+
+  - id: mega.desktop-program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/MEGAsync"
+    facts:
+      required_by: program
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: MEGA 電腦版程式本體（MEGAsync）
+        purpose: MEGA 雲端硬碟電腦版選擇「只為目前使用者安裝」時的程式安裝位置。
+        if_deleted: MEGA 電腦版將無法開啟，檔案同步也會停止，需要重新安裝才能使用。
+        advice: 帳號與同步設定存放在另一個資料夾（Mega Limited 底下的 MEGAsync）。若不再使用，請從 Windows「已安裝的應用程式」解除安裝。
+      en:
+        name: MEGA Desktop App Program Files (MEGAsync)
+        purpose: Install location of the MEGA cloud storage desktop app when it is installed for the current user only.
+        if_deleted: The MEGA desktop app will no longer open and file syncing stops until it is reinstalled.
+        advice: Account and sync settings are kept in a different folder (MEGAsync under Mega Limited). Uninstall from Installed apps in Windows if no longer needed.
+    sources:
+      - url: "https://github.com/meganz/MEGAsync/blob/22e8a753733596bce8cdb9aa46dcffda2fcf4926/installer_win.nsi#L729-L730"
+        accessed: "2026-12-23"
+      - url: "https://github.com/meganz/MEGAsync/blob/22e8a753733596bce8cdb9aa46dcffda2fcf4926/installer_win.nsi#L1236-L1239"
+        accessed: "2026-12-23"
+      - url: "https://github.com/meganz/MEGAsync/blob/22e8a753733596bce8cdb9aa46dcffda2fcf4926/installer_win.nsi#L1067-L1126"
+        accessed: "2026-12-23"
+
+  - id: mega.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Mega Limited/MEGAsync"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MEGA 電腦版帳號與同步設定
+        purpose: 存放 MEGA 電腦版的設定檔、登入工作階段（讓程式保持登入的資料）與執行紀錄。
+        if_deleted: 可能需要重新登入 MEGA，並重新設定要同步的資料夾；其他本機狀態不一定能取回。
+        advice: 從 Windows 解除安裝 MEGA 電腦版時，解除安裝程式也會嘗試移除這個資料夾。
+      en:
+        name: MEGA Desktop App Account & Sync Settings
+        purpose: Stores the MEGA desktop app's settings file, login session (data that keeps the app signed in) and activity logs.
+        if_deleted: You may need to sign in to MEGA again and set up the folders to sync again. Other local state may not be recoverable.
+        advice: When the MEGA desktop app is uninstalled through Windows, its uninstaller also tries to remove this folder.
+    sources:
+      - url: "https://github.com/meganz/MEGAsync/blob/22e8a753733596bce8cdb9aa46dcffda2fcf4926/src/MEGASync/MegaApplication.cpp#L126-L188"
+        accessed: "2026-12-23"
+      - url: "https://github.com/meganz/MEGAsync/blob/22e8a753733596bce8cdb9aa46dcffda2fcf4926/src/MEGASync/main.cpp#L256-L309"
+        accessed: "2026-12-23"
+      - url: "https://github.com/meganz/MEGAsync/blob/22e8a753733596bce8cdb9aa46dcffda2fcf4926/src/MEGASync/main.cpp#L357-L363"
+        accessed: "2026-12-23"
+      - url: "https://github.com/meganz/MEGAsync/blob/22e8a753733596bce8cdb9aa46dcffda2fcf4926/src/MEGASync/control/Preferences/Preferences.cpp#L368-L384"
+        accessed: "2026-12-23"
+
+  - id: nextcloud.desktop-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Nextcloud"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nextcloud 電腦版設定
+        purpose: 存放 Nextcloud 電腦版（與自架或代管雲端空間同步檔案的程式）的設定檔，內含帳號資訊與同步資料夾的設定，也可能有執行紀錄。
+        if_deleted: 需要重新設定帳號與同步資料夾，自訂的偏好與排除清單（指定哪些檔案不同步）也要重新設定；自訂的排除清單沒有備份時可能無法取回。
+        advice: 同步下來的檔案放在設定時選擇的同步資料夾，不在這裡。解除安裝 Nextcloud 電腦版不會移除這裡的設定檔。
+      en:
+        name: Nextcloud Desktop Client Settings
+        purpose: Stores the configuration of the Nextcloud desktop client, which syncs files with a self-hosted or hosted cloud space. It contains account details and sync folder settings, and may include activity logs.
+        if_deleted: Accounts and sync folders must be set up again, along with custom preferences and the exclude list (which files are not synced). A custom exclude list may be unrecoverable without a backup.
+        advice: Synced files are kept in the sync folder chosen during setup, not here. Uninstalling the Nextcloud desktop client does not remove the configuration file stored here.
+    sources:
+      - url: "https://docs.nextcloud.com/server/stable/user_manual/en/desktop/configfile.html"
+        accessed: "2026-12-23"
+      - url: "https://docs.nextcloud.com/server/stable/user_manual/en/desktop/uninstallation.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/nextcloud/desktop/blob/71a241e7b2ced1bf1dab7b29311d32eaac20a307/src/libsync/configfile.cpp#L405-L456"
+        accessed: "2026-12-23"
+
+  - id: tailscale.node-state
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Tailscale"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tailscale 裝置身分與連線狀態
+        purpose: 存放 Tailscale（把多台裝置連成私人網路的程式）在這台電腦上的節點金鑰（證明這台裝置身分的密碼資料）、登入設定檔與執行紀錄。
+        if_deleted: 這台電腦會離開原本的 Tailscale 網路，需重新登入並註冊為新裝置，Tailscale IP 位址也可能改變；其他本機狀態不一定能取回。
+        advice: 如果平常靠 Tailscale 遠端連入這台電腦，失去這些資料後可能無法再從遠端連線。舊的裝置紀錄可能仍留在 Tailscale 管理頁面。
+      en:
+        name: Tailscale Device Identity & Connection State
+        purpose: Stores this computer's Tailscale node keys (secrets that prove the device's identity), login profiles and activity logs. Tailscale links multiple devices into a private network.
+        if_deleted: This computer drops off its Tailscale network and must sign in and register again as a new device, and its Tailscale IP address may change. Other local state may not be recoverable.
+        advice: If you normally reach this computer remotely over Tailscale, losing this data may cut off that remote access. The old device entry may remain in the Tailscale admin page.
+    sources:
+      - url: "https://tailscale.com/docs/features/client/uninstall"
+        accessed: "2026-12-23"
+      - url: "https://tailscale.com/docs/features/secure-node-state-storage"
+        accessed: "2026-12-23"
+      - url: "https://tailscale.com/docs/reference/tailscaled"
+        accessed: "2026-12-23"
+      - url: "https://github.com/tailscale/tailscale/blob/71dd0c84df5ff1b85cbe07bf5bdcef1a51b48238/paths/paths.go#L104-L115"
+        accessed: "2026-12-23"
+      - url: "https://github.com/tailscale/tailscale/blob/71dd0c84df5ff1b85cbe07bf5bdcef1a51b48238/ipn/store.go#L21-L63"
+        accessed: "2026-12-23"
+
+  - id: tailscale.user-local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Tailscale"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tailscale 使用者本機資料
+        purpose: 存放 Tailscale（把多台裝置連成私人網路的程式）在目前帳號底下的本機狀態資料。
+        if_deleted: 可能需要重新登入 Tailscale；官方沒有逐項說明這裡的內容，因此無法確認哪些資料能取回。
+        advice: 裝置金鑰等主要狀態預設存放在 ProgramData 底下的 Tailscale 資料夾，與這裡是不同位置。
+      en:
+        name: Tailscale Per-User Local Data
+        purpose: Stores local state that Tailscale, which links multiple devices into a private network, keeps under the current account.
+        if_deleted: You may need to sign in to Tailscale again. The contents are not itemized in official documentation, so it is not confirmed which data can be recovered.
+        advice: The main state, such as device keys, is stored by default in the Tailscale folder under ProgramData, which is a separate location.
+    sources:
+      - url: "https://tailscale.com/docs/features/client/uninstall"
+        accessed: "2026-12-23"
+      - url: "https://tailscale.com/docs/features/secure-node-state-storage"
+        accessed: "2026-12-23"
+      - url: "https://github.com/tailscale/tailscale/blob/71dd0c84df5ff1b85cbe07bf5bdcef1a51b48238/paths/paths.go#L104-L115"
+        accessed: "2026-12-23"

@@ -1469,3 +1469,252 @@ rules:
         accessed: "2026-12-22"
       - url: "https://antigravity.google/docs/mcp/"
         accessed: "2026-12-22"
+
+  - id: aws.cli-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.aws"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: AWS 命令列工具設定與登入憑證（.aws）
+        purpose: AWS CLI（以文字指令管理亞馬遜雲端服務的工具）預設在此保存連線設定（config）和存取金鑰（credentials，用來證明身分的一組代碼）。cli/cache 與 sso/cache 子資料夾可存放臨時憑證和單一登入的驗證資料。
+        if_deleted: 依賴這些設定的指令與開發程式可能無法連上 AWS，需要重新設定或登入。若私密存取金鑰只保存在這裡，AWS 不會再次顯示同一把金鑰，只能另外建立新的。
+        advice: config 與 credentials 是未加密的純文字檔，備份或分享時需注意保密。檔案位置可透過環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: AWS CLI Settings and Credentials (.aws)
+        purpose: AWS CLI (a text-command tool for managing Amazon's cloud services) keeps connection settings (config) and access keys (credentials, codes that prove identity) here by default. The cli/cache and sso/cache subfolders can hold temporary credentials and single sign-on data.
+        if_deleted: Commands and development programs that rely on these settings may be unable to connect to AWS until they are configured or signed in again. If a secret access key is stored only here, AWS will not show the same key again; a new one must be created.
+        advice: The config and credentials files are unencrypted plain text, so keep backups and shared copies confidential. Environment variables (system settings a program reads at startup) can change the file locations.
+    sources:
+      - url: "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html"
+        accessed: "2026-12-23"
+      - url: "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html"
+        accessed: "2026-12-23"
+      - url: "https://docs.aws.amazon.com/cli/latest/reference/configure/"
+        accessed: "2026-12-23"
+      - url: "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+        accessed: "2026-12-23"
+
+  - id: kubernetes.kube-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.kube"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kubernetes 叢集連線設定（.kube）
+        purpose: kubectl（管理 Kubernetes 的命令列工具，Kubernetes 是在多台電腦上調度應用程式的系統）預設從這裡的 config 檔讀取叢集（一組協同運作的電腦）位址、使用者身分與連線組合。cache 子資料夾存放工具的查詢快取。
+        if_deleted: 若 config 只存在這裡，kubectl 和其他讀取此檔的工具會失去叢集連線資訊，需要重新取得或建立設定。
+        advice: config 可能含有登入叢集用的憑證，備份或分享時需注意保密。KUBECONFIG 或 HOME 環境變數（程式啟動時讀取的系統設定值）可讓工具改用其他位置。
+      en:
+        name: Kubernetes Cluster Connection Settings (.kube)
+        purpose: kubectl (a command-line tool for Kubernetes, a system that coordinates applications across multiple computers) reads the config file here by default for cluster (group of cooperating computers) addresses, user identities and connection combinations. The cache subfolder holds the tool's lookup cache.
+        if_deleted: If config is stored only here, kubectl and other tools that read it lose their cluster connection details, and the configuration must be obtained or created again.
+        advice: The config file may contain credentials for signing in to clusters, so keep backups and shared copies confidential. The KUBECONFIG or HOME environment variable (a system setting a program reads at startup) can point tools to another location.
+    sources:
+      - url: "https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/"
+        accessed: "2026-12-23"
+      - url: "https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kubernetes/kubernetes/blob/be76cbd32f695f73cd87d6a281b454be1706d056/staging/src/k8s.io/client-go/util/homedir/homedir.go#L25-L92"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kubernetes/kubernetes/blob/be76cbd32f695f73cd87d6a281b454be1706d056/staging/src/k8s.io/cli-runtime/pkg/genericclioptions/config_flags.go#L324-L332"
+        accessed: "2026-12-23"
+
+  - id: azure.cli-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.azure"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Azure 命令列工具設定與登入資料（.azure）
+        purpose: Azure CLI（以文字指令管理微軟 Azure 雲端服務的工具）預設在此保存偏好設定、登入權杖（登入後用來證明身分的資料）、服務主體（供程式自動登入的帳號）資料，以及加裝的擴充功能。Azure PowerShell 也會在這裡保存登入資訊。
+        if_deleted: 兩套工具可能需要重新登入，只存在這裡的偏好設定會遺失，擴充功能也需要重新安裝。使用這些登入資料的自動化工作可能中斷。
+        advice: 新版 Azure CLI 在 Windows 上會加密登入權杖與服務主體資料，但資料夾內的其他檔案仍可能含有帳號或訂閱資訊。Azure CLI 的位置可由 AZURE_CONFIG_DIR 環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: Azure CLI Settings and Sign-in Data (.azure)
+        purpose: Azure CLI (a text-command tool for managing Microsoft's Azure cloud services) keeps preferences, sign-in tokens (data that proves identity after signing in), service principal (an account programs use to sign in automatically) data and added extensions here by default. Azure PowerShell also keeps sign-in information here.
+        if_deleted: Both tools may require signing in again, preferences stored only here are lost, and extensions must be reinstalled. Automated jobs that use this sign-in data may be interrupted.
+        advice: Recent Azure CLI versions encrypt sign-in tokens and service principal data on Windows, but other files in the folder may still contain account or subscription information. The AZURE_CONFIG_DIR environment variable (a system setting a program reads at startup) can change the Azure CLI location.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/cli/azure/azure-cli-configuration?view=azure-cli-latest"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/cli/azure/msal-based-azure-cli?view=azure-cli-latest"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/cli/azure/azure-cli-extensions-overview?view=azure-cli-latest"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/powershell/azure/context-persistence"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Azure/azure-cli/blob/37b6939b9638bf7c8ae0f34e0b55994990ca75e6/src/azure-cli-core/azure/cli/core/auth/identity.py#L89-L92"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Azure/azure-cli/blob/37b6939b9638bf7c8ae0f34e0b55994990ca75e6/src/azure-cli-core/azure/cli/core/__init__.py#L95-L100"
+        accessed: "2026-12-23"
+
+  - id: virtualbox.global-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.VirtualBox"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VirtualBox 全域設定（.VirtualBox）
+        purpose: VirtualBox（在電腦裡模擬另一台電腦的軟體）在此保存 VirtualBox.xml，內容包括整套軟體的共用設定，以及已登錄虛擬機（模擬出來的電腦）的清單與其設定檔位置。
+        if_deleted: VirtualBox 會在需要時重新建立這個資料夾，但原本的共用設定和虛擬機清單會遺失。虛擬機本身若存放在其他資料夾，檔案仍在原處，但需要重新加入清單。
+        advice: 虛擬機的磁碟預設放在使用者目錄下的 VirtualBox VMs，不在這裡。設定位置可由 VBOX_USER_HOME 環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: VirtualBox Global Settings (.VirtualBox)
+        purpose: VirtualBox (software that simulates another computer inside this one) keeps VirtualBox.xml here. It contains settings shared by the whole program and a list of registered virtual machines (the simulated computers) with the locations of their settings files.
+        if_deleted: VirtualBox creates this folder again when needed, but the previous shared settings and virtual machine list are lost. Virtual machines stored in other folders remain there but must be added to the list again.
+        advice: Virtual machine disks are kept by default in VirtualBox VMs under the user folder, not here. The VBOX_USER_HOME environment variable (a system setting a program reads at startup) can change the settings location.
+    sources:
+      - url: "https://www.virtualbox.org/manual/topics/TechnicalBackground.html"
+        accessed: "2026-12-23"
+      - url: "https://docs.oracle.com/en/virtualization/virtualbox/7.1/user/TechnicalBackground.html"
+        accessed: "2026-12-23"
+
+  - id: virtualbox.machines
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{UserProfile}/VirtualBox VMs"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: VirtualBox 虛擬機與虛擬磁碟
+        purpose: 這是 VirtualBox（在電腦裡模擬另一台電腦的軟體）存放虛擬機（模擬出來的電腦）的預設位置。每台虛擬機通常有自己的子資料夾，內含設定檔（.vbox）、虛擬磁碟（以 .vdi 等檔案模擬的硬碟）、紀錄檔，以及快照（保存某個時間點狀態的資料）。
+        if_deleted: 對應的虛擬機無法啟動。只存在虛擬磁碟中的作業系統、程式與個人檔案會遺失，沒有另外備份就無法找回。
+        advice: 預設位置與快照位置都可以變更，因此部分虛擬機可能存放在其他資料夾。
+      en:
+        name: VirtualBox Virtual Machines and Disks
+        purpose: This is the default location where VirtualBox (software that simulates another computer inside this one) keeps virtual machines (the simulated computers). Each usually has its own subfolder with a settings file (.vbox), virtual disks (files such as .vdi that act as hard drives), logs, and snapshots (data preserving its state at a point in time).
+        if_deleted: The affected virtual machines cannot start. Operating systems, programs and personal files stored only on their virtual disks are lost and cannot be recovered without a separate backup.
+        advice: The default location and snapshot location can both be changed, so some virtual machines may be stored in other folders.
+    sources:
+      - url: "https://www.virtualbox.org/manual/topics/TechnicalBackground.html"
+        accessed: "2026-12-23"
+      - url: "https://docs.oracle.com/en/virtualization/virtualbox/7.1/user/TechnicalBackground.html"
+        accessed: "2026-12-23"
+
+  - id: vmware.workstation-machines
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{Documents}/Virtual Machines"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: VMware Workstation 虛擬機與虛擬磁碟
+        purpose: 這是 VMware Workstation（在電腦裡模擬另一台電腦的軟體）存放虛擬機（模擬出來的電腦）的預設位置，內含設定檔（.vmx）、虛擬磁碟（以 .vmdk 檔案模擬的硬碟）和紀錄檔等。
+        if_deleted: 對應的虛擬機無法啟動。只存在虛擬磁碟中的作業系統、程式與個人檔案會遺失，沒有另外備份就無法找回。
+        advice: 預設位置可在軟體的偏好設定中變更，因此部分虛擬機可能存放在其他資料夾。一顆虛擬磁碟可能由多個 .vmdk 檔案組成。
+      en:
+        name: VMware Workstation Virtual Machines and Disks
+        purpose: This is the default location where VMware Workstation (software that simulates another computer inside this one) keeps virtual machines (the simulated computers), including settings files (.vmx), virtual disks (.vmdk files that act as hard drives) and logs.
+        if_deleted: The affected virtual machines cannot start. Operating systems, programs and personal files stored only on their virtual disks are lost and cannot be recovered without a separate backup.
+        advice: The default location can be changed in the program's preferences, so some virtual machines may be stored in other folders. One virtual disk may consist of several .vmdk files.
+    sources:
+      - url: "https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/17-0/using-vmware-workstation-pro/creating-virtual-machines-in-workstation-user-guide/preparing-to-create-a-new-virtual-machine/specifying-the-virtual-machine-name-and-file-location/virtual-machines-directory.html"
+        accessed: "2026-12-23"
+      - url: "https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H1/using-vmware-workstation-pro/creating-virtual-machines-in-workstation-user-guide/virtual-machine-files.html"
+        accessed: "2026-12-23"
+      - url: "https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/26H1/using-vmware-workstation-pro/changing-workstation-pro-preference-settings/configuring-workspace-preference-settings/configuring-the-default-locations-for-virtual-machine-files-and-screenshots.html"
+        accessed: "2026-12-23"
+
+  - id: dbeaver.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/DBeaverData"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DBeaver 資料庫連線與工作區
+        purpose: DBeaver（連接與管理資料庫的軟體）預設在此保存工作區（workspace6，包含連線設定、使用者撰寫的查詢指令檔與圖表）、整體設定、憑證，以及自動下載的資料庫驅動程式（連接特定資料庫所需的元件）。
+        if_deleted: 只存在這裡的連線設定、已儲存的帳號密碼、查詢指令檔和圖表會遺失，需要重新建立。資料庫伺服器上的資料不在此資料夾內。
+        advice: 專案連線的帳號密碼預設存於加密檔案，但備份或分享時仍需注意保密。工作區可以切換到其他位置，實際內容不一定都在這裡。
+      en:
+        name: DBeaver Database Connections and Workspace
+        purpose: By default, DBeaver (software for connecting to and managing databases) keeps its workspace (workspace6, including connection settings, user-written query scripts and diagrams), global settings, credentials, and automatically downloaded database drivers (components needed to connect to particular databases) here.
+        if_deleted: Connection settings, saved user names and passwords, query scripts and diagrams stored only here are lost and must be created again. Data on database servers is not stored in this folder.
+        advice: User names and passwords for project connections are kept in an encrypted file by default, but backups and shared copies should still be kept confidential. The workspace can be switched to another location, so not all content is necessarily here.
+    sources:
+      - url: "https://dbeaver.com/docs/dbeaver/Workspace-Location/"
+        accessed: "2026-12-23"
+      - url: "https://dbeaver.com/docs/dbeaver/Admin-Manage-Connections/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/dbeaver/dbeaver/blob/70fe67c4121f3795cdc572d77782e95da1bdd4ce/plugins/org.jkiss.dbeaver.model/src/org/jkiss/dbeaver/utils/RuntimeUtils.java#L740-L777"
+        accessed: "2026-12-23"
+
+  - id: postman.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Postman"
+        - "{LocalAppData}/Postman"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Postman 本機資料
+        purpose: Postman（測試網路 API，也就是程式之間溝通介面的軟體）在 Windows 上會使用 AppData/Roaming/Postman 與 AppData/Local/Postman 兩個資料夾。這裡可包含尚未同步到雲端的工作內容，Roaming 下的 logs 子資料夾則存放紀錄檔。
+        if_deleted: 若從未登入 Postman 帳號，只存在本機的工作內容會全部遺失。若已登入，先前同步過的內容可在重新登入後從雲端取回，尚未同步的變更則會遺失。
+        advice: 官方的 Windows 移除步驟會先解除安裝 Postman，再處理這兩個資料夾，但沒有說明其中是否包含程式本身，因此無法確認單獨刪除後 Postman 能否開啟。是否能取回資料，取決於帳號登入與同步狀態。離線時變更不會同步到雲端，要恢復連線後才能同步。
+      en:
+        name: Postman Local Data
+        purpose: On Windows, Postman (software for testing web APIs, the interfaces programs use to communicate) uses the AppData/Roaming/Postman and AppData/Local/Postman folders. They can contain work not yet synced to the cloud, and the logs subfolder under Roaming holds log files.
+        if_deleted: If Postman was never signed in to an account, all work stored only on this computer is lost. If it was signed in, previously synced content can be retrieved from the cloud after signing in again, but unsynced changes are lost.
+        advice: Postman's official Windows removal steps uninstall the app before dealing with these two folders, but do not say whether they contain the program itself, so it is unconfirmed whether Postman can open if they are deleted on their own. Whether data can be retrieved depends on the account sign-in and sync status. Changes are not synced to the cloud while offline and need a restored connection to sync.
+    sources:
+      - url: "https://support.postman.com/hc/en-us/articles/4410785125271-How-to-remove-local-data"
+        accessed: "2026-12-23"
+      - url: "https://support.postman.com/hc/en-us/articles/360047765713-How-to-open-my-logs-directory"
+        accessed: "2026-12-23"
+      - url: "https://learning.postman.com/docs/getting-started/basics/syncing/"
+        accessed: "2026-12-23"
