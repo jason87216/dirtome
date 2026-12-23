@@ -85,8 +85,6 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/chromium/chromium/blob/762d3333239dcb34a17e447458f4fd9b035495dc/chrome/browser/net/profile_network_context_service.cc#L1518-L1519"
         accessed: "2026-12-23"
-      - url: "https://support.google.com/accounts/answer/32050"
-        accessed: "2026-12-23"
 
   - id: google-chrome.code-cache
     platform: [windows]
@@ -386,8 +384,6 @@ rules:
     sources:
       - url: "https://github.com/chromium/chromium/blob/2165024f85e8ee05b923d0be2422499e5f9658cc/components/services/storage/public/cpp/constants.cc#L14-L25"
         accessed: "2026-12-22"
-      - url: "https://support.google.com/chrome/answer/2392709"
-        accessed: "2026-12-22"
       - url: "https://developer.chrome.com/docs/extensions/develop/concepts/storage-and-cookies"
         accessed: "2026-12-22"
 
@@ -479,3 +475,465 @@ rules:
         accessed: "2026-12-22"
       - url: "https://blogs.opera.com/desktop/2023/08/resolving-profile-loss-issues-in-opera-version-102-0-4880-16/"
         accessed: "2026-12-22"
+
+  - id: chromium.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Chromium"
+        - "{LocalAppData}/Chromium/User Data"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Chromium 瀏覽器資料
+        purpose: 存放開源瀏覽器 Chromium 的使用者資料（User Data 子資料夾），包含瀏覽紀錄、書籤、Cookie（網站存在電腦上的登入與偏好紀錄）等內容；若只安裝給目前帳號，程式本體也可能位於 Application 子資料夾。
+        if_deleted: 本機的書籤、瀏覽紀錄與網站登入狀態會消失，沒有另外備份的內容可能無法取回。若為僅限目前帳號的安裝，刪除整個 Chromium 資料夾也會移除程式本體。
+        advice: 實際使用的設定檔路徑可在 Chromium 網址列輸入 chrome://version 查看；Google Chrome 的資料存放在另一個資料夾。
+      en:
+        name: Chromium Browser Data
+        purpose: Holds user data for the open-source Chromium browser (the User Data subfolder), including history, bookmarks, and cookies (sign-in and preference records that websites keep on the computer). For a current-user-only install, the program itself may also be in the Application subfolder.
+        if_deleted: Local bookmarks, history, and website sign-ins are lost, and content without a separate backup may be unrecoverable. For a current-user-only install, deleting the whole Chromium folder also removes the program itself.
+        advice: The profile path actually in use is shown at chrome://version in Chromium's address bar. Google Chrome keeps its data in a different folder.
+    sources:
+      - url: "https://github.com/chromium/chromium/blob/6efd0308c5ef5870220986f2d070134509da0840/docs/user_data_dir.md#L5-L50"
+        accessed: "2026-12-23"
+      - url: "https://github.com/chromium/chromium/blob/6efd0308c5ef5870220986f2d070134509da0840/chrome/installer/util/helper.cc#L98-L106"
+        accessed: "2026-12-23"
+
+  - id: element.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Element"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Element 桌面版使用者資料
+        purpose: 存放 Matrix 通訊軟體 Element 桌面版的個人資料，包含應用程式設定、受系統加密保護的登入相關機密，以及加密聊天室的本機搜尋索引（用來快速找訊息的資料）。
+        if_deleted: 這台電腦上的登入工作階段（保持登入的紀錄）、設定與搜尋索引會消失，需要重新登入；若加密金鑰沒有另外備份，部分舊的加密訊息可能無法再讀取。
+        advice: 以 --profile 參數開啟的其他帳號使用名稱為「Element-設定檔名稱」的另一個資料夾；很早期安裝的版本可能仍使用名為 Riot 的資料夾。
+      en:
+        name: Element Desktop User Data
+        purpose: Holds personal data for the desktop version of Element, a Matrix chat app, including app settings, sign-in secrets protected by system encryption, and the local search index (data used to find messages quickly) for encrypted rooms.
+        if_deleted: The sign-in session (the record that keeps you signed in), settings, and search index on this computer are lost, and you need to sign in again. If the encryption keys are not backed up elsewhere, some older encrypted messages may no longer be readable.
+        advice: Other accounts opened with the --profile option use a separate folder named "Element-" plus the profile name. Very early installs may still use a folder named Riot.
+    sources:
+      - url: "https://github.com/element-hq/element-web/blob/f77f44d6c558d14652a2c9db64b40ee3e44c893a/apps/desktop/README.md?plain=1#L114-L133"
+        accessed: "2026-12-23"
+      - url: "https://github.com/element-hq/element-web/blob/f77f44d6c558d14652a2c9db64b40ee3e44c893a/apps/desktop/src/args.ts#L46-L117"
+        accessed: "2026-12-23"
+      - url: "https://github.com/element-hq/element-web/blob/f77f44d6c558d14652a2c9db64b40ee3e44c893a/apps/desktop/src/store.ts#L52-L97"
+        accessed: "2026-12-23"
+      - url: "https://github.com/element-hq/element-web/blob/f77f44d6c558d14652a2c9db64b40ee3e44c893a/apps/desktop/src/seshat.ts#L80-L86"
+        accessed: "2026-12-23"
+
+  - id: em-client.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/eM Client"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: eM Client 郵件資料庫
+        purpose: eM Client 預設的資料庫位置，存放郵件，以及只保存在本機的行事曆、聯絡人與工作等資料。
+        if_deleted: eM Client 會失去這台電腦上的資料庫。仍留在郵件伺服器上的內容可能可以重新同步；只存在本機的郵件、行事曆、聯絡人與工作，沒有備份時可能無法取回。
+        advice: 資料庫位置可在 eM Client 的「Settings > General > Storage」查看或更改；更改位置後，舊資料庫不會自動搬到新位置，因此這裡可能仍留有舊資料。
+      en:
+        name: eM Client Mail Database
+        purpose: The default database location for eM Client. It holds mail, along with calendars, contacts, and tasks that are kept only on this computer.
+        if_deleted: eM Client loses its database on this computer. Content still on the mail server may sync again, but mail, calendars, contacts, and tasks stored only locally may be unrecoverable without a backup.
+        advice: The database location can be viewed or changed under Settings > General > Storage in eM Client. Changing it does not move the old database automatically, so older data may still be here.
+    sources:
+      - url: "https://www.emclient.com/faq-getting-started"
+        accessed: "2026-12-23"
+
+  - id: librewolf.profiles
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/librewolf"
+        - "{RoamingAppData}/librewolf/Profiles"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LibreWolf 使用者設定檔
+        purpose: 存放以 Firefox 為基礎的瀏覽器 LibreWolf 的使用者設定檔（每位使用者各自的瀏覽器資料），包含書籤、瀏覽紀錄、已存密碼與個人設定。
+        if_deleted: 本機的書籤、已存密碼與設定會消失，沒有同步或另外備份的內容可能無法取回。
+        advice: 可攜版（免安裝版本）的設定檔通常放在它自己的資料夾內，不在這個位置。
+      en:
+        name: LibreWolf User Profiles
+        purpose: Holds the user profiles (each user's own browser data) of LibreWolf, a Firefox-based browser, including bookmarks, history, saved passwords, and preferences.
+        if_deleted: Local bookmarks, saved passwords, and settings are lost, and content that was not synced or backed up elsewhere may be unrecoverable.
+        advice: The portable version (which runs without installation) usually keeps its profile inside its own folder rather than here.
+    sources:
+      - url: "https://codeberg.org/ltguillaume/librewolf-portable/src/commit/44aa8d61141c787ff07a4fca2099ed7fa20a4e6f/README.md"
+        accessed: "2026-12-23"
+      - url: "https://codeberg.org/librewolf/source/src/commit/64b7e4a0600fdec982914cca9035fc9eae3834f3/patches/moz-configure.patch#L17-L21"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mozilla-firefox/firefox/blob/df822cb60455a413cd43656a042d6e27d1c55bf0/toolkit/components/places/Database.cpp#L594-L602"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mozilla-firefox/firefox/blob/df822cb60455a413cd43656a042d6e27d1c55bf0/toolkit/components/passwordmgr/storage-json.sys.mjs#L115-L118"
+        accessed: "2026-12-23"
+
+  - id: librewolf.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/librewolf"
+        - "{LocalAppData}/librewolf/Profiles"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LibreWolf 本機暫存與設定檔附屬資料
+        purpose: LibreWolf 為每個使用者設定檔（瀏覽器資料的集合）在本機另外建立的資料夾，用來放快取（為了加快載入而暫存的檔案）等只留在這台電腦的資料。
+        if_deleted: 快取類檔案消失後，部分內容需要重新載入；其他檔案是否都能重新產生，目前沒有找到官方說明。
+        advice: 書籤與密碼位於 AppData\Roaming 底下的 librewolf 資料夾。LibreWolf 預設關閉網頁的磁碟快取，因此這裡的內容可能比其他瀏覽器少。
+      en:
+        name: LibreWolf Local Cache and Profile Companion Data
+        purpose: A separate local folder that LibreWolf creates for each user profile (a set of browser data). It holds data that stays on this computer, such as caches (files kept temporarily to speed up loading).
+        if_deleted: Once cache files are gone, some content has to be loaded again. No official statement was found on whether every other file here can be regenerated.
+        advice: Bookmarks and passwords are in the librewolf folder under AppData\Roaming. LibreWolf turns off the on-disk web cache by default, so there may be less here than with other browsers.
+    sources:
+      - url: "https://codeberg.org/librewolf/source/src/commit/64b7e4a0600fdec982914cca9035fc9eae3834f3/patches/moz-configure.patch#L17-L21"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mozilla-firefox/firefox/blob/df822cb60455a413cd43656a042d6e27d1c55bf0/toolkit/xre/nsXREDirProvider.cpp#L1576-L1622"
+        accessed: "2026-12-23"
+      - url: "https://codeberg.org/librewolf/source/src/commit/64b7e4a0600fdec982914cca9035fc9eae3834f3/settings/librewolf.cfg#L83"
+        accessed: "2026-12-23"
+
+  - id: mailspring.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Mailspring"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mailspring 使用者資料
+        purpose: 存放郵件軟體 Mailspring 的本機郵件資料庫、設定、加密保存的帳號憑證（登入用的密碼或權杖），以及使用者自行安裝的外掛。
+        if_deleted: 帳號、設定與自行安裝的外掛會消失，需要重新設定。仍留在郵件伺服器上的信件可能可以重新同步；只存在本機的內容可能無法取回。
+        advice: 本機郵件資料庫的檔名是 edgehill.db；資料庫損壞時，Mailspring 本身會顯示重建資料庫的選項。
+      en:
+        name: Mailspring User Data
+        purpose: Holds the local mail database, settings, encrypted account credentials (passwords or tokens used to sign in), and user-installed plugins for the Mailspring mail app.
+        if_deleted: Accounts, settings, and user-installed plugins are lost and need to be set up again. Messages still on the mail server may sync again, but content that exists only on this computer may be unrecoverable.
+        advice: The local mail database file is named edgehill.db. If it becomes damaged, Mailspring itself shows an option to rebuild it.
+    sources:
+      - url: "https://github.com/Foundry376/Mailspring/blob/28de43e99eebfc380d41e6beaba40ab482b8b249/PLUGIN_SYSTEM_ARCHITECTURE.md?plain=1#L36-L51"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Foundry376/Mailspring/blob/28de43e99eebfc380d41e6beaba40ab482b8b249/app/src/browser/main.js#L45-L69"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Foundry376/Mailspring/blob/28de43e99eebfc380d41e6beaba40ab482b8b249/app/src/flux/stores/database-store.ts#L89-L92"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Foundry376/Mailspring/blob/28de43e99eebfc380d41e6beaba40ab482b8b249/app/src/key-manager.ts#L135-L152"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Foundry376/Mailspring/blob/28de43e99eebfc380d41e6beaba40ab482b8b249/app/src/browser/application.ts#L140-L155"
+        accessed: "2026-12-23"
+
+  - id: proton-mail-bridge.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/protonmail"
+        - "{RoamingAppData}/protonmail/bridge-v3"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Proton Mail Bridge 帳號與郵件資料
+        purpose: Proton Mail Bridge（讓一般郵件軟體連接 Proton Mail 的橋接程式）的設定與資料位置，包含加密保存的帳號資訊、本機郵件資料庫、紀錄檔與更新檔。
+        if_deleted: Bridge 會失去已登入的帳號與本機郵件資料，需要重新登入並重新同步；郵件軟體中原本的 Bridge 連線密碼也可能需要重新設定。
+        advice: 另有一部分快取與連線用的檔案存放在 AppData\Local 底下的 protonmail 資料夾。
+      en:
+        name: Proton Mail Bridge Account and Mail Data
+        purpose: The settings and data location for Proton Mail Bridge (a helper program that connects ordinary mail apps to Proton Mail). It includes encrypted account information, the local mail database, logs, and update files.
+        if_deleted: Bridge loses its signed-in accounts and local mail data, so you need to sign in and sync again. The Bridge connection password saved in your mail app may also need to be set up again.
+        advice: Some cache and connection files are kept separately, in the protonmail folder under AppData\Local.
+    sources:
+      - url: "https://github.com/ProtonMail/proton-bridge/blob/baa84390f9f97a93ae4f365688ac85594a84f02f/README.md?plain=1#L62-L90"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ProtonMail/proton-bridge/blob/baa84390f9f97a93ae4f365688ac85594a84f02f/internal/vault/types_user.go#L22-L46"
+        accessed: "2026-12-23"
+
+  - id: proton-mail-bridge.local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/protonmail"
+        - "{LocalAppData}/protonmail/bridge-v3"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Proton Mail Bridge 本機快取
+        purpose: Proton Mail Bridge 的快取（暫存檔案）位置，也包含防止程式重複開啟的鎖定檔、通知紀錄，以及 Windows 郵件連線使用的 TLS 識別檔（證明連線對象身分的憑證資料）。
+        if_deleted: 這個資料夾不只有暫存檔；TLS 識別檔消失後，郵件軟體與 Bridge 的連線可能需要重新設定。其他檔案是否都會自動重建，目前沒有找到官方說明。
+        advice: 帳號資訊與本機郵件資料庫主要存放在 AppData\Roaming 底下的 protonmail 資料夾。
+      en:
+        name: Proton Mail Bridge Local Cache
+        purpose: The cache (temporary file) location for Proton Mail Bridge. It also holds lock files that prevent the program from opening twice, notification records, and the TLS identity file (certificate data that proves who a connection is with) used for Windows mail connections.
+        if_deleted: This folder holds more than temporary files. Without the TLS identity file, the connection between your mail app and Bridge may need to be set up again. No official statement was found on whether every other file is rebuilt automatically.
+        advice: Account information and the local mail database are mainly kept in the protonmail folder under AppData\Roaming.
+    sources:
+      - url: "https://github.com/ProtonMail/proton-bridge/blob/baa84390f9f97a93ae4f365688ac85594a84f02f/README.md?plain=1#L62-L90"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ProtonMail/proton-bridge/blob/baa84390f9f97a93ae4f365688ac85594a84f02f/internal/locations/locations.go#L247-L295"
+        accessed: "2026-12-23"
+
+  - id: tor-browser.install
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Desktop}/Tor Browser"
+        - "{Downloads}/Tor Browser"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tor Browser 程式資料夾
+        purpose: Tor Browser（透過 Tor 匿名網路連線的瀏覽器）的安裝位置。它不像一般軟體安裝在 Program Files，安裝程式預設會放在桌面或下載資料夾。
+        if_deleted: 等同移除 Tor Browser，之後需要重新下載安裝。資料夾內若有自行加入的書籤或下載的檔案，也可能一併消失。
+        advice: Tor Browser 不會出現在 Windows 的解除安裝清單中；桌面上的捷徑只是開啟程式的入口，與這個資料夾不同。
+      en:
+        name: Tor Browser Program Folder
+        purpose: The install location of Tor Browser (a browser that connects through the Tor anonymity network). Unlike most software, it is not installed in Program Files; the installer places it on the desktop or in the Downloads folder by default.
+        if_deleted: This amounts to removing Tor Browser, which then has to be downloaded and installed again. Any bookmarks you added or files you downloaded inside the folder may be lost with it.
+        advice: Tor Browser does not appear in the Windows uninstall list. The desktop shortcut only opens the program and is not the same as this folder.
+    sources:
+      - url: "https://support.torproject.org/tor-browser/getting-started/uninstalling/"
+        accessed: "2026-12-23"
+      - url: "https://support.torproject.org/tor-browser/getting-started/installing/"
+        accessed: "2026-12-23"
+
+  - id: waterfox.profiles
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Waterfox"
+        - "{RoamingAppData}/Waterfox/Profiles"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Waterfox 使用者設定檔
+        purpose: 存放以 Firefox 為基礎的瀏覽器 Waterfox 的使用者設定檔（每位使用者各自的瀏覽器資料），包含書籤、瀏覽紀錄、已存密碼與個人設定，以及記錄設定檔對應關係的 profiles.ini。
+        if_deleted: 本機的書籤、已存密碼與設定會消失，沒有同步或另外備份的內容可能無法取回。
+        advice: 裡面可能同時有多個設定檔。更新後若瀏覽器看起來像全新安裝，原本的資料通常仍在另一個設定檔資料夾中。
+      en:
+        name: Waterfox User Profiles
+        purpose: Holds the user profiles (each user's own browser data) of Waterfox, a Firefox-based browser, including bookmarks, history, saved passwords, and preferences, plus profiles.ini, which records which profile is used.
+        if_deleted: Local bookmarks, saved passwords, and settings are lost, and content that was not synced or backed up elsewhere may be unrecoverable.
+        advice: There may be several profiles here. If the browser looks newly installed after an update, the original data is usually still in another profile folder.
+    sources:
+      - url: "https://github.com/BrowserWorks/waterfox/issues/3851"
+        accessed: "2026-12-23"
+      - url: "https://github.com/BrowserWorks/waterfox/blob/5ef3b23d3305be82bbfebd50eb4efc01c5fc5715/waterfox/moz.configure#L8"
+        accessed: "2026-12-23"
+      - url: "https://github.com/BrowserWorks/waterfox/blob/5ef3b23d3305be82bbfebd50eb4efc01c5fc5715/toolkit/components/places/Database.cpp#L594-L602"
+        accessed: "2026-12-23"
+      - url: "https://github.com/BrowserWorks/waterfox/blob/5ef3b23d3305be82bbfebd50eb4efc01c5fc5715/toolkit/components/passwordmgr/storage-json.sys.mjs#L101-L104"
+        accessed: "2026-12-23"
+
+  - id: waterfox.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Waterfox"
+        - "{LocalAppData}/Waterfox/Profiles"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Waterfox 本機暫存與設定檔附屬資料
+        purpose: Waterfox 為每個使用者設定檔（瀏覽器資料的集合）在本機另外建立的資料夾，網頁快取（為了加快載入而暫存的檔案）位於其中的 cache2 子資料夾。
+        if_deleted: 網頁快取會在之後瀏覽時重新建立；其他檔案是否都能重新產生，目前沒有找到官方說明。
+        advice: 書籤與密碼位於 AppData\Roaming 底下的 Waterfox 資料夾，兩者名稱相同但內容不同。
+      en:
+        name: Waterfox Local Cache and Profile Companion Data
+        purpose: A separate local folder that Waterfox creates for each user profile (a set of browser data). The web cache (files kept temporarily to speed up loading) is in its cache2 subfolder.
+        if_deleted: The web cache is rebuilt during later browsing. No official statement was found on whether every other file here can be regenerated.
+        advice: Bookmarks and passwords are in the Waterfox folder under AppData\Roaming, which has the same name but different contents.
+    sources:
+      - url: "https://github.com/BrowserWorks/waterfox/blob/5ef3b23d3305be82bbfebd50eb4efc01c5fc5715/waterfox/moz.configure#L8"
+        accessed: "2026-12-23"
+      - url: "https://github.com/BrowserWorks/waterfox/blob/5ef3b23d3305be82bbfebd50eb4efc01c5fc5715/toolkit/xre/nsXREDirProvider.cpp#L1546-L1592"
+        accessed: "2026-12-23"
+
+  - id: waterfox.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Waterfox/Profiles/*/cache2"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Waterfox 網頁快取（cache2）
+        purpose: 暫存 Waterfox 瀏覽網頁時下載的圖片與其他網頁資源，讓再次開啟相同網頁時不必全部重新下載。
+        if_deleted: Waterfox 會在需要時重新建立這個資料夾；之後第一次開啟網頁可能較慢，並會重新下載內容。
+        advice: 書籤與密碼存放在 AppData\Roaming 底下的 Waterfox 設定檔中。Waterfox 執行時，部分檔案可能正在使用。
+      en:
+        name: Waterfox Web Cache (cache2)
+        purpose: Temporarily keeps images and other web resources downloaded while browsing in Waterfox, so that reopening the same pages does not require downloading everything again.
+        if_deleted: Waterfox recreates this folder when it is needed. Pages may load more slowly the first time afterward while content is downloaded again.
+        advice: Bookmarks and passwords are kept in the Waterfox profile under AppData\Roaming. Some files may be in use while Waterfox is running.
+    sources:
+      - url: "https://github.com/BrowserWorks/waterfox/blob/5ef3b23d3305be82bbfebd50eb4efc01c5fc5715/waterfox/moz.configure#L8"
+        accessed: "2026-12-23"
+      - url: "https://github.com/BrowserWorks/waterfox/blob/5ef3b23d3305be82bbfebd50eb4efc01c5fc5715/netwerk/cache2/CacheFileIOManager.cpp#L1382-L1395"
+        accessed: "2026-12-23"
+      - url: "https://github.com/BrowserWorks/waterfox/blob/5ef3b23d3305be82bbfebd50eb4efc01c5fc5715/netwerk/cache2/CacheFileIOManager.cpp#L4231-L4265"
+        accessed: "2026-12-23"
+      - url: "https://github.com/BrowserWorks/waterfox/blob/5ef3b23d3305be82bbfebd50eb4efc01c5fc5715/toolkit/xre/nsXREDirProvider.cpp#L1546-L1592"
+        accessed: "2026-12-23"
+
+  - id: zen-browser.profiles
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/zen"
+        - "{RoamingAppData}/zen/Profiles"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Zen Browser 使用者設定檔
+        purpose: 存放以 Firefox 為基礎的瀏覽器 Zen Browser 的使用者設定檔（每位使用者各自的瀏覽器資料），包含書籤、瀏覽紀錄、已存密碼、個人設定與佈景模組。
+        if_deleted: 本機的書籤、已存密碼、設定與佈景模組會消失，沒有同步或另外備份的內容可能無法取回。
+        advice: 裡面可能同時有多個設定檔；目前使用中的設定檔，資料夾名稱通常帶有 release 字樣。
+      en:
+        name: Zen Browser User Profiles
+        purpose: Holds the user profiles (each user's own browser data) of Zen Browser, a Firefox-based browser, including bookmarks, history, saved passwords, preferences, and theme mods.
+        if_deleted: Local bookmarks, saved passwords, settings, and theme mods are lost, and content that was not synced or backed up elsewhere may be unrecoverable.
+        advice: There may be several profiles here. The folder name of the profile in use usually contains the word "release".
+    sources:
+      - url: "https://docs.zen-browser.app/faq"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zen-browser/desktop/blob/a9d7fd3da01c948c83b6d81608f12fdcc5198a72/src/toolkit/moz-configure.patch#L15-L20"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mozilla-firefox/firefox/blob/df822cb60455a413cd43656a042d6e27d1c55bf0/toolkit/components/places/Database.cpp#L594-L602"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mozilla-firefox/firefox/blob/df822cb60455a413cd43656a042d6e27d1c55bf0/toolkit/components/passwordmgr/storage-json.sys.mjs#L115-L118"
+        accessed: "2026-12-23"
+
+  - id: zen-browser.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/zen"
+        - "{LocalAppData}/zen/Profiles"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Zen Browser 本機暫存與設定檔附屬資料
+        purpose: Zen Browser 為每個使用者設定檔（瀏覽器資料的集合）在本機另外建立的資料夾，網頁快取（為了加快載入而暫存的檔案）位於其中的 cache2 子資料夾。
+        if_deleted: 網頁快取會在之後瀏覽時重新建立；其他檔案是否都能重新產生，目前沒有找到官方說明。
+        advice: 書籤與密碼位於 AppData\Roaming 底下的 zen 資料夾，兩者名稱相同但內容不同。
+      en:
+        name: Zen Browser Local Cache and Profile Companion Data
+        purpose: A separate local folder that Zen Browser creates for each user profile (a set of browser data). The web cache (files kept temporarily to speed up loading) is in its cache2 subfolder.
+        if_deleted: The web cache is rebuilt during later browsing. No official statement was found on whether every other file here can be regenerated.
+        advice: Bookmarks and passwords are in the zen folder under AppData\Roaming, which has the same name but different contents.
+    sources:
+      - url: "https://github.com/zen-browser/desktop/blob/a9d7fd3da01c948c83b6d81608f12fdcc5198a72/src/toolkit/moz-configure.patch#L15-L20"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mozilla-firefox/firefox/blob/df822cb60455a413cd43656a042d6e27d1c55bf0/toolkit/xre/nsXREDirProvider.cpp#L1576-L1622"
+        accessed: "2026-12-23"
+
+  - id: zen-browser.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/zen/Profiles/*/cache2"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Zen Browser 網頁快取（cache2）
+        purpose: 暫存 Zen Browser 瀏覽網頁時下載的圖片與其他網頁資源，讓再次開啟相同網頁時不必全部重新下載。
+        if_deleted: Zen Browser 會在需要時重新建立這個資料夾；之後第一次開啟網頁可能較慢，並會重新下載內容。
+        advice: 書籤與密碼存放在 AppData\Roaming 底下的 zen 設定檔中。Zen Browser 執行時，部分檔案可能正在使用。
+      en:
+        name: Zen Browser Web Cache (cache2)
+        purpose: Temporarily keeps images and other web resources downloaded while browsing in Zen Browser, so that reopening the same pages does not require downloading everything again.
+        if_deleted: Zen Browser recreates this folder when it is needed. Pages may load more slowly the first time afterward while content is downloaded again.
+        advice: Bookmarks and passwords are kept in the zen profile under AppData\Roaming. Some files may be in use while Zen Browser is running.
+    sources:
+      - url: "https://github.com/zen-browser/desktop/blob/a9d7fd3da01c948c83b6d81608f12fdcc5198a72/src/toolkit/moz-configure.patch#L15-L20"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mozilla-firefox/firefox/blob/df822cb60455a413cd43656a042d6e27d1c55bf0/netwerk/cache2/CacheFileIOManager.cpp#L1399-L1412"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mozilla-firefox/firefox/blob/df822cb60455a413cd43656a042d6e27d1c55bf0/netwerk/cache2/CacheFileIOManager.cpp#L4295-L4329"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mozilla-firefox/firefox/blob/df822cb60455a413cd43656a042d6e27d1c55bf0/toolkit/xre/nsXREDirProvider.cpp#L1576-L1622"
+        accessed: "2026-12-23"

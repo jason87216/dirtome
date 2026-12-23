@@ -1,0 +1,669 @@
+schema: 1
+rules:
+  - id: comfyui.desktop-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/ComfyUI"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ComfyUI 桌面版設定與日誌
+        purpose: ComfyUI 桌面版（用節點連線方式產生圖片的 AI 工具）在此保存自己的設定。config.json 記錄作品與模型放在哪個資料夾，extra_models_config.yaml 記錄要到哪些位置尋找模型，另外也有執行日誌。
+        if_deleted: 桌面版會失去這裡記錄的資料夾位置與額外模型路徑，可能需要重新指定。若模型和作品放在別的資料夾，那些檔案不在這裡。
+        advice: 模型、輸出圖片與工作流程（節點的連接方式）存放在安裝時選擇的另一個資料夾，實際位置可從 config.json 的 basePath 得知。
+      en:
+        name: ComfyUI Desktop Settings and Logs
+        purpose: ComfyUI Desktop (an AI image tool that works by connecting nodes) keeps its own settings here. config.json records which folder holds creations and models, extra_models_config.yaml lists where to look for models, and run logs are kept here as well.
+        if_deleted: The desktop app loses the folder location and extra model paths recorded here, and they may need to be set again. Models and creations kept in another folder are not stored here.
+        advice: Models, output images and workflows (how the nodes are connected) are stored in a separate folder chosen during setup. The basePath value in config.json shows its actual location.
+    sources:
+      - url: "https://github.com/Comfy-Org/desktop/blob/e2d964b7456cea8423c7b9d3371c612313c06baa/README.md?plain=1#L38-L91"
+        accessed: "2026-12-23"
+
+  - id: comfyui.user-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/ComfyUI"
+        - "{UserProfile}/Documents/ComfyUI"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ComfyUI 模型、作品與工作流程
+        purpose: 這是 ComfyUI 桌面版在安裝時預設建議的資料位置，用來存放 AI 模型、輸入圖片、輸出圖片、自訂節點（擴充功能）和已儲存的工作流程（節點的連接方式）。
+        if_deleted: 只存在這裡的作品、工作流程與輸入圖片會遺失。模型和自訂節點需要重新取得，自行訓練或已下架的模型可能找不回來。
+        advice: 安裝時可以改選其他位置，因此實際資料可能不在這裡。文件資料夾由 OneDrive 管理時，桌面版預設仍會建議使用者目錄下的 Documents 資料夾。
+      en:
+        name: ComfyUI Models, Creations and Workflows
+        purpose: This is the data location ComfyUI Desktop suggests by default during setup. It holds AI models, input images, output images, custom nodes (add-ons) and saved workflows (how the nodes are connected).
+        if_deleted: Creations, workflows and input images kept only here are lost. Models and custom nodes have to be obtained again, and models that were self-trained or withdrawn may not be recoverable.
+        advice: A different location can be chosen during setup, so the actual data may be elsewhere. When OneDrive manages the Documents folder, the desktop app still suggests the Documents folder under the user folder by default.
+    sources:
+      - url: "https://github.com/Comfy-Org/desktop/blob/e2d964b7456cea8423c7b9d3371c612313c06baa/README.md?plain=1#L62-L66"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Comfy-Org/desktop/blob/e2d964b7456cea8423c7b9d3371c612313c06baa/src/handlers/pathHandlers.ts#L199-L211"
+        accessed: "2026-12-23"
+
+  - id: nvidia.cuda-toolkit
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/NVIDIA GPU Computing Toolkit"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: NVIDIA CUDA Toolkit 開發工具
+        purpose: 這是 CUDA Toolkit（讓程式使用 NVIDIA 顯示卡進行運算的開發工具）的預設安裝位置，內含執行階段函式庫（程式運作時載入的共用元件）、編譯與效能分析工具。每個版本各有一個子資料夾。
+        if_deleted: 對應版本的 CUDA 開發工具會無法使用，依賴這裡元件的程式也可能無法執行或編譯。要恢復使用，需重新安裝相同版本。
+        advice: 不同軟體可能需要不同版本，所以同時存在多個版本子資料夾是正常情況。後來自行放進這裡的其他元件，不一定會隨重新安裝恢復。
+      en:
+        name: NVIDIA CUDA Toolkit
+        purpose: This is the default installation location of the CUDA Toolkit (developer tools that let programs compute on NVIDIA graphics cards). It contains runtime libraries (shared components loaded while programs run), compilers and performance analysis tools. Each version has its own subfolder.
+        if_deleted: The affected CUDA Toolkit version stops working, and programs that depend on components here may fail to run or build. The same version has to be installed again to restore it.
+        advice: Different software can need different versions, so several version subfolders side by side are normal. Other components added here later may not come back with a reinstallation.
+    sources:
+      - url: "https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/"
+        accessed: "2026-12-23"
+
+  - id: nvidia.cuda-compute-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/NVIDIA/ComputeCache"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: CUDA 編譯快取
+        purpose: 程式用 NVIDIA 顯示卡運算時，驅動程式有時要先把程式碼轉成該顯示卡能執行的格式。轉換結果會存在這裡，下次可直接使用。
+        if_deleted: 需要這些結果的程式下次執行時會重新轉換並再次建立快取，第一次啟動可能明顯變慢。
+        advice: 快取有容量上限，空間不足時會以新內容取代舊內容。環境變數（系統提供給程式讀取的設定值）CUDA_CACHE_PATH 可改變存放位置，CUDA_CACHE_DISABLE 可停用快取。
+      en:
+        name: CUDA Compilation Cache
+        purpose: When a program computes on an NVIDIA graphics card, the driver sometimes has to convert code into a format that card can run. The results are stored here so they can be reused.
+        if_deleted: Programs that need these results convert the code again on their next run and rebuild the cache. That first start can be noticeably slower.
+        advice: The cache has a size limit, and newer content replaces older content when space runs out. The CUDA_CACHE_PATH environment variable (a setting programs read from the system) can change the location, and CUDA_CACHE_DISABLE can turn the cache off.
+    sources:
+      - url: "https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/environment-variables.html#cuda-cache-path"
+        accessed: "2026-12-23"
+
+  - id: anythingllm.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/anythingllm-desktop"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AnythingLLM 資料庫、文件與模型
+        purpose: AnythingLLM 桌面版（可用自己的文件與 AI 對話的工具）把資料放在其中的 storage 子資料夾，包括主要資料庫、匯入文件的文字內容、向量資料庫（讓 AI 依語意找資料的索引）、下載的模型與自訂技能。
+        if_deleted: 只存在這裡的資料庫內容、已匯入文件的處理結果與自訂技能會遺失，本機模型需要重新下載。
+        advice: 較新版本可以把 storage 移到其他磁碟，目前使用的位置會顯示在程式的一般設定頁。模型可能占用數 GB 以上的空間。
+      en:
+        name: AnythingLLM Database, Documents and Models
+        purpose: AnythingLLM Desktop (a tool for chatting with AI about your own documents) keeps its data in the storage subfolder. This includes the main database, text from imported documents, a vector database (an index that lets AI find material by meaning), downloaded models and custom skills.
+        if_deleted: Database content, processed documents and custom skills kept only here are lost, and local models have to be downloaded again.
+        advice: Newer versions can move storage to another drive. The location in use is shown on the app's general settings page. Models can take up several gigabytes or more.
+    sources:
+      - url: "https://github.com/Mintplex-Labs/anythingllm-docs/blob/ac208932847dcd280122d82a4d67cd7113d2e78a/pages/installation-desktop/storage.mdx?plain=1"
+        accessed: "2026-12-23"
+
+  - id: cherry-studio.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/CherryStudio"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cherry Studio 對話、助手與知識庫
+        purpose: Cherry Studio（可連接多家 AI 服務的桌面聊天工具）預設把對話歷史、助手設定與知識庫（提供給 AI 參考的資料集合）存放在這裡。
+        if_deleted: 沒有另外備份的對話、助手與知識庫會遺失，程式可能需要重新設定。
+        advice: 程式的資料設定頁可查看或更改存放位置，因此實際資料可能在別處。程式也提供備份到 WebDAV 或 S3（兩種遠端儲存方式）的功能。
+      en:
+        name: Cherry Studio Chats, Assistants and Knowledge Bases
+        purpose: Cherry Studio (a desktop chat tool that connects to many AI services) stores chat history, assistant settings and knowledge bases (collections of material the AI can refer to) here by default.
+        if_deleted: Chats, assistants and knowledge bases without a separate backup are lost, and the app may need to be set up again.
+        advice: The app's data settings page shows the storage location and can change it, so the actual data may be elsewhere. The app can also back up to WebDAV or S3 (two kinds of remote storage).
+    sources:
+      - url: "https://github.com/CherryHQ/cherry-studio/blob/49d0cfda8886bdaf31152a594fe39c56ff6c7333/docs/website/content/pre-basic/personalization-settings/storage.md?plain=1"
+        accessed: "2026-12-23"
+
+  - id: continue.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.continue"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Continue 設定、對話紀錄與索引
+        purpose: Continue（在程式碼編輯器中使用的 AI 助理）在此保存模型設定、對話工作階段、日誌與程式碼索引（加快搜尋的整理資料）。其中的 .env 檔案可以存放連線金鑰。
+        if_deleted: 個人設定、過去的對話與只存在這裡的金鑰會遺失。程式再次使用時可能建立預設設定，但不會帶回原有內容。
+        advice: 設定檔通常是 config.yaml，舊版可能使用 config.json。環境變數（系統提供給程式讀取的設定值）CONTINUE_GLOBAL_DIR 可改變資料夾位置。
+      en:
+        name: Continue Settings, Sessions and Index
+        purpose: Continue (an AI assistant used inside code editors) keeps model settings, chat sessions, logs and a code index (organized data that speeds up searching) here. A .env file in this folder can hold connection keys.
+        if_deleted: Personal settings, past chats and keys kept only here are lost. The tool may create default settings when used again, but these do not bring back the earlier content.
+        advice: The settings file is usually config.yaml, while older versions may use config.json. The CONTINUE_GLOBAL_DIR environment variable (a setting programs read from the system) can change the folder location.
+    sources:
+      - url: "https://docs.continue.dev/customize/deep-dives/configuration"
+        accessed: "2026-12-23"
+      - url: "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/util/paths.ts#L27-L125"
+        accessed: "2026-12-23"
+      - url: "https://github.com/continuedev/continue/blob/5522c6f44ca0ac3528b37244818fbfa39b5af470/core/util/paths.ts#L377-L391"
+        accessed: "2026-12-23"
+
+  - id: github-copilot.cli-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.copilot"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GitHub Copilot CLI 設定與工作階段紀錄
+        purpose: GitHub Copilot CLI（在文字指令視窗使用的 AI 程式助理）在此保存個人設定、登入狀態、對話工作階段、自訂指示與技能、工具權限、外掛及日誌。
+        if_deleted: 過去的工作階段、個人設定、自訂指示和已儲存的權限會遺失，可能需要重新登入並安裝外掛。
+        advice: 部分項目在第一次使用相關功能時才會出現。這裡可能含有登入資訊或連線金鑰。環境變數（系統提供給程式讀取的設定值）COPILOT_HOME 可改變位置。
+      en:
+        name: GitHub Copilot CLI Settings and Sessions
+        purpose: GitHub Copilot CLI (an AI coding assistant used in a text command window) keeps personal settings, sign-in state, chat sessions, custom instructions and skills, tool permissions, plugins and logs here.
+        if_deleted: Past sessions, personal settings, custom instructions and saved permissions are lost. Signing in and installing plugins again may be necessary.
+        advice: Some items appear only after a related feature is first used. The folder may contain sign-in information or connection keys. The COPILOT_HOME environment variable (a setting programs read from the system) can change the location.
+    sources:
+      - url: "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference"
+        accessed: "2026-12-23"
+
+  - id: gpt4all.models-chats
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/nomic.ai/GPT4All"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GPT4All 模型與對話紀錄
+        purpose: GPT4All（在自己電腦上執行 AI 模型的聊天程式）預設把下載的模型、對話紀錄，以及本機文件功能的索引資料庫放在這裡。
+        if_deleted: 只存在這裡的對話會遺失，模型需要重新下載，本機文件的索引也需要重新建立。自行放入的模型若沒有其他副本，也會一併失去。
+        advice: 模型存放位置可以在程式設定中更改，對話與索引會跟著使用該位置。程式的偏好設定另外存放在 Roaming 區域的 nomic.ai 資料夾。
+      en:
+        name: GPT4All Models and Chats
+        purpose: GPT4All (a chat program that runs AI models on your own computer) stores downloaded models, chat history and the index database for its local documents feature here by default.
+        if_deleted: Chats kept only here are lost, models have to be downloaded again, and the local documents index has to be rebuilt. Models added by hand are also lost if no other copy exists.
+        advice: The model location can be changed in the program settings, and chats and the index use that location too. Program preferences are stored separately in the nomic.ai folder in the Roaming area.
+    sources:
+      - url: "https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions"
+        accessed: "2026-12-23"
+      - url: "https://github.com/nomic-ai/gpt4all/blob/b666d16db5aeab8b91aaf7963adcee9c643734d7/gpt4all-chat/src/mysettings.cpp#L78-L90"
+        accessed: "2026-12-23"
+      - url: "https://github.com/nomic-ai/gpt4all/blob/b666d16db5aeab8b91aaf7963adcee9c643734d7/gpt4all-chat/src/chatlistmodel.cpp#L66-L69"
+        accessed: "2026-12-23"
+      - url: "https://github.com/nomic-ai/gpt4all/blob/b666d16db5aeab8b91aaf7963adcee9c643734d7/gpt4all-chat/src/database.cpp#L917-L925"
+        accessed: "2026-12-23"
+
+  - id: gpt4all.settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/nomic.ai"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GPT4All 偏好設定
+        purpose: 此處保存 GPT4All（在自己電腦上執行 AI 模型的聊天程式）的使用者設定。
+        if_deleted: 程式會失去這裡的個人設定，可能回到預設值。若原本改過模型存放位置，可能需要重新指定才能看到原有模型與對話。
+        advice: 模型和對話預設放在 Local 區域的 nomic.ai/GPT4All 資料夾，與這裡分開。較舊版本也可能把對話檔放在設定資料夾中。
+      en:
+        name: GPT4All Preferences
+        purpose: This folder holds user settings for GPT4All (a chat program that runs AI models on your own computer).
+        if_deleted: The program loses the personal settings stored here and may return to defaults. If the model location had been changed, it may have to be set again before existing models and chats appear.
+        advice: Models and chats are stored separately by default, in the nomic.ai/GPT4All folder in the Local area. Older versions may also have kept chat files in the settings folder.
+    sources:
+      - url: "https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions"
+        accessed: "2026-12-23"
+      - url: "https://github.com/nomic-ai/gpt4all/blob/b666d16db5aeab8b91aaf7963adcee9c643734d7/gpt4all-chat/src/chatlistmodel.cpp#L181-L192"
+        accessed: "2026-12-23"
+
+  - id: ipython.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.ipython"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: IPython 設定與指令歷史
+        purpose: IPython（功能較多的 Python 互動操作介面，Jupyter 也常搭配使用）在此保存個人設定、輸入過的指令歷史與擴充功能。資料依設定檔組合分開存放，預設組合是 profile_default。
+        if_deleted: 過去的指令歷史和自訂設定會遺失。IPython 再次使用時可以建立新的資料夾，但內容不會包含原有紀錄。
+        advice: 指令歷史可能含有曾經輸入的密碼或其他敏感內容。環境變數（系統提供給程式讀取的設定值）IPYTHONDIR 可改變位置。
+      en:
+        name: IPython Settings and Command History
+        purpose: IPython (a feature-rich interactive interface for Python, often used with Jupyter) keeps personal settings, the history of entered commands and extensions here. Data is separated by profile, and the default one is profile_default.
+        if_deleted: Past command history and custom settings are lost. IPython can create a new folder when used again, but it will not contain the earlier records.
+        advice: Command history may contain passwords or other sensitive text that was typed in. The IPYTHONDIR environment variable (a setting programs read from the system) can change the location.
+    sources:
+      - url: "https://ipython.readthedocs.io/en/stable/config/intro.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ipython/ipython/blob/667da8b0d54dc92a37e1a868350851f9bb6c4ed8/IPython/paths.py#L19-L39"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ipython/ipython/blob/667da8b0d54dc92a37e1a868350851f9bb6c4ed8/IPython/core/history.py#L874-L875"
+        accessed: "2026-12-23"
+
+  - id: jan.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Jan"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Jan 對話、助手與本機模型
+        purpose: Jan（可在自己電腦上執行 AI 模型的聊天程式）預設把資料放在其中的 data 子資料夾，包括對話串、助手設定、擴充功能、下載的模型、執行模型所需的元件與日誌。
+        if_deleted: 只存在這裡的對話與助手設定會遺失，模型和執行元件需要重新下載。
+        advice: 資料夾位置可在程式的一般設定中更改，因此實際資料可能在別處。單一模型就可能占用數 GB。
+      en:
+        name: Jan Chats, Assistants and Local Models
+        purpose: Jan (a chat program that can run AI models on your own computer) keeps its data in the data subfolder by default. This includes chat threads, assistant settings, extensions, downloaded models, components needed to run models, and logs.
+        if_deleted: Chats and assistant settings kept only here are lost, and models and runtime components have to be downloaded again.
+        advice: The folder location can be changed in the program's general settings, so the actual data may be elsewhere. A single model can take up several gigabytes.
+    sources:
+      - url: "https://docs.jan.ai/desktop/data-folder"
+        accessed: "2026-12-23"
+
+  - id: jupyter.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.jupyter"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Jupyter 個人設定
+        purpose: Jupyter（在瀏覽器中撰寫並執行程式的筆記本工具）預設在此保存設定檔。若設定過登入密碼，密碼的雜湊值（無法直接看出原文的轉換結果）也會記錄在這裡。
+        if_deleted: 自訂設定與登入密碼設定會遺失，之後可能以預設設定啟動，需要時得重新設定。
+        advice: 筆記本檔案存放在使用者自己選擇的工作資料夾，與這裡的設定分開。環境變數（系統提供給程式讀取的設定值）JUPYTER_CONFIG_DIR 可改變位置。
+      en:
+        name: Jupyter Personal Settings
+        purpose: Jupyter (a notebook tool for writing and running code in a browser) stores its settings files here by default. If a login password was set, its hash (a converted form that does not directly reveal the original) is recorded here too.
+        if_deleted: Custom settings and the login password setup are lost. Jupyter may then start with defaults, and anything needed has to be configured again.
+        advice: Notebook files are stored in working folders chosen by the user, separate from these settings. The JUPYTER_CONFIG_DIR environment variable (a setting programs read from the system) can change the location.
+    sources:
+      - url: "https://docs.jupyter.org/en/latest/use/jupyter-directories.html"
+        accessed: "2026-12-23"
+      - url: "https://jupyter-server.readthedocs.io/en/latest/operators/public-server.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/jupyter/jupyter_core/blob/c68dbfd922a0e22966cecef4c5140a2a5e54e663/jupyter_core/paths.py#L142-L160"
+        accessed: "2026-12-23"
+
+  - id: jupyter.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/jupyter"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Jupyter 核心清單、擴充與執行資料
+        purpose: Jupyter（在瀏覽器中撰寫並執行程式的筆記本工具）在此保存目前使用者的核心清單（記錄可用哪些程式語言環境執行筆記本）、擴充元件與範本。runtime 子資料夾存放執行期間的連線資訊。
+        if_deleted: 登記在這裡的核心與擴充元件可能從 Jupyter 中消失，需要重新登記或安裝。正在執行的 Jupyter 可能失去連線資訊。
+        advice: 核心與擴充元件也可能安裝在 Python 環境內或全電腦共用的位置，那些內容不在這裡。環境變數（系統提供給程式讀取的設定值）JUPYTER_DATA_DIR 可改變位置。
+      en:
+        name: Jupyter Kernel List, Extensions and Runtime Data
+        purpose: Jupyter (a notebook tool for writing and running code in a browser) keeps the current user's kernel list (which language environments can run notebooks), extensions and templates here. The runtime subfolder holds connection details used while it is running.
+        if_deleted: Kernels and extensions registered here may disappear from Jupyter and need to be registered or installed again. A running Jupyter may lose its connection details.
+        advice: Kernels and extensions can also be installed inside a Python environment or in a location shared by the whole computer, and those are not stored here. The JUPYTER_DATA_DIR environment variable (a setting programs read from the system) can change the location.
+    sources:
+      - url: "https://docs.jupyter.org/en/latest/use/jupyter-directories.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/jupyter/jupyter_core/blob/c68dbfd922a0e22966cecef4c5140a2a5e54e663/jupyter_core/paths.py#L163-L193"
+        accessed: "2026-12-23"
+
+  - id: keras.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.keras"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Keras 設定與下載資料
+        purpose: Keras（建立與訓練 AI 模型的 Python 工具）在此保存設定檔 keras.json，並存放透過它下載的資料集等檔案。
+        if_deleted: 自訂設定會遺失，之後可能改用預設值。再次使用下載過的檔案時可能需要重新下載，離線或來源已移除時可能無法取得。
+        advice: 程式可以指定其他下載位置，因此資料不一定都在這裡。環境變數（系統提供給程式讀取的設定值）KERAS_HOME 可改變整個資料夾的位置。
+      en:
+        name: Keras Settings and Downloads
+        purpose: Keras (a Python tool for building and training AI models) keeps its keras.json settings file here, along with files downloaded through it, such as datasets.
+        if_deleted: Custom settings are lost and defaults may be used afterward. Files downloaded earlier may have to be downloaded again, which can fail when offline or if the source has been removed.
+        advice: Programs can choose other download locations, so not all data is necessarily here. The KERAS_HOME environment variable (a setting programs read from the system) can change the location of the whole folder.
+    sources:
+      - url: "https://keras.io/api/utils/python_utils/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/keras-team/keras/blob/dc01a0a3028eaec3e9e14ed2f105831895de3681/keras/src/backend/config.py#L622-L639"
+        accessed: "2026-12-23"
+
+  - id: llama-cpp.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/llama.cpp"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: llama.cpp 模型下載快取
+        purpose: llama.cpp（在自己電腦上執行 AI 語言模型的工具）會把從網址等來源下載的模型檔放在這裡。使用多台電腦分擔運算的功能時，也可能在 rpc 子資料夾留下快取。
+        if_deleted: 下次使用這些模型時需要再次指定來源並重新下載，離線或來源已移除時可能無法取得。llama.cpp 程式本身不在這裡。
+        advice: 目前版本從 Hugging Face（AI 模型分享平台）取得的模型，預設改放在該平台共用的快取資料夾。環境變數（系統提供給程式讀取的設定值）LLAMA_CACHE 可改變位置。
+      en:
+        name: llama.cpp Model Download Cache
+        purpose: llama.cpp (a tool for running AI language models on your own computer) stores model files downloaded from sources such as web addresses here. Its feature for sharing work across computers may also leave a cache in the rpc subfolder.
+        if_deleted: Using these models again requires specifying the source and downloading them again, which can fail when offline or if the source has been removed. The llama.cpp program itself is not stored here.
+        advice: In current versions, models obtained from Hugging Face (a platform for sharing AI models) go to that platform's shared cache folder by default. The LLAMA_CACHE environment variable (a setting programs read from the system) can change the location.
+    sources:
+      - url: "https://github.com/ggml-org/llama.cpp/blob/15dd768f9eafca0a24d9e2e063876d8034019a57/common/common.cpp#L991-L1010"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ggml-org/llama.cpp/blob/15dd768f9eafca0a24d9e2e063876d8034019a57/common/download.cpp#L1039-L1043"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ggml-org/llama.cpp/blob/15dd768f9eafca0a24d9e2e063876d8034019a57/common/arg.cpp#L337-L341"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ggml-org/llama.cpp/blob/15dd768f9eafca0a24d9e2e063876d8034019a57/common/hf-cache.cpp#L36-L51"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ggml-org/llama.cpp/blob/15dd768f9eafca0a24d9e2e063876d8034019a57/tools/rpc/rpc-server.cpp#L227-L229"
+        accessed: "2026-12-23"
+
+  - id: matplotlib.config-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.matplotlib"
+        - "{LocalAppData}/matplotlib"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Matplotlib 個人設定與字型快取
+        purpose: Matplotlib（繪製圖表的 Python 工具）在此保存使用者的自訂設定，以及為了加快速度而建立的快取，例如電腦上的字型清單。
+        if_deleted: 字型清單等快取可以重新產生，下次繪圖可能較慢。使用者自行建立的設定若只存在這裡，就會遺失。
+        advice: 使用者目錄下的 .matplotlib 是原有位置，較新的程式碼在沒有該資料夾時會改用 Local 區域的 matplotlib。環境變數（系統提供給程式讀取的設定值）MPLCONFIGDIR 可改變位置。
+      en:
+        name: Matplotlib Personal Settings and Font Cache
+        purpose: Matplotlib (a Python tool for drawing charts) keeps the user's custom settings here, along with caches that improve speed, such as a list of fonts on the computer.
+        if_deleted: Caches such as the font list can be generated again, though the next chart may be slower. Settings created by the user are lost if stored only here.
+        advice: The .matplotlib folder under the user folder is the original location. Newer code uses matplotlib in the Local area when that folder does not exist. The MPLCONFIGDIR environment variable (a setting programs read from the system) can change the location.
+    sources:
+      - url: "https://matplotlib.org/stable/install/environment_variables_faq.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/matplotlib/matplotlib/blob/f0f561f78a85c3cf04c7560b9891dca1a4573e0a/lib/matplotlib/__init__.py#L522-L556"
+        accessed: "2026-12-23"
+      - url: "https://github.com/matplotlib/matplotlib/blob/f0f561f78a85c3cf04c7560b9891dca1a4573e0a/lib/matplotlib/font_manager.py#L1784-L1786"
+        accessed: "2026-12-23"
+
+  - id: openai-whisper.model-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cache/whisper"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Whisper 語音辨識模型快取
+        purpose: OpenAI Whisper（把語音轉成文字的 Python 工具）會把下載的官方模型檔放在這裡，之後使用同一個模型時就不必重新下載。
+        if_deleted: 下次使用官方模型時，Whisper 會自動重新下載。離線時無法載入缺少的模型，較大的模型也需要較長的下載時間。
+        advice: 程式可以指定其他下載位置，環境變數（系統提供給程式讀取的設定值）XDG_CACHE_HOME 也會改變位置。其他以 Whisper 為基礎的軟體可能把模型放在別處。
+      en:
+        name: Whisper Speech Recognition Model Cache
+        purpose: OpenAI Whisper (a Python tool that turns speech into text) keeps downloaded official model files here so the same model does not have to be downloaded each time.
+        if_deleted: Whisper downloads an official model again the next time it is used. A missing model cannot be loaded offline, and larger models take longer to download.
+        advice: Programs can choose another download location, and the XDG_CACHE_HOME environment variable (a setting programs read from the system) also changes it. Other software based on Whisper may keep models elsewhere.
+    sources:
+      - url: "https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/__init__.py#L54-L95"
+        accessed: "2026-12-23"
+      - url: "https://github.com/openai/whisper/blob/86098128c0b4f24f0e2aa2994de830614b474227/whisper/__init__.py#L130-L138"
+        accessed: "2026-12-23"
+
+  - id: opencode.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.local/share/opencode"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: opencode 對話、登入資料與日誌
+        purpose: opencode（協助撰寫程式的 AI 工具）在此保存資料庫與日誌。資料庫中包含對話工作階段與訊息、已儲存的 AI 服務金鑰與登入權杖（證明已登入的資料），舊版則使用 auth.json 保存認證資料。
+        if_deleted: 只存在這裡的對話工作階段與訊息會遺失；已儲存的金鑰與登入狀態也會消失，需要重新連接 AI 服務。
+        advice: 這裡含有可用來存取 AI 服務的憑證，分享或複製整個資料夾時需要留意。環境變數（系統提供給程式讀取的設定值）XDG_DATA_HOME 可改變位置。
+      en:
+        name: opencode Chats, Sign-in Data and Logs
+        purpose: opencode (an AI tool that helps write code) keeps its database and logs here. The database includes chat sessions and messages, saved keys for AI services, and sign-in tokens (data proving that you are signed in). Older versions kept authentication data in auth.json.
+        if_deleted: Chat sessions and messages kept only here are lost; saved keys and sign-in state are also lost, and AI services have to be connected again.
+        advice: The folder contains credentials that can access AI services, which matters when sharing or copying it. The XDG_DATA_HOME environment variable (a setting programs read from the system) can change the location.
+    sources:
+      - url: "https://opencode.ai/docs/troubleshooting/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/anomalyco/opencode/blob/482409f0247779837b323c983b8b1e993b479884/packages/util/src/global-roots.ts#L4-L18"
+        accessed: "2026-12-23"
+      - url: "https://github.com/anomalyco/opencode/blob/482409f0247779837b323c983b8b1e993b479884/services/site/src/docs/content/cli/providers.mdx?plain=1#L131-L143"
+        accessed: "2026-12-23"
+      - url: "https://github.com/anomalyco/opencode/blob/482409f0247779837b323c983b8b1e993b479884/packages/core/src/session/sql.ts#L31-L135"
+        accessed: "2026-12-23"
+
+  - id: opencode.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/opencode"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: opencode 個人設定
+        purpose: opencode（協助撰寫程式的 AI 工具）在此保存套用到所有專案的個人設定，也可放置給 AI 的共用指示檔 AGENTS.md。
+        if_deleted: 共用設定與自訂指示會遺失，工具可能改用預設值。各專案資料夾內的設定另外存放。
+        advice: 登入資料、資料庫與日誌預設存放在使用者目錄下的 .local/share/opencode。環境變數（系統提供給程式讀取的設定值）XDG_CONFIG_HOME 可改變設定位置。
+      en:
+        name: opencode Personal Settings
+        purpose: opencode (an AI tool that helps write code) keeps personal settings that apply to every project here. The folder can also hold AGENTS.md, a file of shared instructions for the AI.
+        if_deleted: Shared settings and custom instructions are lost, and the tool may use defaults instead. Settings inside individual project folders are stored separately.
+        advice: Sign-in data, the database and logs are stored in .local/share/opencode under the user folder by default. The XDG_CONFIG_HOME environment variable (a setting programs read from the system) can change the settings location.
+    sources:
+      - url: "https://github.com/anomalyco/opencode/blob/482409f0247779837b323c983b8b1e993b479884/packages/util/src/global-roots.ts#L4-L18"
+        accessed: "2026-12-23"
+      - url: "https://github.com/anomalyco/opencode/blob/482409f0247779837b323c983b8b1e993b479884/services/site/src/docs/content/config.mdx?plain=1#L74-L110"
+        accessed: "2026-12-23"
+      - url: "https://github.com/anomalyco/opencode/blob/482409f0247779837b323c983b8b1e993b479884/services/site/src/docs/content/migrate-v1.mdx?plain=1#L554-L555"
+        accessed: "2026-12-23"
+
+  - id: paddlex.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.paddlex"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PaddleX 與 PaddleOCR 模型快取與暫存
+        purpose: PaddleX（百度飛槳的 AI 模型工具，新版 PaddleOCR 文字辨識也會使用）在此存放下載的官方模型、字型、以網址指定的輸入檔案副本（predict_input 子資料夾）、暫存檔與運算快取。
+        if_deleted: 下次使用時會重新建立資料夾並下載所需的官方模型與字型，離線或無法連上模型來源時相關功能可能無法使用；predict_input 中的輸入檔案副本不會自動恢復，需要從原網址重新取得。
+        advice: 較大的模型需要較長的下載時間。環境變數（系統提供給程式讀取的設定值）PADDLE_PDX_CACHE_HOME 可改變位置。自行放進這裡的檔案不會自動恢復。
+      en:
+        name: PaddleX and PaddleOCR Model Cache and Temp Files
+        purpose: PaddleX (an AI model toolkit from Baidu PaddlePaddle, also used by newer versions of PaddleOCR text recognition) stores downloaded official models, fonts, copies of input files specified by URL (in the predict_input subfolder), temporary files and computation caches here.
+        if_deleted: The folder is created again on next use and needed official models and fonts are downloaded, though related features may not work offline or when model sources are unreachable. Input file copies in predict_input do not come back automatically and must be fetched from their original URLs again.
+        advice: Larger models take longer to download. The PADDLE_PDX_CACHE_HOME environment variable (a setting programs read from the system) can change the location. Files added here by hand do not come back automatically.
+    sources:
+      - url: "https://github.com/PaddlePaddle/PaddleX/blob/3e3e4dd933a740865265b3ce97ceb03c22e4c96a/paddlex/utils/cache.py#L28-L68"
+        accessed: "2026-12-23"
+      - url: "https://github.com/PaddlePaddle/PaddleX/blob/3e3e4dd933a740865265b3ce97ceb03c22e4c96a/paddlex/inference/utils/official_models.py#L885-L976"
+        accessed: "2026-12-23"
+      - url: "https://github.com/PaddlePaddle/PaddleX/blob/3e3e4dd933a740865265b3ce97ceb03c22e4c96a/paddlex/utils/fonts.py#L85-L100"
+        accessed: "2026-12-23"
+      - url: "https://github.com/PaddlePaddle/PaddleX/blob/3e3e4dd933a740865265b3ce97ceb03c22e4c96a/paddlex/inference/common/batch_sampler/image_batch_sampler.py#L75-L80"
+        accessed: "2026-12-23"
+      - url: "https://github.com/PaddlePaddle/PaddleOCR/blob/5cf92330404ea5860077b488557bdce2268e980e/pyproject.toml#L49"
+        accessed: "2026-12-23"
+
+  - id: stability-matrix.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/StabilityMatrix"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Stability Matrix 設定、套件與模型
+        purpose: Stability Matrix（集中安裝與管理多種 AI 繪圖程式的工具）在此保存設定、資料庫位置紀錄與日誌。這裡也是預設的資料位置，因此可能包含已安裝的繪圖程式、共用模型、工作流程與圖片。
+        if_deleted: 使用預設位置時，只存在這裡的圖片、工作流程與設定會遺失，繪圖程式和模型需要重新安裝或下載。資料放在別處時，程式會失去位置紀錄，需要重新指定。
+        advice: 首次設定時可以選擇其他資料位置。使用可攜模式（資料跟著程式資料夾移動）時，主要資料放在程式旁的 Data 資料夾。
+      en:
+        name: Stability Matrix Settings, Packages and Models
+        purpose: Stability Matrix (a tool that installs and manages several AI image programs in one place) keeps settings, a record of its data location and logs here. This is also the default data location, so it may contain installed image programs, shared models, workflows and images.
+        if_deleted: With the default location, images, workflows and settings kept only here are lost, and image programs and models have to be installed or downloaded again. If the data is elsewhere, the app loses the record of its location and it has to be selected again.
+        advice: Another data location can be chosen during first setup. In portable mode (data moves together with the program folder), the main data is in the Data folder next to the program.
+    sources:
+      - url: "https://github.com/LykosAI/StabilityMatrix/blob/79dd8c682c0b38a004cc7629d1be97c19ffc9021/StabilityMatrix.Core/Helper/Compat.cs#L42-L55"
+        accessed: "2026-12-23"
+      - url: "https://github.com/LykosAI/StabilityMatrix/blob/79dd8c682c0b38a004cc7629d1be97c19ffc9021/StabilityMatrix.Avalonia/ViewModels/Dialogs/SelectDataDirectoryViewModel.cs#L30-L36"
+        accessed: "2026-12-23"
+      - url: "https://github.com/LykosAI/StabilityMatrix/blob/79dd8c682c0b38a004cc7629d1be97c19ffc9021/StabilityMatrix.Core/Services/SettingsManager.cs#L65-L74"
+        accessed: "2026-12-23"
+      - url: "https://github.com/LykosAI/StabilityMatrix/blob/79dd8c682c0b38a004cc7629d1be97c19ffc9021/StabilityMatrix.Core/Services/SettingsManager.cs#L338-L371"
+        accessed: "2026-12-23"
+
+  - id: ultralytics.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Ultralytics"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Ultralytics YOLO 設定與字型
+        purpose: Ultralytics（提供 YOLO 影像辨識模型的 Python 工具）在此保存 settings.json，內容包括資料集、模型與訓練結果的存放位置、外部服務開關，也可能含有服務金鑰。繪製結果所需的字型也會放在這裡。
+        if_deleted: 自訂的存放位置、服務開關與只存在這裡的金鑰會遺失，工具會改用預設設定。原本放在自訂位置的資料集可能需要重新指定路徑。
+        advice: 資料集、模型權重與訓練結果預設放在其他位置，路徑記錄於 settings.json。環境變數（系統提供給程式讀取的設定值）YOLO_CONFIG_DIR 可改變此資料夾的位置。
+      en:
+        name: Ultralytics YOLO Settings and Fonts
+        purpose: Ultralytics (a Python tool providing YOLO image recognition models) keeps settings.json here. It records where datasets, models and training results are stored and which external services are enabled, and it may contain service keys. Fonts used to draw results are kept here too.
+        if_deleted: Custom storage locations, service choices and keys kept only here are lost, and the tool uses default settings instead. Paths to datasets in custom locations may have to be set again.
+        advice: Datasets, model weights and training results are stored elsewhere by default, with their paths recorded in settings.json. The YOLO_CONFIG_DIR environment variable (a setting programs read from the system) can change the location of this folder.
+    sources:
+      - url: "https://github.com/ultralytics/ultralytics/blob/79f88e835df27c0bb4f73da29fcc597378df5b26/ultralytics/utils/__init__.py#L1232-L1287"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ultralytics/ultralytics/blob/79f88e835df27c0bb4f73da29fcc597378df5b26/ultralytics/utils/__init__.py#L1696-L1722"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ultralytics/ultralytics/blob/79f88e835df27c0bb4f73da29fcc597378df5b26/ultralytics/utils/checks.py#L455-L480"
+        accessed: "2026-12-23"

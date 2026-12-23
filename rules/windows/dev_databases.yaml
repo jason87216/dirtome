@@ -1,0 +1,437 @@
+schema: 1
+rules:
+  - id: microsoft-sql-server.installation
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{ProgramFiles}/Microsoft SQL Server"
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SQL Server 程式與資料庫
+        purpose: Microsoft SQL Server（在背景存放與查詢資料的資料庫伺服器）的預設安裝位置。各個執行個體（同一台電腦上各自獨立運作的一套資料庫服務）的程式、預設的資料庫檔案，以及多個執行個體共用的元件都在這裡。
+        if_deleted: 資料庫服務與相關工具可能無法運作，存放在這裡的資料庫內容也會一併遺失。重新安裝可以取回程式，但資料庫內容需要另有備份才能還原。
+        advice: 名稱帶有版本編號的子資料夾可能由多個執行個體或工具共用，看起來像舊版也不代表已停用。安裝時可以把資料庫檔案放到其他位置，因此資料不一定都在這裡。
+      en:
+        name: SQL Server Programs and Databases
+        purpose: The default installation location of Microsoft SQL Server (a database server that stores and looks up data in the background). It holds the programs and default database files of each instance (a separately running copy of the database service on the same computer), plus components shared by several instances.
+        if_deleted: The database service and related tools may stop working, and database content stored here is lost as well. Reinstalling can bring back the programs, but restoring database content requires a separate backup.
+        advice: Subfolders named with a version number may be shared by several instances or tools, so one that looks old is not necessarily unused. Database files can be placed elsewhere during setup, so the data is not necessarily all here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/sql/sql-server/install/file-locations-for-default-and-named-instances-of-sql-server"
+        accessed: "2026-12-23"
+
+  - id: microsoft-sql-server.localdb-instances
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/Microsoft SQL Server Local DB"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SQL Server LocalDB 本機資料庫
+        purpose: SQL Server Express LocalDB（供開發與桌面程式使用的輕量版資料庫）在此保存目前使用者的執行個體（各自獨立運作的一套資料庫），包含維持運作的系統資料庫與錯誤紀錄。使用者或程式建立的資料庫通常也放在其中的 Instances 子資料夾。
+        if_deleted: 存放在這裡的資料庫內容會遺失，依賴這些資料庫的程式可能無法讀取資料。沒有另外備份時，未必能取回原本的內容。
+        advice: 資料庫檔案的位置可由使用者或程式指定，不一定都在這裡。有些執行個體是由特定程式自行建立，單看名稱不容易判斷是誰在使用。
+      en:
+        name: SQL Server LocalDB Databases
+        purpose: SQL Server Express LocalDB (a lightweight database for development and desktop programs) keeps the current user's instances (separately running copies of the database) here, including the system databases they run on and error logs. Databases created by the user or by programs are typically also placed in the Instances subfolder.
+        if_deleted: Database content stored here is lost, and programs that rely on these databases may be unable to read their data. Without a separate backup, the original content may not be retrievable.
+        advice: The user or a program can choose where database files are stored, so they are not necessarily all here. Some instances are created by a particular program, and the name alone may not show which one uses it.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/sql-server-express-localdb"
+        accessed: "2026-12-23"
+
+  - id: microsoft-ssms.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/SQL Server Management Studio"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SSMS 使用者查詢範本
+        purpose: SQL Server Management Studio（簡稱 SSMS，管理 SQL Server 資料庫的軟體）在此依版本編號分開存放使用者的檔案。其中的 Templates 子資料夾是查詢範本（可重複套用的資料庫指令檔），由軟體在第一次開啟範本總管時複製過來，也可以加入自己撰寫的範本。
+        if_deleted: 只存在這裡的自訂範本與對內建範本所做的修改會遺失。資料庫伺服器上的資料不在這個範本資料夾內。
+        advice: 官方文件只說明了 Templates 子資料夾，並以版本編號 130 為例，其他子資料夾的用途以及較新版本是否沿用同一位置，尚未確認。
+      en:
+        name: SSMS User Query Templates
+        purpose: SQL Server Management Studio (SSMS, software for managing SQL Server databases) keeps the user's files here, separated by version number. The Templates subfolder holds query templates (reusable database scripts) that the software copies there the first time Template Explorer is opened, and users can add templates they wrote themselves.
+        if_deleted: Custom templates and changes to built-in templates that exist only here are lost. Data on database servers is not stored in this template folder.
+        advice: The official documentation describes only the Templates subfolder, using version number 130 as the example. The purpose of other subfolders, and whether newer versions use the same location, is unconfirmed.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/ssms/template/template-explorer"
+        accessed: "2026-12-23"
+
+  - id: postgresql.installation
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{ProgramFiles}/PostgreSQL"
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PostgreSQL 程式與資料庫
+        purpose: PostgreSQL（在背景存放與查詢資料的資料庫伺服器）使用 EDB 提供的 Windows 安裝程式時的預設位置，依主要版本分成子資料夾。每個版本資料夾內有程式檔，預設也包含 data 子資料夾，用來保存資料庫內容與伺服器設定。
+        if_deleted: 對應版本的資料庫伺服器與工具會無法使用，存放在 data 子資料夾的資料庫內容也會遺失。重新安裝可以取回程式，但資料庫內容需要另有備份才能還原。
+        advice: 升級後留下的舊版資料夾仍可能存有尚未轉移的資料庫。安裝時可以為資料另選位置，因此資料不一定都在這裡。
+      en:
+        name: PostgreSQL Programs and Databases
+        purpose: The default location used by the EDB Windows installer for PostgreSQL (a database server that stores and looks up data in the background), with a subfolder for each major version. Each version folder holds program files and, by default, a data subfolder that keeps database content and server settings.
+        if_deleted: The database server and tools of that version stop working, and database content stored in the data subfolder is lost. Reinstalling can bring back the programs, but restoring database content requires a separate backup.
+        advice: An older version's folder left after an upgrade may still hold databases that were not moved. A different location can be chosen for the data during setup, so the data is not necessarily all here.
+    sources:
+      - url: "https://www.enterprisedb.com/docs/supported-open-source/postgresql/installing/windows/"
+        accessed: "2026-12-23"
+      - url: "https://www.enterprisedb.com/docs/supported-open-source/postgresql/installing/command_line_parameters/"
+        accessed: "2026-12-23"
+      - url: "https://www.postgresql.org/docs/current/storage-file-layout.html"
+        accessed: "2026-12-23"
+
+  - id: postgresql.client-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/postgresql"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PostgreSQL 連線密碼與指令紀錄
+        purpose: PostgreSQL（一種資料庫）的連線工具在此讀取使用者的個人檔案，可能包含連線密碼檔 pgpass.conf、確認雙方身分用的憑證與私密金鑰（等同密碼的檔案），以及指令工具 psql 的啟動設定與輸入過的指令紀錄。
+        if_deleted: 只存在這裡的密碼、憑證、金鑰、啟動設定與指令紀錄會遺失。依賴這些檔案自動登入的工具或排程可能無法連線，需要重新設定或向管理者索取憑證。資料庫伺服器上的資料不在此資料夾內。
+        advice: 這裡的檔案可能直接含有密碼與私密金鑰，備份或分享時需要保密。這些檔案都可以改放其他位置，因此不一定全部在這裡。
+      en:
+        name: PostgreSQL Connection Passwords and Command History
+        purpose: Connection tools for PostgreSQL (a database) read the user's personal files here. These may include the connection password file pgpass.conf, certificates and private keys used to confirm each side's identity (files as sensitive as passwords), and the startup settings and typed command history of the psql command tool.
+        if_deleted: Passwords, certificates, keys, startup settings and command history stored only here are lost. Tools or scheduled jobs that rely on these files to sign in may be unable to connect, and the files must be set up again or certificates requested from an administrator. Data on database servers is not stored in this folder.
+        advice: Files here may directly contain passwords and private keys, so backups and shared copies should be kept confidential. All of these files can be placed elsewhere, so they are not necessarily all here.
+    sources:
+      - url: "https://www.postgresql.org/docs/current/libpq-pgpass.html"
+        accessed: "2026-12-23"
+      - url: "https://www.postgresql.org/docs/current/libpq-ssl.html"
+        accessed: "2026-12-23"
+      - url: "https://www.postgresql.org/docs/current/app-psql.html"
+        accessed: "2026-12-23"
+
+  - id: pgadmin.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/pgAdmin"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: pgAdmin 伺服器清單與查詢紀錄
+        purpose: pgAdmin 4（管理 PostgreSQL 資料庫的軟體）預設在此保存自己的設定資料庫 pgadmin4.db，內容包含伺服器清單、選擇儲存的連線密碼、偏好設定與查詢紀錄。這裡也有登入狀態、紀錄檔，以及軟體內檔案管理功能使用的 storage 子資料夾。
+        if_deleted: 只存在這裡的伺服器清單、已儲存的密碼、偏好設定、查詢紀錄，以及存在 storage 子資料夾的檔案會遺失，需要重新建立。PostgreSQL 伺服器上的資料不在此資料夾內。
+        advice: 連線資訊與查詢內容可能涉及機密，備份或分享時需要保密。設定資料庫的位置可以更改，實際內容不一定都在這裡。
+      en:
+        name: pgAdmin Server List and Query History
+        purpose: By default, pgAdmin 4 (software for managing PostgreSQL databases) keeps its own settings database, pgadmin4.db, here. It includes the server list, connection passwords the user chose to save, preferences and query history. The folder also holds sign-in sessions, log files and the storage subfolder used by the software's file manager.
+        if_deleted: The server list, saved passwords, preferences, query history and files in the storage subfolder that exist only here are lost and must be created again. Data on PostgreSQL servers is not stored in this folder.
+        advice: Connection details and query content may be confidential, so backups and shared copies should be kept private. The settings database can be moved, so not all content is necessarily here.
+    sources:
+      - url: "https://github.com/pgadmin-org/pgadmin4/blob/74a4471828a4b7181179c56de03e1310ead9266d/web/config.py#L266-L282"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pgadmin-org/pgadmin4/blob/74a4471828a4b7181179c56de03e1310ead9266d/web/config.py#L332"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pgadmin-org/pgadmin4/blob/74a4471828a4b7181179c56de03e1310ead9266d/web/config.py#L379-L380"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pgadmin-org/pgadmin4/blob/74a4471828a4b7181179c56de03e1310ead9266d/web/config.py#L428"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pgadmin-org/pgadmin4/blob/74a4471828a4b7181179c56de03e1310ead9266d/web/config.py#L550"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pgadmin-org/pgadmin4/blob/74a4471828a4b7181179c56de03e1310ead9266d/web/branding.py#L15-L21"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pgadmin-org/pgadmin4/blob/74a4471828a4b7181179c56de03e1310ead9266d/web/pgadmin/model/__init__.py#L282-L500"
+        accessed: "2026-12-23"
+
+  - id: beekeeper-studio.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/beekeeper-studio"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Beekeeper Studio 連線與查詢
+        purpose: Beekeeper Studio（連接與查詢資料庫的軟體）在此保存使用者資料。其中的 app.db 存放已儲存的連線與查詢，另有軟體自動產生的加密金鑰檔（用來保護內容的密碼檔）、外掛、佈景主題與紀錄檔。
+        if_deleted: 只存在這裡的連線設定與已儲存的查詢會遺失，需要重新建立。軟體下次啟動時會產生新的金鑰檔，但不會取回原本的內容。所連接的資料庫伺服器上的資料不在此資料夾內。
+        advice: 金鑰檔與 app.db 同在這個資料夾，備份時兩者需要一起保留，分享時也要注意保密。免安裝的可攜版會把資料放在程式旁邊的資料夾，而不是這裡。
+      en:
+        name: Beekeeper Studio Connections and Queries
+        purpose: Beekeeper Studio (software for connecting to and querying databases) keeps user data here. Its app.db file stores saved connections and queries, alongside an encryption key file the software generates (a secret used to protect content), plugins, themes and log files.
+        if_deleted: Connection settings and saved queries that exist only here are lost and must be created again. The software generates a new key file at the next start, but this does not bring back the original content. Data on the database servers it connects to is not stored in this folder.
+        advice: The key file and app.db are in the same folder, so a backup needs both, and shared copies should be kept confidential. The portable version, which runs without installation, stores its data in a folder next to the program instead of here.
+    sources:
+      - url: "https://docs.beekeeperstudio.io/support/data-location/"
+        accessed: "2026-12-23"
+      - url: "https://docs.beekeeperstudio.io/support/troubleshooting/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/beekeeper-studio/beekeeper-studio/blob/6ceb247157e8e0dc67a8175cb5f9d979b9b10a6d/apps/studio/src/common/encryption_key.ts#L12-L40"
+        accessed: "2026-12-23"
+      - url: "https://github.com/beekeeper-studio/beekeeper-studio/blob/6ceb247157e8e0dc67a8175cb5f9d979b9b10a6d/apps/studio/src/common/platform_info/mainPlatformInfo.ts#L69-L133"
+        accessed: "2026-12-23"
+
+  - id: duckdb.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.duckdb"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DuckDB 擴充功能、連線密鑰與筆記本
+        purpose: DuckDB（直接在程式內執行、不需另架伺服器的資料庫）在此存放擴充功能（extensions 子資料夾）、使用者選擇永久保存的密鑰（stored_secrets 子資料夾，用來連接雲端儲存空間等服務的帳號憑證）；使用 DuckDB UI（瀏覽器操作介面）時，筆記本內容也存在 extension_data/ui 子資料夾。
+        if_deleted: 永久保存的密鑰與只存在這裡的筆記本會遺失，需要重新建立。擴充功能需要重新下載安裝，在那之前用到它們的查詢可能無法執行。使用者自己的資料庫檔案通常存在各自指定的位置，不在上述子資料夾中。
+        advice: 密鑰以未加密的形式保存，備份或分享這個資料夾時需要特別保密。extensions 與 stored_secrets 子資料夾的位置都可以透過設定更改，實際內容不一定都在這裡。
+      en:
+        name: DuckDB Extensions, Connection Secrets and Notebooks
+        purpose: DuckDB (a database that runs directly inside a program without a separate server) keeps installed extensions (extensions subfolder) and secrets the user chose to save permanently (stored_secrets subfolder, account credentials for services such as cloud storage) here. When using DuckDB UI (the browser interface), notebook contents are also stored in the extension_data/ui subfolder.
+        if_deleted: Permanently saved secrets and notebooks stored only here are lost and must be created again. Extensions must be downloaded and installed again, and queries that use them may not run until then. The user's own database files are usually stored wherever the user chose and are not in those subfolders.
+        advice: Secrets are stored unencrypted, so backups and shared copies of this folder need particular care. The locations of the extensions and stored_secrets subfolders can be changed in settings, so not all content is necessarily here.
+    sources:
+      - url: "https://github.com/duckdb/duckdb-web/blob/a893a647b7972b3ed5dbd101891e523852333f03/docs/1.5/operations_manual/footprint_of_duckdb/files_created_by_duckdb.md"
+        accessed: "2026-12-23"
+      - url: "https://github.com/duckdb/duckdb-web/blob/a893a647b7972b3ed5dbd101891e523852333f03/docs/1.5/configuration/secrets_manager.md"
+        accessed: "2026-12-23"
+      - url: "https://github.com/duckdb/duckdb-web/blob/a893a647b7972b3ed5dbd101891e523852333f03/_posts/2025-03-12-duckdb-ui.md#L157-L159"
+        accessed: "2026-12-23"
+      - url: "https://github.com/duckdb/duckdb/blob/fb14e8592695c59f9173c7664748bad2061b216d/src/main/extension/extension_install.cpp#L66-L134"
+        accessed: "2026-12-23"
+      - url: "https://github.com/duckdb/duckdb/blob/fb14e8592695c59f9173c7664748bad2061b216d/src/common/base_file_system.cpp#L366-L368"
+        accessed: "2026-12-23"
+
+  - id: heidisql.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/HeidiSQL"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: HeidiSQL 查詢分頁備份與紀錄
+        purpose: HeidiSQL（連接與管理資料庫的軟體）在此保存查詢分頁的狀態檔 tabs.ini，以及 Backups 子資料夾內尚未存檔的查詢內容備份。啟用紀錄功能時，執行過的資料庫指令紀錄預設也會放在這裡。
+        if_deleted: 尚未另外存檔的查詢內容與這裡的指令紀錄會遺失，下次開啟時也無法還原先前的查詢分頁。資料夾本身會由軟體重新建立，但原本的內容不會回來。
+        advice: 一般安裝版的軟體設定存在 Windows 登錄檔（系統集中保存設定的地方），查詢片段預設放在「文件」資料夾，兩者都不在這裡。免安裝的可攜版則把資料放在程式所在的資料夾。
+      en:
+        name: HeidiSQL Query Tab Backups and Logs
+        purpose: HeidiSQL (software for connecting to and managing databases) keeps the query tab state file tabs.ini here, along with backups of unsaved query text in the Backups subfolder. When logging is turned on, logs of executed database commands are also placed here by default.
+        if_deleted: Query text not saved elsewhere and command logs kept here are lost, and earlier query tabs cannot be restored at the next start. The software recreates the folder itself, but the original content does not come back.
+        advice: In the regular installed version, software settings are kept in the Windows registry (where Windows stores settings centrally) and query snippets go to the Documents folder by default, so neither is here. The portable version, which runs without installation, keeps its data in the program's own folder.
+    sources:
+      - url: "https://github.com/HeidiSQL/HeidiSQL/blob/50d4bd2f4fab2e81cca53129f27a1bfdc0429c7b/source/apphelpers.pas#L5029-L5077"
+        accessed: "2026-12-23"
+      - url: "https://github.com/HeidiSQL/HeidiSQL/blob/50d4bd2f4fab2e81cca53129f27a1bfdc0429c7b/source/apphelpers.pas#L4110-L4185"
+        accessed: "2026-12-23"
+      - url: "https://github.com/HeidiSQL/HeidiSQL/blob/50d4bd2f4fab2e81cca53129f27a1bfdc0429c7b/source/main.pas#L2385-L2475"
+        accessed: "2026-12-23"
+      - url: "https://github.com/HeidiSQL/HeidiSQL/blob/50d4bd2f4fab2e81cca53129f27a1bfdc0429c7b/source/main.pas#L15814-L15824"
+        accessed: "2026-12-23"
+
+  - id: mongodb-compass.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/MongoDB Compass"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MongoDB Compass 連線與查詢
+        purpose: MongoDB Compass（瀏覽與管理 MongoDB 資料庫的軟體）在此保存使用者資料，包含已儲存的連線、最近與收藏的查詢、已儲存的彙總管線（由多個步驟組成的資料處理流程）以及偏好設定。
+        if_deleted: 只存在這裡的連線設定、收藏的查詢、彙總管線與偏好設定會遺失，需要重新建立。MongoDB 伺服器上的資料不在此資料夾內。
+        advice: 連線資料可能含有伺服器位址與登入資訊，備份或分享時需要保密。唯讀版、隔離版等其他版本使用各自名稱的資料夾，不在這裡。
+      en:
+        name: MongoDB Compass Connections and Queries
+        purpose: MongoDB Compass (software for browsing and managing MongoDB databases) keeps user data here, including saved connections, recent and favorite queries, saved aggregation pipelines (multi-step data processing flows) and preferences.
+        if_deleted: Connection settings, favorite queries, aggregation pipelines and preferences that exist only here are lost and must be created again. Data on MongoDB servers is not stored in this folder.
+        advice: Connection data may contain server addresses and sign-in details, so backups and shared copies should be kept confidential. Other editions, such as the read-only and isolated ones, use folders with their own names instead of this one.
+    sources:
+      - url: "https://www.mongodb.com/docs/compass/upgrade/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mongodb-js/compass/blob/2b88e810cea9182060f11ec95b323ec7d5386c91/packages/compass-user-data/src/user-data.ts#L11-L23"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mongodb-js/compass/blob/2b88e810cea9182060f11ec95b323ec7d5386c91/packages/compass-user-data/src/storage-path.ts#L7-L17"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mongodb-js/compass/blob/2b88e810cea9182060f11ec95b323ec7d5386c91/packages/compass/package.json#L4-L51"
+        accessed: "2026-12-23"
+
+  - id: mongodb-compass.logs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/MongoDB/Compass"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MongoDB Compass 紀錄檔
+        purpose: MongoDB Compass（瀏覽與管理 MongoDB 資料庫的軟體）在此存放紀錄檔，每次使用產生一份壓縮檔，記錄操作過程，供診斷錯誤時參考。
+        if_deleted: 過去的操作與錯誤紀錄會遺失，之後排查問題時可能少了線索。已儲存的連線與查詢放在另一個資料夾，不在這裡。
+        advice: 軟體會自行移除超過 30 天的紀錄檔。官方說明紀錄中的登入憑證會被遮蔽，但沒有列出其他內容是否也會遮蔽，提供給他人前仍宜先檢視。
+      en:
+        name: MongoDB Compass Logs
+        purpose: MongoDB Compass (software for browsing and managing MongoDB databases) keeps log files here. Each session produces one compressed file recording its operations, which can help diagnose errors.
+        if_deleted: Past operation and error records are lost, which may leave fewer clues when troubleshooting later. Saved connections and queries are kept in a different folder, not here.
+        advice: The software removes log files older than 30 days on its own. The official documentation says credentials are redacted from the logs but does not say whether other content is, so it is worth reviewing a log before giving it to others.
+    sources:
+      - url: "https://www.mongodb.com/docs/compass/troubleshooting/logs/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mongodb-js/compass/blob/2b88e810cea9182060f11ec95b323ec7d5386c91/packages/compass/src/main/application.ts#L361-L372"
+        accessed: "2026-12-23"
+
+  - id: mongosh.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/MongoDB/mongosh"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MongoDB Shell 設定與指令紀錄
+        purpose: MongoDB Shell（簡稱 mongosh，以輸入文字指令操作 MongoDB 資料庫的工具）在此保存個人設定、輸入過的指令紀錄，以及使用者安裝的 snippets（擴充指令的小型套件）。
+        if_deleted: 指令紀錄與自訂設定會遺失，已安裝的 snippets 需要重新安裝。工具下次啟動時會重新建立預設設定，但不會取回原本的內容。MongoDB 伺服器上的資料不在此資料夾內。
+        advice: 指令紀錄可能含有查詢條件或資料內容，備份或分享時需要注意保密。
+      en:
+        name: MongoDB Shell Settings and Command History
+        purpose: MongoDB Shell (mongosh, a tool for working with MongoDB databases by typing text commands) keeps personal settings, the history of typed commands, and snippets the user installed (small packages that add commands) here.
+        if_deleted: Command history and custom settings are lost, and installed snippets must be installed again. The tool recreates default settings at the next start, but this does not bring back the original content. Data on MongoDB servers is not stored in this folder.
+        advice: The command history may contain query conditions or data, so backups and shared copies should be kept confidential.
+    sources:
+      - url: "https://github.com/mongodb-js/mongosh/blob/6312656d26be1352e40c28b6f2b10a8c22d96f6a/packages/cli-repl/src/config-directory.ts#L88-L170"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mongodb-js/mongosh/blob/6312656d26be1352e40c28b6f2b10a8c22d96f6a/packages/cli-repl/src/cli-repl.ts#L1019-L1022"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mongodb-js/mongosh/blob/6312656d26be1352e40c28b6f2b10a8c22d96f6a/packages/cli-repl/src/cli-repl.ts#L570-L584"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mongodb-js/mongosh/blob/6312656d26be1352e40c28b6f2b10a8c22d96f6a/packages/cli-repl/src/cli-repl.ts#L1453-L1459"
+        accessed: "2026-12-23"
+
+  - id: mongosh.logs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/MongoDB/mongosh"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MongoDB Shell 紀錄與暫存檔
+        purpose: MongoDB Shell（簡稱 mongosh，以輸入文字指令操作 MongoDB 資料庫的工具）預設在此存放執行紀錄、檢查更新用的資訊，以及使用外部編輯器時的暫存檔。
+        if_deleted: 過去的執行紀錄會遺失，之後排查問題時可能少了線索。若有正在外部編輯器中編輯的內容，也可能受到影響。個人設定與指令紀錄放在另一個資料夾，不在這裡。
+        advice: 工具預設最多保留 100 份紀錄檔，每份保留 30 天，這些數值與紀錄檔位置都可以更改。
+      en:
+        name: MongoDB Shell Logs and Temporary Files
+        purpose: By default, MongoDB Shell (mongosh, a tool for working with MongoDB databases by typing text commands) keeps run logs, information used to check for updates, and temporary files for the external editor here.
+        if_deleted: Past run logs are lost, which may leave fewer clues when troubleshooting later. Content currently being edited in an external editor may also be affected. Personal settings and command history are kept in a different folder, not here.
+        advice: By default the tool keeps up to 100 log files, each for 30 days. These values and the log location can be changed.
+    sources:
+      - url: "https://www.mongodb.com/docs/mongodb-shell/logs/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mongodb-js/mongosh/blob/6312656d26be1352e40c28b6f2b10a8c22d96f6a/packages/cli-repl/src/config-directory.ts#L150-L170"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mongodb-js/mongosh/blob/6312656d26be1352e40c28b6f2b10a8c22d96f6a/packages/cli-repl/src/cli-repl.ts#L285-L300"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mongodb-js/mongosh/blob/6312656d26be1352e40c28b6f2b10a8c22d96f6a/packages/cli-repl/src/cli-repl.ts#L570-L584"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mongodb-js/mongosh/blob/6312656d26be1352e40c28b6f2b10a8c22d96f6a/packages/cli-repl/src/cli-repl.ts#L1453-L1459"
+        accessed: "2026-12-23"
+
+  - id: redis-insight.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.redis-insight"
+        - "{UserProfile}/.redisinsight-app"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Redis Insight 連線與本機資料
+        purpose: Redis Insight（瀏覽與管理 Redis 資料庫的軟體）在此保存自己的資料檔 redisinsight.db、外掛、連線用的憑證與紀錄檔。.redis-insight 是目前原始碼使用的名稱，.redisinsight-app 則是先前使用的名稱。
+        if_deleted: 只存在這裡的資料庫連線清單、設定與外掛會遺失，需要重新建立。Redis 伺服器上的資料不在此資料夾內。
+        advice: 新資料夾還沒有資料檔時，軟體會從舊資料夾複製資料檔與外掛，複製後舊資料夾仍會留在原處，因此兩個資料夾可能同時存在。內容可能含有連線資訊，備份或分享時需要保密。
+      en:
+        name: Redis Insight Connections and Local Data
+        purpose: Redis Insight (software for browsing and managing Redis databases) keeps its own data file redisinsight.db, plugins, connection certificates and log files here. The current source code uses the name .redis-insight, while .redisinsight-app is the earlier name.
+        if_deleted: The database connection list, settings and plugins that exist only here are lost and must be created again. Data on Redis servers is not stored in this folder.
+        advice: When the new folder has no data file yet, the software copies the data file and plugins from the old folder and leaves the old folder in place, so both folders may exist at once. The content may include connection details, so backups and shared copies should be kept confidential.
+    sources:
+      - url: "https://redis.io/docs/latest/operate/redisinsight/configuration/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/redis/RedisInsight/blob/1a54db7be340454047f93d2af23ef5b0caa861cc/redisinsight/api/config/production.ts#L4-L42"
+        accessed: "2026-12-23"
+      - url: "https://github.com/redis/RedisInsight/blob/1a54db7be340454047f93d2af23ef5b0caa861cc/redisinsight/api/src/init-helper.ts#L20-L46"
+        accessed: "2026-12-23"
+      - url: "https://github.com/redis/RedisInsight/blob/1a54db7be340454047f93d2af23ef5b0caa861cc/redisinsight/api/src/modules/database/entities/database.entity.ts#L78"
+        accessed: "2026-12-23"

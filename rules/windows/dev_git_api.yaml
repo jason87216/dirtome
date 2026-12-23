@@ -1,0 +1,395 @@
+schema: 1
+rules:
+  - id: github-desktop.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/GitHubDesktop"
+    facts:
+      required_by: program
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: GitHub Desktop 程式本體
+        purpose: GitHub Desktop（用圖形介面管理 Git 版本紀錄的軟體）安裝在這裡，內容是目前版本的程式。若曾經更新，也可能留有較舊的版本，以及一份安裝與更新紀錄檔。
+        if_deleted: GitHub Desktop 將無法開啟，需要重新安裝。帳號與偏好等個人資料另存於 AppData/Roaming/GitHub Desktop。
+        advice: 這個資料夾名稱中間沒有空格，與存放個人資料的「GitHub Desktop」資料夾不同。若不再使用，可從 Windows「已安裝的應用程式」解除安裝。
+      en:
+        name: GitHub Desktop Program Files
+        purpose: GitHub Desktop (software for managing Git version history through a graphical interface) is installed here. The folder holds the current version of the program and, if it has been updated, possibly older versions, along with an installation and update log.
+        if_deleted: GitHub Desktop will no longer open and must be reinstalled. Personal data such as accounts and preferences is kept separately in AppData/Roaming/GitHub Desktop.
+        advice: This folder name has no space, unlike the "GitHub Desktop" folder that holds personal data. If the program is no longer used, it can be uninstalled from Installed apps in Windows.
+    sources:
+      - url: "https://github.com/desktop/desktop/blob/562197e57fb7aba8451a734a0a11ad19fe5f51f7/docs/installation.md"
+        accessed: "2026-12-23"
+
+  - id: github-desktop.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/GitHub Desktop"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GitHub Desktop 帳號、版本庫清單與偏好
+        purpose: GitHub Desktop（用圖形介面管理 Git 版本紀錄的軟體）在這裡保存執行時需要的個人資料，包括帳號資訊、已加入的版本庫（專案及其修改歷史）清單、操作偏好，以及依日期分檔的紀錄檔。
+        if_deleted: 下次開啟時程式會重新建立資料夾，但版本庫清單和偏好會遺失，需要重新加入與設定，也可能要重新登入。
+        advice: 這裡記錄的是版本庫清單，專案檔案本身存放在使用者當初選擇的位置。登入權杖（用來驗證身分的憑證）由系統的憑證儲存功能保管，不在這個資料夾。
+      en:
+        name: GitHub Desktop Accounts, Repository List and Preferences
+        purpose: GitHub Desktop (software for managing Git version history through a graphical interface) keeps the personal data it needs to run here, including account information, the list of added repositories (projects with their change history), preferences, and log files split by date.
+        if_deleted: The program creates the folder again the next time it opens, but the repository list and preferences are lost and must be added and set again. Signing in again may also be necessary.
+        advice: This folder records the list of repositories, while the project files themselves stay in the locations the user chose. Login tokens (credentials that prove identity) are kept by the system credential store, not in this folder.
+    sources:
+      - url: "https://github.com/desktop/desktop/blob/562197e57fb7aba8451a734a0a11ad19fe5f51f7/docs/installation.md"
+        accessed: "2026-12-23"
+      - url: "https://github.com/desktop/desktop/blob/562197e57fb7aba8451a734a0a11ad19fe5f51f7/app/src/ui/index.tsx#L241-L276"
+        accessed: "2026-12-23"
+      - url: "https://github.com/desktop/desktop/blob/562197e57fb7aba8451a734a0a11ad19fe5f51f7/app/src/lib/stores/token-store.ts"
+        accessed: "2026-12-23"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-23"
+
+  - id: gnupg.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/gnupg"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: GnuPG 金鑰與信任設定
+        purpose: GnuPG（用來加密檔案與製作數位簽章的軟體，Gpg4win 也使用它）預設在這裡保存私密金鑰（只有本人應持有的解密與簽章憑據）、公開金鑰、信任設定、撤銷憑證（用來宣告金鑰作廢的檔案）和個人設定。
+        if_deleted: 沒有另外備份的私密金鑰無法重新產生，過去加密給該金鑰的檔案將無法解開，也不能再用同一把金鑰簽章。若撤銷憑證也只存在這裡，將無法再用它宣告金鑰作廢。
+        advice: 取得私密金鑰或撤銷憑證的人可能冒用或作廢金鑰，備份需要妥善保密。GnuPG 可以改用其他資料夾，可攜版也會把資料放在自己的目錄，因此金鑰不一定都在這裡。
+      en:
+        name: GnuPG Keys and Trust Settings
+        purpose: GnuPG (software for encrypting files and making digital signatures, also used by Gpg4win) by default keeps private keys (credentials for decrypting and signing that only their owner should hold), public keys, trust settings, revocation certificates (files used to declare a key invalid), and personal settings here.
+        if_deleted: Private keys without a separate backup cannot be generated again, so files previously encrypted to those keys can no longer be decrypted and the same keys can no longer be used to sign. If the revocation certificates are also stored only here, they can no longer be used to declare the keys invalid.
+        advice: Anyone who obtains the private keys or revocation certificates may be able to misuse or invalidate the keys, so backups need to be kept confidential. GnuPG can be set to use another folder, and the portable version keeps data in its own directory, so not all keys are necessarily here.
+    sources:
+      - url: "https://www.gpg4win.org/doc/en/gpg4win-compendium_28.html"
+        accessed: "2026-12-23"
+      - url: "https://www.gnupg.org/documentation/manuals/gnupg/Agent-Configuration.html"
+        accessed: "2026-12-23"
+      - url: "https://www.gnupg.org/documentation/manuals/gnupg/GPG-Configuration.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/gpg/gnupg/blob/a17cd7e9089bb4b89cb0edc5731778c4d1906a0f/common/homedir.c#L401-L445"
+        accessed: "2026-12-23"
+
+  - id: bruno.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/bruno"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Bruno 偏好設定、環境機密與預設工作區
+        purpose: Bruno（測試網路 API，也就是程式之間溝通介面的軟體）在這裡保存偏好設定、最近開啟的集合（一組 API 請求）清單、共用環境設定，以及加密後的機密變數（例如權杖或密碼）。程式也可能在此建立預設工作區 default-workspace。
+        if_deleted: 偏好設定、最近開啟清單，以及只存在這裡的環境設定和機密變數會遺失，需要重新輸入。若有集合存放在預設工作區內，也會一併遺失。
+        advice: 集合通常是一般檔案，存在使用者選擇的位置，新版預設優先使用「文件」裡的 bruno 資料夾，但仍可能有內容放在這裡。機密變數不會隨著另外存放的集合檔案一起備份。
+      en:
+        name: Bruno Preferences, Environment Secrets and Default Workspace
+        purpose: Bruno (software for testing web APIs, the interfaces programs use to communicate) keeps preferences, the list of recently opened collections (sets of API requests), shared environment settings, and encrypted secret variables (such as tokens or passwords) here. It may also create a default workspace, default-workspace, in this folder.
+        if_deleted: Preferences, the recently opened list, and any environment settings and secret variables stored only here are lost and must be entered again. Any collections kept inside the default workspace are lost as well.
+        advice: Collections are usually ordinary files in a location the user chose, and newer versions prefer a bruno folder inside Documents by default, but some content may still be here. Secret variables are not backed up along with collection files stored elsewhere.
+    sources:
+      - url: "https://github.com/usebruno/bruno/blob/e5a66078bf2a4f6c3a973d9ab2b0d9fb8f9cd757/packages/bruno-electron/package.json#L1-L12"
+        accessed: "2026-12-23"
+      - url: "https://github.com/usebruno/bruno/blob/e5a66078bf2a4f6c3a973d9ab2b0d9fb8f9cd757/packages/bruno-electron/src/store/default-workspace.js#L228-L282"
+        accessed: "2026-12-23"
+      - url: "https://github.com/usebruno/bruno/blob/e5a66078bf2a4f6c3a973d9ab2b0d9fb8f9cd757/packages/bruno-electron/src/store/env-secrets.js#L1-L75"
+        accessed: "2026-12-23"
+      - url: "https://github.com/usebruno/bruno/blob/e5a66078bf2a4f6c3a973d9ab2b0d9fb8f9cd757/packages/bruno-electron/src/store/last-opened-collections.js#L1-L30"
+        accessed: "2026-12-23"
+      - url: "https://github.com/usebruno/bruno/blob/e5a66078bf2a4f6c3a973d9ab2b0d9fb8f9cd757/packages/bruno-electron/src/utils/default-location.js"
+        accessed: "2026-12-23"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-23"
+
+  - id: fiddler-classic.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Fiddler2"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fiddler Classic 自訂規則與擴充功能
+        purpose: Fiddler Classic（檢視電腦與網站之間連線內容的除錯軟體）在 Scripts 子資料夾保存使用者的自訂規則檔 CustomRules.js，也從 Scripts 和 Inspectors 子資料夾載入目前使用者安裝的擴充功能與檢視器（顯示連線內容的外掛）。
+        if_deleted: 使用者寫在規則檔中的修改會遺失，放在這裡的擴充功能與檢視器也需要重新安裝。重新啟動後，Fiddler 會恢復成預設規則，但不會還原自訂的內容。
+        advice: 這個資料夾位於「文件」中，可能還有使用者自行存入的其他檔案。直接放進程式安裝位置的擴充功能不在這裡。
+      en:
+        name: Fiddler Classic Custom Rules and Extensions
+        purpose: Fiddler Classic (a debugging tool for viewing traffic between the computer and websites) keeps the user's custom rules file, CustomRules.js, in the Scripts subfolder. It also loads extensions and inspectors (add-ons that display traffic content) installed for the current user from the Scripts and Inspectors subfolders.
+        if_deleted: Changes the user wrote in the rules file are lost, and extensions and inspectors placed here must be installed again. After a restart, Fiddler returns to its default rules but does not restore the customizations.
+        advice: This folder is inside Documents and may also contain other files the user saved there. Extensions placed directly in the program's installation location are not here.
+    sources:
+      - url: "https://www.telerik.com/fiddler/fiddler-classic/documentation/extend-fiddler/addrules"
+        accessed: "2026-12-23"
+      - url: "https://www.telerik.com/fiddler/fiddler-classic/documentation/extend-fiddler/loadextension"
+        accessed: "2026-12-23"
+      - url: "https://www.telerik.com/fiddler/fiddler-classic/documentation/extend-fiddler/extendwithdotnet"
+        accessed: "2026-12-23"
+
+  - id: gitkraken.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/.gitkraken"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GitKraken Desktop 本機資料
+        purpose: GitKraken Desktop（用圖形介面管理 Git 版本紀錄的軟體）在 Windows 上把本機資料集中存放於此，包括紀錄檔（logs）和使用者自製的介面佈景主題（themes）。
+        if_deleted: 官方說明指出，移除這個資料夾等於重設 GitKraken Desktop 的全部資料。只存在這裡的自製佈景主題會遺失，程式也需要重新設定。
+        advice: 官方文件沒有逐項列出資料夾內容，因此無法確認哪些設定能在重新登入後取回。自製佈景主題功能從 11.8.0 版起暫停使用，但舊檔案可能仍留在這裡。
+      en:
+        name: GitKraken Desktop Local Data
+        purpose: On Windows, GitKraken Desktop (software for managing Git version history through a graphical interface) keeps its local data together here, including log files (logs) and interface themes made by the user (themes).
+        if_deleted: According to the official help, removing this folder resets all GitKraken Desktop data. Custom themes stored only here are lost, and the program must be set up again.
+        advice: The official documentation does not list the folder's contents item by item, so it is unconfirmed which settings can be retrieved after signing in again. Custom themes have been disabled since version 11.8.0, but older theme files may still be here.
+    sources:
+      - url: "https://help.gitkraken.com/gitkraken-desktop/how-to-install/"
+        accessed: "2026-12-23"
+      - url: "https://help.gitkraken.com/gitkraken-desktop/faq/"
+        accessed: "2026-12-23"
+      - url: "https://help.gitkraken.com/gitkraken-desktop/themes/"
+        accessed: "2026-12-23"
+
+  - id: insomnia.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Insomnia"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Insomnia API 專案與本機資料
+        purpose: Insomnia（測試網路 API，也就是程式之間溝通介面的軟體）在這裡以多個 insomnia 開頭的資料庫檔保存本機資料，內容可包含 API 請求、專案與 Cookie（網站用來辨識使用者的小型資料）。logs 子資料夾則存放紀錄檔。
+        if_deleted: 只存在本機的專案（例如使用 Local Vault 或 Scratch Pad 儲存方式）會遺失。已同步到 Insomnia 雲端或 Git 版本庫的專案，可從該處重新取得，尚未同步的變更則會遺失。
+        advice: 能否取回資料取決於每個專案的儲存方式與同步狀態。請求網址和內容在磁碟上沒有加密，13.5 以前的版本連密碼、權杖等敏感欄位也可能未加密，備份或分享時需注意保密。
+      en:
+        name: Insomnia API Projects and Local Data
+        purpose: Insomnia (software for testing web APIs, the interfaces programs use to communicate) keeps local data here in several database files whose names start with insomnia. They can contain API requests, projects, and cookies (small pieces of data websites use to recognize users). The logs subfolder holds log files.
+        if_deleted: Projects stored only on this computer (for example, those using the Local Vault or Scratch Pad storage options) are lost. Projects synced to the Insomnia cloud or a Git repository can be retrieved from there, but unsynced changes are lost.
+        advice: Whether data can be retrieved depends on each project's storage option and sync status. Request addresses and contents are not encrypted on disk, and in versions before 13.5 sensitive fields such as passwords and tokens may also be unencrypted, so backups and shared copies should be kept confidential.
+    sources:
+      - url: "https://developer.konghq.com/insomnia/collected-data/"
+        accessed: "2026-12-23"
+      - url: "https://developer.konghq.com/insomnia/storage/"
+        accessed: "2026-12-23"
+
+  - id: lazygit.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/lazygit"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: lazygit 設定與使用紀錄
+        purpose: lazygit（在文字視窗中操作 Git 版本紀錄的工具）預設在這裡保存使用者設定檔 config.yml，以及狀態檔 state.yml，後者記錄最近開啟的版本庫（專案及其修改歷史）、輸入過的命令和面板大小等。
+        if_deleted: 下次啟動時會重新建立資料夾並採用預設設定，但自訂的按鍵、外觀等設定，以及最近版本庫清單和命令紀錄會遺失。
+        advice: 較舊的安裝可能把設定放在 AppData/Roaming 下的 lazygit 或 jesseduffield/lazygit，也可以用環境變數（系統提供給程式的設定值）指定其他位置，因此設定不一定都在這裡。
+      en:
+        name: lazygit Settings and Usage History
+        purpose: By default, lazygit (a tool for working with Git version history in a text window) keeps the user's settings file, config.yml, here along with a state file, state.yml, which records recently opened repositories (projects with their change history), commands typed in, panel sizes, and similar details.
+        if_deleted: The folder is created again with default settings at the next start, but customized settings such as keys and appearance, the recent repository list, and the command history are lost.
+        advice: Older installations may keep settings in lazygit or jesseduffield/lazygit under AppData/Roaming, and an environment variable (a setting the system passes to programs) can point to another location, so the settings are not necessarily all here.
+    sources:
+      - url: "https://github.com/jesseduffield/lazygit/blob/d37d321d4f1ca836ed412c79e8ae349a59d9df57/docs/Config.md"
+        accessed: "2026-12-23"
+      - url: "https://github.com/jesseduffield/lazygit/blob/d37d321d4f1ca836ed412c79e8ae349a59d9df57/pkg/config/app_config.go#L87-L220"
+        accessed: "2026-12-23"
+      - url: "https://github.com/jesseduffield/lazygit/blob/d37d321d4f1ca836ed412c79e8ae349a59d9df57/pkg/config/app_state.go#L142-L257"
+        accessed: "2026-12-23"
+      - url: "https://github.com/adrg/xdg/blob/aa865a51a1b35fd06925fd6b8604991e79e3167e/paths_windows.go#L16-L25"
+        accessed: "2026-12-23"
+
+  - id: sourcetree.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Atlassian/SourceTree"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sourcetree 書籤與本機設定
+        purpose: Sourcetree（Atlassian 推出的 Git 圖形介面軟體）在這裡保存版本庫書籤（已加入的專案清單，bookmarks.xml）、開啟的分頁（opentabs.xml）和 userhosts 等偏好相關檔案。
+        if_deleted: 書籤與檢視設定會遺失，需要重新加入版本庫並調整設定。官方只說明了上述檔案的移除結果，沒有說明整個資料夾消失時的情況。
+        advice: 書籤只記錄專案的位置，專案檔案存放在使用者選擇的資料夾。另有一部分設定存於 AppData/Local/Atlassian 下、名稱以 SourceTree.exe 開頭的資料夾。
+      en:
+        name: Sourcetree Bookmarks and Local Settings
+        purpose: Sourcetree (a graphical Git program from Atlassian) keeps files here such as repository bookmarks (the list of added projects, bookmarks.xml), open tabs (opentabs.xml), and other preference-related files such as userhosts.
+        if_deleted: Bookmarks and view settings are lost, so repositories must be added and settings adjusted again. The official article only describes removing the files listed above, not what happens when the whole folder is missing.
+        advice: Bookmarks only record where projects are located, while the project files are in folders the user chose. Some other settings are kept under AppData/Local/Atlassian in a folder whose name starts with SourceTree.exe.
+    sources:
+      - url: "https://support.atlassian.com/sourcetree/kb/how-to-wipe-sourcetree-preferences/"
+        accessed: "2026-12-23"
+
+  - id: subversion.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Subversion"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Subversion 設定與登入資訊
+        purpose: Subversion（簡稱 SVN，記錄檔案修改歷史的版本管理工具）在這裡保存個人設定檔 config、伺服器連線設定 servers，並在 auth 子資料夾保存登入帳號、密碼和已信任的伺服器憑證。TortoiseSVN 等其他 SVN 軟體也會使用同一份設定。
+        if_deleted: Subversion 會重新建立預設的資料夾與設定檔，但自訂的忽略規則、代理伺服器（代為轉送網路連線的主機）等設定會遺失，已儲存的帳號密碼需要重新輸入，伺服器憑證也可能要再次確認。
+        advice: 同一台電腦上的多個 SVN 軟體可能共用這裡的設定，變動會同時影響它們。資料夾含有登入資訊，備份或分享時需注意保密。版本庫與工作中的檔案不在這裡。
+      en:
+        name: Subversion Settings and Login Information
+        purpose: Subversion (SVN, a version control tool that records the change history of files) keeps the personal settings file config and the server connection settings file servers here, and stores login names, passwords and trusted server certificates in the auth subfolder. Other SVN programs such as TortoiseSVN use the same settings.
+        if_deleted: Subversion creates the default folder and settings files again, but customized settings such as ignore rules and proxy servers (hosts that relay network connections) are lost. Saved user names and passwords must be entered again, and server certificates may need to be confirmed again.
+        advice: Several SVN programs on the same computer may share these settings, so changes affect all of them. The folder contains login information, so backups and shared copies should be kept confidential. Repositories and working files are not stored here.
+    sources:
+      - url: "https://github.com/apache/subversion/blob/39131524156ff56421f2c9d5760d7360c4ab3bef/subversion/libsvn_subr/config_file.c#L877-L960"
+        accessed: "2026-12-23"
+      - url: "https://github.com/apache/subversion/blob/39131524156ff56421f2c9d5760d7360c4ab3bef/subversion/libsvn_subr/config_file.c#L1076-L1235"
+        accessed: "2026-12-23"
+      - url: "https://tortoisesvn.net/docs/release/TortoiseSVN_en/tsvn-dug-settings.html"
+        accessed: "2026-12-23"
+
+  - id: tortoisegit.roaming-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/TortoiseGit"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TortoiseGit 個人字典與自訂範本
+        purpose: TortoiseGit（把 Git 版本管理功能加入檔案總管右鍵選單的軟體）在這裡保存使用者加入的拼字字典、自訂的文字片段（snippet.txt）與自動完成規則（autolist.txt），以及比對工具 TortoiseGitMerge 的部分設定。
+        if_deleted: 自行加入的字典單字、文字片段、自動完成規則和比對工具設定會遺失。程式會改用安裝時附帶的片段與規則，但不會還原自訂的內容。
+        advice: 這裡的檔案多半要使用過對應功能才會出現。TortoiseGit 的紀錄檔與狀態快取另存於 AppData/Local/TortoiseGit。
+      en:
+        name: TortoiseGit Personal Dictionary and Custom Snippets
+        purpose: TortoiseGit (software that adds Git version control features to the File Explorer right-click menu) keeps spelling dictionaries added by the user, custom text snippets (snippet.txt), autocomplete rules (autolist.txt), and some settings of its comparison tool TortoiseGitMerge here.
+        if_deleted: Words added to the dictionary, custom snippets, autocomplete rules, and comparison tool settings are lost. The program uses the snippets and rules supplied with its installation instead, but does not restore the customizations.
+        advice: Most files here appear only after the related feature has been used. TortoiseGit's log file and status cache are kept separately in AppData/Local/TortoiseGit.
+    sources:
+      - url: "https://github.com/TortoiseGit/TortoiseGit/blob/a78972e81559416877ebdad55005d7a2a7c11ea2/src/Utils/PathUtils.cpp#L205-L233"
+        accessed: "2026-12-23"
+      - url: "https://github.com/TortoiseGit/TortoiseGit/blob/a78972e81559416877ebdad55005d7a2a7c11ea2/doc/source/en/TortoiseGit/tgit_dug/dug_commit.xml#L225-L281"
+        accessed: "2026-12-23"
+      - url: "https://github.com/TortoiseGit/TortoiseGit/blob/a78972e81559416877ebdad55005d7a2a7c11ea2/src/Utils/PersonalDictionary.cpp#L35-L46"
+        accessed: "2026-12-23"
+      - url: "https://github.com/TortoiseGit/TortoiseGit/blob/a78972e81559416877ebdad55005d7a2a7c11ea2/src/TortoiseMerge/MainFrm.cpp#L3382"
+        accessed: "2026-12-23"
+
+  - id: tortoisegit.local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/TortoiseGit"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TortoiseGit 狀態快取與操作紀錄
+        purpose: TortoiseGit（把 Git 版本管理功能加入檔案總管右鍵選單的軟體）在這裡保存檔案狀態快取（暫存的檢查結果，用來加快圖示顯示），以及記錄過去操作訊息的 logfile.txt。
+        if_deleted: 找不到狀態快取時，程式會重新建立資料夾並從頭累積快取。logfile.txt 中過去的操作紀錄則會遺失，之後的操作會寫入新的紀錄。
+        advice: 操作紀錄可用來查看先前更新等動作的結果，長度有上限，超過時程式會捨棄最舊的內容。個人字典與自訂範本另存於 AppData/Roaming/TortoiseGit。
+      en:
+        name: TortoiseGit Status Cache and Action Log
+        purpose: TortoiseGit (software that adds Git version control features to the File Explorer right-click menu) keeps a file status cache here (stored check results that speed up icon display), along with logfile.txt, which records messages from past operations.
+        if_deleted: When the status cache is missing, the program creates the folder again and builds the cache from scratch. Past operation records in logfile.txt are lost, and later operations are written to a new log.
+        advice: The action log can be used to review the results of earlier operations such as updates. Its length is limited, and the program discards the oldest content when it grows too long. The personal dictionary and custom snippets are kept separately in AppData/Roaming/TortoiseGit.
+    sources:
+      - url: "https://github.com/TortoiseGit/TortoiseGit/blob/a78972e81559416877ebdad55005d7a2a7c11ea2/src/Utils/PathUtils.cpp#L205-L233"
+        accessed: "2026-12-23"
+      - url: "https://github.com/TortoiseGit/TortoiseGit/blob/a78972e81559416877ebdad55005d7a2a7c11ea2/src/TGitCache/GITStatusCache.cpp#L50-L165"
+        accessed: "2026-12-23"
+      - url: "https://github.com/TortoiseGit/TortoiseGit/blob/a78972e81559416877ebdad55005d7a2a7c11ea2/doc/source/en/TortoiseGit/tgit_dug/dug_settings_saved.xml#L84-L104"
+        accessed: "2026-12-23"
+
+  - id: wireshark.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Wireshark"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Wireshark 個人設定、篩選器與外掛
+        purpose: Wireshark（擷取並分析網路封包，也就是網路傳輸資料的軟體）在這裡保存個人偏好、自訂的篩選器與配色規則、名稱對照表、多組設定檔，以及使用者自行安裝的外掛（plugins 子資料夾）。
+        if_deleted: 自訂的篩選器、配色、偏好和設定檔會遺失，個人外掛需要重新安裝。部分設定會改用程式附帶的全域版本，但不會還原自訂的內容。
+        advice: 擷取檔由使用者選擇儲存位置，通常不在這裡。公司環境若使用漫遊設定檔（把個人設定存於公司伺服器的功能），這個資料夾可能會隨帳號同步。
+      en:
+        name: Wireshark Personal Settings, Filters and Plugins
+        purpose: Wireshark (software for capturing and analyzing network packets, the data sent over a network) keeps personal preferences, custom filters and coloring rules, name lookup tables, multiple configuration profiles, and plugins installed by the user (the plugins subfolder) here.
+        if_deleted: Custom filters, coloring rules, preferences, and configuration profiles are lost, and personal plugins must be installed again. Some settings fall back to the global versions supplied with the program, but the customizations are not restored.
+        advice: Capture files are saved wherever the user chooses and are usually not here. In company environments that use roaming profiles (a feature that keeps personal settings on a company server), this folder may be synced with the account.
+    sources:
+      - url: "https://www.wireshark.org/docs/wsug_html_chunked/ChAppFilesConfigurationSection.html"
+        accessed: "2026-12-23"
+      - url: "https://www.wireshark.org/docs/wsug_html_chunked/ChPluginFolders.html"
+        accessed: "2026-12-23"
+      - url: "https://www.wireshark.org/docs/wsug_html_chunked/ChWindowsFolder.html"
+        accessed: "2026-12-23"

@@ -3540,6 +3540,1672 @@
       "path": "D:\\UnrelatedTestRoot\\zotero_profile\\Zotero",
       "expected_light": "white",
       "expected_rule_id": null
+    },
+    {
+      "name": "w3b_android_studio_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Google\\AndroidStudio2025.1",
+      "expected_light": "red",
+      "expected_rule_id": "android-studio.config"
+    },
+    {
+      "name": "w3b_android_studio_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\android-studio_config\\AndroidStudioTest",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_android_studio_system_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Google\\AndroidStudio2025.1",
+      "expected_light": "red",
+      "expected_rule_id": "android-studio.system"
+    },
+    {
+      "name": "w3b_android_studio_system_neg",
+      "path": "D:\\UnrelatedTestRoot\\android-studio_system\\AndroidStudioTest",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_anythingllm_desktop_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\anythingllm-desktop",
+      "expected_light": "red",
+      "expected_rule_id": "anythingllm.desktop-data"
+    },
+    {
+      "name": "w3b_anythingllm_desktop_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\anythingllm_desktop-data\\anythingllm-desktop",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_arduino_board_packages_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Arduino15",
+      "expected_light": "red",
+      "expected_rule_id": "arduino.board-packages"
+    },
+    {
+      "name": "w3b_arduino_board_packages_neg",
+      "path": "D:\\UnrelatedTestRoot\\arduino_board-packages\\Arduino15",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_arduino_ide_config_pos",
+      "path": "C:\\Users\\TestUser\\.arduinoIDE",
+      "expected_light": "red",
+      "expected_rule_id": "arduino.ide-config"
+    },
+    {
+      "name": "w3b_arduino_ide_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\arduino_ide-config\\.arduinoIDE",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_arduino_sketchbook_pos",
+      "path": "D:\\OneDrive\\Documents\\Arduino",
+      "expected_light": "red",
+      "expected_rule_id": "arduino.sketchbook"
+    },
+    {
+      "name": "w3b_arduino_sketchbook_neg",
+      "path": "D:\\UnrelatedTestRoot\\arduino_sketchbook\\Arduino",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_beekeeper_studio_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\beekeeper-studio",
+      "expected_light": "red",
+      "expected_rule_id": "beekeeper-studio.user-data"
+    },
+    {
+      "name": "w3b_beekeeper_studio_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\beekeeper-studio_user-data\\beekeeper-studio",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_bruno_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\bruno",
+      "expected_light": "red",
+      "expected_rule_id": "bruno.data"
+    },
+    {
+      "name": "w3b_bruno_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\bruno_data\\bruno",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_bun_home_pos",
+      "path": "C:\\Users\\TestUser\\.bun",
+      "expected_light": "red",
+      "expected_rule_id": "bun.home"
+    },
+    {
+      "name": "w3b_bun_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\bun_home\\.bun",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_cherry_studio_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\CherryStudio",
+      "expected_light": "red",
+      "expected_rule_id": "cherry-studio.user-data"
+    },
+    {
+      "name": "w3b_cherry_studio_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\cherry-studio_user-data\\CherryStudio",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_chromium_user_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Chromium",
+      "expected_light": "red",
+      "expected_rule_id": "chromium.user-data"
+    },
+    {
+      "name": "w3b_chromium_user_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Chromium\\User Data",
+      "expected_light": "red",
+      "expected_rule_id": "chromium.user-data"
+    },
+    {
+      "name": "w3b_chromium_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\chromium_user-data\\Chromium",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_comfyui_desktop_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ComfyUI",
+      "expected_light": "red",
+      "expected_rule_id": "comfyui.desktop-config"
+    },
+    {
+      "name": "w3b_comfyui_desktop_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\comfyui_desktop-config\\ComfyUI",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_comfyui_user_files_pos_0",
+      "path": "D:\\OneDrive\\Documents\\ComfyUI",
+      "expected_light": "red",
+      "expected_rule_id": "comfyui.user-files"
+    },
+    {
+      "name": "w3b_comfyui_user_files_pos_1",
+      "path": "C:\\Users\\TestUser\\Documents\\ComfyUI",
+      "expected_light": "red",
+      "expected_rule_id": "comfyui.user-files"
+    },
+    {
+      "name": "w3b_comfyui_user_files_neg",
+      "path": "D:\\UnrelatedTestRoot\\comfyui_user-files\\ComfyUI",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_composer_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Composer",
+      "expected_light": "green",
+      "expected_rule_id": "composer.cache"
+    },
+    {
+      "name": "w3b_composer_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\composer_cache\\Composer",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_composer_home_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Composer",
+      "expected_light": "red",
+      "expected_rule_id": "composer.home"
+    },
+    {
+      "name": "w3b_composer_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\composer_home\\Composer",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_conan_home_pos",
+      "path": "C:\\Users\\TestUser\\.conan2",
+      "expected_light": "red",
+      "expected_rule_id": "conan.home"
+    },
+    {
+      "name": "w3b_conan_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\conan_home\\.conan2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_conda_miniforge3_pos",
+      "path": "C:\\Users\\TestUser\\miniforge3",
+      "expected_light": "red",
+      "expected_rule_id": "conda.miniforge3"
+    },
+    {
+      "name": "w3b_conda_miniforge3_neg",
+      "path": "D:\\UnrelatedTestRoot\\conda_miniforge3\\miniforge3",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_conda_user_data_pos",
+      "path": "C:\\Users\\TestUser\\.conda",
+      "expected_light": "red",
+      "expected_rule_id": "conda.user-data"
+    },
+    {
+      "name": "w3b_conda_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\conda_user-data\\.conda",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_continue_home_pos",
+      "path": "C:\\Users\\TestUser\\.continue",
+      "expected_light": "red",
+      "expected_rule_id": "continue.home"
+    },
+    {
+      "name": "w3b_continue_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\continue_home\\.continue",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_cypress_binary_cache_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Cypress",
+      "expected_light": "red",
+      "expected_rule_id": "cypress.binary-cache"
+    },
+    {
+      "name": "w3b_cypress_binary_cache_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Cypress\\Cache",
+      "expected_light": "red",
+      "expected_rule_id": "cypress.binary-cache"
+    },
+    {
+      "name": "w3b_cypress_binary_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\cypress_binary-cache\\Cypress",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_dart_pub_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Pub\\Cache",
+      "expected_light": "red",
+      "expected_rule_id": "dart.pub-cache"
+    },
+    {
+      "name": "w3b_dart_pub_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\dart_pub-cache\\Cache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_deno_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\deno",
+      "expected_light": "red",
+      "expected_rule_id": "deno.cache"
+    },
+    {
+      "name": "w3b_deno_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\deno_cache\\deno",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_deno_install_pos",
+      "path": "C:\\Users\\TestUser\\.deno",
+      "expected_light": "red",
+      "expected_rule_id": "deno.install"
+    },
+    {
+      "name": "w3b_deno_install_neg",
+      "path": "D:\\UnrelatedTestRoot\\deno_install\\.deno",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_dotnet_nuget_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\NuGet",
+      "expected_light": "red",
+      "expected_rule_id": "dotnet.nuget-config"
+    },
+    {
+      "name": "w3b_dotnet_nuget_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\dotnet_nuget-config\\NuGet",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_dotnet_nuget_http_cache_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\NuGet\\v3-cache",
+      "expected_light": "green",
+      "expected_rule_id": "dotnet.nuget-http-cache"
+    },
+    {
+      "name": "w3b_dotnet_nuget_http_cache_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\NuGet\\plugins-cache",
+      "expected_light": "green",
+      "expected_rule_id": "dotnet.nuget-http-cache"
+    },
+    {
+      "name": "w3b_dotnet_nuget_http_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\dotnet_nuget-http-cache\\v3-cache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_dotnet_nuget_local_root_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\NuGet",
+      "expected_light": "white",
+      "expected_rule_id": "dotnet.nuget-local-root"
+    },
+    {
+      "name": "w3b_dotnet_nuget_local_root_neg",
+      "path": "D:\\UnrelatedTestRoot\\dotnet_nuget-local-root\\NuGet",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_dotnet_user_tools_pos",
+      "path": "C:\\Users\\TestUser\\.dotnet",
+      "expected_light": "red",
+      "expected_rule_id": "dotnet.user-tools"
+    },
+    {
+      "name": "w3b_dotnet_user_tools_neg",
+      "path": "D:\\UnrelatedTestRoot\\dotnet_user-tools\\.dotnet",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_duckdb_home_pos",
+      "path": "C:\\Users\\TestUser\\.duckdb",
+      "expected_light": "red",
+      "expected_rule_id": "duckdb.home"
+    },
+    {
+      "name": "w3b_duckdb_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\duckdb_home\\.duckdb",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_eclipse_default_workspace_pos",
+      "path": "C:\\Users\\TestUser\\eclipse-workspace",
+      "expected_light": "red",
+      "expected_rule_id": "eclipse.default-workspace"
+    },
+    {
+      "name": "w3b_eclipse_default_workspace_neg",
+      "path": "D:\\UnrelatedTestRoot\\eclipse_default-workspace\\eclipse-workspace",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_electron_download_cache_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\electron",
+      "expected_light": "white",
+      "expected_rule_id": "electron.download-cache"
+    },
+    {
+      "name": "w3b_electron_download_cache_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\electron\\Cache",
+      "expected_light": "white",
+      "expected_rule_id": "electron.download-cache"
+    },
+    {
+      "name": "w3b_electron_download_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\electron_download-cache\\electron",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_element_desktop_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Element",
+      "expected_light": "red",
+      "expected_rule_id": "element.desktop-data"
+    },
+    {
+      "name": "w3b_element_desktop_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\element_desktop-data\\Element",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_em_client_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\eM Client",
+      "expected_light": "red",
+      "expected_rule_id": "em-client.user-data"
+    },
+    {
+      "name": "w3b_em_client_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\em-client_user-data\\eM Client",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_emacs_user_directory_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\.emacs.d",
+      "expected_light": "red",
+      "expected_rule_id": "emacs.user-directory"
+    },
+    {
+      "name": "w3b_emacs_user_directory_neg",
+      "path": "D:\\UnrelatedTestRoot\\emacs_user-directory\\.emacs.d",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_fiddler_classic_data_pos",
+      "path": "D:\\OneDrive\\Documents\\Fiddler2",
+      "expected_light": "red",
+      "expected_rule_id": "fiddler-classic.data"
+    },
+    {
+      "name": "w3b_fiddler_classic_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\fiddler-classic_data\\Fiddler2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_github_copilot_cli_home_pos",
+      "path": "C:\\Users\\TestUser\\.copilot",
+      "expected_light": "red",
+      "expected_rule_id": "github-copilot.cli-home"
+    },
+    {
+      "name": "w3b_github_copilot_cli_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\github-copilot_cli-home\\.copilot",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_github_desktop_program_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\GitHubDesktop",
+      "expected_light": "red",
+      "expected_rule_id": "github-desktop.program"
+    },
+    {
+      "name": "w3b_github_desktop_program_neg",
+      "path": "D:\\UnrelatedTestRoot\\github-desktop_program\\GitHubDesktop",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_github_desktop_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\GitHub Desktop",
+      "expected_light": "red",
+      "expected_rule_id": "github-desktop.user-data"
+    },
+    {
+      "name": "w3b_github_desktop_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\github-desktop_user-data\\GitHub Desktop",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_gitkraken_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\.gitkraken",
+      "expected_light": "red",
+      "expected_rule_id": "gitkraken.data"
+    },
+    {
+      "name": "w3b_gitkraken_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\gitkraken_data\\.gitkraken",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_gnupg_home_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\gnupg",
+      "expected_light": "red",
+      "expected_rule_id": "gnupg.home"
+    },
+    {
+      "name": "w3b_gnupg_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\gnupg_home\\gnupg",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_gpt4all_models_chats_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\nomic.ai\\GPT4All",
+      "expected_light": "red",
+      "expected_rule_id": "gpt4all.models-chats"
+    },
+    {
+      "name": "w3b_gpt4all_models_chats_neg",
+      "path": "D:\\UnrelatedTestRoot\\gpt4all_models-chats\\GPT4All",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_gpt4all_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\nomic.ai",
+      "expected_light": "red",
+      "expected_rule_id": "gpt4all.settings"
+    },
+    {
+      "name": "w3b_gpt4all_settings_neg",
+      "path": "D:\\UnrelatedTestRoot\\gpt4all_settings\\nomic.ai",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_heidisql_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\HeidiSQL",
+      "expected_light": "red",
+      "expected_rule_id": "heidisql.user-data"
+    },
+    {
+      "name": "w3b_heidisql_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\heidisql_user-data\\HeidiSQL",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_insomnia_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Insomnia",
+      "expected_light": "red",
+      "expected_rule_id": "insomnia.data"
+    },
+    {
+      "name": "w3b_insomnia_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\insomnia_data\\Insomnia",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_ipython_home_pos",
+      "path": "C:\\Users\\TestUser\\.ipython",
+      "expected_light": "red",
+      "expected_rule_id": "ipython.home"
+    },
+    {
+      "name": "w3b_ipython_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\ipython_home\\.ipython",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_jan_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Jan",
+      "expected_light": "red",
+      "expected_rule_id": "jan.user-data"
+    },
+    {
+      "name": "w3b_jan_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\jan_user-data\\Jan",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_jupyter_config_pos",
+      "path": "C:\\Users\\TestUser\\.jupyter",
+      "expected_light": "red",
+      "expected_rule_id": "jupyter.config"
+    },
+    {
+      "name": "w3b_jupyter_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\jupyter_config\\.jupyter",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_jupyter_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\jupyter",
+      "expected_light": "white",
+      "expected_rule_id": "jupyter.data"
+    },
+    {
+      "name": "w3b_jupyter_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\jupyter_data\\jupyter",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_keras_home_pos",
+      "path": "C:\\Users\\TestUser\\.keras",
+      "expected_light": "red",
+      "expected_rule_id": "keras.home"
+    },
+    {
+      "name": "w3b_keras_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\keras_home\\.keras",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_lazygit_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\lazygit",
+      "expected_light": "red",
+      "expected_rule_id": "lazygit.config"
+    },
+    {
+      "name": "w3b_lazygit_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\lazygit_config\\lazygit",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_librewolf_local_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\librewolf",
+      "expected_light": "white",
+      "expected_rule_id": "librewolf.local-data"
+    },
+    {
+      "name": "w3b_librewolf_local_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\librewolf\\Profiles",
+      "expected_light": "white",
+      "expected_rule_id": "librewolf.local-data"
+    },
+    {
+      "name": "w3b_librewolf_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\librewolf_local-data\\librewolf",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_librewolf_profiles_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\librewolf",
+      "expected_light": "red",
+      "expected_rule_id": "librewolf.profiles"
+    },
+    {
+      "name": "w3b_librewolf_profiles_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\librewolf\\Profiles",
+      "expected_light": "red",
+      "expected_rule_id": "librewolf.profiles"
+    },
+    {
+      "name": "w3b_librewolf_profiles_neg",
+      "path": "D:\\UnrelatedTestRoot\\librewolf_profiles\\librewolf",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_llama_cpp_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\llama.cpp",
+      "expected_light": "yellow",
+      "expected_rule_id": "llama-cpp.cache"
+    },
+    {
+      "name": "w3b_llama_cpp_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\llama-cpp_cache\\llama.cpp",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_mailspring_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Mailspring",
+      "expected_light": "red",
+      "expected_rule_id": "mailspring.user-data"
+    },
+    {
+      "name": "w3b_mailspring_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\mailspring_user-data\\Mailspring",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_matplotlib_config_cache_pos_0",
+      "path": "C:\\Users\\TestUser\\.matplotlib",
+      "expected_light": "red",
+      "expected_rule_id": "matplotlib.config-cache"
+    },
+    {
+      "name": "w3b_matplotlib_config_cache_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\matplotlib",
+      "expected_light": "red",
+      "expected_rule_id": "matplotlib.config-cache"
+    },
+    {
+      "name": "w3b_matplotlib_config_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\matplotlib_config-cache\\.matplotlib",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_microsoft_sql_server_installation_pos",
+      "path": "C:\\Program Files\\Microsoft SQL Server",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-sql-server.installation"
+    },
+    {
+      "name": "w3b_microsoft_sql_server_installation_subtree",
+      "path": "C:\\Program Files\\Microsoft SQL Server\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "microsoft-sql-server.installation"
+    },
+    {
+      "name": "w3b_microsoft_sql_server_installation_neg",
+      "path": "D:\\UnrelatedTestRoot\\microsoft-sql-server_installation\\Microsoft SQL Server",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_microsoft_sql_server_localdb_instances_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Microsoft SQL Server Local DB",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-sql-server.localdb-instances"
+    },
+    {
+      "name": "w3b_microsoft_sql_server_localdb_instances_subtree",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Microsoft SQL Server Local DB\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "microsoft-sql-server.localdb-instances"
+    },
+    {
+      "name": "w3b_microsoft_sql_server_localdb_instances_neg",
+      "path": "D:\\UnrelatedTestRoot\\microsoft-sql-server_localdb-instances\\Microsoft SQL Server Local DB",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_microsoft_ssms_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\SQL Server Management Studio",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-ssms.user-data"
+    },
+    {
+      "name": "w3b_microsoft_ssms_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\microsoft-ssms_user-data\\SQL Server Management Studio",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_mongodb_compass_logs_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\MongoDB\\Compass",
+      "expected_light": "white",
+      "expected_rule_id": "mongodb-compass.logs"
+    },
+    {
+      "name": "w3b_mongodb_compass_logs_neg",
+      "path": "D:\\UnrelatedTestRoot\\mongodb-compass_logs\\Compass",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_mongodb_compass_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MongoDB Compass",
+      "expected_light": "red",
+      "expected_rule_id": "mongodb-compass.user-data"
+    },
+    {
+      "name": "w3b_mongodb_compass_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\mongodb-compass_user-data\\MongoDB Compass",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_mongosh_logs_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\MongoDB\\mongosh",
+      "expected_light": "white",
+      "expected_rule_id": "mongosh.logs"
+    },
+    {
+      "name": "w3b_mongosh_logs_neg",
+      "path": "D:\\UnrelatedTestRoot\\mongosh_logs\\mongosh",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_mongosh_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MongoDB\\mongosh",
+      "expected_light": "red",
+      "expected_rule_id": "mongosh.user-data"
+    },
+    {
+      "name": "w3b_mongosh_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\mongosh_user-data\\mongosh",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_msys2_installation_pos",
+      "path": "C:\\msys64",
+      "expected_light": "red",
+      "expected_rule_id": "msys2.installation"
+    },
+    {
+      "name": "w3b_msys2_installation_subtree",
+      "path": "C:\\msys64\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "msys2.installation"
+    },
+    {
+      "name": "w3b_msys2_installation_neg",
+      "path": "D:\\UnrelatedTestRoot\\msys2_installation\\msys64",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_neovim_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\nvim",
+      "expected_light": "red",
+      "expected_rule_id": "neovim.config"
+    },
+    {
+      "name": "w3b_neovim_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\neovim_config\\nvim",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_neovim_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\nvim-data",
+      "expected_light": "red",
+      "expected_rule_id": "neovim.data"
+    },
+    {
+      "name": "w3b_neovim_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\neovim_data\\nvim-data",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_nodejs_node_gyp_cache_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\node-gyp",
+      "expected_light": "green",
+      "expected_rule_id": "nodejs.node-gyp-cache"
+    },
+    {
+      "name": "w3b_nodejs_node_gyp_cache_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\node-gyp\\Cache",
+      "expected_light": "green",
+      "expected_rule_id": "nodejs.node-gyp-cache"
+    },
+    {
+      "name": "w3b_nodejs_node_gyp_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\nodejs_node-gyp-cache\\node-gyp",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_nodejs_nvm_windows_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\nvm",
+      "expected_light": "red",
+      "expected_rule_id": "nodejs.nvm-windows"
+    },
+    {
+      "name": "w3b_nodejs_nvm_windows_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\nvm",
+      "expected_light": "red",
+      "expected_rule_id": "nodejs.nvm-windows"
+    },
+    {
+      "name": "w3b_nodejs_nvm_windows_neg",
+      "path": "D:\\UnrelatedTestRoot\\nodejs_nvm-windows\\nvm",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_nodejs_volta_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Volta",
+      "expected_light": "red",
+      "expected_rule_id": "nodejs.volta"
+    },
+    {
+      "name": "w3b_nodejs_volta_neg",
+      "path": "D:\\UnrelatedTestRoot\\nodejs_volta\\Volta",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_notepad_plus_plus_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Notepad++",
+      "expected_light": "red",
+      "expected_rule_id": "notepad-plus-plus.user-data"
+    },
+    {
+      "name": "w3b_notepad_plus_plus_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\notepad-plus-plus_user-data\\Notepad++",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_nvidia_cuda_compute_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\NVIDIA\\ComputeCache",
+      "expected_light": "green",
+      "expected_rule_id": "nvidia.cuda-compute-cache"
+    },
+    {
+      "name": "w3b_nvidia_cuda_compute_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\nvidia_cuda-compute-cache\\ComputeCache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_nvidia_cuda_toolkit_pos",
+      "path": "C:\\Program Files\\NVIDIA GPU Computing Toolkit",
+      "expected_light": "red",
+      "expected_rule_id": "nvidia.cuda-toolkit"
+    },
+    {
+      "name": "w3b_nvidia_cuda_toolkit_neg",
+      "path": "D:\\UnrelatedTestRoot\\nvidia_cuda-toolkit\\NVIDIA GPU Computing Toolkit",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_openai_whisper_model_cache_pos",
+      "path": "C:\\Users\\TestUser\\.cache\\whisper",
+      "expected_light": "green",
+      "expected_rule_id": "openai-whisper.model-cache"
+    },
+    {
+      "name": "w3b_openai_whisper_model_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\openai-whisper_model-cache\\whisper",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_opencode_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\opencode",
+      "expected_light": "red",
+      "expected_rule_id": "opencode.config"
+    },
+    {
+      "name": "w3b_opencode_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\opencode_config\\opencode",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_opencode_data_pos",
+      "path": "C:\\Users\\TestUser\\.local\\share\\opencode",
+      "expected_light": "red",
+      "expected_rule_id": "opencode.data"
+    },
+    {
+      "name": "w3b_opencode_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\opencode_data\\opencode",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_paddlex_cache_pos",
+      "path": "C:\\Users\\TestUser\\.paddlex",
+      "expected_light": "white",
+      "expected_rule_id": "paddlex.cache"
+    },
+    {
+      "name": "w3b_paddlex_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\paddlex_cache\\.paddlex",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_pgadmin_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\pgAdmin",
+      "expected_light": "red",
+      "expected_rule_id": "pgadmin.user-data"
+    },
+    {
+      "name": "w3b_pgadmin_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\pgadmin_user-data\\pgAdmin",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_platformio_core_directory_pos",
+      "path": "C:\\Users\\TestUser\\.platformio",
+      "expected_light": "red",
+      "expected_rule_id": "platformio.core-directory"
+    },
+    {
+      "name": "w3b_platformio_core_directory_neg",
+      "path": "D:\\UnrelatedTestRoot\\platformio_core-directory\\.platformio",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_playwright_browsers_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ms-playwright",
+      "expected_light": "red",
+      "expected_rule_id": "playwright.browsers"
+    },
+    {
+      "name": "w3b_playwright_browsers_neg",
+      "path": "D:\\UnrelatedTestRoot\\playwright_browsers\\ms-playwright",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_postgresql_client_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\postgresql",
+      "expected_light": "red",
+      "expected_rule_id": "postgresql.client-config"
+    },
+    {
+      "name": "w3b_postgresql_client_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\postgresql_client-config\\postgresql",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_postgresql_installation_pos",
+      "path": "C:\\Program Files\\PostgreSQL",
+      "expected_light": "red",
+      "expected_rule_id": "postgresql.installation"
+    },
+    {
+      "name": "w3b_postgresql_installation_subtree",
+      "path": "C:\\Program Files\\PostgreSQL\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "postgresql.installation"
+    },
+    {
+      "name": "w3b_postgresql_installation_neg",
+      "path": "D:\\UnrelatedTestRoot\\postgresql_installation\\PostgreSQL",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_powershell_user_profile_and_modules_pos_0",
+      "path": "D:\\OneDrive\\Documents\\PowerShell",
+      "expected_light": "red",
+      "expected_rule_id": "powershell.user-profile-and-modules"
+    },
+    {
+      "name": "w3b_powershell_user_profile_and_modules_pos_1",
+      "path": "D:\\OneDrive\\Documents\\WindowsPowerShell",
+      "expected_light": "red",
+      "expected_rule_id": "powershell.user-profile-and-modules"
+    },
+    {
+      "name": "w3b_powershell_user_profile_and_modules_neg",
+      "path": "D:\\UnrelatedTestRoot\\powershell_user-profile-and-modules\\PowerShell",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_proton_mail_bridge_local_cache_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\protonmail",
+      "expected_light": "white",
+      "expected_rule_id": "proton-mail-bridge.local-cache"
+    },
+    {
+      "name": "w3b_proton_mail_bridge_local_cache_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\protonmail\\bridge-v3",
+      "expected_light": "white",
+      "expected_rule_id": "proton-mail-bridge.local-cache"
+    },
+    {
+      "name": "w3b_proton_mail_bridge_local_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\proton-mail-bridge_local-cache\\protonmail",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_proton_mail_bridge_user_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\protonmail",
+      "expected_light": "red",
+      "expected_rule_id": "proton-mail-bridge.user-data"
+    },
+    {
+      "name": "w3b_proton_mail_bridge_user_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\protonmail\\bridge-v3",
+      "expected_light": "red",
+      "expected_rule_id": "proton-mail-bridge.user-data"
+    },
+    {
+      "name": "w3b_proton_mail_bridge_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\proton-mail-bridge_user-data\\protonmail",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_puppeteer_browsers_pos",
+      "path": "C:\\Users\\TestUser\\.cache\\puppeteer",
+      "expected_light": "red",
+      "expected_rule_id": "puppeteer.browsers"
+    },
+    {
+      "name": "w3b_puppeteer_browsers_neg",
+      "path": "D:\\UnrelatedTestRoot\\puppeteer_browsers\\puppeteer",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_python_pipx_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\pipx",
+      "expected_light": "red",
+      "expected_rule_id": "python.pipx"
+    },
+    {
+      "name": "w3b_python_pipx_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\pipx\\pipx",
+      "expected_light": "red",
+      "expected_rule_id": "python.pipx"
+    },
+    {
+      "name": "w3b_python_pipx_pos_2",
+      "path": "C:\\Users\\TestUser\\pipx",
+      "expected_light": "red",
+      "expected_rule_id": "python.pipx"
+    },
+    {
+      "name": "w3b_python_pipx_neg",
+      "path": "D:\\UnrelatedTestRoot\\python_pipx\\pipx",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_python_poetry_cache_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\pypoetry",
+      "expected_light": "white",
+      "expected_rule_id": "python.poetry-cache"
+    },
+    {
+      "name": "w3b_python_poetry_cache_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\pypoetry\\Cache",
+      "expected_light": "white",
+      "expected_rule_id": "python.poetry-cache"
+    },
+    {
+      "name": "w3b_python_poetry_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\python_poetry-cache\\pypoetry",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_python_poetry_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\pypoetry",
+      "expected_light": "red",
+      "expected_rule_id": "python.poetry-config"
+    },
+    {
+      "name": "w3b_python_poetry_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\python_poetry-config\\pypoetry",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_python_pyenv_win_pos",
+      "path": "C:\\Users\\TestUser\\.pyenv",
+      "expected_light": "red",
+      "expected_rule_id": "python.pyenv-win"
+    },
+    {
+      "name": "w3b_python_pyenv_win_neg",
+      "path": "D:\\UnrelatedTestRoot\\python_pyenv-win\\.pyenv",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_python_user_site_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Python",
+      "expected_light": "red",
+      "expected_rule_id": "python.user-site"
+    },
+    {
+      "name": "w3b_python_user_site_neg",
+      "path": "D:\\UnrelatedTestRoot\\python_user-site\\Python",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_qt_creator_settings_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\QtProject",
+      "expected_light": "red",
+      "expected_rule_id": "qt-creator.settings"
+    },
+    {
+      "name": "w3b_qt_creator_settings_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\QtProject",
+      "expected_light": "red",
+      "expected_rule_id": "qt-creator.settings"
+    },
+    {
+      "name": "w3b_qt_creator_settings_neg",
+      "path": "D:\\UnrelatedTestRoot\\qt-creator_settings\\QtProject",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_r_user_library_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\R",
+      "expected_light": "white",
+      "expected_rule_id": "r.user-library"
+    },
+    {
+      "name": "w3b_r_user_library_neg",
+      "path": "D:\\UnrelatedTestRoot\\r_user-library\\R",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_redis_insight_user_data_pos_0",
+      "path": "C:\\Users\\TestUser\\.redis-insight",
+      "expected_light": "red",
+      "expected_rule_id": "redis-insight.user-data"
+    },
+    {
+      "name": "w3b_redis_insight_user_data_pos_1",
+      "path": "C:\\Users\\TestUser\\.redisinsight-app",
+      "expected_light": "red",
+      "expected_rule_id": "redis-insight.user-data"
+    },
+    {
+      "name": "w3b_redis_insight_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\redis-insight_user-data\\.redis-insight",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_rstudio_preferences_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\RStudio",
+      "expected_light": "red",
+      "expected_rule_id": "rstudio.preferences"
+    },
+    {
+      "name": "w3b_rstudio_preferences_neg",
+      "path": "D:\\UnrelatedTestRoot\\rstudio_preferences\\RStudio",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_rstudio_session_state_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\RStudio",
+      "expected_light": "red",
+      "expected_rule_id": "rstudio.session-state"
+    },
+    {
+      "name": "w3b_rstudio_session_state_neg",
+      "path": "D:\\UnrelatedTestRoot\\rstudio_session-state\\RStudio",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_scoop_root_pos_0",
+      "path": "C:\\Users\\TestUser\\scoop",
+      "expected_light": "red",
+      "expected_rule_id": "scoop.root"
+    },
+    {
+      "name": "w3b_scoop_root_pos_1",
+      "path": "C:\\ProgramData\\scoop",
+      "expected_light": "red",
+      "expected_rule_id": "scoop.root"
+    },
+    {
+      "name": "w3b_scoop_root_neg",
+      "path": "D:\\UnrelatedTestRoot\\scoop_root\\scoop",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_sourcetree_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Atlassian\\SourceTree",
+      "expected_light": "red",
+      "expected_rule_id": "sourcetree.data"
+    },
+    {
+      "name": "w3b_sourcetree_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\sourcetree_data\\SourceTree",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_spyder_config_pos",
+      "path": "C:\\Users\\TestUser\\.spyder-py3",
+      "expected_light": "red",
+      "expected_rule_id": "spyder.config"
+    },
+    {
+      "name": "w3b_spyder_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\spyder_config\\.spyder-py3",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_stability_matrix_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\StabilityMatrix",
+      "expected_light": "red",
+      "expected_rule_id": "stability-matrix.user-data"
+    },
+    {
+      "name": "w3b_stability_matrix_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\stability-matrix_user-data\\StabilityMatrix",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_sublime_text_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Sublime Text",
+      "expected_light": "red",
+      "expected_rule_id": "sublime-text.data"
+    },
+    {
+      "name": "w3b_sublime_text_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Sublime Text 3",
+      "expected_light": "red",
+      "expected_rule_id": "sublime-text.data"
+    },
+    {
+      "name": "w3b_sublime_text_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\sublime-text_data\\Sublime Text",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_subversion_user_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Subversion",
+      "expected_light": "red",
+      "expected_rule_id": "subversion.user-config"
+    },
+    {
+      "name": "w3b_subversion_user_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\subversion_user-config\\Subversion",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_tabby_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\tabby",
+      "expected_light": "red",
+      "expected_rule_id": "tabby.user-data"
+    },
+    {
+      "name": "w3b_tabby_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\tabby_user-data\\tabby",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_tor_browser_install_pos_0",
+      "path": "C:\\Users\\TestUser\\Desktop\\Tor Browser",
+      "expected_light": "red",
+      "expected_rule_id": "tor-browser.install"
+    },
+    {
+      "name": "w3b_tor_browser_install_pos_1",
+      "path": "C:\\Users\\TestUser\\Downloads\\Tor Browser",
+      "expected_light": "red",
+      "expected_rule_id": "tor-browser.install"
+    },
+    {
+      "name": "w3b_tor_browser_install_neg",
+      "path": "D:\\UnrelatedTestRoot\\tor-browser_install\\Tor Browser",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_tortoisegit_local_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\TortoiseGit",
+      "expected_light": "white",
+      "expected_rule_id": "tortoisegit.local-cache"
+    },
+    {
+      "name": "w3b_tortoisegit_local_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\tortoisegit_local-cache\\TortoiseGit",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_tortoisegit_roaming_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\TortoiseGit",
+      "expected_light": "red",
+      "expected_rule_id": "tortoisegit.roaming-data"
+    },
+    {
+      "name": "w3b_tortoisegit_roaming_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\tortoisegit_roaming-data\\TortoiseGit",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_ultralytics_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Ultralytics",
+      "expected_light": "red",
+      "expected_rule_id": "ultralytics.config"
+    },
+    {
+      "name": "w3b_ultralytics_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\ultralytics_config\\Ultralytics",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_vcpkg_binary_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\vcpkg\\archives",
+      "expected_light": "green",
+      "expected_rule_id": "vcpkg.binary-cache"
+    },
+    {
+      "name": "w3b_vcpkg_binary_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\vcpkg_binary-cache\\archives",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_vcpkg_user_root_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\vcpkg",
+      "expected_light": "white",
+      "expected_rule_id": "vcpkg.user-root"
+    },
+    {
+      "name": "w3b_vcpkg_user_root_neg",
+      "path": "D:\\UnrelatedTestRoot\\vcpkg_user-root\\vcpkg",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_vim_user_files_pos",
+      "path": "C:\\Users\\TestUser\\vimfiles",
+      "expected_light": "red",
+      "expected_rule_id": "vim.user-files"
+    },
+    {
+      "name": "w3b_vim_user_files_neg",
+      "path": "D:\\UnrelatedTestRoot\\vim_user-files\\vimfiles",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_visual_studio_default_projects_pos",
+      "path": "C:\\Users\\TestUser\\source\\repos",
+      "expected_light": "red",
+      "expected_rule_id": "visual-studio.default-projects"
+    },
+    {
+      "name": "w3b_visual_studio_default_projects_neg",
+      "path": "D:\\UnrelatedTestRoot\\visual-studio_default-projects\\repos",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_vscodium_extensions_pos",
+      "path": "C:\\Users\\TestUser\\.vscode-oss",
+      "expected_light": "red",
+      "expected_rule_id": "vscodium.extensions"
+    },
+    {
+      "name": "w3b_vscodium_extensions_neg",
+      "path": "D:\\UnrelatedTestRoot\\vscodium_extensions\\.vscode-oss",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_vscodium_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\VSCodium",
+      "expected_light": "red",
+      "expected_rule_id": "vscodium.user-data"
+    },
+    {
+      "name": "w3b_vscodium_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\vscodium_user-data\\VSCodium",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_warp_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\warp",
+      "expected_light": "red",
+      "expected_rule_id": "warp.local-data"
+    },
+    {
+      "name": "w3b_warp_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\warp_local-data\\warp",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_warp_user_customizations_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\warp",
+      "expected_light": "red",
+      "expected_rule_id": "warp.user-customizations"
+    },
+    {
+      "name": "w3b_warp_user_customizations_neg",
+      "path": "D:\\UnrelatedTestRoot\\warp_user-customizations\\warp",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_waterfox_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Waterfox\\Profiles\\default-release\\cache2",
+      "expected_light": "green",
+      "expected_rule_id": "waterfox.cache"
+    },
+    {
+      "name": "w3b_waterfox_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\waterfox_cache\\cache2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_waterfox_local_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Waterfox",
+      "expected_light": "white",
+      "expected_rule_id": "waterfox.local-data"
+    },
+    {
+      "name": "w3b_waterfox_local_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Waterfox\\Profiles",
+      "expected_light": "white",
+      "expected_rule_id": "waterfox.local-data"
+    },
+    {
+      "name": "w3b_waterfox_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\waterfox_local-data\\Waterfox",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_waterfox_profiles_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Waterfox",
+      "expected_light": "red",
+      "expected_rule_id": "waterfox.profiles"
+    },
+    {
+      "name": "w3b_waterfox_profiles_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Waterfox\\Profiles",
+      "expected_light": "red",
+      "expected_rule_id": "waterfox.profiles"
+    },
+    {
+      "name": "w3b_waterfox_profiles_neg",
+      "path": "D:\\UnrelatedTestRoot\\waterfox_profiles\\Waterfox",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_windows_terminal_settings_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe",
+      "expected_light": "red",
+      "expected_rule_id": "windows-terminal.settings"
+    },
+    {
+      "name": "w3b_windows_terminal_settings_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\Microsoft.WindowsTerminalPreview_8wekyb3d8bbwe",
+      "expected_light": "red",
+      "expected_rule_id": "windows-terminal.settings"
+    },
+    {
+      "name": "w3b_windows_terminal_settings_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows Terminal",
+      "expected_light": "red",
+      "expected_rule_id": "windows-terminal.settings"
+    },
+    {
+      "name": "w3b_windows_terminal_settings_neg",
+      "path": "D:\\UnrelatedTestRoot\\windows-terminal_settings\\Microsoft.WindowsTerminal_Test",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_winget_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\WinGet",
+      "expected_light": "red",
+      "expected_rule_id": "winget.user-data"
+    },
+    {
+      "name": "w3b_winget_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\winget_user-data\\WinGet",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_wireshark_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Wireshark",
+      "expected_light": "red",
+      "expected_rule_id": "wireshark.config"
+    },
+    {
+      "name": "w3b_wireshark_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\wireshark_config\\Wireshark",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_zed_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Zed",
+      "expected_light": "red",
+      "expected_rule_id": "zed.config"
+    },
+    {
+      "name": "w3b_zed_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\zed_config\\Zed",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_zed_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Zed",
+      "expected_light": "red",
+      "expected_rule_id": "zed.data"
+    },
+    {
+      "name": "w3b_zed_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\zed_data\\Zed",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_zen_browser_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\zen\\Profiles\\default-release\\cache2",
+      "expected_light": "green",
+      "expected_rule_id": "zen-browser.cache"
+    },
+    {
+      "name": "w3b_zen_browser_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\zen-browser_cache\\cache2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_zen_browser_local_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\zen",
+      "expected_light": "white",
+      "expected_rule_id": "zen-browser.local-data"
+    },
+    {
+      "name": "w3b_zen_browser_local_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\zen\\Profiles",
+      "expected_light": "white",
+      "expected_rule_id": "zen-browser.local-data"
+    },
+    {
+      "name": "w3b_zen_browser_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\zen-browser_local-data\\zen",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3b_zen_browser_profiles_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\zen",
+      "expected_light": "red",
+      "expected_rule_id": "zen-browser.profiles"
+    },
+    {
+      "name": "w3b_zen_browser_profiles_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\zen\\Profiles",
+      "expected_light": "red",
+      "expected_rule_id": "zen-browser.profiles"
+    },
+    {
+      "name": "w3b_zen_browser_profiles_neg",
+      "path": "D:\\UnrelatedTestRoot\\zen-browser_profiles\\zen",
+      "expected_light": "white",
+      "expected_rule_id": null
     }
   ],
   "fail_closed_cases": [

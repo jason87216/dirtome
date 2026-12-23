@@ -1,0 +1,889 @@
+schema: 1
+
+rules:
+  - id: dotnet.user-tools
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.dotnet"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: .NET 使用者工具資料夾
+        purpose: .NET（微軟的程式開發與執行平台）的開發套件會把使用者自行安裝的全域工具（可在任何位置執行的命令列程式）放在這裡的 tools 子資料夾，並把該位置加入使用者的程式搜尋路徑。
+        if_deleted: 裝在 tools 裡的全域工具將無法執行，需要逐一重新安裝。
+        advice: 這些工具只屬於目前的使用者。安裝時若指定了其他位置，工具不會在這裡。此資料夾其他內容的用途尚未逐一查證。
+      en:
+        name: .NET User Tools Folder
+        purpose: The .NET (Microsoft's platform for building and running programs) development kit places global tools installed by the user (command-line programs that can be run from any location) in the tools subfolder here, and adds that location to the user's program search path.
+        if_deleted: Global tools installed in the tools subfolder stop working and must be reinstalled one by one.
+        advice: These tools belong only to the current user. Tools installed to a custom location are not here. The purpose of other content in this folder has not been verified item by item.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dotnet/core/tools/global-tools"
+        accessed: "2026-12-23"
+
+  - id: conda.miniforge3
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/miniforge3"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Miniforge 安裝目錄與開發環境
+        purpose: 這裡存放 Miniforge（社群維護的安裝包，內含管理 Python 等套件與環境的工具 conda）的程式檔案。envs 子資料夾可存放多個 conda 環境（各自使用不同版本與套件的獨立空間）。
+        if_deleted: 這份 Miniforge 和其中的環境將無法使用。若環境裡有啟用時自動套用的自訂變數，只存於此的設定也會遺失。
+        advice: 先前匯出的環境清單可用來重建套件組合。安裝位置可以自訂，另存於安裝目錄外的環境也有自己的存放位置。
+      en:
+        name: Miniforge Installation and Environments
+        purpose: This folder holds the program files for Miniforge (a community-maintained installer that includes conda, a tool for managing Python and other packages and environments). Its envs subfolder can hold multiple conda environments (isolated spaces with their own versions and packages).
+        if_deleted: This Miniforge installation and the environments inside it become unavailable. Custom variables applied when activating those environments are lost if stored only here.
+        advice: A previously exported environment file can help recreate the package selection. The installation location can be customized, and environments created outside the installation folder have separate locations.
+    sources:
+      - url: "https://github.com/conda-forge/miniforge/blob/3163511c6d0ced2d7cb057da5f0b3adc8ed61991/README.md#L132-L154"
+        accessed: "2026-12-23"
+      - url: "https://github.com/conda/conda/blob/ca5d3137068fa3b4fe6d8315b1e93ccae4d5f227/conda/base/context.py#L160-L172"
+        accessed: "2026-12-23"
+      - url: "https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#saving-environment-variables"
+        accessed: "2026-12-23"
+
+  - id: dotnet.nuget-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/NuGet"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NuGet 套件來源設定與憑證
+        purpose: NuGet（.NET 的套件管理工具，套件是可重複使用的程式元件）在此保存使用者層級的設定檔 NuGet.Config，內容可包含套件來源，以及連線到私人來源所需的帳號密碼或金鑰。config 子資料夾可放額外的設定檔。
+        if_deleted: 自訂的套件來源與只存在這裡的登入資料會遺失，使用私人來源的專案可能無法取得套件，需要重新設定。
+        advice: 設定檔中的密碼可能是加密或明文，備份或分享時需注意保密。專案資料夾內另外存放的 NuGet 設定不在這裡。
+      en:
+        name: NuGet Package Source Settings and Credentials
+        purpose: NuGet (the package manager for .NET, where packages are reusable program components) keeps the user-level settings file NuGet.Config here. It can contain package sources and the user names, passwords or keys needed to connect to private sources. The config subfolder can hold additional settings files.
+        if_deleted: Custom package sources and sign-in data stored only here are lost. Projects using private sources may be unable to obtain packages until the settings are entered again.
+        advice: Passwords in the settings file may be encrypted or in plain text, so backups and shared copies should be kept confidential. NuGet settings stored separately in project folders are not here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/nuget/consume-packages/configuring-nuget-behavior"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/nuget/reference/nuget-config-file"
+        accessed: "2026-12-23"
+
+  - id: dotnet.nuget-local-root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/NuGet"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NuGet 本機資料夾
+        purpose: NuGet（.NET 的套件管理工具，套件是可重複使用的程式元件）的本機資料位置。官方文件列出的內容有 v3-cache（與套件來源連線時留下的下載快取）和 plugins-cache（外掛功能查詢結果的快取）。
+        if_deleted: 上述兩個快取子資料夾的內容可由 NuGet 再次取得。若此處還有其他內容，刪除後的影響尚未確認。
+        advice: 已下載並展開的套件預設存放在使用者資料夾下的 .nuget/packages，套件來源設定則在 AppData/Roaming/NuGet，都不在這裡。
+      en:
+        name: NuGet Local Folder
+        purpose: A local data location for NuGet (the package manager for .NET, where packages are reusable program components). Official documentation lists v3-cache (a download cache of communication with package sources) and plugins-cache (cached results of plugin capability queries) here.
+        if_deleted: NuGet can obtain the content of those two cache subfolders again. If anything else is stored here, the effect of deleting it is unconfirmed.
+        advice: Downloaded and expanded packages are stored by default in .nuget/packages under the user folder, and package source settings are in AppData/Roaming/NuGet, not here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/nuget/consume-packages/managing-the-global-packages-and-cache-folders"
+        accessed: "2026-12-23"
+
+  - id: dotnet.nuget-http-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/NuGet/v3-cache"
+        - "{LocalAppData}/NuGet/plugins-cache"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: NuGet 下載快取
+        purpose: NuGet（.NET 的套件管理工具，套件是可重複使用的程式元件）在 v3-cache 暫存與套件來源連線取得的內容，在 plugins-cache 暫存外掛功能的查詢結果，用來減少重複連線。
+        if_deleted: NuGet 下次需要時會重新向套件來源取得資料，並重新查詢外掛功能。還原套件（依專案清單取得所需元件）可能變慢，並需要網路連線。
+        advice: v3-cache 內的資料通常超過 30 分鐘就視為過期。若原本的套件來源已無法連線，快取中的內容可能無法再次取得。
+      en:
+        name: NuGet Download Cache
+        purpose: NuGet (the package manager for .NET, where packages are reusable program components) temporarily stores content obtained from package sources in v3-cache and plugin capability query results in plugins-cache to reduce repeated connections.
+        if_deleted: NuGet contacts the package sources and queries plugin capabilities again when needed. Restoring packages (obtaining the components listed by a project) may be slower and needs a network connection.
+        advice: Data in v3-cache is typically treated as expired after 30 minutes. If the original package source is no longer reachable, cached content may not be obtainable again.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/nuget/consume-packages/managing-the-global-packages-and-cache-folders"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/nuget/reference/extensibility/nuget-cross-platform-plugins"
+        accessed: "2026-12-23"
+
+  - id: playwright.browsers
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/ms-playwright"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Playwright 瀏覽器與登入設定檔
+        purpose: Playwright（自動操作瀏覽器來測試網頁的工具）預設把它下載的 Chromium、Firefox、WebKit 瀏覽器放在這裡。較舊版本的 Playwright MCP（讓 AI 工具操作瀏覽器的元件）也會在此以 mcp- 開頭的子資料夾保存瀏覽器設定檔，內含網站登入狀態。
+        if_deleted: 依賴這些瀏覽器的測試與自動化程式會無法執行，需要重新安裝對應版本的瀏覽器。若有 mcp- 開頭的子資料夾，其中的網站登入狀態會遺失。
+        advice: 每個 Playwright 版本需要特定版本的瀏覽器，因此這裡可能同時有多個版本。瀏覽器的存放位置可以變更，新版 Playwright MCP 的設定檔則改存於 ms-playwright-mcp。
+      en:
+        name: Playwright Browsers and Sign-in Profiles
+        purpose: By default, Playwright (a tool that controls browsers automatically to test web pages) stores the Chromium, Firefox and WebKit browsers it downloads here. Older versions of Playwright MCP (a component that lets AI tools control a browser) also keep browser profiles, including website sign-in state, in subfolders here whose names begin with mcp-.
+        if_deleted: Tests and automation programs that depend on these browsers cannot run until the matching browser versions are installed again. If subfolders beginning with mcp- exist, the website sign-in state in them is lost.
+        advice: Each Playwright version needs specific browser versions, so several versions may be present. The browser location can be changed, and newer Playwright MCP versions keep profiles in ms-playwright-mcp instead.
+    sources:
+      - url: "https://github.com/microsoft/playwright/blob/fc76d166768430e7303e7580ba1dfdf9b0fb06a0/docs/src/browsers.md#L8"
+        accessed: "2026-12-23"
+      - url: "https://github.com/microsoft/playwright/blob/fc76d166768430e7303e7580ba1dfdf9b0fb06a0/docs/src/browsers.md#L959-L965"
+        accessed: "2026-12-23"
+      - url: "https://github.com/microsoft/playwright-mcp/blob/6d2551e5868811e31f022f841de0edd282483dd2/README.md#L475-L482"
+        accessed: "2026-12-23"
+
+  - id: python.user-site
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Python"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Python 使用者安裝套件與工具
+        purpose: 以個人身分（不寫入 Python 安裝目錄）安裝的 Python 套件（可重複使用的程式元件）、命令列工具與相關資料檔預設放在這裡，並依 Python 版本分成 Python313 之類的子資料夾。使用者也可在其中自行放置 usercustomize 檔案，調整 Python 啟動時的行為。
+        if_deleted: 裝在這裡的套件和命令列工具將無法使用，依賴它們的程式可能無法執行。自行撰寫的 usercustomize 檔案若只存在這裡也會遺失。
+        advice: Python 主程式不在這個預設位置。套件可以重新安裝，但需要知道原本裝了哪些套件與版本。存放位置可由環境變數（系統提供給程式的設定值）變更。
+      en:
+        name: Python User-installed Packages and Tools
+        purpose: Python packages (reusable program components), command-line tools and related data files installed for one user, rather than into the Python installation folder, are placed here by default in version-specific subfolders such as Python313. Users can also add their own usercustomize file there to adjust how Python starts.
+        if_deleted: Packages and command-line tools installed here become unavailable, and programs that depend on them may not run. A self-written usercustomize file is also lost if stored only here.
+        advice: This default location does not hold Python itself. Packages can be reinstalled, but the original package names and versions need to be known. An environment variable (a setting value the system provides to programs) can change the location.
+    sources:
+      - url: "https://docs.python.org/3/library/site.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/python/cpython/blob/86e325f54cebbab208fe8cf88828cc4d911554ef/Lib/site.py#L651-L671"
+        accessed: "2026-12-23"
+      - url: "https://pip.pypa.io/en/stable/user_guide/#user-installs"
+        accessed: "2026-12-23"
+
+  - id: scoop.root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/scoop"
+        - "{ProgramData}/scoop"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Scoop 安裝的程式與保存資料
+        purpose: Scoop（以命令列安裝 Windows 軟體的工具）預設把個人安裝的軟體放在使用者資料夾下的 scoop，把供所有使用者使用的軟體放在 ProgramData/scoop。apps 存放程式，persist 保存各軟體在更新後仍要保留的設定與資料，cache 則是下載的安裝檔。
+        if_deleted: 由 Scoop 安裝的軟體將無法執行。個人的 scoop 資料夾通常也包含 Scoop 本身，因此 Scoop 也會失效。只存在 persist 的軟體設定與資料會遺失。
+        advice: persist 裡的內容由各軟體決定，重要程度不一。兩個位置都可以在安裝時或以設定變更。
+      en:
+        name: Scoop Applications and Persisted Data
+        purpose: By default, Scoop (a command-line tool for installing Windows software) places software installed for one user in scoop under the user folder, and software for all users in ProgramData/scoop. The apps subfolder holds programs, persist keeps settings and data that each application retains across updates, and cache holds downloaded installation files.
+        if_deleted: Software installed through Scoop cannot run. The per-user scoop folder normally also contains Scoop itself, so Scoop stops working too. Application settings and data stored only in persist are lost.
+        advice: The content of persist depends on each application and varies in importance. Both locations can be changed during installation or in settings.
+    sources:
+      - url: "https://github.com/ScoopInstaller/Install/blob/e983215f03f87e63e341337fe106fb5fc9c35bd1/install.ps1#L743-L753"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ScoopInstaller/Scoop/blob/fdd8f6a77e42e9650a53b0a6f033b92f263e6dc5/lib/core.ps1#L1357-L1385"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ScoopInstaller/Scoop/blob/fdd8f6a77e42e9650a53b0a6f033b92f263e6dc5/lib/install.ps1#L452-L474"
+        accessed: "2026-12-23"
+
+  - id: vcpkg.user-root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/vcpkg"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: vcpkg 使用者資料夾
+        purpose: vcpkg（C 與 C++ 的套件管理工具，套件是可重複使用的程式元件）的使用者層級資料位置。archives 子資料夾存放已編譯（把原始碼轉成可用程式）的套件，啟用全使用者整合時，也會在此寫入讓 Visual Studio 專案找到 vcpkg 的設定檔。
+        if_deleted: archives 內的套件需要重新編譯。整合設定檔消失後，依賴它的 Visual Studio 專案可能找不到 vcpkg 提供的套件，需要重新啟用整合。其他內容的影響尚未確認。
+        advice: vcpkg 程式本身通常在另外的資料夾。套件的存放位置可以變更，不一定在這裡。
+      en:
+        name: vcpkg User Folder
+        purpose: The user-level data location for vcpkg (a package manager for C and C++, where packages are reusable program components). The archives subfolder stores compiled packages (source code already converted into usable programs). When user-wide integration is enabled, settings files that let Visual Studio projects find vcpkg are also written here.
+        if_deleted: Packages in archives need to be compiled again. Without the integration files, Visual Studio projects that rely on them may not find packages provided by vcpkg until integration is enabled again. The effect on other content is unconfirmed.
+        advice: The vcpkg program itself is usually in a separate folder. The package storage location can be changed, so packages may not be here.
+    sources:
+      - url: "https://github.com/microsoft/vcpkg-tool/blob/934248dd4c69d58e0ed34fe32f8c2524a9423c03/src/vcpkg/base/system.cpp#L645-L655"
+        accessed: "2026-12-23"
+      - url: "https://github.com/microsoft/vcpkg-tool/blob/934248dd4c69d58e0ed34fe32f8c2524a9423c03/src/vcpkg/commands.integrate.cpp#L173-L184"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/vcpkg/users/binarycaching"
+        accessed: "2026-12-23"
+
+  - id: vcpkg.binary-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/vcpkg/archives"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: vcpkg 已編譯套件快取
+        purpose: vcpkg（C 與 C++ 的套件管理工具，套件是可重複使用的程式元件）把編譯完成（原始碼已轉成可用程式）的套件存放在這裡，之後遇到相同需求時可直接取用。
+        if_deleted: 之後需要相同套件時，vcpkg 會改由原始碼重新編譯並再次存入快取。大型套件可能需要很長的時間，也可能需要網路連線。
+        advice: 若設定了其他快取位置，實際內容不一定在這裡。原始碼若已無法取得，重新編譯可能失敗。
+      en:
+        name: vcpkg Compiled Package Cache
+        purpose: vcpkg (a package manager for C and C++, where packages are reusable program components) stores compiled packages (source code already converted into usable programs) here so they can be reused when the same package is needed again.
+        if_deleted: When the same package is next needed, vcpkg compiles it from source and stores it in the cache again. Large packages can take a long time and may need a network connection.
+        advice: If another cache location is configured, the content may not be here. Compiling again may fail if the source code is no longer available.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/vcpkg/users/binarycaching"
+        accessed: "2026-12-23"
+
+  - id: bun.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.bun"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Bun 程式與套件快取
+        purpose: Bun（執行 JavaScript 程式並管理套件的工具）以官方安裝方式安裝時，程式本身放在這裡的 bin 子資料夾。install/cache 子資料夾則存放下載過的套件（可重複使用的程式元件），供多個專案共用；全域安裝的套件與命令列工具預設也放在這裡。
+        if_deleted: 以這種方式安裝的 Bun 與全域安裝的工具將無法執行，需要重新安裝。快取中的套件在之後安裝時需要重新下載。
+        advice: 若 Bun 是透過 npm 或 Scoop 等其他工具安裝，程式本身可能在別處。程式與快取的位置都可以變更。
+      en:
+        name: Bun Program and Package Cache
+        purpose: When Bun (a tool for running JavaScript programs and managing packages) is installed with its official installer, the program itself is in the bin subfolder here. The install/cache subfolder stores downloaded packages (reusable program components) shared by multiple projects, and globally installed packages and command-line tools are also kept here by default.
+        if_deleted: A copy of Bun installed this way and globally installed tools cannot run and must be reinstalled. Cached packages need to be downloaded again during later installations.
+        advice: If Bun was installed through another tool such as npm or Scoop, the program itself may be elsewhere. Both the program and cache locations can be changed.
+    sources:
+      - url: "https://bun.com/docs/installation"
+        accessed: "2026-12-23"
+      - url: "https://bun.com/docs/pm/global-cache"
+        accessed: "2026-12-23"
+      - url: "https://bun.com/docs/pm/cli/add"
+        accessed: "2026-12-23"
+
+  - id: composer.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Composer"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Composer 全域設定與登入資料
+        purpose: Composer（PHP 程式語言的套件管理工具，套件是可重複使用的程式元件）的使用者資料夾。這裡可存放套用到所有專案的設定檔 config.json、連線私人套件來源的登入資料 auth.json，以及全域安裝的套件與命令列工具（vendor 子資料夾）。
+        if_deleted: 只存在這裡的全域設定與登入資料會遺失。全域安裝的工具將無法使用，需要重新安裝。各專案資料夾內的套件不在此處。
+        advice: auth.json 可能含有密碼或權杖（代替密碼的登入憑據），備份或分享時需注意保密。存放位置可由環境變數（系統提供給程式的設定值）變更。
+      en:
+        name: Composer Global Settings and Sign-in Data
+        purpose: The user folder for Composer (a package manager for the PHP programming language, where packages are reusable program components). It can hold config.json with settings applied to all projects, auth.json with sign-in data for private package sources, and globally installed packages and command-line tools in the vendor subfolder.
+        if_deleted: Global settings and sign-in data stored only here are lost. Globally installed tools stop working and must be reinstalled. Packages inside individual project folders are not here.
+        advice: The auth.json file may contain passwords or tokens (credentials used in place of a password), so backups and shared copies should be kept confidential. An environment variable (a setting value the system provides to programs) can change the location.
+    sources:
+      - url: "https://github.com/composer/composer/blob/d188823570c1b64623d06a411133076d1ddf38d1/doc/03-cli.md#L1363-L1388"
+        accessed: "2026-12-23"
+      - url: "https://github.com/composer/composer/blob/d188823570c1b64623d06a411133076d1ddf38d1/doc/03-cli.md#L484-L505"
+        accessed: "2026-12-23"
+      - url: "https://github.com/composer/composer/blob/d188823570c1b64623d06a411133076d1ddf38d1/doc/articles/authentication-for-private-packages.md#L46-L50"
+        accessed: "2026-12-23"
+
+  - id: composer.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Composer"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Composer 下載快取
+        purpose: Composer（PHP 程式語言的套件管理工具，套件是可重複使用的程式元件）預設在此暫存下載過的套件壓縮檔、套件來源的資訊，以及部分套件的原始碼副本，用來加快之後的安裝。
+        if_deleted: 之後安裝或更新套件時會重新下載，速度可能變慢，並需要網路連線。已安裝在專案資料夾內的套件不在此處。
+        advice: 長期未使用的套件壓縮檔會由 Composer 依保存期限清除，預設約六個月。若原本的來源已下架，快取中的套件可能無法再次取得。
+      en:
+        name: Composer Download Cache
+        purpose: By default, Composer (a package manager for the PHP programming language, where packages are reusable program components) temporarily stores downloaded package archives, package source information and source code copies of some packages here to speed up later installations.
+        if_deleted: Packages are downloaded again during later installations or updates, which may be slower and needs a network connection. Packages already installed in project folders are not here.
+        advice: Composer removes package archives that have not been used for a retention period, about six months by default. If the original source has been taken down, cached packages may not be obtainable again.
+    sources:
+      - url: "https://github.com/composer/composer/blob/d188823570c1b64623d06a411133076d1ddf38d1/doc/06-config.md#L1272-L1293"
+        accessed: "2026-12-23"
+      - url: "https://github.com/composer/composer/blob/d188823570c1b64623d06a411133076d1ddf38d1/doc/06-config.md#L1306-L1312"
+        accessed: "2026-12-23"
+      - url: "https://github.com/composer/composer/blob/d188823570c1b64623d06a411133076d1ddf38d1/doc/03-cli.md#L1158-L1160"
+        accessed: "2026-12-23"
+
+  - id: conan.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.conan2"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Conan 套件、設定與登入資料
+        purpose: Conan 2（C 與 C++ 的套件管理工具，套件是可重複使用的程式元件）的使用者資料夾，存放下載或在本機建立的套件、編譯設定檔（profiles）、遠端套件來源清單、整體設定，以及可能存在的登入資料檔。
+        if_deleted: 自訂的編譯設定、套件來源與登入資料若只存在這裡會遺失。專案需要的套件必須重新下載或編譯，只在本機建立且未上傳的套件無法從遠端取回。
+        advice: 登入資料檔可能含有密碼，備份或分享時需注意保密。存放位置可以變更，實際內容不一定在這裡。
+      en:
+        name: Conan Packages, Settings and Sign-in Data
+        purpose: The user folder for Conan 2 (a package manager for C and C++, where packages are reusable program components). It stores packages that were downloaded or created on this computer, build settings files (profiles), the list of remote package sources, global settings, and sign-in data files if present.
+        if_deleted: Custom build settings, package sources and sign-in data stored only here are lost. Packages needed by projects must be downloaded or compiled again, and packages created only on this computer and never uploaded cannot be retrieved from a remote source.
+        advice: Sign-in data files may contain passwords, so backups and shared copies should be kept confidential. The location can be changed, so the actual content may not be here.
+    sources:
+      - url: "https://docs.conan.io/2/reference/environment.html"
+        accessed: "2026-12-23"
+      - url: "https://docs.conan.io/2/reference/config_files.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/conan-io/conan/blob/835e96719478d309d85479c549f24409f7d9c248/conan/internal/cache/home_paths.py#L17-L87"
+        accessed: "2026-12-23"
+
+  - id: conda.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.conda"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Conda 使用者設定與環境資料
+        purpose: conda（管理 Python 等套件與環境的工具）的使用者資料夾。environments.txt 記錄已建立環境（各自使用不同版本與套件的獨立空間）的位置，這裡也可放使用者設定檔 condarc。當 conda 的安裝目錄無法寫入時，環境會優先建立在此處的 envs 子資料夾。
+        if_deleted: 只存在這裡的使用者設定會遺失，環境清單中的紀錄也會消失。若 envs 子資料夾內有環境，那些環境將無法使用，需要重新建立。
+        advice: conda 程式本身通常在另外的安裝目錄。刪除環境清單不會移除存放在其他位置的環境。
+      en:
+        name: Conda User Settings and Environment Data
+        purpose: The user folder for conda (a tool for managing Python and other packages and environments). The environments.txt file records the locations of created environments (isolated spaces with their own versions and packages), and a condarc user settings file can also be placed here. When the conda installation folder is not writable, environments are preferentially created in the envs subfolder here.
+        if_deleted: User settings stored only here are lost, and the recorded environment list disappears. If the envs subfolder contains environments, they become unavailable and must be created again.
+        advice: The conda program itself is usually in a separate installation folder. Losing the environment list does not remove environments stored elsewhere.
+    sources:
+      - url: "https://github.com/conda/conda/blob/ca5d3137068fa3b4fe6d8315b1e93ccae4d5f227/conda/core/envs_manager.py#L25-L36"
+        accessed: "2026-12-23"
+      - url: "https://github.com/conda/conda/blob/ca5d3137068fa3b4fe6d8315b1e93ccae4d5f227/conda/base/constants.py#L65-L67"
+        accessed: "2026-12-23"
+      - url: "https://github.com/conda/conda/blob/ca5d3137068fa3b4fe6d8315b1e93ccae4d5f227/conda/base/context.py#L160-L172"
+        accessed: "2026-12-23"
+
+  - id: cypress.binary-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Cypress"
+        - "{LocalAppData}/Cypress/Cache"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Cypress 應用程式檔案
+        purpose: Cypress（自動測試網頁的工具）把實際的應用程式下載到這裡的 Cache 子資料夾，供電腦上的多個專案共用。專案資料夾內只有負責啟動它的小型元件。雖然名稱是快取，這裡存放的是執行時必要的程式。
+        if_deleted: 各專案的 Cypress 將無法開啟或執行測試，需要重新安裝對應版本的應用程式，並需要網路連線。
+        advice: 每個使用過的 Cypress 版本各有一份，因此可能占用較多空間。存放位置可以變更。
+      en:
+        name: Cypress Application Files
+        purpose: Cypress (a tool for automatically testing web pages) downloads its actual application to the Cache subfolder here, shared by multiple projects on the computer. Project folders contain only a small component that starts it. Despite the name, this cache holds program files required to run Cypress.
+        if_deleted: Cypress in each project cannot open or run tests until the matching application version is installed again, which needs a network connection.
+        advice: There is one copy for each Cypress version used, so this folder can take considerable space. The location can be changed.
+    sources:
+      - url: "https://docs.cypress.io/app/references/advanced-installation"
+        accessed: "2026-12-23"
+
+  - id: dart.pub-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Pub/Cache"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Dart 與 Flutter 套件及全域工具
+        purpose: pub（Dart 語言與 Flutter 應用程式開發框架的套件管理工具）預設把下載的套件（可重複使用的程式元件）集中存放在這裡，供多個專案共用。使用者全域啟用的命令列工具也會放在其中的 global_packages 與 bin 子資料夾。
+        if_deleted: 專案需要重新取得套件後才能繼續建置（把原始碼轉成可執行的程式），並需要網路連線。全域啟用的命令列工具將無法執行，需要重新啟用。
+        advice: 存放位置可以變更。Dart 與 Flutter 開發套件本身不在這個快取中。
+      en:
+        name: Dart and Flutter Packages and Global Tools
+        purpose: By default, pub (the package manager for the Dart language and the Flutter app development framework) stores downloaded packages (reusable program components) here for multiple projects to share. Command-line tools globally activated by the user are also kept in the global_packages and bin subfolders.
+        if_deleted: Projects must obtain their packages again before they can be built (converting source code into a runnable program), which needs a network connection. Globally activated command-line tools cannot run until they are activated again.
+        advice: The location can be changed. The Dart and Flutter development kits themselves are not in this cache.
+    sources:
+      - url: "https://dart.dev/tools/pub/cmd/pub-get"
+        accessed: "2026-12-23"
+      - url: "https://dart.dev/tools/pub/cmd/pub-global"
+        accessed: "2026-12-23"
+      - url: "https://github.com/dart-lang/pub/blob/6e13d03a741ea3242dda7e7a3d25ad5acbbeae9e/lib/src/global_packages.dart#L67-L72"
+        accessed: "2026-12-23"
+
+  - id: deno.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/deno"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Deno 模組快取與程式儲存資料
+        purpose: Deno（執行 JavaScript 與 TypeScript 程式的工具）預設在此存放下載的模組（可重複使用的程式元件）與編譯快取。其中的 location_data 子資料夾還會保存 Deno 程式以 localStorage（程式在本機保存資料的功能）寫入的資料。
+        if_deleted: 模組在之後執行時需要重新下載。Deno 程式存於 location_data 的資料會遺失，不會隨模組重新下載而恢復。
+        advice: 雖然主要用途是快取，但是否含有重要資料取決於使用者執行過的程式。存放位置可以變更。Deno 主程式預設不在這裡。
+      en:
+        name: Deno Module Cache and Program Storage
+        purpose: By default, Deno (a tool for running JavaScript and TypeScript programs) stores downloaded modules (reusable program components) and compilation caches here. The location_data subfolder also keeps data written by Deno programs through localStorage (a feature for saving program data on the computer).
+        if_deleted: Modules need to be downloaded again when next used. Data that Deno programs saved in location_data is lost and does not return when modules are downloaded again.
+        advice: Although mainly a cache, whether it contains important data depends on the programs that have been run. The location can be changed. The main Deno program is not here by default.
+    sources:
+      - url: "https://github.com/denoland/deno/blob/1765cc7e12d0fc7a8a6c4f13196ac36cacf86d9c/libs/cache_dir/deno_dir.rs#L40-L61"
+        accessed: "2026-12-23"
+      - url: "https://github.com/denoland/deno/blob/1765cc7e12d0fc7a8a6c4f13196ac36cacf86d9c/libs/resolver/cache/deno_dir.rs#L137-L141"
+        accessed: "2026-12-23"
+      - url: "https://github.com/denoland/deno/blob/1765cc7e12d0fc7a8a6c4f13196ac36cacf86d9c/cli/lib/worker.rs#L682-L692"
+        accessed: "2026-12-23"
+      - url: "https://github.com/denoland/deno/blob/1765cc7e12d0fc7a8a6c4f13196ac36cacf86d9c/ext/webstorage/lib.rs#L72"
+        accessed: "2026-12-23"
+
+  - id: deno.install
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.deno"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Deno 程式資料夾
+        purpose: Deno（執行 JavaScript 與 TypeScript 程式的工具）以官方安裝指令檔安裝時，主程式 deno.exe 預設放在這裡的 bin 子資料夾，並把該位置加入使用者的程式搜尋路徑。使用者透過 Deno 全域安裝的命令列工具，預設也放在同一個 bin 子資料夾。
+        if_deleted: 以這種方式安裝的 Deno 將無法執行，需要重新安裝；全域安裝的工具也需要逐一重新安裝。
+        advice: 若 Deno 是透過其他工具安裝，或安裝時指定了位置，主程式可能在別處。下載的模組預設存放在 AppData/Local/deno。
+      en:
+        name: Deno Program Folder
+        purpose: When Deno (a tool for running JavaScript and TypeScript programs) is installed with its official installation script, the main program deno.exe is placed in the bin subfolder here by default, and that location is added to the user's program search path. Command-line tools the user installs globally through Deno are also placed in the same bin subfolder by default.
+        if_deleted: A copy of Deno installed this way cannot run and must be reinstalled, and globally installed tools must also be reinstalled one by one.
+        advice: If Deno was installed through another tool or to a specified location, the main program may be elsewhere. Downloaded modules are stored in AppData/Local/deno by default.
+    sources:
+      - url: "https://github.com/denoland/deno_install/blob/41d4676f8677ec16449b9e2303e7bd52ed81f03b/install.ps1#L14-L57"
+        accessed: "2026-12-23"
+      - url: "https://docs.deno.com/runtime/reference/cli/install/"
+        accessed: "2026-12-23"
+
+  - id: electron.download-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/electron"
+        - "{LocalAppData}/electron/Cache"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Electron 開發用下載快取
+        purpose: 開發者在專案中安裝 Electron（以網頁技術製作桌面程式的框架）時，下載的 Electron 壓縮檔會暫存在這裡的 Cache 子資料夾，供之後安裝相同版本時重複使用。
+        if_deleted: 之後安裝相同版本時，會重新下載所需檔案並需要網路連線。若曾自行放入修改過的 Electron 版本，那些檔案不會自動恢復。
+        advice: 這是開發工具的下載快取，不是一般 Electron 桌面程式預設保存使用者資料的位置。存放位置可以變更。
+      en:
+        name: Electron Development Download Cache
+        purpose: When a developer installs Electron (a framework for making desktop programs with web technology) in a project, the downloaded Electron archives are kept in the Cache subfolder here for reuse when the same version is installed again.
+        if_deleted: When the same version is installed later, the required files are downloaded again, which needs a network connection. Modified Electron builds that were placed here manually are not restored automatically.
+        advice: This is a download cache for development tools, not the default place where ordinary Electron desktop programs keep user data. The location can be changed.
+    sources:
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/tutorial/installation.md#L151-L169"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/get/blob/c6f9607796a2d97016a087e9240b308460fbfd14/src/index.ts#L161-L172"
+        accessed: "2026-12-23"
+
+  - id: nodejs.node-gyp-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/node-gyp"
+        - "{LocalAppData}/node-gyp/Cache"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: node-gyp 編譯用檔案快取
+        purpose: node-gyp（為 Node.js 編譯原生模組的工具，原生模組是以 C 或 C++ 撰寫、需先轉成機器可執行格式的元件）在此暫存各 Node.js 版本的標頭檔與程式庫，也就是編譯時需要的介面說明與連結檔案。
+        if_deleted: 下次編譯原生模組時，node-gyp 會重新下載對應版本的檔案，並需要網路連線。已編譯好的模組存放在各專案中。
+        advice: 沒有網路時，缺少這些檔案的編譯會失敗。存放位置可以變更。
+      en:
+        name: node-gyp Build File Cache
+        purpose: node-gyp (a tool that compiles native modules for Node.js, meaning components written in C or C++ that must first be converted into machine-executable form) caches header files and libraries for each Node.js version here. These are the interface descriptions and linking files needed for compilation.
+        if_deleted: The next time a native module is compiled, node-gyp downloads the files for the matching version again, which needs a network connection. Modules already compiled are stored in the individual projects.
+        advice: Without a network connection, compilation fails if these files are missing. The location can be changed.
+    sources:
+      - url: "https://github.com/nodejs/node-gyp/blob/15b88625f34f017914679d44bf8a867647bdba35/bin/node-gyp.js#L19-L31"
+        accessed: "2026-12-23"
+      - url: "https://github.com/nodejs/node-gyp/blob/15b88625f34f017914679d44bf8a867647bdba35/lib/configure.js#L61-L82"
+        accessed: "2026-12-23"
+      - url: "https://github.com/sindresorhus/env-paths/blob/02bed3cb7e429599ff57276cba1e0fe4477bbc37/index.js#L22-L34"
+        accessed: "2026-12-23"
+
+  - id: nodejs.nvm-windows
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/nvm"
+        - "{RoamingAppData}/nvm"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: nvm-windows 程式、設定與 Node.js 版本
+        purpose: nvm-windows（在 Windows 上安裝並切換多個 Node.js 版本的工具，Node.js 用來執行 JavaScript 程式）的安裝目錄，存放工具本身、設定檔 settings.txt，以及透過它安裝的各版本 Node.js。1.2.2 版預設裝在 AppData/Local/nvm，1.2.0 與部分更早版本則預設裝在 AppData/Roaming/nvm。
+        if_deleted: nvm-windows 和其中的各版本 Node.js 將無法使用，隨各版本全域安裝的套件與自訂設定也會遺失，需要重新安裝與設定。
+        advice: 安裝位置可以自訂，2.x 版的預設位置也不同。專案資料夾內的程式碼與套件不在此處。
+      en:
+        name: nvm-windows Program, Settings and Node.js Versions
+        purpose: The installation folder for nvm-windows (a tool for installing and switching between Node.js versions on Windows, where Node.js runs JavaScript programs). It holds the tool itself, the settings.txt settings file and the Node.js versions installed through it. Version 1.2.2 installs to AppData/Local/nvm by default, while version 1.2.0 and some earlier versions default to AppData/Roaming/nvm.
+        if_deleted: nvm-windows and the Node.js versions inside it become unavailable. Packages installed globally with each version and custom settings are also lost and must be installed and configured again.
+        advice: The installation location can be customized, and 2.x versions use a different default. Code and packages in project folders are not here.
+    sources:
+      - url: "https://github.com/coreybutler/nvm-windows/blob/c05902234e6e7dcdcad8a3f3b99ad48d2c89fa94/nvm.iss#L27"
+        accessed: "2026-12-23"
+      - url: "https://github.com/coreybutler/nvm-windows/blob/c05902234e6e7dcdcad8a3f3b99ad48d2c89fa94/nvm.iss#L458"
+        accessed: "2026-12-23"
+      - url: "https://github.com/coreybutler/nvm-windows/blob/de4ee40711b2a966ad8c8bd543e16bdcd68eae65/nvm.iss#L27"
+        accessed: "2026-12-23"
+      - url: "https://github.com/coreybutler/nvm-windows/blob/c05902234e6e7dcdcad8a3f3b99ad48d2c89fa94/src/nvm.go#L676-L714"
+        accessed: "2026-12-23"
+
+  - id: python.pipx
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/pipx"
+        - "{LocalAppData}/pipx/pipx"
+        - "{UserProfile}/pipx"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: pipx 安裝的 Python 工具
+        purpose: pipx（把每個 Python 命令列工具裝進各自獨立環境的管理工具）預設在 AppData/Local/pipx/pipx 存放這些環境，也就是工具實際執行所需的程式與套件。使用者資料夾下的 pipx 是另一個相容位置，若已存在會繼續沿用。
+        if_deleted: 透過 pipx 安裝的工具將無法執行，需要逐一重新安裝。
+        advice: 啟動工具用的入口檔通常放在使用者資料夾下的 .local/bin，單獨留下時無法運作。存放位置可以變更。
+      en:
+        name: Python Tools Installed with pipx
+        purpose: By default, pipx (a manager that installs each Python command-line tool in its own isolated environment) stores these environments in AppData/Local/pipx/pipx. They contain the programs and packages each tool needs to run. The pipx folder under the user folder is an alternative compatible location that continues to be used if it already exists.
+        if_deleted: Tools installed through pipx cannot run and must be reinstalled one by one.
+        advice: The entry files used to start the tools are usually in .local/bin under the user folder and do not work on their own. The location can be changed.
+    sources:
+      - url: "https://github.com/pypa/pipx/blob/0804e40807c333b5fac3a3432747054ae26eed91/src/pipx/paths.py#L20-L25"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pypa/pipx/blob/0804e40807c333b5fac3a3432747054ae26eed91/src/pipx/paths.py#L116-L125"
+        accessed: "2026-12-23"
+      - url: "https://github.com/platformdirs/platformdirs/blob/17cc55352f7b0392be5ef000e87e70afb51692fb/src/platformdirs/windows.py#L48-L64"
+        accessed: "2026-12-23"
+
+  - id: python.poetry-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/pypoetry"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Poetry 程式、設定與登入資料
+        purpose: Poetry（管理 Python 專案套件的工具）以官方安裝程式安裝時，程式預設放在這裡。此處也存放全域設定 config.toml，以及可能存在的 auth.toml，後者可包含連線私人套件來源或發佈套件用的登入資料。
+        if_deleted: 以這種方式安裝的 Poetry 將無法執行，需要重新安裝。只存在這裡的全域設定與登入資料會遺失。
+        advice: 登入資料可能以明文保存，備份或分享時需注意保密。若以其他工具安裝 Poetry，程式可能在別處。各專案自己的設定檔在專案資料夾內。
+      en:
+        name: Poetry Program, Settings and Sign-in Data
+        purpose: When Poetry (a tool for managing packages in Python projects) is installed with its official installer, the program is placed here by default. This folder also stores the global settings file config.toml and, if present, auth.toml, which can contain sign-in data for private package sources or for publishing packages.
+        if_deleted: A copy of Poetry installed this way cannot run and must be reinstalled. Global settings and sign-in data stored only here are lost.
+        advice: Sign-in data may be stored in plain text, so backups and shared copies should be kept confidential. If Poetry was installed with another tool, the program may be elsewhere. Settings files for individual projects are in their project folders.
+    sources:
+      - url: "https://github.com/python-poetry/poetry/blob/2ff8206a5117bd6cc945eb024426497224580d87/docs/_index.md#L148-L152"
+        accessed: "2026-12-23"
+      - url: "https://github.com/python-poetry/poetry/blob/2ff8206a5117bd6cc945eb024426497224580d87/docs/configuration.md#L128-L134"
+        accessed: "2026-12-23"
+      - url: "https://github.com/python-poetry/poetry/blob/2ff8206a5117bd6cc945eb024426497224580d87/docs/configuration.md#L155-L166"
+        accessed: "2026-12-23"
+      - url: "https://github.com/python-poetry/poetry/blob/2ff8206a5117bd6cc945eb024426497224580d87/docs/repositories.md#L496-L504"
+        accessed: "2026-12-23"
+
+  - id: python.poetry-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/pypoetry"
+        - "{LocalAppData}/pypoetry/Cache"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Poetry 快取與專案虛擬環境
+        purpose: Poetry（管理 Python 專案套件的工具）預設在此的 Cache 子資料夾暫存下載的套件，並在其中的 virtualenvs 存放各專案的虛擬環境（專案專用、彼此獨立的 Python 與套件空間）。
+        if_deleted: 下載快取之後可重新取得，但各專案的虛擬環境會消失，專案要重新建立環境並安裝套件後才能執行。
+        advice: 虛擬環境也可以設定成放在專案資料夾內，那種情況不受此處影響。手動加裝且未記錄在專案清單中的套件，需要自行重新安裝。
+      en:
+        name: Poetry Cache and Project Virtual Environments
+        purpose: By default, Poetry (a tool for managing packages in Python projects) caches downloaded packages in the Cache subfolder here and stores project virtual environments (separate Python and package spaces dedicated to each project) in virtualenvs inside it.
+        if_deleted: The download cache can be obtained again, but the virtual environments disappear, and projects cannot run until their environments are recreated and packages installed.
+        advice: Virtual environments can also be configured to live inside project folders, in which case they are not affected here. Packages added manually and not recorded in the project's list must be reinstalled by the user.
+    sources:
+      - url: "https://github.com/python-poetry/poetry/blob/2ff8206a5117bd6cc945eb024426497224580d87/docs/configuration.md#L171-L192"
+        accessed: "2026-12-23"
+      - url: "https://github.com/python-poetry/poetry/blob/2ff8206a5117bd6cc945eb024426497224580d87/docs/configuration.md#L65"
+        accessed: "2026-12-23"
+
+  - id: puppeteer.browsers
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cache/puppeteer"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Puppeteer 使用的瀏覽器
+        purpose: Puppeteer（以程式自動操作瀏覽器的工具）從 19.0.0 版起，預設把它下載的瀏覽器放在這裡，例如測試專用的 Chrome，供不同專案與版本共用。
+        if_deleted: 依賴這些瀏覽器的自動化程式會找不到瀏覽器而無法執行，需要重新安裝對應的瀏覽器，並需要網路連線。
+        advice: 平常使用的 Chrome 不在這裡。存放位置可以變更，也可以設定 Puppeteer 使用電腦上既有的瀏覽器。
+      en:
+        name: Browsers Used by Puppeteer
+        purpose: Since version 19.0.0, Puppeteer (a tool for controlling browsers through programs) stores the browsers it downloads here by default, such as a testing edition of Chrome, for different projects and versions to share.
+        if_deleted: Automation programs that depend on these browsers cannot find them and will not run until the matching browser is installed again, which needs a network connection.
+        advice: The Chrome used for everyday browsing is not here. The location can be changed, and Puppeteer can also be configured to use a browser already on the computer.
+    sources:
+      - url: "https://pptr.dev/guides/configuration"
+        accessed: "2026-12-23"
+      - url: "https://pptr.dev/guides/installation"
+        accessed: "2026-12-23"
+      - url: "https://pptr.dev/troubleshooting"
+        accessed: "2026-12-23"
+
+  - id: python.pyenv-win
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.pyenv"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: pyenv-win 程式與 Python 版本
+        purpose: pyenv-win（在 Windows 上安裝並切換多個 Python 版本的工具）的安裝目錄。pyenv-win 子資料夾內有工具本身，其中的 versions 存放透過它安裝的各版本 Python。
+        if_deleted: pyenv-win 和其中的各版本 Python 將無法使用，裝在這些版本裡的套件也會一併消失。以這些 Python 建立的虛擬環境（專案專用的獨立套件空間）可能無法執行。
+        advice: 重新安裝工具後，還需要重新安裝各個 Python 版本與套件。從其他途徑安裝的 Python 不在此處。
+      en:
+        name: pyenv-win Program and Python Versions
+        purpose: The installation folder for pyenv-win (a tool for installing and switching between Python versions on Windows). The pyenv-win subfolder contains the tool itself, and versions inside it holds the Python versions installed through it.
+        if_deleted: pyenv-win and the Python versions inside it become unavailable, together with packages installed in those versions. Virtual environments (separate package spaces dedicated to projects) created with those Python versions may not run.
+        advice: After reinstalling the tool, the individual Python versions and packages also need to be installed again. Python installed through other means is not here.
+    sources:
+      - url: "https://github.com/pyenv-win/pyenv-win/blob/9e2f17055dbf85087f781722dec9fbb4e76194f8/docs/installation.md#L51-L77"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pyenv-win/pyenv-win/blob/9e2f17055dbf85087f781722dec9fbb4e76194f8/pyenv-win/libexec/libs/pyenv-lib.vbs#L53-L59"
+        accessed: "2026-12-23"
+
+  - id: r.user-library
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/R"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: R 個人套件庫
+        purpose: R（統計分析用的程式語言）從 4.2.0 版起，預設把使用者自行安裝的套件（擴充功能的程式元件）放在這裡的 win-library 子資料夾，並依 R 版本分開存放。Windows on ARM 原生版本使用的子資料夾名稱為 aarch64-library。
+        if_deleted: 使用這些套件的分析程式將無法載入套件，需要重新安裝所需的套件。
+        advice: R 主程式預設不在這裡。R 更換主要或次要版本後會使用新的子資料夾，舊版的套件庫會原樣留下。存放位置可以變更。此處其他內容的用途尚未逐一查證。
+      en:
+        name: R Personal Package Library
+        purpose: Since version 4.2.0, R (a programming language for statistical analysis) by default stores packages installed by the user (program components that add features) in the win-library subfolder here, separated by R version. Native Windows on ARM builds use a subfolder named aarch64-library.
+        if_deleted: Analysis scripts that use these packages cannot load them until the required packages are installed again.
+        advice: The main R program is not here by default. After a major or minor R version change, a new subfolder is used and the old library is left in place. The location can be changed. The purpose of other content here has not been verified item by item.
+    sources:
+      - url: "https://cran.r-project.org/bin/windows/base/rw-FAQ.html"
+        accessed: "2026-12-23"
+
+  - id: nodejs.volta
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Volta"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Volta 管理的 Node.js 版本與設定
+        purpose: Volta（管理 Node.js 版本與相關命令列工具的程式，Node.js 用來執行 JavaScript 程式）在 Windows 上的資料目錄。tools 子資料夾存放已安裝的 Node.js、npm、Yarn 等版本與預設版本設定，bin 存放工具的啟動入口，另有下載快取，以及可自訂下載來源的 hooks.json。
+        if_deleted: 透過 Volta 安裝的工具將無法直接使用，Node.js 等版本需要重新下載。預設版本的選擇，以及只存在這裡的自訂設定會遺失。
+        advice: Volta 主程式在 Windows 上預設安裝於 Program Files/Volta，不在這裡。專案指定的版本記錄在各專案的 package.json 中。
+      en:
+        name: Node.js Versions and Settings Managed by Volta
+        purpose: The Windows data folder for Volta (a program that manages Node.js versions and related command-line tools, where Node.js runs JavaScript programs). The tools subfolder stores installed versions of Node.js, npm, Yarn and similar tools along with default version settings, bin holds entry files for starting tools, and there is also a download cache and hooks.json, which can customize download sources.
+        if_deleted: Tools installed through Volta cannot be used directly, and versions of Node.js and other tools need to be downloaded again. Default version choices and custom settings stored only here are lost.
+        advice: On Windows, the main Volta program is installed in Program Files/Volta by default, not here. Versions specified by a project are recorded in that project's package.json.
+    sources:
+      - url: "https://github.com/volta-cli/volta/blob/5eedd5fb2f682baceb47a242289111fcd79435a5/crates/volta-core/src/layout/windows.rs#L6-L10"
+        accessed: "2026-12-23"
+      - url: "https://github.com/volta-cli/volta/blob/5eedd5fb2f682baceb47a242289111fcd79435a5/crates/volta-layout/src/v4.rs#L8-L40"
+        accessed: "2026-12-23"
+      - url: "https://docs.volta.sh/advanced/installers"
+        accessed: "2026-12-23"
+      - url: "https://docs.volta.sh/advanced/hooks"
+        accessed: "2026-12-23"
+
+  - id: winget.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/WinGet"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WinGet 可攜式程式與相關資料
+        purpose: WinGet（Windows 的命令列軟體安裝工具）預設在此的 Packages 子資料夾，存放替目前使用者安裝的可攜式程式（不需安裝精靈、可直接執行的軟體），並以 Links 子資料夾提供啟動連結。Configuration 可存放電腦設定功能使用的模組，自行編譯的 WinGet 版本也會在 Settings 存放設定檔。
+        if_deleted: 以可攜式形式安裝的程式將無法執行，需要重新安裝。這些程式若把設定或資料存在自己的資料夾內，也會一併遺失。
+        advice: 以一般安裝程式安裝的軟體通常不在這裡。正式版 WinGet 的設定檔位於 AppData/Local/Packages 下的另一個資料夾。可攜式程式的安裝位置可以變更。
+      en:
+        name: WinGet Portable Programs and Related Data
+        purpose: By default, WinGet (the Windows command-line software installer) stores portable programs installed for the current user (software that runs directly without a setup wizard) in the Packages subfolder here and provides launch links in the Links subfolder. Configuration can hold modules used by the computer configuration feature, and self-compiled WinGet builds also keep a settings file in Settings.
+        if_deleted: Programs installed in portable form cannot run and must be reinstalled. Settings or data that those programs keep in their own folders are also lost.
+        advice: Software installed with an ordinary installer is usually not here. The release version of WinGet keeps its settings file in a different folder under AppData/Local/Packages. The installation location for portable programs can be changed.
+    sources:
+      - url: "https://github.com/microsoft/winget-cli/blob/3cd30920bb9b603bf350f92ec8578a9be9d68543/doc/Settings.md#L7-L9"
+        accessed: "2026-12-23"
+      - url: "https://github.com/microsoft/winget-cli/blob/3cd30920bb9b603bf350f92ec8578a9be9d68543/doc/Settings.md#L91-L93"
+        accessed: "2026-12-23"
+      - url: "https://github.com/microsoft/winget-cli/blob/3cd30920bb9b603bf350f92ec8578a9be9d68543/doc/Settings.md#L246"
+        accessed: "2026-12-23"
+      - url: "https://github.com/microsoft/winget-cli/blob/3cd30920bb9b603bf350f92ec8578a9be9d68543/src/AppInstallerCommonCore/Runtime.cpp#L194-L227"
+        accessed: "2026-12-23"

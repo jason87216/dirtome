@@ -1,0 +1,811 @@
+schema: 1
+rules:
+  - id: android-studio.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Google/AndroidStudio*"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Android Studio 設定與外掛
+        purpose: Android Studio（開發 Android 應用程式的軟體）在此保存個人設定，以及自行安裝的外掛（擴充軟體功能的附加元件）。每個版本各有一個資料夾，名稱後面帶有版本號。
+        if_deleted: 該版本的個人設定會遺失，裝在這裡的外掛也需要重新安裝。專案原始碼通常放在其他位置。
+        advice: 資料夾名稱中的版本號對應各自的 Android Studio 版本，電腦上可能同時有好幾個。設定位置可以另外指定，實際內容不一定都在這裡。
+      en:
+        name: Android Studio Settings and Plugins
+        purpose: Android Studio (software for developing Android apps) keeps personal settings and user-installed plugins (add-ons that extend the software) here. Each version has its own folder, with the version number at the end of the name.
+        if_deleted: Personal settings for that version are lost, and plugins installed here must be installed again. Project source code is usually kept elsewhere.
+        advice: The version number in the folder name matches a particular Android Studio version, and several may exist on one computer. The settings location can be changed, so not all content is necessarily here.
+    sources:
+      - url: "https://developer.android.com/studio/troubleshoot"
+        accessed: "2026-12-23"
+
+  - id: android-studio.system
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Google/AndroidStudio*"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Android Studio 系統資料與記錄檔
+        purpose: Android Studio（開發 Android 應用程式的軟體）在此保存執行時使用的系統資料，例如快取（為了加快速度而暫存的資料），記錄檔則放在 log 子資料夾，也可能在 LocalHistory 子資料夾保存本機檔案修改紀錄。每個版本各有一個資料夾。
+        if_deleted: 該版本的記錄檔會消失。只存在 LocalHistory 的檔案舊版本也會遺失，無法再用來還原修改。其他內容能否重新產生，官方文件沒有逐項說明。
+        advice: 個人設定與外掛預設放在另一個資料夾（AppData/Roaming/Google）。Android SDK（開發工具組）預設也不在這裡。
+      en:
+        name: Android Studio System Data and Logs
+        purpose: Android Studio (software for developing Android apps) keeps system data used while it runs here, such as caches (data stored temporarily to speed things up). Log files are in the log subfolder, and it may also keep Local History (a record of local file changes) in the LocalHistory subfolder. Each version has its own folder.
+        if_deleted: Log files for that version are lost. Older file versions stored only in LocalHistory are also lost and can no longer be used to undo changes. The official documentation does not say item by item whether the other content can be created again.
+        advice: Personal settings and plugins are kept in a different folder by default (AppData/Roaming/Google). The Android SDK (development toolkit) is not stored here by default either.
+    sources:
+      - url: "https://developer.android.com/studio/troubleshoot"
+        accessed: "2026-12-23"
+      - url: "https://developer.android.com/studio/intro/studio-config"
+        accessed: "2026-12-23"
+      - url: "https://github.com/JetBrains/intellij-community/blob/a3ec54658f812ee5c318b9fbdc46665b10e12111/platform/lvcs-impl/src/com/intellij/history/integration/LocalHistoryImpl.kt#L110"
+        accessed: "2026-12-23"
+
+  - id: notepad-plus-plus.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Notepad++"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Notepad++ 個人設定與未存檔備份
+        purpose: Notepad++（文字編輯器）在此保存個人設定、快速鍵、自訂語法，以及上次開啟的分頁紀錄。啟用定期備份時，尚未存檔的內容預設也會放在 backup 子資料夾。
+        if_deleted: Notepad++ 下次啟動時會建立一組最基本的設定檔，但原有的個人設定會遺失。只存在 backup 裡的未存檔文字無法由程式重新產生。
+        advice: 已經存檔的文件位於使用者自選的位置，通常不在此資料夾。使用雲端設定位置、自訂設定位置或免安裝版時，部分或全部設定會放在別處。
+      en:
+        name: Notepad++ Personal Settings and Unsaved Backups
+        purpose: Notepad++ (a text editor) keeps personal settings, keyboard shortcuts, custom syntax definitions and the record of previously open tabs here. When periodic backup is enabled, content that has not been saved yet is also kept in the backup subfolder by default.
+        if_deleted: Notepad++ creates a minimal set of configuration files the next time it starts, but existing personal settings are lost. Unsaved text that exists only in backup cannot be recreated by the program.
+        advice: Documents that have already been saved are in locations chosen by the user, usually not in this folder. With a cloud settings location, a custom settings location or the portable version, some or all settings are kept elsewhere.
+    sources:
+      - url: "https://npp-user-manual.org/docs/config-files/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/notepad-plus-plus/npp-usermanual/blob/274034fe0e057a495b5d44925970e1d6cf30df1b/content/docs/config-files.md?plain=1#L19-L35"
+        accessed: "2026-12-23"
+      - url: "https://github.com/notepad-plus-plus/npp-usermanual/blob/274034fe0e057a495b5d44925970e1d6cf30df1b/content/docs/preferences.md?plain=1#L390-L431"
+        accessed: "2026-12-23"
+
+  - id: powershell.user-profile-and-modules
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/PowerShell"
+        - "{Documents}/WindowsPowerShell"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PowerShell 個人啟動腳本與模組
+        purpose: PowerShell（Windows 的命令列與自動化工具）從這裡讀取使用者的個人啟動腳本（每次開啟時自動執行的指令檔），並存放只為目前使用者安裝的模組（可重複使用的功能套件）。PowerShell 資料夾供較新版本使用，WindowsPowerShell 則供 Windows 內建的 5.1 版使用。
+        if_deleted: 只存在這裡的啟動腳本會遺失，其中設定的別名與自訂功能不再生效。使用這些模組的腳本可能無法執行，直到模組重新安裝。
+        advice: PowerShell 不會自動建立啟動腳本，因此其中的內容多半由使用者或其他軟體加入。文件資料夾若已移動或由 OneDrive 管理，實際位置會跟著改變。
+      en:
+        name: PowerShell Startup Scripts and Modules
+        purpose: PowerShell (a command-line and automation tool for Windows) reads the user's personal startup scripts (command files that run each time it opens) from here, and stores modules (reusable packages of features) installed only for the current user. The PowerShell folder is used by newer versions, while WindowsPowerShell is used by version 5.1, which is built into Windows.
+        if_deleted: Startup scripts stored only here are lost, and the aliases and custom functions they define stop working. Scripts that use these modules may not run until the modules are installed again.
+        advice: PowerShell does not create startup scripts automatically, so their content usually comes from the user or other software. If the Documents folder has been moved or is managed by OneDrive, the actual location changes with it.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-7.5"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath?view=powershell-7.5"
+        accessed: "2026-12-23"
+
+  - id: visual-studio.default-projects
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/source/repos"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Visual Studio 專案預設資料夾
+        purpose: Visual Studio（微軟的程式開發軟體）建立新專案時，預設把專案存放在這裡，內容通常包含使用者撰寫的程式原始碼。
+        if_deleted: 只存在這裡的原始碼與專案檔會遺失。已上傳到遠端版本庫（保存程式碼歷史的伺服器）的部分可能還有副本，尚未上傳的修改則不在其中。
+        advice: 預設位置可以在 Visual Studio 的選項中更改，因此專案不一定都在這裡。其他工具或使用者也可能把檔案放進這個資料夾。
+      en:
+        name: Visual Studio Default Projects Folder
+        purpose: Visual Studio (Microsoft's software development program) saves new projects here by default. The content usually includes source code written by the user.
+        if_deleted: Source code and project files stored only here are lost. Parts already uploaded to a remote repository (a server that keeps code history) may still have a copy there, but changes not yet uploaded are not included.
+        advice: The default location can be changed in Visual Studio's options, so not all projects are necessarily here. Other tools or the user may also place files in this folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/visualstudio/ide/solutions-and-projects-in-visual-studio?view=vs-2022"
+        accessed: "2026-12-23"
+
+  - id: windows-terminal.settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Packages/Microsoft.WindowsTerminal_*"
+        - "{LocalAppData}/Packages/Microsoft.WindowsTerminalPreview_*"
+        - "{LocalAppData}/Microsoft/Windows Terminal"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 終端機設定
+        purpose: Windows 終端機（在同一個視窗中使用多種命令列工具的程式）在此保存個人設定檔 settings.json，內容可包含配色、快速鍵與各種命令列的啟動方式。程式的狀態紀錄 state.json 也放在這裡。
+        if_deleted: 只存在這裡的個人設定會遺失，需要重新調整。
+        advice: 正式版與預覽版各有一個套件資料夾。透過 Scoop、Chocolatey 等其他管道安裝的版本，則使用 AppData/Local/Microsoft/Windows Terminal。
+      en:
+        name: Windows Terminal Settings
+        purpose: Windows Terminal (a program for using several command-line tools in one window) keeps its personal settings file, settings.json, here. It can include color schemes, keyboard shortcuts and how each command line starts. The program's state record, state.json, is also stored here.
+        if_deleted: Personal settings stored only here are lost and must be configured again.
+        advice: The stable and preview versions each have their own package folder. Versions installed through other channels, such as Scoop or Chocolatey, use AppData/Local/Microsoft/Windows Terminal.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/terminal/install"
+        accessed: "2026-12-23"
+      - url: "https://github.com/microsoft/terminal/blob/852689efb13d7b5097470fdcd13c6c0f24512fe3/src/cascadia/TerminalSettingsModel/ApplicationState.cpp#L16-L17"
+        accessed: "2026-12-23"
+
+  - id: arduino.board-packages
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Arduino15"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Arduino 開發板套件與索引
+        purpose: Arduino（微控制器開發板與其程式開發工具）在此存放開發板套件（支援特定開發板所需的檔案與工具）、開發板與函式庫的索引，以及安裝時下載的壓縮檔。Arduino 命令列工具的設定檔 arduino-cli.yaml 預設也在這裡。
+        if_deleted: 已安裝的開發板套件會消失，在重新安裝前無法為對應的開發板編譯程式（把原始碼轉成開發板可執行的檔案）；只存在這裡的自訂設定也會遺失。
+        advice: 使用者撰寫的草稿碼（Arduino 程式）預設放在文件資料夾的 Arduino 子資料夾，不在這裡。資料位置可以由設定更改。
+      en:
+        name: Arduino Board Packages and Indexes
+        purpose: Arduino (microcontroller boards and the tools for programming them) keeps board packages (files and tools needed to support particular boards), board and library indexes, and archives downloaded during installation here. The settings file of the Arduino command-line tool, arduino-cli.yaml, is also here by default.
+        if_deleted: Installed board packages are lost, and programs cannot be compiled (turned from source code into files a board can run) for those boards until the packages are installed again. Custom settings stored only here are also lost.
+        advice: Sketches (Arduino programs) written by the user are kept in the Arduino subfolder of Documents by default, not here. The data location can be changed in the configuration.
+    sources:
+      - url: "https://github.com/arduino/arduino-cli/blob/348cbf6878fa958e9060af8baf832a0e7222b55e/docs/configuration.md?plain=1#L9-L11"
+        accessed: "2026-12-23"
+      - url: "https://github.com/arduino/arduino-cli/blob/348cbf6878fa958e9060af8baf832a0e7222b55e/docs/configuration.md?plain=1#L73-L80"
+        accessed: "2026-12-23"
+      - url: "https://github.com/arduino/arduino-cli/blob/348cbf6878fa958e9060af8baf832a0e7222b55e/internal/cli/configuration/configuration.go#L50-L148"
+        accessed: "2026-12-23"
+
+  - id: arduino.sketchbook
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Arduino"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Arduino 草稿碼與函式庫
+        purpose: 這是 Arduino（微控制器開發板與其程式開發工具）的預設草稿碼資料夾，可存放使用者撰寫的草稿碼（Arduino 程式）。另外安裝的函式庫（可重複使用的程式碼）放在 libraries 子資料夾，手動安裝的開發板支援檔案則放在 hardware 子資料夾。
+        if_deleted: 只存在這裡的草稿碼會遺失。用到這些函式庫的程式，要等函式庫重新安裝後才能編譯（轉成開發板可執行的檔案）。
+        advice: 草稿碼不一定要存放在這裡，位置也可以更改。自行修改或手動放入的函式庫不一定能從網路重新取得。
+      en:
+        name: Arduino Sketches and Libraries
+        purpose: This is the default sketchbook folder for Arduino (microcontroller boards and the tools for programming them), where sketches (Arduino programs) written by the user can be kept. Additional libraries (reusable code) are in the libraries subfolder, and manually installed board support files are in the hardware subfolder.
+        if_deleted: Sketches stored only here are lost. Programs that use these libraries cannot be compiled (turned into files a board can run) until the libraries are installed again.
+        advice: Sketches do not have to be stored here, and the location can be changed. Libraries that were modified or added by hand may not be available to download again.
+    sources:
+      - url: "https://github.com/arduino/arduino-cli/blob/348cbf6878fa958e9060af8baf832a0e7222b55e/docs/configuration.md?plain=1#L12-L14"
+        accessed: "2026-12-23"
+      - url: "https://github.com/arduino/arduino-cli/blob/348cbf6878fa958e9060af8baf832a0e7222b55e/docs/configuration.md?plain=1#L81-L84"
+        accessed: "2026-12-23"
+      - url: "https://github.com/arduino/arduino-cli/blob/348cbf6878fa958e9060af8baf832a0e7222b55e/docs/sketch-specification.md?plain=1#L142-L147"
+        accessed: "2026-12-23"
+
+  - id: arduino.ide-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.arduinoIDE"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Arduino IDE 設定與佈景主題（.arduinoIDE）
+        purpose: Arduino IDE（撰寫與上傳 Arduino 程式的軟體）的設定資料夾。使用者自行加入的第三方佈景主題檔案放在 plugins 子資料夾。
+        if_deleted: 只存在這裡的設定與佈景主題會遺失，需要重新調整或安裝。
+        advice: 草稿碼（Arduino 程式）和開發板套件預設放在其他資料夾。
+      en:
+        name: Arduino IDE Settings and Themes (.arduinoIDE)
+        purpose: This is the configuration folder of Arduino IDE (software for writing and uploading Arduino programs). Third-party theme files added by the user are kept in the plugins subfolder.
+        if_deleted: Settings and themes stored only here are lost and must be configured or installed again.
+        advice: Sketches (Arduino programs) and board packages are kept in other folders by default.
+    sources:
+      - url: "https://github.com/arduino/arduino-ide/blob/f467a6a4976344303a5a595249c64803999b7502/docs/advanced-usage.md?plain=1#L36-L58"
+        accessed: "2026-12-23"
+
+  - id: eclipse.default-workspace
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/eclipse-workspace"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Eclipse 預設工作區
+        purpose: Eclipse IDE（程式開發軟體）的預設工作區，也就是存放使用者工作內容的資料夾，通常包含專案原始碼和工作區設定。
+        if_deleted: 只存在這裡的專案與工作區設定會遺失。已另外備份或上傳到遠端版本庫（保存程式碼歷史的伺服器）的專案可能還有副本。
+        advice: 啟動時可以選擇其他工作區位置，同一台電腦也可能有多個工作區，因此專案不一定都在這裡。
+      en:
+        name: Eclipse Default Workspace
+        purpose: This is the default workspace of Eclipse IDE (software development program), the folder where the user's work is stored. It usually includes project source code and workspace settings.
+        if_deleted: Projects and workspace settings stored only here are lost. Projects backed up separately or uploaded to a remote repository (a server that keeps code history) may still have a copy.
+        advice: Another workspace location can be chosen at startup, and one computer may have several workspaces, so not all projects are necessarily here.
+    sources:
+      - url: "https://github.com/eclipse-packaging/packages/blob/02b04d27753234c1c757b4f684de92ec2cebd753/packages/org.eclipse.epp.package.java.product/epp.product#L47-L48"
+        accessed: "2026-12-23"
+      - url: "https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.user/gettingStarted/qs-02a.htm"
+        accessed: "2026-12-23"
+
+  - id: emacs.user-directory
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/.emacs.d"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Emacs 個人設定與套件（.emacs.d）
+        purpose: GNU Emacs（可高度自訂的文字編輯器）可從這裡的 init.el 讀取個人設定，並預設把使用者安裝的套件（擴充功能）放在 elpa 子資料夾。
+        if_deleted: Emacs 之後可以重新建立這個資料夾，但只存在這裡的個人設定會遺失，套件也需要重新安裝。
+        advice: 如果設定了 HOME 環境變數（指定個人資料夾位置的系統設定），實際位置會改變。設定也可能寫在資料夾外的 .emacs 檔案。
+      en:
+        name: Emacs Personal Settings and Packages (.emacs.d)
+        purpose: GNU Emacs (a highly customizable text editor) can read personal settings from init.el here, and by default places packages (add-ons) installed by the user in the elpa subfolder.
+        if_deleted: Emacs can create this folder again later, but personal settings stored only here are lost and packages must be installed again.
+        advice: The actual location changes if the HOME environment variable (a system setting that specifies the personal folder) is set. Settings may also be in a .emacs file outside this folder.
+    sources:
+      - url: "https://github.com/emacs-mirror/emacs/blob/1c7cf2553f69aa3082b2feed7e796639dcf51e0a/doc/emacs/msdos.texi#L479-L515"
+        accessed: "2026-12-23"
+      - url: "https://github.com/emacs-mirror/emacs/blob/1c7cf2553f69aa3082b2feed7e796639dcf51e0a/doc/emacs/custom.texi#L3067-L3082"
+        accessed: "2026-12-23"
+      - url: "https://github.com/emacs-mirror/emacs/blob/1c7cf2553f69aa3082b2feed7e796639dcf51e0a/doc/emacs/package.texi#L635-L641"
+        accessed: "2026-12-23"
+
+  - id: msys2.installation
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{SystemDrive}/msys64"
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MSYS2 安裝資料夾
+        purpose: MSYS2（在 Windows 上提供類 Unix 命令列與軟體建置工具的環境）的預設安裝位置，存放程式本體和透過它安裝的套件。home 子資料夾則是在 MSYS2 裡工作時使用的個人資料夾。
+        if_deleted: MSYS2 與安裝在其中的工具，例如編譯器（把原始碼轉成可執行程式的工具），都無法使用，需要重新安裝。只存在 home 子資料夾的個人檔案會遺失。
+        advice: 其他開發工具可能設定為使用這裡的編譯器或命令。安裝時可以選擇別的位置。
+      en:
+        name: MSYS2 Installation Folder
+        purpose: This is the default installation location of MSYS2 (an environment that provides a Unix-like command line and software building tools on Windows). It holds the program itself and packages installed through it. The home subfolder contains the personal folder used while working in MSYS2.
+        if_deleted: MSYS2 and the tools installed in it, such as compilers (tools that turn source code into runnable programs), stop working and must be installed again. Personal files stored only in the home subfolder are lost.
+        advice: Other development tools may be set up to use the compilers or commands here. A different location can be chosen during installation.
+    sources:
+      - url: "https://www.msys2.org/docs/installer/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/msys2/msys2.github.io/blob/30514ade1e3dda20a4bd69ca91e093ee22a31e79/web/docs/terminals.md?plain=1#L50-L68"
+        accessed: "2026-12-23"
+
+  - id: neovim.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/nvim"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Neovim 個人設定
+        purpose: Neovim（在終端機中使用的文字編輯器）在此讀取使用者撰寫的設定檔與自訂腳本。
+        if_deleted: 只存在這裡的設定與腳本會遺失，編輯器的外觀、快速鍵和外掛（擴充功能）安排需要重新設定。
+        advice: 有些使用者會把設定存放在版本庫（保存檔案歷史的地方），這種情況可能還有副本。設定 XDG_CONFIG_HOME 環境變數（指定設定檔位置的系統設定）會改變實際位置。
+      en:
+        name: Neovim Personal Settings
+        purpose: Neovim (a text editor used in a terminal) reads configuration files and custom scripts written by the user from here.
+        if_deleted: Settings and scripts stored only here are lost, and the editor's appearance, keyboard shortcuts and plugin (add-on) setup must be configured again.
+        advice: Some users keep their settings in a repository (a place that stores file history), in which case another copy may exist. Setting the XDG_CONFIG_HOME environment variable (a system setting for the location of configuration files) changes the actual location.
+    sources:
+      - url: "https://github.com/neovim/neovim/blob/27b9b65f1c35eb4b42a28bf7c8e7f7a421349775/runtime/doc/starting.txt#L1410-L1413"
+        accessed: "2026-12-23"
+
+  - id: neovim.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/nvim-data"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Neovim 外掛、復原紀錄與狀態
+        purpose: Neovim（在終端機中使用的文字編輯器）在此保存操作歷史等狀態紀錄、編輯中檔案的暫存檔和記錄檔。啟用復原紀錄保存功能時，相關檔案預設也在這裡。由內建外掛管理功能安裝的外掛（擴充功能）同樣放在此處。
+        if_deleted: 操作歷史與復原紀錄會遺失，外掛需要重新安裝。編輯器異常結束後留下的未存檔內容，也可能因此無法救回。
+        advice: 個人設定檔預設放在另一個名為 nvim 的資料夾。相關環境變數（系統層級的設定值）或編輯器選項可以改變各類檔案的位置。
+      en:
+        name: Neovim Plugins, Undo History and State
+        purpose: Neovim (a text editor used in a terminal) keeps state records such as command history, temporary files for documents being edited, and logs here. When saving of undo history is enabled, its files are also stored here by default. Plugins (add-ons) installed by the built-in plugin manager are kept here too.
+        if_deleted: Command history and undo history are lost, and plugins must be installed again. Unsaved content left after the editor ended unexpectedly may also become unrecoverable.
+        advice: Personal configuration files are kept in a separate folder named nvim by default. Environment variables (system-level settings) or editor options can change where each kind of file is stored.
+    sources:
+      - url: "https://github.com/neovim/neovim/blob/27b9b65f1c35eb4b42a28bf7c8e7f7a421349775/runtime/doc/starting.txt#L1415-L1443"
+        accessed: "2026-12-23"
+      - url: "https://github.com/neovim/neovim/blob/27b9b65f1c35eb4b42a28bf7c8e7f7a421349775/runtime/doc/starting.txt#L1101-L1105"
+        accessed: "2026-12-23"
+      - url: "https://github.com/neovim/neovim/blob/27b9b65f1c35eb4b42a28bf7c8e7f7a421349775/runtime/doc/pack.txt#L212-L216"
+        accessed: "2026-12-23"
+      - url: "https://github.com/neovim/neovim/blob/27b9b65f1c35eb4b42a28bf7c8e7f7a421349775/runtime/doc/options.txt#L2410"
+        accessed: "2026-12-23"
+      - url: "https://github.com/neovim/neovim/blob/27b9b65f1c35eb4b42a28bf7c8e7f7a421349775/runtime/doc/options.txt#L7197-L7202"
+        accessed: "2026-12-23"
+
+  - id: platformio.core-directory
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.platformio"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PlatformIO 開發平台與工具（.platformio）
+        purpose: PlatformIO（開發微控制器等嵌入式裝置程式的工具）在此存放開發平台套件，包括編譯工具、程式框架和上傳工具，也保存全域函式庫（多個專案共用的程式碼）與其他服務資料；帳號登入狀態與使用者自訂的開發板定義也可能存放在此。
+        if_deleted: 已安裝的平台和工具會消失，相關專案在套件重新取得前無法編譯（把原始碼轉成裝置可執行的檔案）或上傳；登入狀態與只存在這裡的自訂開發板定義也會遺失。
+        advice: 其中可能含有登入憑據，備份或分享時需注意保密。資料夾大小會隨安裝的開發平台數量增加。位置可以由設定檔或環境變數（系統層級的設定值）更改。
+      en:
+        name: PlatformIO Platforms and Tools (.platformio)
+        purpose: PlatformIO (a tool for developing programs for microcontrollers and other embedded devices) keeps development platform packages here, including compilation tools, frameworks and upload tools. It also holds global libraries (code shared by several projects) and other service data; account sign-in state and board definitions created by the user may also be stored here.
+        if_deleted: Installed platforms and tools are lost, and related projects cannot be compiled (turned from source code into files a device can run) or uploaded until the packages are obtained again. Sign-in state and custom board definitions stored only here are lost.
+        advice: It may contain sign-in credentials, so backups and shared copies should be kept confidential. The folder grows with the number of installed development platforms. Its location can be changed in the configuration file or through an environment variable (a system-level setting).
+    sources:
+      - url: "https://docs.piolabs.com/reference/platformio-ini/platformio/core-dir"
+        accessed: "2026-12-23"
+      - url: "https://github.com/platformio/platformio-core/blob/5a3833a6d55a58262525efaa8a88f3a165079c13/platformio/app.py#L96"
+        accessed: "2026-12-23"
+      - url: "https://github.com/platformio/platformio-core/blob/5a3833a6d55a58262525efaa8a88f3a165079c13/platformio/account/client.py#L117-L129"
+        accessed: "2026-12-23"
+      - url: "https://github.com/platformio/platformio-core/blob/5a3833a6d55a58262525efaa8a88f3a165079c13/platformio/platform/base.py#L144-L146"
+        accessed: "2026-12-23"
+
+  - id: qt-creator.settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/QtProject"
+        - "{LocalAppData}/QtProject"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Qt Creator 設定
+        purpose: Qt Creator（開發 Qt 圖形介面程式的軟體）在這兩個位置保存個人設定，包括偏好設定和 Qt 版本清單（記錄電腦上可用的 Qt 開發套件）。
+        if_deleted: Qt Creator 的設定會回到初始狀態，只存在這裡的偏好與 Qt 版本登錄需要重新設定。專案原始碼通常放在其他位置。
+        advice: 設定分散在 AppData/Roaming 與 AppData/Local 兩個 QtProject 資料夾，只備份其中一個可能不完整。啟動時也可以指定其他設定位置。
+      en:
+        name: Qt Creator Settings
+        purpose: Qt Creator (software for developing programs with Qt graphical interfaces) keeps personal settings in these two locations, including preferences and the list of Qt versions (a record of the Qt development kits available on the computer).
+        if_deleted: Qt Creator settings return to their initial state, and preferences and Qt version entries stored only here must be configured again. Project source code is usually kept elsewhere.
+        advice: Settings are spread across two QtProject folders, in AppData/Roaming and AppData/Local, so backing up only one may be incomplete. A different settings location can also be specified at startup.
+    sources:
+      - url: "https://github.com/qt-creator/qt-creator/blob/49e58f356db05e8380732f19d5d18d48d6d02b01/doc/qtcreator/src/howto/creator-only/creator-how-to-find-settings-files.qdoc#L10-L49"
+        accessed: "2026-12-23"
+
+  - id: rstudio.preferences
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/RStudio"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RStudio 偏好設定與自訂內容
+        purpose: RStudio（使用 R 語言進行資料分析的軟體）在此保存個人偏好設定，以及使用者自訂的程式碼片段、文件範本、佈景主題、快速鍵和字典。
+        if_deleted: RStudio 會回到預設設定，只存在這裡的自訂內容會遺失。分析用的程式檔與資料通常放在其他位置。
+        advice: 工作階段與尚未存檔的內容另外保存在 AppData/Local/RStudio 或專案資料夾中。
+      en:
+        name: RStudio Preferences and Customizations
+        purpose: RStudio (software for data analysis with the R language) keeps personal preferences here, along with user-defined code snippets, document templates, themes, keyboard shortcuts and dictionaries.
+        if_deleted: RStudio returns to its default settings, and customizations stored only here are lost. Analysis scripts and data are usually kept elsewhere.
+        advice: Session information and unsaved content are kept separately in AppData/Local/RStudio or in the project folder.
+    sources:
+      - url: "https://github.com/rstudio/rstudio/blob/bef95896194430181a4bb39cb6dd4fb3945df729/docs/user/rstudio/ide/guide/productivity/custom-settings.qmd?plain=1#L6-L135"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rstudio/rstudio/blob/bef95896194430181a4bb39cb6dd4fb3945df729/docs/user/rstudio/ide/guide/troubleshooting/resetting-state.qmd?plain=1#L58-L70"
+        accessed: "2026-12-23"
+
+  - id: rstudio.session-state
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/RStudio"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: RStudio 工作階段與未存檔內容
+        purpose: RStudio（使用 R 語言進行資料分析的軟體）在此保存內部狀態，包括已開啟文件的資訊和記錄檔。未使用 RStudio 專案功能時，尚未存檔的編輯內容也會暫存在這裡。
+        if_deleted: RStudio 下次啟動時會重新建立資料夾，但先前開啟的文件狀態會消失。未存檔的修改如果只存在這裡，就無法復原。
+        advice: RStudio 專案的工作階段資料另外保存在各專案資料夾中。偏好設定則放在 AppData/Roaming/RStudio。
+      en:
+        name: RStudio Sessions and Unsaved Content
+        purpose: RStudio (software for data analysis with the R language) keeps its internal state here, including information about open documents and log files. When no RStudio project is in use, edits that have not been saved yet are also held here.
+        if_deleted: RStudio creates the folder again the next time it starts, but the state of previously open documents is lost. Unsaved changes that exist only here cannot be recovered.
+        advice: Session data for RStudio projects is kept separately in each project's folder. Preferences are stored in AppData/Roaming/RStudio.
+    sources:
+      - url: "https://github.com/rstudio/rstudio/blob/bef95896194430181a4bb39cb6dd4fb3945df729/docs/user/rstudio/ide/guide/troubleshooting/resetting-state.qmd?plain=1#L6-L28"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rstudio/rstudio/blob/bef95896194430181a4bb39cb6dd4fb3945df729/src/cpp/session/SessionSourceDatabase.cpp#L662-L691"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rstudio/rstudio/blob/bef95896194430181a4bb39cb6dd4fb3945df729/src/cpp/session/SessionModuleContext.cpp#L1235-L1241"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rstudio/rstudio/blob/bef95896194430181a4bb39cb6dd4fb3945df729/src/cpp/core/system/Xdg.cpp#L375-L390"
+        accessed: "2026-12-23"
+
+  - id: spyder.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.spyder-py3"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Spyder 設定、歷史紀錄與暫存程式碼（.spyder-py3）
+        purpose: Spyder（以科學運算為主的 Python 開發軟體）在此保存個人設定、輸入過的指令歷史（history.py）、暫存程式檔（temp.py）和新檔案範本。
+        if_deleted: Spyder 會重新建立資料夾，但原有設定和指令歷史會遺失。直接寫在 temp.py 裡、沒有另存的程式碼也會消失。
+        advice: 另外存檔的 Python 程式位於使用者自選的位置。啟動時可以指定其他設定資料夾，開發中的測試版也可能使用不同的資料夾。
+      en:
+        name: Spyder Settings, History and Temporary Code (.spyder-py3)
+        purpose: Spyder (Python development software aimed at scientific computing) keeps personal settings, the history of entered commands (history.py), a temporary code file (temp.py) and the template for new files here.
+        if_deleted: Spyder creates the folder again, but existing settings and command history are lost. Code written directly in temp.py and not saved elsewhere is also lost.
+        advice: Python programs saved separately are in locations chosen by the user. A different settings folder can be specified at startup, and test versions under development may also use a different folder.
+    sources:
+      - url: "https://github.com/spyder-ide/spyder/blob/3b4af79887071c33d317f0b22fe58b56e3d37985/spyder/config/base.py#L155-L180"
+        accessed: "2026-12-23"
+      - url: "https://github.com/spyder-ide/spyder/blob/3b4af79887071c33d317f0b22fe58b56e3d37985/spyder/config/base.py#L245-L275"
+        accessed: "2026-12-23"
+      - url: "https://github.com/spyder-ide/spyder/blob/3b4af79887071c33d317f0b22fe58b56e3d37985/spyder/plugins/history/plugin.py#L49"
+        accessed: "2026-12-23"
+      - url: "https://github.com/spyder-ide/spyder/blob/3b4af79887071c33d317f0b22fe58b56e3d37985/spyder/plugins/editor/widgets/main_widget.py#L92-L93"
+        accessed: "2026-12-23"
+
+  - id: sublime-text.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Sublime Text"
+        - "{RoamingAppData}/Sublime Text 3"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Sublime Text 設定與套件
+        purpose: Sublime Text（文字與程式碼編輯器）的資料資料夾，保存個人設定與已安裝的套件（擴充功能），使用者自製的套件也可能放在這裡。也保存上次開啟的分頁與工作狀態，其中可能包含尚未存檔的內容，授權檔也可能放在這裡。名稱帶有 3 的資料夾來自先前安裝過的 Sublime Text 3。
+        if_deleted: Sublime Text 下次啟動時會建立全新的資料夾，但原有設定與套件都會消失。只存在這裡的未存檔內容與無法重新安裝的自製套件，只能從其他備份取回或無法復原。
+        advice: 快取（為了加快速度而暫存的資料）另外放在 AppData/Local。
+      en:
+        name: Sublime Text Settings and Packages
+        purpose: This is the data folder of Sublime Text (a text and code editor). It holds personal settings and installed packages (add-ons), and may include packages made by the user. It also keeps previously open tabs and working state, which may include unsaved content, and may hold the license file. A folder with 3 in its name comes from an earlier installation of Sublime Text 3.
+        if_deleted: Sublime Text creates a fresh folder the next time it starts, but existing settings and packages are lost. Unsaved content that exists only here cannot be recovered, and custom packages that cannot be reinstalled can only be recovered from another backup.
+        advice: Caches (data stored temporarily to speed things up) are kept separately in AppData/Local.
+    sources:
+      - url: "https://www.sublimetext.com/docs/revert.html"
+        accessed: "2026-12-23"
+      - url: "https://www.sublimetext.com/docs/safe_mode.html"
+        accessed: "2026-12-23"
+      - url: "https://www.sublimetext.com/docs/portable_license_keys.html"
+        accessed: "2026-12-23"
+      - url: "https://www.sublimetext.com/download"
+        accessed: "2026-12-23"
+
+  - id: tabby.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/tabby"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tabby 終端機設定與外掛
+        purpose: Tabby（可連線到本機命令列與遠端主機的終端機程式）在此保存設定檔 config.yaml 和自行安裝的外掛（擴充功能）。
+        if_deleted: Tabby 會回到初始設定，只存在這裡的個人設定會遺失，外掛也需要重新安裝。
+        advice: 設定檔可能包含連線資訊，備份或分享時需注意保密。免安裝版可能把資料放在其他位置。
+      en:
+        name: Tabby Terminal Settings and Plugins
+        purpose: Tabby (a terminal program for local command lines and remote hosts) keeps its configuration file, config.yaml, and user-installed plugins (add-ons) here.
+        if_deleted: Tabby returns to its initial settings. Personal settings stored only here are lost, and plugins must be installed again.
+        advice: The configuration file may contain connection details, so backups and shared copies should be kept confidential. The portable version may keep its data in another location.
+    sources:
+      - url: "https://github.com/Eugeny/tabby/wiki/Config-file"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Eugeny/tabby/blob/4f0654da4b95ed5b68a34abd09e15d268535c82d/app/lib/config.ts#L7-L33"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Eugeny/tabby/blob/4f0654da4b95ed5b68a34abd09e15d268535c82d/app/lib/app.ts#L88-L95"
+        accessed: "2026-12-23"
+
+  - id: vim.user-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/vimfiles"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vim 個人設定與外掛（vimfiles）
+        purpose: Vim（以鍵盤操作為主的文字編輯器）在此尋找使用者自己的設定檔、外掛（擴充功能）與配色等檔案。
+        if_deleted: 只存在這裡的設定與自訂檔案會遺失，自行加入的外掛需要重新安裝。
+        advice: 主要設定也可能寫在使用者資料夾中的 _vimrc 檔案，而不在這裡。
+      en:
+        name: Vim Personal Settings and Plugins (vimfiles)
+        purpose: Vim (a text editor operated mainly by keyboard) looks here for the user's own configuration files, plugins (add-ons), color schemes and similar files.
+        if_deleted: Settings and custom files stored only here are lost, and plugins added by the user must be installed again.
+        advice: The main settings may instead be in a _vimrc file in the user folder rather than here.
+    sources:
+      - url: "https://github.com/vim/vim/blob/8e77710b896cf564d52c23a251fa48214d57683d/runtime/doc/starting.txt#L840-L851"
+        accessed: "2026-12-23"
+      - url: "https://github.com/vim/vim/blob/8e77710b896cf564d52c23a251fa48214d57683d/runtime/doc/options.txt#L7513-L7530"
+        accessed: "2026-12-23"
+
+  - id: vscodium.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/VSCodium"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VSCodium 使用者設定
+        purpose: VSCodium（以 VS Code 開放原始碼製作的程式碼編輯器）在 User 子資料夾保存個人設定與快速鍵，也可以從這裡讀取使用者自訂的 product.json（調整編輯器產品設定的檔案）。
+        if_deleted: 只存在這裡的個人設定與快速鍵會遺失，需要重新設定。
+        advice: 擴充功能預設安裝在另一個名為 .vscode-oss 的資料夾。VS Code 本身的設定也存放在不同位置。
+      en:
+        name: VSCodium User Settings
+        purpose: VSCodium (a code editor built from the open source code of VS Code) keeps personal settings and keyboard shortcuts in the User subfolder. It can also read a user-customized product.json (a file that adjusts the editor's product configuration) from here.
+        if_deleted: Personal settings and keyboard shortcuts stored only here are lost and must be configured again.
+        advice: Extensions are installed in a separate folder named .vscode-oss by default. Settings for VS Code itself are also stored in a different location.
+    sources:
+      - url: "https://github.com/VSCodium/vscodium/blob/822731d026fbdad499a488542b56c96c08e9e68d/docs/migration.md?plain=1#L14-L30"
+        accessed: "2026-12-23"
+      - url: "https://github.com/VSCodium/vscodium/blob/822731d026fbdad499a488542b56c96c08e9e68d/docs/extensions.md?plain=1#L45-L46"
+        accessed: "2026-12-23"
+
+  - id: vscodium.extensions
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.vscode-oss"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VSCodium 擴充功能（.vscode-oss）
+        purpose: VSCodium（以 VS Code 開放原始碼製作的程式碼編輯器）預設把使用者安裝的擴充功能放在這裡的 extensions 子資料夾。直接由 VS Code 原始碼建置的版本也使用同一個資料夾。
+        if_deleted: 擴充功能會從編輯器中消失，需要重新安裝。手動安裝的擴充功能不一定能從網路重新取得。
+        advice: 個人設定與快速鍵預設放在 AppData/Roaming/VSCodium。
+      en:
+        name: VSCodium Extensions (.vscode-oss)
+        purpose: VSCodium (a code editor built from the open source code of VS Code) places user-installed extensions in the extensions subfolder here by default. Versions built directly from the VS Code source code use the same folder.
+        if_deleted: Extensions disappear from the editor and must be installed again. Extensions that were installed manually may not be available to download again.
+        advice: Personal settings and keyboard shortcuts are kept in AppData/Roaming/VSCodium by default.
+    sources:
+      - url: "https://github.com/VSCodium/vscodium/blob/822731d026fbdad499a488542b56c96c08e9e68d/docs/migration.md?plain=1#L12"
+        accessed: "2026-12-23"
+
+  - id: warp.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/warp"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Warp 終端機設定與本機資料庫
+        purpose: Warp（終端機程式）在此保存設定、快速鍵、本機資料庫和記錄檔。以安裝腳本加裝的 Warp Agent CLI（Warp 的命令列工具）預設也安裝在這裡。
+        if_deleted: 只存在這裡的設定、快速鍵與資料庫內容會遺失。如果命令列工具安裝於此，也需要重新安裝才能使用。
+        advice: 佈景主題、工作流程等自訂內容另外放在 AppData/Roaming/warp。正式版與預覽版各使用一個子資料夾。
+      en:
+        name: Warp Terminal Settings and Local Database
+        purpose: Warp (a terminal program) keeps settings, keyboard shortcuts, a local database and log files here. The Warp Agent CLI (Warp's command-line tool), when added with the install script, is also installed here by default.
+        if_deleted: Settings, keyboard shortcuts and database content stored only here are lost. If the command-line tool is installed here, it must also be installed again before it can be used.
+        advice: Customizations such as themes and workflows are kept separately in AppData/Roaming/warp. The stable and preview versions each use their own subfolder.
+    sources:
+      - url: "https://docs.warp.dev/support-and-community/troubleshooting-and-support/logging-out-and-uninstalling/"
+        accessed: "2026-12-23"
+
+  - id: warp.user-customizations
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/warp"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Warp 終端機佈景主題與工作流程
+        purpose: Warp（終端機程式）在此保存佈景主題、分頁設定、工作流程（可重複使用的指令範本）和啟動配置。
+        if_deleted: 只存在這裡的自訂主題、工作流程與啟動配置會遺失，需要重新建立。
+        advice: 一般設定、快速鍵與本機資料庫另外放在 AppData/Local/warp。正式版與預覽版各使用一個子資料夾。
+      en:
+        name: Warp Terminal Themes and Workflows
+        purpose: Warp (a terminal program) keeps themes, tab configurations, workflows (reusable command templates) and launch configurations here.
+        if_deleted: Custom themes, workflows and launch configurations stored only here are lost and must be created again.
+        advice: General settings, keyboard shortcuts and the local database are kept separately in AppData/Local/warp. The stable and preview versions each use their own subfolder.
+    sources:
+      - url: "https://docs.warp.dev/support-and-community/troubleshooting-and-support/logging-out-and-uninstalling/"
+        accessed: "2026-12-23"
+
+  - id: zed.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Zed"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Zed 編輯器個人設定
+        purpose: Zed（程式碼編輯器）在此保存個人設定、快速鍵、自訂工作，以及使用者加入的佈景主題與程式碼片段。
+        if_deleted: 只存在這裡的設定與自訂內容會遺失，需要重新建立。
+        advice: 擴充功能、資料庫與記錄檔另外放在 AppData/Local/Zed。
+      en:
+        name: Zed Editor Personal Settings
+        purpose: Zed (a code editor) keeps personal settings, keyboard shortcuts, custom tasks, and themes and code snippets added by the user here.
+        if_deleted: Settings and customizations stored only here are lost and must be created again.
+        advice: Extensions, databases and log files are kept separately in AppData/Local/Zed.
+    sources:
+      - url: "https://github.com/zed-industries/zed/blob/dc2520c2319d83b076bd222a75da1c140290e253/crates/paths/src/paths.rs#L121-L141"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zed-industries/zed/blob/dc2520c2319d83b076bd222a75da1c140290e253/crates/paths/src/paths.rs#L263-L350"
+        accessed: "2026-12-23"
+
+  - id: zed.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Zed"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Zed 編輯器擴充功能與本機資料
+        purpose: Zed（程式碼編輯器）在此保存擴充功能、本機資料庫、使用者為 AI 助理儲存的提示詞，以及語言伺服器（提供程式碼提示與檢查的輔助程式）和記錄檔。
+        if_deleted: 只存在這裡的提示詞與資料庫內容會遺失。擴充功能與語言伺服器需要重新取得，相關功能在此之前可能無法使用。
+        advice: 個人設定與快速鍵另外放在 AppData/Roaming/Zed。若 Zed 設定為使用其他資料位置，內容會存放在別處。
+      en:
+        name: Zed Editor Extensions and Local Data
+        purpose: Zed (a code editor) keeps extensions, local databases, prompts the user has saved for the AI assistant, language servers (helper programs that provide code suggestions and checks) and log files here.
+        if_deleted: Prompts and database content stored only here are lost. Extensions and language servers must be obtained again, and related features may not work until then.
+        advice: Personal settings and keyboard shortcuts are kept separately in AppData/Roaming/Zed. If Zed is set to use another data location, the content is stored elsewhere.
+    sources:
+      - url: "https://github.com/zed-industries/zed/blob/dc2520c2319d83b076bd222a75da1c140290e253/crates/paths/src/paths.rs#L143-L166"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zed-industries/zed/blob/dc2520c2319d83b076bd222a75da1c140290e253/crates/paths/src/paths.rs#L227-L261"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zed-industries/zed/blob/dc2520c2319d83b076bd222a75da1c140290e253/crates/paths/src/paths.rs#L316-L372"
+        accessed: "2026-12-23"
