@@ -1,0 +1,499 @@
+schema: 1
+rules:
+  - id: apple.itunes-library
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{UserProfile}/Music/iTunes"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: iTunes 音樂、影片與資料庫
+        purpose: iTunes 預設的資料庫資料夾。其中的 iTunes Media 子資料夾存放匯入的音樂、電視節目、電影和 Podcast，iTunes Library 檔案則記錄資料庫中有哪些項目與播放清單。
+        if_deleted: 只存放在這裡的音樂和影片會遺失。若只少了 iTunes Library 檔案，歌曲檔案仍在，但不會再出現在 iTunes 的資料庫中，播放清單也可能不見。
+        advice: 媒體檔案的存放位置可在 iTunes 偏好設定中更改，更改前匯入的項目會留在原處，因此檔案可能分散在不同位置。Apple 建議不要搬動這個資料夾或其中的子資料夾。
+      en:
+        name: iTunes Music, Videos and Library
+        purpose: The default library folder for iTunes. Its iTunes Media subfolder holds imported music, TV shows, movies and podcasts, while the iTunes Library file records which items and playlists are in the library.
+        if_deleted: Music and videos stored only here are lost. If only the iTunes Library file is missing, the song files remain but no longer appear in the iTunes library, and playlists may be gone too.
+        advice: The location for media files can be changed in the iTunes preferences. Items imported before the change stay where they were, so files may be spread over several places. Apple recommends not moving this folder or the folders inside it.
+    sources:
+      - url: "https://support.apple.com/guide/itunes/change-where-files-are-stored-itns2999/windows"
+        accessed: "2026-12-23"
+
+  - id: plex.media-server-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Plex Media Server"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Plex 影音伺服器資料庫與觀看紀錄
+        purpose: 影音伺服器軟體 Plex Media Server 的主要資料夾，存放資料庫、觀看狀態、影片說明等中繼資料（描述影片的資訊），以及部分設定。Cache 子資料夾是快取（暫存副本）。
+        if_deleted: 沒有備份時，觀看狀態、整理過的影片資訊和存放在這裡的設定會遺失。
+        advice: Windows 版另有一部分設定存放在登錄檔（Windows 集中保存設定的資料庫），不在這個資料夾裡。官方說明備份時可以略過 Cache 子資料夾。媒體庫較大時，這裡可能有數千個小檔案。
+      en:
+        name: Plex Media Server Database and Watch History
+        purpose: The main data folder of the media server software Plex Media Server. It holds databases, watched status, metadata (information describing each video) and some settings. The Cache subfolder holds cached data (temporary copies).
+        if_deleted: Without a backup, watched status, organized video information and the settings stored here are lost.
+        advice: On Windows, some other settings are kept in the registry (the database where Windows stores settings) rather than in this folder. The official guide says the Cache subfolder can be left out of a backup. With a large library, this folder may contain thousands of small files.
+    sources:
+      - url: "https://support.plex.tv/articles/202915258-where-is-the-plex-media-server-data-directory-located/"
+        accessed: "2026-12-23"
+      - url: "https://support.plex.tv/articles/201539237-backing-up-plex-media-server-data/"
+        accessed: "2026-12-23"
+
+  - id: bambu-studio.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/BambuStudio"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Bambu Studio 列印預設集與紀錄檔
+        purpose: 3D 列印切片軟體（把立體模型轉成印表機動作的程式）Bambu Studio 的資料夾。user 子資料夾存放使用者自建的印表機、線材和列印參數預設集，system 子資料夾存放內建預設集，log 子資料夾存放紀錄檔。
+        if_deleted: Bambu Studio 啟動時會重新建立資料夾，但只存放在這裡的自建預設集會遺失，過去的紀錄檔也會消失。
+        advice: 回報問題時，官方會請使用者提供 log 子資料夾中的紀錄檔。帳號登入資訊是否存放在這裡，尚未查得官方說明。
+      en:
+        name: Bambu Studio Printing Presets and Logs
+        purpose: The folder used by the 3D printing slicer Bambu Studio (a program that turns 3D models into printer movements). The user subfolder holds printer, filament and print setting presets created by the user, the system subfolder holds built-in presets, and the log subfolder holds log files.
+        if_deleted: Bambu Studio creates the folder again when it starts, but presets created by the user and stored only here are lost, along with past log files.
+        advice: When a problem is reported, the developers ask for the log files in the log subfolder. No official statement has been found on whether account sign-in information is stored here.
+    sources:
+      - url: "https://github.com/bambulab/BambuStudio/blob/9d78c04efd9d0bb9354c1b7ee547a291c5d9f50e/.github/ISSUE_TEMPLATE/bug_report.yml#L109"
+        accessed: "2026-12-23"
+      - url: "https://github.com/bambulab/BambuStudio/blob/9d78c04efd9d0bb9354c1b7ee547a291c5d9f50e/src/slic3r/GUI/GUI_App.cpp#L2768-L2802"
+        accessed: "2026-12-23"
+      - url: "https://github.com/bambulab/BambuStudio/blob/9d78c04efd9d0bb9354c1b7ee547a291c5d9f50e/src/libslic3r/PresetBundle.cpp#L683-L709"
+        accessed: "2026-12-23"
+      - url: "https://github.com/bambulab/BambuStudio/blob/9d78c04efd9d0bb9354c1b7ee547a291c5d9f50e/src/libslic3r/PresetBundle.cpp#L1112-L1146"
+        accessed: "2026-12-23"
+      - url: "https://github.com/bambulab/BambuStudio/blob/9d78c04efd9d0bb9354c1b7ee547a291c5d9f50e/src/libslic3r/PresetBundle.cpp#L1816-L1829"
+        accessed: "2026-12-23"
+
+  - id: orcaslicer.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/OrcaSlicer"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OrcaSlicer 列印預設集與紀錄檔
+        purpose: 3D 列印切片軟體（把立體模型轉成印表機動作的程式）OrcaSlicer 的資料夾。user 子資料夾存放使用者自建的預設集（事先存好的一組列印選項），system 子資料夾存放內建預設集，log 子資料夾存放紀錄檔。
+        if_deleted: OrcaSlicer 啟動時會重新建立資料夾，但只存放在這裡的自建預設集會遺失，過去的紀錄檔也會消失。
+        advice: 若程式所在位置有名為 data_dir 的資料夾，OrcaSlicer 會改用那個資料夾，而不是這裡。
+      en:
+        name: OrcaSlicer Printing Presets and Logs
+        purpose: The folder used by the 3D printing slicer OrcaSlicer (a program that turns 3D models into printer movements). The user subfolder holds presets created by the user (saved groups of printing options), the system subfolder holds built-in presets, and the log subfolder holds log files.
+        if_deleted: OrcaSlicer creates the folder again when it starts, but presets created by the user and stored only here are lost, along with past log files.
+        advice: If a folder named data_dir exists beside the program, OrcaSlicer uses that folder instead of this one.
+    sources:
+      - url: "https://github.com/OrcaSlicer/OrcaSlicer/blob/c59fa83fc86e6d67284565c9e4c844ce3b685d20/.github/ISSUE_TEMPLATE/bug_report.yml#L122"
+        accessed: "2026-12-23"
+      - url: "https://github.com/OrcaSlicer/OrcaSlicer/blob/c59fa83fc86e6d67284565c9e4c844ce3b685d20/src/slic3r/GUI/GUI_App.cpp#L2737-L2783"
+        accessed: "2026-12-23"
+      - url: "https://github.com/OrcaSlicer/OrcaSlicer/blob/c59fa83fc86e6d67284565c9e4c844ce3b685d20/src/libslic3r/PresetBundle.cpp#L1051-L1077"
+        accessed: "2026-12-23"
+      - url: "https://github.com/OrcaSlicer/OrcaSlicer/blob/c59fa83fc86e6d67284565c9e4c844ce3b685d20/src/libslic3r/PresetBundle.cpp#L1684-L1697"
+        accessed: "2026-12-23"
+      - url: "https://github.com/OrcaSlicer/OrcaSlicer/blob/c59fa83fc86e6d67284565c9e4c844ce3b685d20/src/libslic3r/PresetBundle.cpp#L3586-L3601"
+        accessed: "2026-12-23"
+
+  - id: cura.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/cura"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cura 印表機、材料與列印設定
+        purpose: 3D 列印切片軟體（把立體模型轉成印表機動作的程式）UltiMaker Cura 按版本在這裡建立子資料夾，存放偏好設定檔 cura.cfg、已加入的印表機，以及自訂的材料和列印品質設定。
+        if_deleted: 已加入的印表機、自訂材料、列印品質設定和偏好設定會遺失。
+        advice: 升級到新版本時，Cura 會從這裡的舊版子資料夾複製設定，因此可能同時存在多個版本的子資料夾。
+      en:
+        name: Cura Printers, Materials and Print Settings
+        purpose: The 3D printing slicer UltiMaker Cura (a program that turns 3D models into printer movements) creates a subfolder here for each version. It holds the preferences file cura.cfg, the printers that have been added, and custom material and print quality settings.
+        if_deleted: Added printers, custom materials, print quality settings and preferences are lost.
+        advice: When upgrading to a new version, Cura copies settings from an older version's subfolder here, so subfolders for several versions may exist side by side.
+    sources:
+      - url: "https://github.com/Ultimaker/Cura/wiki/Cura-Preferences-and-Settings-Locations"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Ultimaker/Cura/blob/8169ee22b0a4a6d7b9c740586c6d35ada726cca4/cura/CuraApplication.py#L461-L471"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Ultimaker/Uranium/blob/c9c80c23f8b0f28eb84bac041cb16d468e01cec1/UM/Resources.py#L482-L539"
+        accessed: "2026-12-23"
+
+  - id: cura.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/cura"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cura 快取與舊版資料
+        purpose: 3D 列印切片軟體 UltiMaker Cura 按版本在這裡建立子資料夾，存放快取（為了加快速度而保留的資料），例如預先處理過的印表機定義，以及已排定但尚未安裝的外掛套件（擴充功能的檔案）。
+        if_deleted: Cura 啟動時會重新建立快取資料夾，並重新處理印表機定義。已排定但尚未安裝的外掛套件可能需要重新下載；若其中留有舊版 Cura 的設定，也會一併消失。
+        advice: 較舊的 Cura 版本曾把設定存放在這裡，若電腦用過舊版，其中可能還有當時的個人設定。目前版本的設定存放在另一個 AppData\Roaming\cura 資料夾。
+      en:
+        name: Cura Cache and Older Data
+        purpose: The 3D printing slicer UltiMaker Cura creates a subfolder here for each version. It holds cached data (kept to speed things up), such as preprocessed printer definitions, along with add-on packages (files that extend the program) that are scheduled but not yet installed.
+        if_deleted: Cura creates the cache folder again when it starts and processes the printer definitions again. Add-on packages that were scheduled but not yet installed may need to be downloaded again. Any settings left here by older Cura versions are lost too.
+        advice: Older Cura versions used to keep their settings here, so a computer that once ran one may still have personal settings from that time in this folder. Current versions keep settings in a separate AppData\Roaming\cura folder.
+    sources:
+      - url: "https://github.com/Ultimaker/Cura/wiki/Cura-Preferences-and-Settings-Locations"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Ultimaker/Uranium/blob/c9c80c23f8b0f28eb84bac041cb16d468e01cec1/UM/Resources.py#L426-L535"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Ultimaker/Uranium/blob/c9c80c23f8b0f28eb84bac041cb16d468e01cec1/plugins/LocalContainerProvider/LocalContainerProvider.py#L241-L309"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Ultimaker/Uranium/blob/c9c80c23f8b0f28eb84bac041cb16d468e01cec1/UM/PackageManager.py#L513-L527"
+        accessed: "2026-12-23"
+
+  - id: freecad.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/FreeCAD"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FreeCAD 設定、巨集與附加工作台
+        purpose: 3D 建模軟體 FreeCAD 的個人資料夾，存放設定檔 user.cfg 和 system.cfg，以及使用者的巨集（可重複執行的操作腳本）。Mod 子資料夾存放另外安裝的工作台（為特定工作增加的一組工具）。
+        if_deleted: 個人設定會消失。只存放在這裡的巨集會遺失，另外安裝的工作台也需要重新安裝。
+        advice: FreeCAD 1.1 起會按版本使用子資料夾，舊版的設定可能仍留在上一層。巨集的存放位置可在 FreeCAD 中更改。
+      en:
+        name: FreeCAD Settings, Macros and Added Workbenches
+        purpose: The personal folder of the 3D modeling software FreeCAD. It holds the settings files user.cfg and system.cfg along with the user's macros (scripts of steps that can be run again). The Mod subfolder holds workbenches installed separately (sets of tools added for a particular kind of work).
+        if_deleted: Personal settings are lost. Macros stored only here are lost too, and workbenches that were installed separately have to be installed again.
+        advice: Starting with FreeCAD 1.1, a subfolder is used for each version, and settings from older versions may remain in the level above. The location for macros can be changed in FreeCAD.
+    sources:
+      - url: "https://github.com/FreeCAD/FreeCAD-documentation/blob/0499378a238ce4c77c643b9cc4a03d0947381e45/wiki/Start_up_and_Configuration.md?plain=1#L250-L277"
+        accessed: "2026-12-23"
+      - url: "https://github.com/FreeCAD/FreeCAD-documentation/blob/0499378a238ce4c77c643b9cc4a03d0947381e45/wiki/How_to_install_macros.md?plain=1#L91-L102"
+        accessed: "2026-12-23"
+      - url: "https://github.com/FreeCAD/FreeCAD-documentation/blob/0499378a238ce4c77c643b9cc4a03d0947381e45/wiki/Installing_more_workbenches.md?plain=1#L35-L38"
+        accessed: "2026-12-23"
+      - url: "https://github.com/FreeCAD/FreeCAD/blob/984d1a33846ac5a25c19596ccef3d646bb2f201d/src/App/ApplicationDirectories.cpp#L542-L566"
+        accessed: "2026-12-23"
+
+  - id: clip-studio-paint.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/CELSYSUserData"
+        - "{Documents}/CELSYS"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Clip Studio Paint 設定與素材
+        purpose: 繪圖軟體 Clip Studio Paint 的使用者設定資料夾，存放自訂設定和素材資料。1.10.13 以後的版本使用 AppData\Roaming\CELSYSUserData，較舊的版本使用「文件」中的 CELSYS 資料夾。
+        if_deleted: 程式下次啟動時會建立新的資料夾，但原本的自訂設定，以及只存放在這裡的素材不會跟著回來。
+        advice: 素材的存放位置可以更改，更改後素材會在另外指定的 CLIPStudioCommon 資料夾中。從舊版升級的電腦，若沒有移動過資料，可能仍使用「文件」中的資料夾。
+      en:
+        name: Clip Studio Paint Settings and Materials
+        purpose: The user settings folder of the painting software Clip Studio Paint, holding customized settings and material data. Version 1.10.13 and later use AppData\Roaming\CELSYSUserData, while older versions use the CELSYS folder in Documents.
+        if_deleted: The program creates a new folder the next time it starts, but earlier customized settings and any materials stored only here do not come back with it.
+        advice: The location for materials can be changed, in which case they are kept in a CLIPStudioCommon folder at the chosen place. A computer upgraded from an older version may still use the folder in Documents if the data was never moved.
+    sources:
+      - url: "https://support.clip-studio.com/en-us/faq/articles/20190152"
+        accessed: "2026-12-23"
+
+  - id: darktable.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/darktable"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: darktable 相片資料庫、樣式與設定
+        purpose: 相片編修軟體 darktable 的設定資料夾。library.db 和 data.db 是資料庫，記錄相片位置、相片資訊和編修內容；這裡也存放使用者建立的樣式（可重複套用的編修組合）、快速鍵和偏好設定。
+        if_deleted: 相片資料庫、樣式、快速鍵和偏好設定會消失。若相片旁有 darktable 產生的 XMP 檔（記錄編修步驟的小檔案），重新匯入相片時可以取回其中的編修內容，但自訂排序等資訊不在 XMP 檔裡。
+        advice: 產生 XMP 檔的功能可以關閉，關閉後編修紀錄可能只存在這裡的資料庫中。快取（暫存副本）預設在另一個 INetCache\darktable 資料夾。
+      en:
+        name: darktable Photo Library, Styles and Settings
+        purpose: The settings folder of the photo editing software darktable. library.db and data.db are databases that record where photos are, information about them and the edits made. Styles created by the user (sets of edits that can be applied again), keyboard shortcuts and preferences are kept here too.
+        if_deleted: The photo library database, styles, keyboard shortcuts and preferences are lost. If XMP files made by darktable (small files that record editing steps) sit beside the photos, importing the photos again brings back the edits recorded in them, but information such as custom sort order is not in XMP files.
+        advice: Creating XMP files can be turned off, in which case the record of edits may exist only in the database here. Cached data (temporary copies) is kept in a separate INetCache\darktable folder by default.
+    sources:
+      - url: "https://docs.darktable.org/usermanual/development/en/preferences-settings/config-directory/"
+        accessed: "2026-12-23"
+      - url: "https://docs.darktable.org/usermanual/development/en/overview/sidecar-files/sidecar/"
+        accessed: "2026-12-23"
+
+  - id: fl-studio.user-data
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{Documents}/Image-Line"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FL Studio 專案、錄音與設定
+        purpose: 編曲軟體 FL Studio 預設的使用者資料夾，存放專案、錄音、自動備份、自訂設定，以及外掛資料庫（外掛清單與我的最愛）。外掛程式本身不在這裡。
+        if_deleted: 只存放在這裡的專案、錄音和自動備份會遺失，自訂設定和外掛的我的最愛也會消失。
+        advice: 官方說明備份這個資料夾即可保留專案與相關檔案。存放位置可在 FL Studio 的檔案設定中更改；官方建議不要放在 OneDrive 等雲端同步資料夾，以免檔案被鎖住或延遲寫入。
+      en:
+        name: FL Studio Projects, Recordings and Settings
+        purpose: The default user data folder of the music production software FL Studio. It holds projects, audio recordings, automatic backups, custom settings and the plugin database (the list of plugins and favorites). The plugins themselves are not kept here.
+        if_deleted: Projects, recordings and automatic backups stored only here are lost, along with custom settings and plugin favorites.
+        advice: The official manual says that backing up this folder preserves projects and their related files. The location can be changed in FL Studio's file settings. The manual advises against placing it in a cloud-synced folder such as OneDrive, where files may be locked or written late.
+    sources:
+      - url: "https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/envsettings_files.htm"
+        accessed: "2026-12-23"
+
+  - id: kdenlive.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/kdenlive"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kdenlive 縮圖、代理檔與個人版面
+        purpose: 影片剪輯軟體 Kdenlive 在這裡存放影音縮圖、代理檔（剪輯時代替原片的低解析度副本）、使用者自訂的字幕、快速鍵和視窗版面，也可能有語音辨識等功能使用的 Python 執行環境（執行輔助程式所需的檔案）。
+        if_deleted: 只存放在這裡的自訂字幕、快速鍵和視窗版面會遺失。縮圖與代理檔也會消失，使用代理檔的專案可能受到影響。
+        advice: 這裡混合了暫存資料與個人內容。一般設定存放在上一層的 kdenliverc 檔案；專案備份則在另一個 AppData\Roaming\kdenlive 資料夾。
+      en:
+        name: Kdenlive Thumbnails, Proxy Clips and Personal Layouts
+        purpose: The video editor Kdenlive keeps audio and video thumbnails, proxy clips (low-resolution copies used in place of the originals while editing), user-defined titles, keyboard shortcuts and window layouts here. There may also be a Python environment (files needed to run helper programs) used by features such as speech recognition.
+        if_deleted: User-defined titles, keyboard shortcuts and window layouts stored only here are lost. Thumbnails and proxy clips are gone too, and projects that use proxy clips may be affected.
+        advice: Temporary data and personal content are mixed in this folder. General settings are kept in the kdenliverc file one level above, and project backups are in a separate AppData\Roaming\kdenlive folder.
+    sources:
+      - url: "https://docs.kdenlive.org/en/getting_started/configure_kdenlive/configuration_info.html"
+        accessed: "2026-12-23"
+
+  - id: kdenlive.roaming-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/kdenlive"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kdenlive 備份、素材庫與下載內容
+        purpose: 影片剪輯軟體 Kdenlive 在這裡存放備份檔（.backup 子資料夾）、素材庫、字幕範本和輸出設定，以及下載的特效、語音辨識模型和影像分析模型（讓軟體辨識聲音或畫面的資料檔）。
+        if_deleted: 備份檔會消失，只存放在這裡的素材庫內容和字幕範本會遺失。下載的特效與模型需要重新下載才能使用。
+        advice: 語音辨識等模型的檔案可能較大。自動儲存的復原檔存放在另一個 AppData\Local\stalefiles\kdenlive 資料夾。
+      en:
+        name: Kdenlive Backups, Library and Downloads
+        purpose: The video editor Kdenlive keeps backup files (in the .backup subfolder), its library, title templates and export settings here, along with downloaded effects, speech recognition models and image analysis models (data files that let the software recognize sound or pictures).
+        if_deleted: Backup files are gone, and library content and title templates stored only here are lost. Downloaded effects and models have to be downloaded again before they can be used.
+        advice: Model files, such as those for speech recognition, can be large. Auto-save recovery files are kept in a separate AppData\Local\stalefiles\kdenlive folder.
+    sources:
+      - url: "https://docs.kdenlive.org/en/getting_started/configure_kdenlive/configuration_info.html"
+        accessed: "2026-12-23"
+
+  - id: kicad.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/kicad"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: KiCad 個人設定與快速鍵
+        purpose: 電路板設計軟體 KiCad 的設定資料夾，按主要版本分成子資料夾（例如 10.0），存放偏好設定和自訂快速鍵等內容。
+        if_deleted: 原本的個人設定和自訂快速鍵會消失。
+        advice: 不同版本的設定彼此分開，第一次執行新的主要版本時，可以選擇匯入舊版設定；若舊版子資料夾已不存在，就沒有設定可供匯入。快速鍵不會自動匯入，需要另外從舊版的 .hotkeys 檔案匯入。
+      en:
+        name: KiCad Personal Settings and Hotkeys
+        purpose: The settings folder of the circuit board design software KiCad, divided into a subfolder for each major version (such as 10.0). It holds content such as preferences and customized hotkeys.
+        if_deleted: Existing personal settings and customized hotkeys are lost.
+        advice: Settings for each version are separate. The first time a new major version runs, it offers to import settings from an older one; if the older subfolder no longer exists, there is nothing to import. Hotkeys are not imported automatically and have to be imported separately from the older version's .hotkeys file.
+    sources:
+      - url: "https://docs.kicad.org/10.0/en/kicad/kicad.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/KiCad/kicad-source-mirror/blob/3d84f2c41d58f0342bbc45ad188d1612282b6442/common/paths.cpp#L614-L637"
+        accessed: "2026-12-23"
+
+  - id: kicad.documents
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{Documents}/KiCad"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: KiCad 專案與個人元件庫
+        purpose: 電路板設計軟體 KiCad 預設的個人檔案資料夾，按版本分成子資料夾，用來存放專案、自製的電路符號、封裝（零件在電路板上的焊接圖形）、3D 模型和專案範本，也存放另外安裝的外掛與元件庫。
+        if_deleted: 只存放在這裡的電路設計專案、自製元件和範本會遺失，另外安裝的外掛與元件庫需要重新安裝。
+        advice: 專案可以存放在其他位置，因此這裡不一定包含所有專案。若專案引用了這裡的元件庫或 3D 模型，資料夾移動後可能找不到這些檔案。
+      en:
+        name: KiCad Projects and Personal Libraries
+        purpose: The default folder for personal files of the circuit board design software KiCad, divided into a subfolder for each version. It is used for projects, custom schematic symbols, footprints (the solder patterns for parts on a board), 3D models and project templates, as well as separately installed plugins and libraries.
+        if_deleted: Circuit design projects, custom parts and templates stored only here are lost, and separately installed plugins and libraries have to be installed again.
+        advice: Projects can be saved elsewhere, so this folder does not necessarily contain all of them. If a project refers to libraries or 3D models kept here, those files may not be found after the folder is moved.
+    sources:
+      - url: "https://github.com/KiCad/kicad-source-mirror/blob/3d84f2c41d58f0342bbc45ad188d1612282b6442/common/paths.cpp#L35-L156"
+        accessed: "2026-12-23"
+      - url: "https://docs.kicad.org/10.0/en/kicad/kicad.html"
+        accessed: "2026-12-23"
+
+  - id: mpv.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/mpv"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: mpv 播放器設定與腳本
+        purpose: 影片播放器 mpv 的設定資料夾，存放使用者撰寫的設定檔 mpv.conf、按鍵設定 input.conf，以及自行加入的腳本（擴充播放器功能的小程式）和字型。
+        if_deleted: mpv 會嘗試重新建立資料夾，但播放器會改用預設設定；只存放在這裡的設定檔、按鍵設定和腳本會遺失。
+        advice: 若 mpv 程式旁有名為 portable_config 的資料夾，或另外設定了 MPV_HOME 環境變數（告訴程式資料位置的系統設定），就不會使用這裡的設定。
+      en:
+        name: mpv Player Settings and Scripts
+        purpose: The settings folder of the video player mpv. It holds the mpv.conf settings file and input.conf key bindings written by the user, along with scripts (small programs that extend the player) and fonts added by the user.
+        if_deleted: mpv tries to create the folder again but falls back to its default settings. Settings files, key bindings and scripts stored only here are lost.
+        advice: If a folder named portable_config exists beside the mpv program, or the MPV_HOME environment variable (a system setting that tells the program where its data is) has been set, the settings here are not used.
+    sources:
+      - url: "https://github.com/mpv-player/mpv/blob/af4a2cd74959d5f734f3d772dae7362c661cf740/DOCS/man/mpv.rst?plain=1#L1816-L1866"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mpv-player/mpv/blob/af4a2cd74959d5f734f3d772dae7362c661cf740/DOCS/man/mpv.rst?plain=1#L1895-L1919"
+        accessed: "2026-12-23"
+
+  - id: mpv.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/mpv"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: mpv 續播紀錄與快取
+        purpose: 影片播放器 mpv 在這裡存放續播紀錄和快取（為了加快速度而保留的資料）。watch_later 子資料夾記錄個別影片上次看到的位置和部分播放設定，cache 子資料夾則是快取。
+        if_deleted: 先前記錄的影片播放位置與觀看紀錄會消失，下次開啟這些影片時無法從上次的位置繼續。快取會在需要時重新產生。
+        advice: 影片檔案本身不在這裡。續播紀錄的檔名經過轉換，通常無法直接看出對應哪一部影片；但若啟用觀看紀錄功能（預設關閉），watch_history.jsonl 會直接記錄播放過的檔案路徑與標題。
+      en:
+        name: mpv Resume Records and Cache
+        purpose: The video player mpv keeps resume records and cached data (kept to speed things up) here. The watch_later subfolder records where playback of individual videos stopped along with some playback settings, and the cache subfolder holds cached data.
+        if_deleted: Previously recorded playback positions and any watch history are lost, so those videos cannot continue from where they stopped the next time they are opened. Cached data is generated again when needed.
+        advice: The video files themselves are not kept here. The names of resume records are converted, so it is generally not possible to tell which video each one belongs to. If watch history is turned on (off by default), watch_history.jsonl records the paths and titles of played files directly.
+    sources:
+      - url: "https://github.com/mpv-player/mpv/blob/af4a2cd74959d5f734f3d772dae7362c661cf740/DOCS/man/mpv.rst?plain=1#L1868-L1886"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mpv-player/mpv/blob/af4a2cd74959d5f734f3d772dae7362c661cf740/DOCS/man/mpv.rst?plain=1#L1910-L1919"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mpv-player/mpv/blob/af4a2cd74959d5f734f3d772dae7362c661cf740/DOCS/man/options.rst?plain=1#L1221-L1236"
+        accessed: "2026-12-23"
+
+  - id: mpv.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/mpv/cache"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: mpv 播放器快取
+        purpose: 影片播放器 mpv 的快取資料夾，預設存放編譯過的著色器（顯示卡處理畫面用的小程式）和色彩校正對照表，用來縮短之後的載入時間。
+        if_deleted: mpv 會在需要時重新建立資料夾並產生這些檔案，重新產生後的第一次播放可能較慢開始。
+        advice: 色彩校正對照表的檔案可能很大。設定檔與續播紀錄存放在其他資料夾。若自行安裝的腳本也把資料寫到這裡，其內容不在上述說明範圍內。
+      en:
+        name: mpv Player Cache
+        purpose: The cache folder of the video player mpv. By default it holds compiled shaders (small programs the graphics card uses to process the picture) and color correction tables, which shorten later loading times.
+        if_deleted: mpv creates the folder and generates these files again when needed. The first playback while they are being generated may take longer to start.
+        advice: Color correction table files can be very large. Settings files and resume records are kept in other folders. If scripts installed by the user also write data here, that content is not covered by this description.
+    sources:
+      - url: "https://github.com/mpv-player/mpv/blob/af4a2cd74959d5f734f3d772dae7362c661cf740/DOCS/man/mpv.rst?plain=1#L1804-L1814"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mpv-player/mpv/blob/af4a2cd74959d5f734f3d772dae7362c661cf740/DOCS/man/options.rst?plain=1#L8156-L8171"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mpv-player/mpv/blob/af4a2cd74959d5f734f3d772dae7362c661cf740/DOCS/man/options.rst?plain=1#L8343-L8358"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mpv-player/mpv/blob/af4a2cd74959d5f734f3d772dae7362c661cf740/osdep/path-win.c#L73-L107"
+        accessed: "2026-12-23"

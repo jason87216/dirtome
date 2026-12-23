@@ -1,0 +1,622 @@
+schema: 1
+rules:
+  - id: docker.cli-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.docker"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Docker 指令工具設定
+        purpose: Docker 指令工具（用文字指令管理容器，也就是把程式與所需環境包在一起執行的技術）預設在這裡保存設定檔 config.json，以及使用者建立的連線環境（contexts，記錄要連到哪一台 Docker 主機）。沒有使用外部憑證儲存工具時，映像檔倉庫（存放容器範本的網站）的登入資料也會寫在 config.json。
+        if_deleted: 只存在這裡的自訂設定和連線環境會遺失，需要重新建立；登入資料若存在 config.json，則需要重新登入。
+        advice: 資料夾內可能含有倉庫或代理伺服器的登入資料，備份或分享時需注意保密。DOCKER_CONFIG 環境變數（程式啟動時讀取的系統設定值）可改用其他位置。連線環境可以事先匯出成檔案，再到其他電腦匯入。
+      en:
+        name: Docker Command-Line Settings
+        purpose: The Docker command-line tool (manages containers, a way to run programs packaged with the environment they need, through text commands) keeps its config.json settings file here by default, along with user-created contexts (records of which Docker host to connect to). When no external credential store is used, sign-in details for image registries (sites that store container templates) are also written to config.json.
+        if_deleted: Custom settings and contexts stored only here are lost and must be created again. If sign-in details were stored in config.json, signing in again is required.
+        advice: The folder may contain sign-in details for registries or proxy servers, so keep backups and shared copies confidential. The DOCKER_CONFIG environment variable (a system setting a program reads at startup) can select another location. Contexts can be exported to a file beforehand and imported on another computer.
+    sources:
+      - url: "https://docs.docker.com/reference/cli/docker/login/"
+        accessed: "2026-12-23"
+      - url: "https://docs.docker.com/reference/cli/docker/"
+        accessed: "2026-12-23"
+      - url: "https://docs.docker.com/engine/manage-resources/contexts/"
+        accessed: "2026-12-23"
+
+  - id: google.cloud-cli
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/gcloud"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Google Cloud CLI 設定與登入資料
+        purpose: Google Cloud CLI（gcloud，用文字指令管理 Google 雲端服務的工具）預設在這裡保存一組或多組設定，例如帳號、專案代號和預設區域，也存放登入憑證。供其他程式使用的應用程式預設憑證（application_default_credentials.json）同樣位於此處。
+        if_deleted: 只存在這裡的設定組合會遺失，gcloud 與依賴預設憑證的程式需要重新登入或設定。雲端上的專案與資料不在此資料夾內。
+        advice: 內含可存取雲端帳號的憑證，備份或分享時需注意保密。
+      en:
+        name: Google Cloud CLI Settings and Sign-In Data
+        purpose: Google Cloud CLI (gcloud, a tool for managing Google cloud services through text commands) keeps one or more sets of settings here by default, such as the account, project ID and default zone, along with sign-in credentials. Application Default Credentials used by other programs (application_default_credentials.json) are also located here.
+        if_deleted: Sets of settings stored only here are lost, and gcloud and programs that rely on the default credentials must be signed in or configured again. Projects and data in the cloud are not stored in this folder.
+        advice: It contains credentials that can access cloud accounts, so keep backups and shared copies confidential.
+    sources:
+      - url: "https://docs.cloud.google.com/sdk/docs/configurations"
+        accessed: "2026-12-23"
+      - url: "https://docs.cloud.google.com/docs/authentication/application-default-credentials"
+        accessed: "2026-12-23"
+      - url: "https://docs.cloud.google.com/sdk/docs/authenticate"
+        accessed: "2026-12-23"
+
+  - id: hyperv.vm-config
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    stop_descend: true
+    match:
+      paths:
+        - "{ProgramData}/Microsoft/Windows/Hyper-V"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Hyper-V 虛擬機設定與檢查點
+        purpose: 這是 Hyper-V（Windows 內建的虛擬機功能，可在電腦裡模擬另一台電腦）存放虛擬機設定檔的預設位置。Snapshots 子資料夾則是檢查點（保存虛擬機某個時間點狀態的資料）檔案的預設位置。
+        if_deleted: 設定存放在這裡的虛擬機可能無法再由 Hyper-V 開啟，只存在這裡的檢查點狀態會遺失，沒有另外備份就無法找回。
+        advice: 虛擬硬碟（模擬硬碟的檔案）預設放在另一個公用文件資料夾。建立虛擬機時可以選擇其他位置，因此部分虛擬機的檔案可能不在這裡。
+      en:
+        name: Hyper-V Virtual Machine Settings and Checkpoints
+        purpose: This is the default location for virtual machine configuration files of Hyper-V (the virtual machine feature built into Windows, which simulates another computer inside this one). The Snapshots subfolder is the default location for checkpoint files (data preserving a virtual machine's state at a point in time).
+        if_deleted: Virtual machines whose settings are stored here may no longer open in Hyper-V, and checkpoint states stored only here are lost and cannot be recovered without a separate backup.
+        advice: Virtual hard disks (files that act as hard drives) are kept in a separate public documents folder by default. Another location can be chosen when creating a virtual machine, so files for some virtual machines may not be here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/virtualization/antivirus-exclusions-for-hyper-v-hosts"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-machine-in-hyper-v"
+        accessed: "2026-12-23"
+
+  - id: hyperv.default-virtual-disks
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    stop_descend: true
+    match:
+      paths:
+        - "{SystemDrive}/Users/Public/Documents/Hyper-V"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Hyper-V 預設虛擬硬碟
+        purpose: 這裡的 Virtual Hard Disks 子資料夾，是 Hyper-V（Windows 內建的虛擬機功能，可在電腦裡模擬另一台電腦）存放虛擬硬碟的預設位置。虛擬硬碟是模擬硬碟的檔案（如 .vhdx），裝著虛擬機的作業系統、程式與檔案。
+        if_deleted: 使用這些虛擬硬碟的虛擬機無法正常啟動，只存在其中的作業系統、程式與個人檔案會遺失，沒有另外備份就無法找回。
+        advice: 建立虛擬硬碟時可以選擇其他位置，因此部分虛擬硬碟可能不在這裡。虛擬機的設定檔預設存放在另一個資料夾。
+      en:
+        name: Hyper-V Default Virtual Hard Disks
+        purpose: The Virtual Hard Disks subfolder here is the default location for virtual hard disks of Hyper-V (the virtual machine feature built into Windows, which simulates another computer inside this one). Virtual hard disks are files that act as hard drives (such as .vhdx) and hold a virtual machine's operating system, programs and files.
+        if_deleted: Virtual machines that use these virtual hard disks cannot start normally. Operating systems, programs and personal files stored only on them are lost and cannot be recovered without a separate backup.
+        advice: Another location can be chosen when creating a virtual hard disk, so some may not be here. Virtual machine configuration files are kept in a different folder by default.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/virtualization/antivirus-exclusions-for-hyper-v-hosts"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/create-a-virtual-machine-in-hyper-v"
+        accessed: "2026-12-23"
+
+  - id: cloudflare.cloudflared
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cloudflared"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cloudflare Tunnel 設定與憑證
+        purpose: cloudflared（Cloudflare Tunnel 的連線程式，可讓外部網路經由 Cloudflare 連到這台電腦上的服務）預設在這裡存放帳號憑證 cert.pem、各通道的憑證檔（以通道代號命名的 .json），以及使用者撰寫的設定檔 config.yml。
+        if_deleted: 只存在這裡的通道設定與憑證會遺失。依賴這些檔案的通道下次啟動時可能無法連線，需要重新登入並重新設定。
+        advice: cert.pem 可用來管理帳號下的通道，通道憑證檔則可用來執行該通道，備份或分享時需注意保密。以 Windows 服務（在背景自動執行的程式）方式執行時，使用的可能是系統帳號底下的另一份設定。
+      en:
+        name: Cloudflare Tunnel Settings and Credentials
+        purpose: By default, cloudflared (the connection program for Cloudflare Tunnel, which lets outside networks reach services on this computer through Cloudflare) keeps the account certificate cert.pem, each tunnel's credentials file (a .json named after the tunnel ID), and the user-written config.yml settings file here.
+        if_deleted: Tunnel settings and credentials stored only here are lost. Tunnels that rely on these files may fail to connect the next time they start, and signing in and configuring them again is required.
+        advice: cert.pem can be used to manage tunnels in the account, and a tunnel's credentials file can be used to run that tunnel, so keep backups and shared copies confidential. When run as a Windows service (a program that runs automatically in the background), a separate copy of the settings under the system account may be used instead.
+    sources:
+      - url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/as-a-service/windows/"
+        accessed: "2026-12-23"
+      - url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/tunnel-permissions/"
+        accessed: "2026-12-23"
+      - url: "https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/create-local-tunnel/"
+        accessed: "2026-12-23"
+
+  - id: docker.desktop-program-data
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{ProgramData}/DockerDesktop"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Docker Desktop 虛擬硬碟與管理設定
+        purpose: 這是 Docker Desktop（管理容器的桌面軟體，容器是把程式與所需環境包在一起執行的技術）供整台電腦共用的資料夾。使用 Hyper-V（Windows 內建的虛擬機功能）執行時，vm-data 子資料夾預設存放虛擬硬碟，裡面有容器、映像檔和容器保存的資料；公司或組織的管理者也可在此放置 admin-settings.json，統一規定 Docker Desktop 的設定。
+        if_deleted: 若虛擬硬碟在這裡，只存在其中的容器與資料會遺失，沒有備份就無法找回。若 admin-settings.json 只存在這裡，管理者訂下的設定也會遺失，需要重新建立或由組織重新派送。
+        advice: 公司或學校的電腦可能依賴 admin-settings.json 設定，異動前宜先詢問管理者。使用 WSL 2 後端時，虛擬硬碟位於使用者本機 AppData 的 Docker 資料夾。
+      en:
+        name: Docker Desktop Virtual Disk and Admin Settings
+        purpose: This is a computer-wide shared folder for Docker Desktop (desktop software for managing containers, a way to run programs packaged with the environment they need). When running on Hyper-V (the virtual machine feature built into Windows), the vm-data subfolder holds the virtual disk by default, containing containers, images and data saved by containers. Administrators of a company or organization can also place admin-settings.json here to define Docker Desktop settings centrally.
+        if_deleted: If the virtual disk is here, containers and data stored only inside it are lost and cannot be recovered without a backup. If admin-settings.json exists only here, the settings defined by the administrator are lost too and must be created again or redistributed by the organization.
+        advice: Company or school computers may rely on admin-settings.json, so ask the administrator before making changes. When using the WSL 2 backend, the virtual disk is kept under the user's Local AppData Docker folder instead.
+    sources:
+      - url: "https://docs.docker.com/desktop/settings-and-maintenance/backup-and-restore/"
+        accessed: "2026-12-23"
+      - url: "https://docs.docker.com/desktop/enterprise/hardened-desktop/settings-management/configure-json-file/"
+        accessed: "2026-12-23"
+      - url: "https://docs.docker.com/desktop/uninstall/"
+        accessed: "2026-12-23"
+
+  - id: docker.windows-engine
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    stop_descend: true
+    match:
+      paths:
+        - "{ProgramData}/docker"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Docker Engine 的 Windows 容器資料
+        purpose: Docker Engine（在背景執行容器的服務，容器是把程式與所需環境包在一起執行的技術）在 Windows 上預設以此為資料根目錄。image 與 windowsfilter 子資料夾存放映像檔（建立容器用的範本）的內容，config 子資料夾可放管理者撰寫的設定檔 daemon.json，certs.d 則可放連線憑證。
+        if_deleted: 存放在這裡的映像檔與容器會無法使用，只存在這裡的映像檔、容器中保存的資料、服務設定和憑證會遺失。映像檔若仍在網路倉庫中，可以重新下載。
+        advice: 官方文件說明映像檔的內容由 Docker 自行管理，不應直接修改其中的檔案。資料根目錄可在設定中改到其他位置，因此實際資料不一定都在這裡。
+      en:
+        name: Docker Engine Windows Container Data
+        purpose: Docker Engine (a background service that runs containers, a way to run programs packaged with the environment they need) uses this as its default data root on Windows. The image and windowsfilter subfolders hold the contents of images (templates used to create containers), the config subfolder can hold the administrator-written daemon.json settings file, and certs.d can hold connection certificates.
+        if_deleted: Images and containers stored here become unusable, and images, data saved inside containers, service settings and certificates that exist only here are lost. Images still available in an online registry can be downloaded again.
+        advice: The official documentation states that image contents are managed by Docker and the files should not be modified directly. The data root can be moved to another location in the settings, so not all data is necessarily here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/virtualization/windowscontainers/manage-docker/configure-docker-daemon"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/virtualization/windowscontainers/manage-containers/container-storage"
+        accessed: "2026-12-23"
+
+  - id: freelens.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Freelens"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Freelens 使用者資料
+        purpose: Freelens（以圖形畫面管理 Kubernetes 的軟體，Kubernetes 是在多台電腦上調度應用程式的系統）在這裡保存使用者資料。kubeconfigs 子資料夾存放使用者在軟體中貼上的叢集（一組協同運作的電腦）連線設定，templates 子資料夾可放使用者自製的資源範本。
+        if_deleted: 只存在這裡的叢集連線設定與自製範本會遺失，需要重新加入或建立。叢集本身在其他主機上執行時，不會因此被移除。
+        advice: 連線設定可能含有登入叢集用的憑證，備份或分享時需注意保密。從其他資料夾同步進來的連線設定，原始檔案不在這裡。
+      en:
+        name: Freelens User Data
+        purpose: Freelens (software for managing Kubernetes, a system that coordinates applications across multiple computers, through a graphical interface) keeps user data here. The kubeconfigs subfolder holds connection settings for clusters (groups of cooperating computers) that the user pasted into the app, and the templates subfolder can hold user-made resource templates.
+        if_deleted: Cluster connection settings and custom templates stored only here are lost and must be added or created again. Clusters running on other hosts are not removed by this.
+        advice: Connection settings may contain credentials for signing in to clusters, so keep backups and shared copies confidential. For connection settings synced from other folders, the original files are not here.
+    sources:
+      - url: "https://github.com/freelensapp/freelens/blob/135ab456d41c65c8e29e6158d3e95b2b7ed9ec68/docs/templates.md"
+        accessed: "2026-12-23"
+      - url: "https://github.com/freelensapp/freelens/blob/135ab456d41c65c8e29e6158d3e95b2b7ed9ec68/packages/core/src/common/app-paths/directory-for-kube-configs/directory-for-kube-configs.injectable.ts#L18"
+        accessed: "2026-12-23"
+      - url: "https://github.com/freelensapp/freelens/blob/135ab456d41c65c8e29e6158d3e95b2b7ed9ec68/packages/core/src/features/add-cluster/main/handle-add-pasted-kubeconfig.injectable.ts#L15-L30"
+        accessed: "2026-12-23"
+
+  - id: helm.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/helm"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Helm 設定與外掛
+        purpose: Helm（替 Kubernetes 安裝與管理應用程式的工具，Kubernetes 是在多台電腦上調度應用程式的系統）在 Windows 上預設把設定與資料放在這裡，包含使用者加入的套件來源清單 repositories.yaml、套件倉庫的登入設定 registry/config.json，以及 plugins 子資料夾中的外掛。
+        if_deleted: 只存在這裡的套件來源清單、登入設定與外掛會遺失，需要重新加入、登入或安裝。
+        advice: 設定檔可能含有套件來源或倉庫的登入資料，備份或分享時需注意保密。Helm 的快取預設放在暫存資料夾，不在這裡；設定、資料與外掛的位置也能用環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: Helm Settings and Plugins
+        purpose: On Windows, Helm (a tool for installing and managing applications on Kubernetes, a system that coordinates applications across multiple computers) keeps settings and data here by default. This includes repositories.yaml, the list of package sources the user added, registry/config.json with sign-in settings for package registries, and plugins in the plugins subfolder.
+        if_deleted: The package source list, sign-in settings and plugins stored only here are lost and must be added, signed in to or installed again.
+        advice: The settings files may contain sign-in details for package sources or registries, so keep backups and shared copies confidential. Helm's cache is in the temporary folder by default, not here. The locations of settings, data and plugins can also be changed with environment variables (system settings a program reads at startup).
+    sources:
+      - url: "https://helm.sh/docs/helm/helm/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/helm/helm/blob/bf2843abef4710c16ef9550a912b6fa988d64f6a/pkg/helmpath/lazypath_windows.go"
+        accessed: "2026-12-23"
+      - url: "https://github.com/helm/helm/blob/bf2843abef4710c16ef9550a912b6fa988d64f6a/pkg/cli/environment.go#L110-L113"
+        accessed: "2026-12-23"
+
+  - id: k9s.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/k9s"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: K9s 設定
+        purpose: K9s（在文字視窗中檢視與操作 Kubernetes 的工具，Kubernetes 是在多台電腦上調度應用程式的系統）在 Windows 上預設從這裡讀取主要設定檔 config.yaml，也可放使用者自訂的快速鍵、指令別名、外掛設定與 skins 外觀檔。
+        if_deleted: 只存在這裡的自訂設定、快速鍵、別名與外觀會遺失，需要重新建立。
+        advice: K9S_CONFIG_DIR 環境變數（程式啟動時讀取的系統設定值）可改用其他位置，實際設定不一定在這裡。
+      en:
+        name: K9s Settings
+        purpose: On Windows, K9s (a tool for viewing and operating Kubernetes, a system that coordinates applications across multiple computers, in a text window) reads its main settings file config.yaml from here by default. User-defined hotkeys, command aliases, plugin settings and appearance files in skins can also be kept here.
+        if_deleted: Custom settings, hotkeys, aliases and appearance files stored only here are lost and must be created again.
+        advice: The K9S_CONFIG_DIR environment variable (a system setting a program reads at startup) can select another location, so the settings in use are not necessarily here.
+    sources:
+      - url: "https://k9scli.io/topics/config/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/derailed/k9s/blob/d09a7318edc96ab1e7abded6c40927850491c8d2/internal/config/files.go#L166-L215"
+        accessed: "2026-12-23"
+
+  - id: minikube.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.minikube"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: minikube 本機叢集資料
+        purpose: minikube（在自己電腦上建立練習或測試用 Kubernetes 的工具，Kubernetes 是在多台電腦上調度應用程式的系統）在這裡保存狀態與設定，包含各叢集（這裡指模擬出來的運作環境）的設定、連線憑證與金鑰、machines 子資料夾中的機器資料、紀錄檔，以及 cache 子資料夾中下載的映像檔與元件。
+        if_deleted: 既有的本機叢集可能無法再啟動或管理，只存在這裡的叢集設定與資料會遺失，需要重新建立。cache 中的下載內容可再次取得，但需要網路與時間。
+        advice: 叢集可能使用虛擬機（模擬出來的電腦）或容器執行，因此部分資料可能存放在其他軟體的資料夾。MINIKUBE_HOME 環境變數（程式啟動時讀取的系統設定值）可變更位置。
+      en:
+        name: minikube Local Cluster Data
+        purpose: minikube (a tool that creates a practice or test Kubernetes, a system that coordinates applications across multiple computers, on one's own computer) keeps its state and settings here. This includes settings for each cluster (here, the simulated operating environment), connection certificates and keys, machine data in the machines subfolder, logs, and downloaded images and components in the cache subfolder.
+        if_deleted: Existing local clusters may no longer start or be manageable, and cluster settings and data stored only here are lost and must be created again. Downloads in cache can be obtained again, but this needs a network connection and time.
+        advice: A cluster may run in a virtual machine (a simulated computer) or a container, so some of its data may be in another program's folder. The MINIKUBE_HOME environment variable (a system setting a program reads at startup) can change the location.
+    sources:
+      - url: "https://minikube.sigs.k8s.io/docs/handbook/config/"
+        accessed: "2026-12-23"
+      - url: "https://minikube.sigs.k8s.io/docs/handbook/offline/"
+        accessed: "2026-12-23"
+      - url: "https://minikube.sigs.k8s.io/docs/commands/delete/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kubernetes/minikube/blob/126c729f3f2e66da4949b8fd0a823ebdc71339b1/pkg/minikube/localpath/localpath.go"
+        accessed: "2026-12-23"
+
+  - id: ngrok.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/ngrok"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ngrok 設定
+        purpose: ngrok（讓外部網路暫時連到這台電腦上服務的工具）在 Windows 上預設把設定檔 ngrok.yml 放在這裡。設定檔可包含帳號的驗證權杖（證明身分的一串密碼）與使用者定義的通道。
+        if_deleted: 只存在這裡的驗證權杖與通道設定會遺失，需要重新填入權杖並重新設定通道。
+        advice: 驗證權杖等同於帳號的連線密碼，備份或分享時需注意保密。啟動 ngrok 時可以指定其他設定檔，因此使用中的設定不一定在這裡。
+      en:
+        name: ngrok Settings
+        purpose: On Windows, ngrok (a tool that lets outside networks temporarily reach services on this computer) keeps its ngrok.yml settings file here by default. The file can contain the account's authentication token (a password-like string that proves identity) and user-defined tunnels.
+        if_deleted: The authentication token and tunnel settings stored only here are lost, so the token must be entered and the tunnels configured again.
+        advice: The authentication token acts as the account's connection password, so keep backups and shared copies confidential. Other settings files can be specified when starting ngrok, so the settings in use are not necessarily here.
+    sources:
+      - url: "https://ngrok.com/docs/gateway/agent/config"
+        accessed: "2026-12-23"
+      - url: "https://ngrok.com/docs/gateway/agent/config/v3"
+        accessed: "2026-12-23"
+
+  - id: openssh.server-data
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    stop_descend: true
+    match:
+      paths:
+        - "{ProgramData}/ssh"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: OpenSSH 伺服器設定與主機金鑰
+        purpose: Windows 的 OpenSSH 伺服器（讓其他電腦以加密連線登入這台電腦的服務）在這裡存放設定檔 sshd_config、主機金鑰（用來證明這台電腦身分的檔案），以及管理者帳號的授權金鑰清單 administrators_authorized_keys。若啟用檔案紀錄，logs 子資料夾會存放紀錄檔。全系統共用的 OpenSSH 用戶端設定 ssh_config 也可放在這裡。
+        if_deleted: 自訂設定與管理者授權金鑰清單會遺失，依賴該清單登入的管理者可能無法連線。服務啟動時可產生預設設定與新的主機金鑰，但原本的主機金鑰無法還原，曾連線過的電腦可能會看到主機身分已變更的警告。
+        advice: 主機金鑰屬於機密，備份或分享時需注意保密。若平常以遠端方式管理這台電腦，設定遺失可能導致無法再遠端登入。
+      en:
+        name: OpenSSH Server Settings and Host Keys
+        purpose: The OpenSSH server on Windows (a service that lets other computers sign in to this one over an encrypted connection) keeps its sshd_config settings file, host keys (files that prove this computer's identity), and administrators_authorized_keys, the list of authorized keys for administrator accounts, here. If file logging is enabled, the logs subfolder holds log files. The system-wide OpenSSH client settings file ssh_config can also be placed here.
+        if_deleted: Custom settings and the administrators' authorized key list are lost, and administrators who sign in through that list may be unable to connect. The service can create default settings and new host keys when it starts, but the original host keys cannot be restored, and computers that connected before may show a warning that the host's identity has changed.
+        advice: Host keys are secret, so keep backups and shared copies confidential. If this computer is normally managed remotely, losing the settings may make it impossible to sign in remotely.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh-server-configuration"
+        accessed: "2026-12-23"
+      - url: "https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement"
+        accessed: "2026-12-23"
+      - url: "https://github.com/PowerShell/openssh-portable/blob/588d479731d60973ff1a5a4e6b2b18b55667c188/contrib/win32/win32compat/wmain_sshd.c#L104-L165"
+        accessed: "2026-12-23"
+
+  - id: podman.machine-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.local/share/containers"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Podman 虛擬機與容器資料
+        purpose: Podman（執行容器的工具，容器是把程式與所需環境包在一起執行的技術）在 Windows 上透過 Linux 虛擬機（模擬出來的電腦）運作。podman/machine 子資料夾存放這些虛擬機的資料，storage 子資料夾則用來存放容器與映像檔（建立容器用的範本）的內容。
+        if_deleted: Podman 虛擬機可能無法再啟動，只存在其中的容器、映像檔與容器保存的資料會遺失，沒有另外備份就無法找回。映像檔若仍在網路倉庫中，可以重新下載。
+        advice: 虛擬機的設定與用戶端連線設定存放在其他資料夾，只還原其中一處不一定能恢復運作。
+      en:
+        name: Podman Virtual Machine and Container Data
+        purpose: On Windows, Podman (a tool for running containers, a way to run programs packaged with the environment they need) works through a Linux virtual machine (a simulated computer). The podman/machine subfolder holds data for these virtual machines, and the storage subfolder is used for the contents of containers and images (templates used to create containers).
+        if_deleted: Podman virtual machines may no longer start, and containers, images and data saved by containers that exist only inside them are lost and cannot be recovered without a separate backup. Images still available in an online registry can be downloaded again.
+        advice: Virtual machine settings and client connection settings are kept in other folders, so restoring only one of these places may not make Podman work again.
+    sources:
+      - url: "https://github.com/containers/podman/blob/a0e2118095166eb45287736491190a6d10e515ae/docs/tutorials/podman-for-windows.md"
+        accessed: "2026-12-23"
+      - url: "https://docs.podman.io/en/latest/markdown/podman-machine-reset.1.html"
+        accessed: "2026-12-23"
+
+  - id: podman.client-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/containers"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Podman 用戶端設定
+        purpose: Podman（執行容器的工具，容器是把程式與所需環境包在一起執行的技術）在 Windows 上把目前使用者的主要設定檔 containers.conf 與連線清單 podman-connections.json 放在這裡。containers.conf.d 子資料夾可能有安裝程式建立的設定檔，用來指定虛擬機（模擬出來的電腦）的執行方式。
+        if_deleted: 只存在這裡的自訂設定與連線清單會遺失，Podman 可能找不到既有的虛擬機連線，需要重新設定。
+        advice: 虛擬機與容器的資料存放在使用者資料夾下的其他位置，不在這裡。整台電腦共用的設定則可能放在 ProgramData 之下。
+      en:
+        name: Podman Client Settings
+        purpose: On Windows, Podman (a tool for running containers, a way to run programs packaged with the environment they need) keeps the current user's main settings file containers.conf and the connection list podman-connections.json here. The containers.conf.d subfolder may have an installer-created settings file that selects how virtual machines (simulated computers) are run.
+        if_deleted: Custom settings and the connection list stored only here are lost, and Podman may be unable to find connections to existing virtual machines, so they must be configured again.
+        advice: Virtual machine and container data is kept elsewhere under the user folder, not here. Computer-wide settings may be under ProgramData.
+    sources:
+      - url: "https://github.com/containers/podman/blob/a0e2118095166eb45287736491190a6d10e515ae/docs/tutorials/podman-for-windows.md"
+        accessed: "2026-12-23"
+
+  - id: pulumi.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.pulumi"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Pulumi 登入資料與工作資料
+        purpose: Pulumi（用程式碼建立與管理雲端資源的工具）預設在這裡存放登入憑證 credentials.json、外掛、範本、工作區資料與紀錄檔，也可能包含 Pulumi 程式本身。若選擇把狀態存在本機，雲端資源的狀態紀錄（記載 Pulumi 建立過哪些資源）也會放在這裡。
+        if_deleted: 需要重新登入，外掛也需要重新取得；若程式本身裝在這裡，則需要重新安裝。若狀態紀錄只存在本機，Pulumi 會失去對既有雲端資源的紀錄，資源本身仍留在雲端，但難以再由 Pulumi 管理。
+        advice: 登入憑證預設以未加密的文字保存，備份或分享時需注意保密。狀態紀錄存在 Pulumi Cloud 或其他儲存服務時，不在此資料夾內。PULUMI_HOME 環境變數（程式啟動時讀取的系統設定值）可變更位置。
+      en:
+        name: Pulumi Sign-In and Working Data
+        purpose: By default, Pulumi (a tool for creating and managing cloud resources with code) keeps its credentials.json sign-in file, plugins, templates, workspace data and logs here, and the folder may also contain the Pulumi program itself. If local state storage was chosen, the state records of cloud resources (which list what Pulumi has created) are kept here too.
+        if_deleted: Signing in again is required and plugins must be obtained again. If the program itself is installed here, it must be reinstalled. If state records exist only locally, Pulumi loses track of existing cloud resources. The resources remain in the cloud but become difficult to manage with Pulumi.
+        advice: Sign-in credentials are stored as unencrypted text by default, so keep backups and shared copies confidential. State records kept in Pulumi Cloud or another storage service are not in this folder. The PULUMI_HOME environment variable (a system setting a program reads at startup) can change the location.
+    sources:
+      - url: "https://www.pulumi.com/docs/iac/cli/environment-variables/"
+        accessed: "2026-12-23"
+      - url: "https://www.pulumi.com/docs/iac/concepts/state-and-backends/"
+        accessed: "2026-12-23"
+      - url: "https://www.pulumi.com/docs/iac/cli/commands/pulumi_login/"
+        accessed: "2026-12-23"
+
+  - id: rancher-desktop.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/rancher-desktop"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Rancher Desktop 資料
+        purpose: Rancher Desktop（在自己電腦上執行容器與 Kubernetes 的桌面軟體；容器是把程式與所需環境包在一起執行的技術，Kubernetes 則是調度容器的系統）在這裡存放設定、紀錄檔、快取、擴充功能與快照（保存某個時間點狀態的資料）。distro 與 distro-data 子資料夾則是它在 WSL（Windows 的 Linux 子系統）中所用環境的存放位置，後者包含容器的資料磁碟區（容器用來長期保存資料的空間）。
+        if_deleted: 本機的容器環境與 Kubernetes 叢集可能無法啟動，只存在這裡的容器資料、設定與快照會遺失，沒有另外備份就無法找回。cache 子資料夾存放的則是快取內容。
+        advice: 快照也存放在同一個資料夾內，因此不能當作這個資料夾的獨立備份。
+      en:
+        name: Rancher Desktop Data
+        purpose: Rancher Desktop (desktop software for running containers and Kubernetes on one's own computer; containers are a way to run programs packaged with the environment they need, and Kubernetes is a system that coordinates them) keeps settings, logs, caches, extensions and snapshots (data preserving its state at a point in time) here. The distro and distro-data subfolders store the environments it uses in WSL (Windows Subsystem for Linux), and the latter includes container data volumes (space where containers keep long-term data).
+        if_deleted: The local container environment and Kubernetes cluster may fail to start, and container data, settings and snapshots stored only here are lost and cannot be recovered without a separate backup. The cache subfolder holds cached content.
+        advice: Snapshots are kept inside this same folder, so they do not serve as a separate backup of it.
+    sources:
+      - url: "https://github.com/rancher-sandbox/rancher-desktop/blob/27552712e2b0d981c40d734c6baa804e60b8ccdf/pkg/rancher-desktop/utils/__tests__/paths.spec.ts#L22-L100"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rancher-sandbox/rancher-desktop/blob/27552712e2b0d981c40d734c6baa804e60b8ccdf/pkg/rancher-desktop/backend/wsl.ts#L335-L420"
+        accessed: "2026-12-23"
+      - url: "https://docs.rancherdesktop.io/faq/"
+        accessed: "2026-12-23"
+      - url: "https://docs.rancherdesktop.io/ui/snapshots/"
+        accessed: "2026-12-23"
+
+  - id: rclone.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/rclone"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: rclone 雲端連線設定
+        purpose: rclone（在電腦與各種雲端硬碟之間複製和同步檔案的工具）在 Windows 上預設把設定檔 rclone.conf 放在這裡，內含使用者建立的各個雲端連線與登入資料。
+        if_deleted: 只存在這裡的雲端連線設定會遺失，需要重新建立並登入。若連線設定中包含加密雲端檔案用的密碼，且沒有其他紀錄，已加密的檔案可能無法再解開。雲端上的檔案不在此資料夾內。
+        advice: 設定檔中的密碼預設只經過簡單遮蔽，不等於加密，備份或分享時需注意保密；rclone 也提供替設定檔加上密碼的功能。設定檔可以放在其他位置，因此使用中的設定不一定在這裡。
+      en:
+        name: rclone Cloud Connection Settings
+        purpose: On Windows, rclone (a tool for copying and syncing files between a computer and various cloud storage services) keeps its rclone.conf settings file here by default. It contains the cloud connections the user created and their sign-in details.
+        if_deleted: Cloud connection settings stored only here are lost and must be created and signed in to again. If the settings include passwords used to encrypt cloud files and there is no other record of them, the encrypted files may no longer be readable. Files in the cloud are not stored in this folder.
+        advice: Passwords in the settings file are only lightly obscured by default, which is not encryption, so keep backups and shared copies confidential. rclone also offers a way to protect the settings file with a password. The file can be kept elsewhere, so the settings in use are not necessarily here.
+    sources:
+      - url: "https://rclone.org/docs/"
+        accessed: "2026-12-23"
+      - url: "https://rclone.org/crypt/"
+        accessed: "2026-12-23"
+
+  - id: rclone.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/rclone"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: rclone 快取與待上傳檔案
+        purpose: 這是 rclone（在電腦與各種雲端硬碟之間複製和同步檔案的工具）在 Windows 上的預設快取資料夾。把雲端空間掛載（當成本機磁碟使用）並啟用檔案快取時，讀寫中的檔案會先暫存在這裡，寫入的內容稍後才上傳；bisync 子資料夾也存放雙向同步功能的比對紀錄。
+        if_deleted: 已上傳的檔案仍在雲端，需要時可重新下載。尚未上傳完成的變更只存在這裡，刪除後會遺失且無法找回；雙向同步的紀錄消失後需要重新建立，先前刪除的檔案可能再次出現。
+        advice: rclone 中途關閉時，未上傳的檔案會留在這裡，等下次以相同設定執行時再上傳。快取位置可以變更，因此實際內容不一定在這裡。
+      en:
+        name: rclone Cache and Pending Uploads
+        purpose: This is the default cache folder on Windows for rclone (a tool for copying and syncing files between a computer and various cloud storage services). When cloud storage is mounted (used like a local drive) with file caching enabled, files being read or written are kept here temporarily, and written content is uploaded later. The bisync subfolder holds comparison records for two-way sync.
+        if_deleted: Files already uploaded remain in the cloud and can be downloaded again when needed. Changes that have not finished uploading exist only here and are permanently lost if deleted. If two-way sync records are lost, they must be created again, and previously deleted files may reappear.
+        advice: If rclone closes partway, files not yet uploaded stay here until it is next run with the same settings. The cache location can be changed, so the actual content is not necessarily here.
+    sources:
+      - url: "https://rclone.org/docs/"
+        accessed: "2026-12-23"
+      - url: "https://rclone.org/commands/rclone_mount/"
+        accessed: "2026-12-23"
+      - url: "https://rclone.org/bisync/"
+        accessed: "2026-12-23"
+
+  - id: terraform.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/terraform.d"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Terraform 登入資料與外掛
+        purpose: Terraform（用設定檔建立與管理雲端資源的工具）在 Windows 上把登入後取得的權杖（證明身分的一串密碼）預設存於這裡的 credentials.tfrc.json。plugins 子資料夾可放使用者手動加入的供應商外掛（讓 Terraform 連接特定雲端服務的元件）。
+        if_deleted: 存放在這裡的登入權杖會遺失，需要重新登入。手動放入的外掛若沒有其他來源，也需要重新取得或製作。
+        advice: 權杖預設以未加密的文字保存，備份或分享時需注意保密。個別專案的設定檔不在這裡，使用者整體設定檔 terraform.rc 則位於上一層資料夾。
+      en:
+        name: Terraform Sign-In Data and Plugins
+        purpose: On Windows, Terraform (a tool for creating and managing cloud resources from configuration files) stores the token obtained at sign-in (a password-like string that proves identity) in credentials.tfrc.json here by default. The plugins subfolder can hold provider plugins (components that connect Terraform to particular cloud services) added manually by the user.
+        if_deleted: Sign-in tokens stored here are lost and signing in again is required. Manually added plugins with no other source must also be obtained or made again.
+        advice: Tokens are stored as unencrypted text by default, so keep backups and shared copies confidential. Configuration files for individual projects are not here, and the user-wide settings file terraform.rc is in the folder one level above.
+    sources:
+      - url: "https://github.com/hashicorp/terraform/blob/ff79b3b490ca06ec4acc0003212f46a0e89c9008/internal/command/cliconfig/config_windows.go#L22-L52"
+        accessed: "2026-12-23"
+      - url: "https://github.com/hashicorp/terraform/blob/ff79b3b490ca06ec4acc0003212f46a0e89c9008/internal/command/cliconfig/credentials.go#L26-L35"
+        accessed: "2026-12-23"
+      - url: "https://developer.hashicorp.com/terraform/cli/commands/login"
+        accessed: "2026-12-23"
+      - url: "https://developer.hashicorp.com/terraform/cli/config/config-file"
+        accessed: "2026-12-23"
+
+  - id: vagrant.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.vagrant.d"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vagrant 範本與外掛
+        purpose: Vagrant（用設定檔建立開發用虛擬機的工具，虛擬機是模擬出來的電腦）在這裡存放所有專案共用的資料，包含加入的 box（建立虛擬機用的範本）、外掛、授權檔與其他狀態資料。範本可能占用大量空間。
+        if_deleted: Vagrant 會回到如同剛安裝的狀態，範本與外掛需要重新下載或安裝。只存在這裡的自製範本、授權檔與狀態資料會遺失。
+        advice: 各專案的設定檔通常放在專案自己的資料夾，不在這裡。VAGRANT_HOME 環境變數（程式啟動時讀取的系統設定值）可變更位置。
+      en:
+        name: Vagrant Boxes and Plugins
+        purpose: Vagrant (a tool that creates virtual machines, or simulated computers, for development from configuration files) keeps data shared by all projects here, including added boxes (templates used to create virtual machines), plugins, license files and other state data. Boxes can take up a lot of space.
+        if_deleted: Vagrant returns to a state like a fresh installation, and boxes and plugins must be downloaded or installed again. Custom boxes, license files and state data stored only here are lost.
+        advice: Each project's configuration file is usually in the project's own folder, not here. The VAGRANT_HOME environment variable (a system setting a program reads at startup) can change the location.
+    sources:
+      - url: "https://developer.hashicorp.com/vagrant/docs/installation/uninstallation"
+        accessed: "2026-12-23"
+      - url: "https://developer.hashicorp.com/vagrant/docs/other/environmental-variables"
+        accessed: "2026-12-23"

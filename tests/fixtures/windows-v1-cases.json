@@ -120,6 +120,13 @@
     ],
     "C:/Program Files/Vendor/App/.next": [
       "BUILD_ID"
+    ],
+    "C:/Sandbox/TestUser/DefaultBox": [
+      "RegHive",
+      "drive"
+    ],
+    "C:/Sandbox/TestUser/PlainDir": [
+      "readme.txt"
     ]
   },
   "unreadable_dirs": [],
@@ -2035,6 +2042,1502 @@
     {
       "name": "asus_local_negative",
       "path": "C:\\Users\\TestUser\\AppData\\Local\\ASUS",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_1password_desktop_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\1Password",
+      "expected_light": "red",
+      "expected_rule_id": "1password.desktop-data"
+    },
+    {
+      "name": "w3a_1password_desktop_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\1password_desktop-data\\1Password",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_apple_itunes_library_pos",
+      "path": "C:\\Users\\TestUser\\Music\\iTunes",
+      "expected_light": "red",
+      "expected_rule_id": "apple.itunes-library"
+    },
+    {
+      "name": "w3a_apple_itunes_library_subtree",
+      "path": "C:\\Users\\TestUser\\Music\\iTunes\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "apple.itunes-library"
+    },
+    {
+      "name": "w3a_apple_itunes_library_neg",
+      "path": "D:\\UnrelatedTestRoot\\apple_itunes-library\\iTunes",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_autohotkey_user_library_pos",
+      "path": "D:\\OneDrive\\Documents\\AutoHotkey",
+      "expected_light": "red",
+      "expected_rule_id": "autohotkey.user-library"
+    },
+    {
+      "name": "w3a_autohotkey_user_library_neg",
+      "path": "D:\\UnrelatedTestRoot\\autohotkey_user-library\\AutoHotkey",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_bambu_studio_app_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\BambuStudio",
+      "expected_light": "red",
+      "expected_rule_id": "bambu-studio.app-data"
+    },
+    {
+      "name": "w3a_bambu_studio_app_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\bambu-studio_app-data\\BambuStudio",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_bitwarden_desktop_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Bitwarden",
+      "expected_light": "red",
+      "expected_rule_id": "bitwarden.desktop-data"
+    },
+    {
+      "name": "w3a_bitwarden_desktop_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\bitwarden_desktop-data\\Bitwarden",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_cemu_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Cemu",
+      "expected_light": "red",
+      "expected_rule_id": "cemu.user-data"
+    },
+    {
+      "name": "w3a_cemu_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\cemu_user-data\\Cemu",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_clip_studio_paint_user_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\CELSYSUserData",
+      "expected_light": "red",
+      "expected_rule_id": "clip-studio-paint.user-data"
+    },
+    {
+      "name": "w3a_clip_studio_paint_user_data_pos_1",
+      "path": "D:\\OneDrive\\Documents\\CELSYS",
+      "expected_light": "red",
+      "expected_rule_id": "clip-studio-paint.user-data"
+    },
+    {
+      "name": "w3a_clip_studio_paint_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\clip-studio-paint_user-data\\CELSYSUserData",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_cloudflare_warp_gui_logs_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Cloudflare",
+      "expected_light": "white",
+      "expected_rule_id": "cloudflare-warp.gui-logs"
+    },
+    {
+      "name": "w3a_cloudflare_warp_gui_logs_neg",
+      "path": "D:\\UnrelatedTestRoot\\cloudflare-warp_gui-logs\\Cloudflare",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_cloudflare_warp_service_data_pos",
+      "path": "C:\\ProgramData\\Cloudflare",
+      "expected_light": "white",
+      "expected_rule_id": "cloudflare-warp.service-data"
+    },
+    {
+      "name": "w3a_cloudflare_warp_service_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\cloudflare-warp_service-data\\Cloudflare",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_cloudflare_cloudflared_pos",
+      "path": "C:\\Users\\TestUser\\.cloudflared",
+      "expected_light": "red",
+      "expected_rule_id": "cloudflare.cloudflared"
+    },
+    {
+      "name": "w3a_cloudflare_cloudflared_neg",
+      "path": "D:\\UnrelatedTestRoot\\cloudflare_cloudflared\\.cloudflared",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_cryptomator_logs_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Cryptomator",
+      "expected_light": "white",
+      "expected_rule_id": "cryptomator.logs"
+    },
+    {
+      "name": "w3a_cryptomator_logs_neg",
+      "path": "D:\\UnrelatedTestRoot\\cryptomator_logs\\Cryptomator",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_cryptomator_user_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Cryptomator",
+      "expected_light": "red",
+      "expected_rule_id": "cryptomator.user-config"
+    },
+    {
+      "name": "w3a_cryptomator_user_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\cryptomator_user-config\\Cryptomator",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_cura_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\cura",
+      "expected_light": "white",
+      "expected_rule_id": "cura.local-data"
+    },
+    {
+      "name": "w3a_cura_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\cura_local-data\\cura",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_cura_user_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\cura",
+      "expected_light": "red",
+      "expected_rule_id": "cura.user-config"
+    },
+    {
+      "name": "w3a_cura_user_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\cura_user-config\\cura",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_cyberduck_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Cyberduck",
+      "expected_light": "red",
+      "expected_rule_id": "cyberduck.user-data"
+    },
+    {
+      "name": "w3a_cyberduck_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\cyberduck_user-data\\Cyberduck",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_darktable_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\darktable",
+      "expected_light": "red",
+      "expected_rule_id": "darktable.config"
+    },
+    {
+      "name": "w3a_darktable_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\darktable_config\\darktable",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_directory_opus_configuration_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\GPSoftware\\Directory Opus",
+      "expected_light": "red",
+      "expected_rule_id": "directory-opus.configuration"
+    },
+    {
+      "name": "w3a_directory_opus_configuration_pos_1",
+      "path": "C:\\ProgramData\\GPSoftware\\Directory Opus",
+      "expected_light": "red",
+      "expected_rule_id": "directory-opus.configuration"
+    },
+    {
+      "name": "w3a_directory_opus_configuration_neg",
+      "path": "D:\\UnrelatedTestRoot\\directory-opus_configuration\\Directory Opus",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_ditto_clipboard_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Ditto",
+      "expected_light": "red",
+      "expected_rule_id": "ditto.clipboard-data"
+    },
+    {
+      "name": "w3a_ditto_clipboard_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\ditto_clipboard-data\\Ditto",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_docker_cli_config_pos",
+      "path": "C:\\Users\\TestUser\\.docker",
+      "expected_light": "red",
+      "expected_rule_id": "docker.cli-config"
+    },
+    {
+      "name": "w3a_docker_cli_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\docker_cli-config\\.docker",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_docker_desktop_program_data_pos",
+      "path": "C:\\ProgramData\\DockerDesktop",
+      "expected_light": "red",
+      "expected_rule_id": "docker.desktop-program-data"
+    },
+    {
+      "name": "w3a_docker_desktop_program_data_subtree",
+      "path": "C:\\ProgramData\\DockerDesktop\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "docker.desktop-program-data"
+    },
+    {
+      "name": "w3a_docker_desktop_program_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\docker_desktop-program-data\\DockerDesktop",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_docker_windows_engine_pos",
+      "path": "C:\\ProgramData\\docker",
+      "expected_light": "red",
+      "expected_rule_id": "docker.windows-engine"
+    },
+    {
+      "name": "w3a_docker_windows_engine_subtree",
+      "path": "C:\\ProgramData\\docker\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "docker.windows-engine"
+    },
+    {
+      "name": "w3a_docker_windows_engine_neg",
+      "path": "D:\\UnrelatedTestRoot\\docker_windows-engine\\docker",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_dolphin_emulator_user_data_pos_0",
+      "path": "D:\\OneDrive\\Documents\\Dolphin Emulator",
+      "expected_light": "red",
+      "expected_rule_id": "dolphin-emulator.user-data"
+    },
+    {
+      "name": "w3a_dolphin_emulator_user_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Dolphin Emulator",
+      "expected_light": "red",
+      "expected_rule_id": "dolphin-emulator.user-data"
+    },
+    {
+      "name": "w3a_dolphin_emulator_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\dolphin-emulator_user-data\\Dolphin Emulator",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_drawio_app_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\draw.io",
+      "expected_light": "red",
+      "expected_rule_id": "drawio.app-data"
+    },
+    {
+      "name": "w3a_drawio_app_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\drawio_app-data\\draw.io",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_duckstation_user_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\DuckStation",
+      "expected_light": "red",
+      "expected_rule_id": "duckstation.user-data"
+    },
+    {
+      "name": "w3a_duckstation_user_data_pos_1",
+      "path": "D:\\OneDrive\\Documents\\DuckStation",
+      "expected_light": "red",
+      "expected_rule_id": "duckstation.user-data"
+    },
+    {
+      "name": "w3a_duckstation_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\duckstation_user-data\\DuckStation",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_duplicati_server_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Duplicati",
+      "expected_light": "red",
+      "expected_rule_id": "duplicati.server-data"
+    },
+    {
+      "name": "w3a_duplicati_server_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\duplicati_server-data\\Duplicati",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_elgato_stream_deck_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Elgato\\StreamDeck",
+      "expected_light": "red",
+      "expected_rule_id": "elgato-stream-deck.user-data"
+    },
+    {
+      "name": "w3a_elgato_stream_deck_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\elgato-stream-deck_user-data\\StreamDeck",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_fl_studio_user_data_pos",
+      "path": "D:\\OneDrive\\Documents\\Image-Line",
+      "expected_light": "red",
+      "expected_rule_id": "fl-studio.user-data"
+    },
+    {
+      "name": "w3a_fl_studio_user_data_subtree",
+      "path": "D:\\OneDrive\\Documents\\Image-Line\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "fl-studio.user-data"
+    },
+    {
+      "name": "w3a_fl_studio_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\fl-studio_user-data\\Image-Line",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_flow_launcher_program_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\FlowLauncher",
+      "expected_light": "red",
+      "expected_rule_id": "flow-launcher.program"
+    },
+    {
+      "name": "w3a_flow_launcher_program_neg",
+      "path": "D:\\UnrelatedTestRoot\\flow-launcher_program\\FlowLauncher",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_flow_launcher_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\FlowLauncher",
+      "expected_light": "red",
+      "expected_rule_id": "flow-launcher.user-data"
+    },
+    {
+      "name": "w3a_flow_launcher_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\flow-launcher_user-data\\FlowLauncher",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_freecad_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\FreeCAD",
+      "expected_light": "red",
+      "expected_rule_id": "freecad.user-data"
+    },
+    {
+      "name": "w3a_freecad_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\freecad_user-data\\FreeCAD",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_freelens_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Freelens",
+      "expected_light": "red",
+      "expected_rule_id": "freelens.data"
+    },
+    {
+      "name": "w3a_freelens_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\freelens_data\\Freelens",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_google_cloud_cli_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\gcloud",
+      "expected_light": "red",
+      "expected_rule_id": "google.cloud-cli"
+    },
+    {
+      "name": "w3a_google_cloud_cli_neg",
+      "path": "D:\\UnrelatedTestRoot\\google_cloud-cli\\gcloud",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_greenshot_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Greenshot",
+      "expected_light": "white",
+      "expected_rule_id": "greenshot.local-data"
+    },
+    {
+      "name": "w3a_greenshot_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\greenshot_local-data\\Greenshot",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_greenshot_user_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Greenshot",
+      "expected_light": "red",
+      "expected_rule_id": "greenshot.user-settings"
+    },
+    {
+      "name": "w3a_greenshot_user_settings_neg",
+      "path": "D:\\UnrelatedTestRoot\\greenshot_user-settings\\Greenshot",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_helm_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\helm",
+      "expected_light": "red",
+      "expected_rule_id": "helm.user-data"
+    },
+    {
+      "name": "w3a_helm_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\helm_user-data\\helm",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_heroic_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\heroic",
+      "expected_light": "red",
+      "expected_rule_id": "heroic.user-data"
+    },
+    {
+      "name": "w3a_heroic_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\heroic_user-data\\heroic",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_hyperv_default_virtual_disks_pos",
+      "path": "C:\\Users\\Public\\Documents\\Hyper-V",
+      "expected_light": "red",
+      "expected_rule_id": "hyperv.default-virtual-disks"
+    },
+    {
+      "name": "w3a_hyperv_default_virtual_disks_subtree",
+      "path": "C:\\Users\\Public\\Documents\\Hyper-V\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "hyperv.default-virtual-disks"
+    },
+    {
+      "name": "w3a_hyperv_default_virtual_disks_neg",
+      "path": "D:\\UnrelatedTestRoot\\hyperv_default-virtual-disks\\Hyper-V",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_hyperv_vm_config_pos",
+      "path": "C:\\ProgramData\\Microsoft\\Windows\\Hyper-V",
+      "expected_light": "red",
+      "expected_rule_id": "hyperv.vm-config"
+    },
+    {
+      "name": "w3a_hyperv_vm_config_subtree",
+      "path": "C:\\ProgramData\\Microsoft\\Windows\\Hyper-V\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "hyperv.vm-config"
+    },
+    {
+      "name": "w3a_hyperv_vm_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\hyperv_vm-config\\Hyper-V",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_internet_download_manager_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\IDM",
+      "expected_light": "red",
+      "expected_rule_id": "internet-download-manager.user-data"
+    },
+    {
+      "name": "w3a_internet_download_manager_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\internet-download-manager_user-data\\IDM",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_joplin_profile_pos",
+      "path": "C:\\Users\\TestUser\\.config\\joplin-desktop",
+      "expected_light": "red",
+      "expected_rule_id": "joplin.profile"
+    },
+    {
+      "name": "w3a_joplin_profile_subtree",
+      "path": "C:\\Users\\TestUser\\.config\\joplin-desktop\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "joplin.profile"
+    },
+    {
+      "name": "w3a_joplin_profile_neg",
+      "path": "D:\\UnrelatedTestRoot\\joplin_profile\\joplin-desktop",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_k9s_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\k9s",
+      "expected_light": "red",
+      "expected_rule_id": "k9s.config"
+    },
+    {
+      "name": "w3a_k9s_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\k9s_config\\k9s",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_kdenlive_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\kdenlive",
+      "expected_light": "red",
+      "expected_rule_id": "kdenlive.local-data"
+    },
+    {
+      "name": "w3a_kdenlive_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\kdenlive_local-data\\kdenlive",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_kdenlive_roaming_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\kdenlive",
+      "expected_light": "red",
+      "expected_rule_id": "kdenlive.roaming-data"
+    },
+    {
+      "name": "w3a_kdenlive_roaming_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\kdenlive_roaming-data\\kdenlive",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_kicad_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\kicad",
+      "expected_light": "red",
+      "expected_rule_id": "kicad.config"
+    },
+    {
+      "name": "w3a_kicad_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\kicad_config\\kicad",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_kicad_documents_pos",
+      "path": "D:\\OneDrive\\Documents\\KiCad",
+      "expected_light": "red",
+      "expected_rule_id": "kicad.documents"
+    },
+    {
+      "name": "w3a_kicad_documents_subtree",
+      "path": "D:\\OneDrive\\Documents\\KiCad\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "kicad.documents"
+    },
+    {
+      "name": "w3a_kicad_documents_neg",
+      "path": "D:\\UnrelatedTestRoot\\kicad_documents\\KiCad",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_kingsoft_wps_user_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\kingsoft",
+      "expected_light": "red",
+      "expected_rule_id": "kingsoft-wps.user-data"
+    },
+    {
+      "name": "w3a_kingsoft_wps_user_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\kingsoft\\office6",
+      "expected_light": "red",
+      "expected_rule_id": "kingsoft-wps.user-data"
+    },
+    {
+      "name": "w3a_kingsoft_wps_user_data_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\kingsoft\\office6\\backup",
+      "expected_light": "red",
+      "expected_rule_id": "kingsoft-wps.user-data"
+    },
+    {
+      "name": "w3a_kingsoft_wps_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\kingsoft-wps_user-data\\kingsoft",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_listary_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Listary",
+      "expected_light": "red",
+      "expected_rule_id": "listary.user-data"
+    },
+    {
+      "name": "w3a_listary_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\listary_user-data\\Listary",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_lively_wallpaper_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Lively Wallpaper",
+      "expected_light": "red",
+      "expected_rule_id": "lively-wallpaper.user-data"
+    },
+    {
+      "name": "w3a_lively_wallpaper_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\lively-wallpaper_user-data\\Lively Wallpaper",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_localsend_settings_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\LocalSend",
+      "expected_light": "red",
+      "expected_rule_id": "localsend.settings"
+    },
+    {
+      "name": "w3a_localsend_settings_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\org.localsend",
+      "expected_light": "red",
+      "expected_rule_id": "localsend.settings"
+    },
+    {
+      "name": "w3a_localsend_settings_neg",
+      "path": "D:\\UnrelatedTestRoot\\localsend_settings\\LocalSend",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_microsoft_office_custom_templates_pos_0",
+      "path": "D:\\OneDrive\\Documents\\Custom Office Templates",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-office.custom-templates"
+    },
+    {
+      "name": "w3a_microsoft_office_custom_templates_pos_1",
+      "path": "D:\\OneDrive\\Documents\\自訂 Office 範本",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-office.custom-templates"
+    },
+    {
+      "name": "w3a_microsoft_office_custom_templates_neg",
+      "path": "D:\\UnrelatedTestRoot\\microsoft-office_custom-templates\\Custom Office Templates",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_microsoft_office_excel_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Excel",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-office.excel-user-data"
+    },
+    {
+      "name": "w3a_microsoft_office_excel_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\microsoft-office_excel-user-data\\Excel",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_microsoft_office_unsaved_files_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Office\\UnsavedFiles",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-office.unsaved-files"
+    },
+    {
+      "name": "w3a_microsoft_office_unsaved_files_neg",
+      "path": "D:\\UnrelatedTestRoot\\microsoft-office_unsaved-files\\UnsavedFiles",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_microsoft_office_word_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Word",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-office.word-user-data"
+    },
+    {
+      "name": "w3a_microsoft_office_word_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\microsoft-office_word-user-data\\Word",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_miktex_user_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MiKTeX",
+      "expected_light": "red",
+      "expected_rule_id": "miktex.user-config"
+    },
+    {
+      "name": "w3a_miktex_user_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\miktex_user-config\\MiKTeX",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_miktex_user_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\MiKTeX",
+      "expected_light": "white",
+      "expected_rule_id": "miktex.user-local-data"
+    },
+    {
+      "name": "w3a_miktex_user_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\miktex_user-local-data\\MiKTeX",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_minecraft_bedrock_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Minecraft Bedrock",
+      "expected_light": "red",
+      "expected_rule_id": "minecraft.bedrock-data"
+    },
+    {
+      "name": "w3a_minecraft_bedrock_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\minecraft_bedrock-data\\Minecraft Bedrock",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_minikube_home_pos",
+      "path": "C:\\Users\\TestUser\\.minikube",
+      "expected_light": "red",
+      "expected_rule_id": "minikube.home"
+    },
+    {
+      "name": "w3a_minikube_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\minikube_home\\.minikube",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_mod_organizer_instances_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ModOrganizer",
+      "expected_light": "red",
+      "expected_rule_id": "mod-organizer.instances"
+    },
+    {
+      "name": "w3a_mod_organizer_instances_neg",
+      "path": "D:\\UnrelatedTestRoot\\mod-organizer_instances\\ModOrganizer",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_mpv_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\mpv\\cache",
+      "expected_light": "green",
+      "expected_rule_id": "mpv.cache"
+    },
+    {
+      "name": "w3a_mpv_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\mpv_cache\\cache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_mpv_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\mpv",
+      "expected_light": "red",
+      "expected_rule_id": "mpv.config"
+    },
+    {
+      "name": "w3a_mpv_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\mpv_config\\mpv",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_mpv_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\mpv",
+      "expected_light": "red",
+      "expected_rule_id": "mpv.local-data"
+    },
+    {
+      "name": "w3a_mpv_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\mpv_local-data\\mpv",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_mremoteng_connections_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\mRemoteNG",
+      "expected_light": "red",
+      "expected_rule_id": "mremoteng.connections"
+    },
+    {
+      "name": "w3a_mremoteng_connections_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\mRemoteNG Connection Manager",
+      "expected_light": "red",
+      "expected_rule_id": "mremoteng.connections"
+    },
+    {
+      "name": "w3a_mremoteng_connections_neg",
+      "path": "D:\\UnrelatedTestRoot\\mremoteng_connections\\mRemoteNG",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_mremoteng_local_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\mRemoteNG",
+      "expected_light": "white",
+      "expected_rule_id": "mremoteng.local-settings"
+    },
+    {
+      "name": "w3a_mremoteng_local_settings_neg",
+      "path": "D:\\UnrelatedTestRoot\\mremoteng_local-settings\\mRemoteNG",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_ngrok_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ngrok",
+      "expected_light": "red",
+      "expected_rule_id": "ngrok.config"
+    },
+    {
+      "name": "w3a_ngrok_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\ngrok_config\\ngrok",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_onlyoffice_desktop_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ONLYOFFICE",
+      "expected_light": "red",
+      "expected_rule_id": "onlyoffice.desktop-user-data"
+    },
+    {
+      "name": "w3a_onlyoffice_desktop_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\onlyoffice_desktop-user-data\\ONLYOFFICE",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_openssh_server_data_pos",
+      "path": "C:\\ProgramData\\ssh",
+      "expected_light": "red",
+      "expected_rule_id": "openssh.server-data"
+    },
+    {
+      "name": "w3a_openssh_server_data_subtree",
+      "path": "C:\\ProgramData\\ssh\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "openssh.server-data"
+    },
+    {
+      "name": "w3a_openssh_server_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\openssh_server-data\\ssh",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_openvpn_user_profiles_pos",
+      "path": "C:\\Users\\TestUser\\OpenVPN",
+      "expected_light": "red",
+      "expected_rule_id": "openvpn.user-profiles"
+    },
+    {
+      "name": "w3a_openvpn_user_profiles_neg",
+      "path": "D:\\UnrelatedTestRoot\\openvpn_user-profiles\\OpenVPN",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_orcaslicer_app_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\OrcaSlicer",
+      "expected_light": "red",
+      "expected_rule_id": "orcaslicer.app-data"
+    },
+    {
+      "name": "w3a_orcaslicer_app_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\orcaslicer_app-data\\OrcaSlicer",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_pcsx2_user_data_pos",
+      "path": "D:\\OneDrive\\Documents\\PCSX2",
+      "expected_light": "red",
+      "expected_rule_id": "pcsx2.user-data"
+    },
+    {
+      "name": "w3a_pcsx2_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\pcsx2_user-data\\PCSX2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_pdf_xchange_user_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Tracker Software",
+      "expected_light": "red",
+      "expected_rule_id": "pdf-xchange.user-data"
+    },
+    {
+      "name": "w3a_pdf_xchange_user_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\PDF-XChange",
+      "expected_light": "red",
+      "expected_rule_id": "pdf-xchange.user-data"
+    },
+    {
+      "name": "w3a_pdf_xchange_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\pdf-xchange_user-data\\Tracker Software",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_playnite_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Playnite",
+      "expected_light": "red",
+      "expected_rule_id": "playnite.user-data"
+    },
+    {
+      "name": "w3a_playnite_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\playnite_user-data\\Playnite",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_plex_media_server_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Plex Media Server",
+      "expected_light": "red",
+      "expected_rule_id": "plex.media-server-data"
+    },
+    {
+      "name": "w3a_plex_media_server_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\plex_media-server-data\\Plex Media Server",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_podman_client_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\containers",
+      "expected_light": "red",
+      "expected_rule_id": "podman.client-config"
+    },
+    {
+      "name": "w3a_podman_client_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\podman_client-config\\containers",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_podman_machine_data_pos",
+      "path": "C:\\Users\\TestUser\\.local\\share\\containers",
+      "expected_light": "red",
+      "expected_rule_id": "podman.machine-data"
+    },
+    {
+      "name": "w3a_podman_machine_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\podman_machine-data\\containers",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_ppsspp_memory_stick_pos",
+      "path": "D:\\OneDrive\\Documents\\PPSSPP",
+      "expected_light": "red",
+      "expected_rule_id": "ppsspp.memory-stick"
+    },
+    {
+      "name": "w3a_ppsspp_memory_stick_neg",
+      "path": "D:\\UnrelatedTestRoot\\ppsspp_memory-stick\\PPSSPP",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_prism_launcher_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\PrismLauncher",
+      "expected_light": "red",
+      "expected_rule_id": "prism-launcher.user-data"
+    },
+    {
+      "name": "w3a_prism_launcher_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\prism-launcher_user-data\\PrismLauncher",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_pulumi_home_pos",
+      "path": "C:\\Users\\TestUser\\.pulumi",
+      "expected_light": "red",
+      "expected_rule_id": "pulumi.home"
+    },
+    {
+      "name": "w3a_pulumi_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\pulumi_home\\.pulumi",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_qbittorrent_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\qBittorrent",
+      "expected_light": "red",
+      "expected_rule_id": "qbittorrent.settings"
+    },
+    {
+      "name": "w3a_qbittorrent_settings_neg",
+      "path": "D:\\UnrelatedTestRoot\\qbittorrent_settings\\qBittorrent",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_qbittorrent_torrent_state_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\qBittorrent",
+      "expected_light": "red",
+      "expected_rule_id": "qbittorrent.torrent-state"
+    },
+    {
+      "name": "w3a_qbittorrent_torrent_state_neg",
+      "path": "D:\\UnrelatedTestRoot\\qbittorrent_torrent-state\\qBittorrent",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_quicklook_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\pooi.moe\\QuickLook",
+      "expected_light": "red",
+      "expected_rule_id": "quicklook.user-data"
+    },
+    {
+      "name": "w3a_quicklook_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\quicklook_user-data\\QuickLook",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_rainmeter_settings_layouts_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Rainmeter",
+      "expected_light": "red",
+      "expected_rule_id": "rainmeter.settings-layouts"
+    },
+    {
+      "name": "w3a_rainmeter_settings_layouts_neg",
+      "path": "D:\\UnrelatedTestRoot\\rainmeter_settings-layouts\\Rainmeter",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_rainmeter_skins_pos",
+      "path": "D:\\OneDrive\\Documents\\Rainmeter",
+      "expected_light": "red",
+      "expected_rule_id": "rainmeter.skins"
+    },
+    {
+      "name": "w3a_rainmeter_skins_neg",
+      "path": "D:\\UnrelatedTestRoot\\rainmeter_skins\\Rainmeter",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_rancher_desktop_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\rancher-desktop",
+      "expected_light": "red",
+      "expected_rule_id": "rancher-desktop.data"
+    },
+    {
+      "name": "w3a_rancher_desktop_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\rancher-desktop_data\\rancher-desktop",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_rclone_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\rclone",
+      "expected_light": "red",
+      "expected_rule_id": "rclone.cache"
+    },
+    {
+      "name": "w3a_rclone_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\rclone_cache\\rclone",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_rclone_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\rclone",
+      "expected_light": "red",
+      "expected_rule_id": "rclone.config"
+    },
+    {
+      "name": "w3a_rclone_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\rclone_config\\rclone",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_rime_weasel_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Rime",
+      "expected_light": "red",
+      "expected_rule_id": "rime-weasel.user-data"
+    },
+    {
+      "name": "w3a_rime_weasel_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\rime-weasel_user-data\\Rime",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_rufus_downloaded_files_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Rufus",
+      "expected_light": "yellow",
+      "expected_rule_id": "rufus.downloaded-files"
+    },
+    {
+      "name": "w3a_rufus_downloaded_files_neg",
+      "path": "D:\\UnrelatedTestRoot\\rufus_downloaded-files\\Rufus",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_rustdesk_user_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\RustDesk",
+      "expected_light": "red",
+      "expected_rule_id": "rustdesk.user-config"
+    },
+    {
+      "name": "w3a_rustdesk_user_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\rustdesk_user-config\\RustDesk",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_sandboxie_sandbox_contents_pos",
+      "path": "C:\\Sandbox\\TestUser\\DefaultBox",
+      "expected_light": "red",
+      "expected_rule_id": "sandboxie.sandbox-contents"
+    },
+    {
+      "name": "w3a_sandboxie_sandbox_contents_subtree",
+      "path": "C:\\Sandbox\\TestUser\\DefaultBox\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "sandboxie.sandbox-contents"
+    },
+    {
+      "name": "w3a_sandboxie_sandbox_contents_no_reghive_neg",
+      "path": "C:\\Sandbox\\TestUser\\PlainDir",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_sandboxie_sandbox_root_pos",
+      "path": "C:\\Sandbox",
+      "expected_light": "red",
+      "expected_rule_id": "sandboxie.sandbox-root"
+    },
+    {
+      "name": "w3a_sandboxie_sandbox_root_neg",
+      "path": "D:\\UnrelatedTestRoot\\sandboxie_sandbox-root\\Sandbox",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_siyuan_global_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\siyuan",
+      "expected_light": "red",
+      "expected_rule_id": "siyuan.global-config"
+    },
+    {
+      "name": "w3a_siyuan_global_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\siyuan_global-config\\siyuan",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_siyuan_workspace_pos",
+      "path": "C:\\Users\\TestUser\\SiYuan",
+      "expected_light": "red",
+      "expected_rule_id": "siyuan.workspace"
+    },
+    {
+      "name": "w3a_siyuan_workspace_subtree",
+      "path": "C:\\Users\\TestUser\\SiYuan\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "siyuan.workspace"
+    },
+    {
+      "name": "w3a_siyuan_workspace_neg",
+      "path": "D:\\UnrelatedTestRoot\\siyuan_workspace\\SiYuan",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_syncthing_home_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Syncthing",
+      "expected_light": "red",
+      "expected_rule_id": "syncthing.home"
+    },
+    {
+      "name": "w3a_syncthing_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\syncthing_home\\Syncthing",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_terraform_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\terraform.d",
+      "expected_light": "red",
+      "expected_rule_id": "terraform.user-data"
+    },
+    {
+      "name": "w3a_terraform_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\terraform_user-data\\terraform.d",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_texlive_installation_pos",
+      "path": "C:\\texlive",
+      "expected_light": "red",
+      "expected_rule_id": "texlive.installation"
+    },
+    {
+      "name": "w3a_texlive_installation_subtree",
+      "path": "C:\\texlive\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "texlive.installation"
+    },
+    {
+      "name": "w3a_texlive_installation_neg",
+      "path": "D:\\UnrelatedTestRoot\\texlive_installation\\texlive",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_texlive_user_tree_pos",
+      "path": "C:\\Users\\TestUser\\.texlive2025",
+      "expected_light": "red",
+      "expected_rule_id": "texlive.user-tree"
+    },
+    {
+      "name": "w3a_texlive_user_tree_neg",
+      "path": "D:\\UnrelatedTestRoot\\texlive_user-tree\\.texlive2025",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_total_commander_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\GHISLER",
+      "expected_light": "red",
+      "expected_rule_id": "total-commander.settings"
+    },
+    {
+      "name": "w3a_total_commander_settings_neg",
+      "path": "D:\\UnrelatedTestRoot\\total-commander_settings\\GHISLER",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_transmission_config_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\transmission",
+      "expected_light": "red",
+      "expected_rule_id": "transmission.config"
+    },
+    {
+      "name": "w3a_transmission_config_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\transmission-daemon",
+      "expected_light": "red",
+      "expected_rule_id": "transmission.config"
+    },
+    {
+      "name": "w3a_transmission_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\transmission_config\\transmission",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_trilium_data_directory_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\trilium-data",
+      "expected_light": "red",
+      "expected_rule_id": "trilium.data-directory"
+    },
+    {
+      "name": "w3a_trilium_data_directory_pos_1",
+      "path": "C:\\Users\\TestUser\\trilium-data",
+      "expected_light": "red",
+      "expected_rule_id": "trilium.data-directory"
+    },
+    {
+      "name": "w3a_trilium_data_directory_subtree",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\trilium-data\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "trilium.data-directory"
+    },
+    {
+      "name": "w3a_trilium_data_directory_neg",
+      "path": "D:\\UnrelatedTestRoot\\trilium_data-directory\\trilium-data",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_typora_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Typora",
+      "expected_light": "red",
+      "expected_rule_id": "typora.user-data"
+    },
+    {
+      "name": "w3a_typora_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\typora_user-data\\Typora",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_unigetui_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\UniGetUI",
+      "expected_light": "red",
+      "expected_rule_id": "unigetui.user-data"
+    },
+    {
+      "name": "w3a_unigetui_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\unigetui_user-data\\UniGetUI",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_vagrant_home_pos",
+      "path": "C:\\Users\\TestUser\\.vagrant.d",
+      "expected_light": "red",
+      "expected_rule_id": "vagrant.home"
+    },
+    {
+      "name": "w3a_vagrant_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\vagrant_home\\.vagrant.d",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_veracrypt_user_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\VeraCrypt",
+      "expected_light": "red",
+      "expected_rule_id": "veracrypt.user-config"
+    },
+    {
+      "name": "w3a_veracrypt_user_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\veracrypt_user-config\\VeraCrypt",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_vortex_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Vortex",
+      "expected_light": "red",
+      "expected_rule_id": "vortex.user-data"
+    },
+    {
+      "name": "w3a_vortex_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\vortex_user-data\\Vortex",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_wireguard_program_pos",
+      "path": "C:\\Program Files\\WireGuard",
+      "expected_light": "red",
+      "expected_rule_id": "wireguard.program"
+    },
+    {
+      "name": "w3a_wireguard_program_neg",
+      "path": "D:\\UnrelatedTestRoot\\wireguard_program\\WireGuard",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_wireguard_tunnel_data_pos",
+      "path": "C:\\Program Files\\WireGuard\\Data",
+      "expected_light": "red",
+      "expected_rule_id": "wireguard.tunnel-data"
+    },
+    {
+      "name": "w3a_wireguard_tunnel_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\wireguard_tunnel-data\\Data",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_yt_dlp_user_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\yt-dlp",
+      "expected_light": "red",
+      "expected_rule_id": "yt-dlp.user-config"
+    },
+    {
+      "name": "w3a_yt_dlp_user_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\yt-dlp_user-config\\yt-dlp",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_zerotier_node_state_pos_0",
+      "path": "C:\\ProgramData\\ZeroTier",
+      "expected_light": "red",
+      "expected_rule_id": "zerotier.node-state"
+    },
+    {
+      "name": "w3a_zerotier_node_state_pos_1",
+      "path": "C:\\ProgramData\\ZeroTier\\One",
+      "expected_light": "red",
+      "expected_rule_id": "zerotier.node-state"
+    },
+    {
+      "name": "w3a_zerotier_node_state_neg",
+      "path": "D:\\UnrelatedTestRoot\\zerotier_node-state\\ZeroTier",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_zotero_library_pos",
+      "path": "C:\\Users\\TestUser\\Zotero",
+      "expected_light": "red",
+      "expected_rule_id": "zotero.library"
+    },
+    {
+      "name": "w3a_zotero_library_subtree",
+      "path": "C:\\Users\\TestUser\\Zotero\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "zotero.library"
+    },
+    {
+      "name": "w3a_zotero_library_neg",
+      "path": "D:\\UnrelatedTestRoot\\zotero_library\\Zotero",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w3a_zotero_profile_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Zotero",
+      "expected_light": "red",
+      "expected_rule_id": "zotero.profile"
+    },
+    {
+      "name": "w3a_zotero_profile_neg",
+      "path": "D:\\UnrelatedTestRoot\\zotero_profile\\Zotero",
       "expected_light": "white",
       "expected_rule_id": null
     }

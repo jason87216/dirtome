@@ -860,3 +860,321 @@ rules:
     sources:
       - url: "https://www.asus.com/support/faq/1043747/"
         accessed: "2026-12-23"
+
+  - id: dolphin-emulator.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Dolphin Emulator"
+        - "{RoamingAppData}/Dolphin Emulator"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Dolphin 模擬器存檔與設定
+        purpose: Dolphin 是在電腦上執行 GameCube 與 Wii 遊戲的模擬器（模仿遊戲主機運作的程式）。這裡保存 GameCube 與 Wii 的遊戲存檔、即時存檔（遊戲當下狀態的快照）、螢幕截圖和模擬器設定，也有封面圖等快取（方便下次讀取的副本）。
+        if_deleted: 存在這裡的遊戲進度、即時存檔、截圖和自訂設定會消失。
+        advice: 較舊的版本預設使用「文件」裡的資料夾，較新的版本在找不到舊資料夾時才改用 AppData 裡的位置。資料也可能被設定存放在其他地方，例如模擬器程式旁的 User 資料夾。
+      en:
+        name: Dolphin Emulator Saves and Settings
+        purpose: Dolphin is an emulator (a program that imitates a game console) for running GameCube and Wii games on a computer. This folder keeps GameCube and Wii game saves, save states (snapshots of a game at a given moment), screenshots and emulator settings, along with caches (copies kept for quicker access) such as cover images.
+        if_deleted: Game progress, save states, screenshots and custom settings stored here are lost.
+        advice: Older versions use the folder in Documents by default. Newer versions use the AppData location only when the older folder is not found. The data may also be set to live elsewhere, such as a User folder next to the emulator program.
+    sources:
+      - url: "https://github.com/dolphin-emu/dolphin/blob/413bd3dad0c594edfba8c06d38d3836d4536f0ff/Source/Core/UICommon/UICommon.cpp#L315-L400"
+        accessed: "2026-12-23"
+      - url: "https://github.com/dolphin-emu/dolphin/blob/413bd3dad0c594edfba8c06d38d3836d4536f0ff/Source/Core/Common/CommonPaths.h#L46-L60"
+        accessed: "2026-12-23"
+
+  - id: minecraft.bedrock-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Minecraft Bedrock"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Minecraft 基岩版世界與資源包
+        purpose: Windows 上的 Minecraft 基岩版（與手機、遊戲主機同系列的版本）從 1.21.120 版起使用的資料夾，存放遊戲世界、資源包（改變外觀與音效的檔案）和行為包（改變遊戲規則的檔案），logs 子資料夾則可能有內容錯誤的紀錄檔（程式運作過程的文字記錄）。
+        if_deleted: 存在這裡的世界、自行製作或加入的資源包與行為包會消失。
+        advice: 1.21.120 之前的版本把資料放在另一個位置，升級時內容應會複製到這裡。Java 版的資料也在不同的資料夾。
+      en:
+        name: Minecraft Bedrock Worlds and Packs
+        purpose: The folder used since version 1.21.120 by Minecraft Bedrock Edition on Windows (the edition also found on phones and game consoles). It holds game worlds, resource packs (files that change looks and sounds) and behavior packs (files that change game rules). Its logs subfolder may contain log files (text records of what a program did) about content errors.
+        if_deleted: Worlds stored here, and resource or behavior packs you made or added, are lost.
+        advice: Versions before 1.21.120 kept this data in another location, and the content should be copied here during the upgrade. Java Edition data is also in a different folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/minecraft/creator/documents/gdkpcprojectfolder?view=minecraft-bedrock-stable"
+        accessed: "2026-12-23"
+
+  - id: pcsx2.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/PCSX2"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PCSX2 模擬器記憶卡與設定
+        purpose: PCSX2 是在電腦上執行 PlayStation 2 遊戲的模擬器（模仿遊戲主機運作的程式）。這裡預設保存虛擬記憶卡（遊戲進度）、即時存檔（遊戲當下狀態的快照）、截圖、錄影、手把設定，以及使用者放入的 BIOS 檔（主機的啟動程式）。
+        if_deleted: 存在這裡的遊戲進度、即時存檔、截圖、錄影和設定會消失，BIOS 檔也需要重新準備。
+        advice: 記憶卡等子資料夾可以在設定中改放別處。以可攜模式（資料跟著程式資料夾走）使用時，資料不會放在這裡。
+      en:
+        name: PCSX2 Memory Cards and Settings
+        purpose: PCSX2 is an emulator (a program that imitates a game console) for running PlayStation 2 games on a computer. By default this folder keeps virtual memory cards (game progress), save states (snapshots of a game at a given moment), screenshots, video recordings, controller settings, and the BIOS files (the console's startup program) supplied by the user.
+        if_deleted: Game progress, save states, screenshots, recordings and settings stored here are lost, and BIOS files have to be supplied again.
+        advice: Subfolders such as the memory cards can be moved elsewhere in the settings. In portable mode (data stays with the program folder), the data is not kept here.
+    sources:
+      - url: "https://github.com/PCSX2/pcsx2/blob/af128f3b810607ba3484184508bb4266e05be809/pcsx2/Pcsx2Config.cpp#L2228-L2243"
+        accessed: "2026-12-23"
+      - url: "https://github.com/PCSX2/pcsx2/blob/af128f3b810607ba3484184508bb4266e05be809/pcsx2/Pcsx2Config.cpp#L2303-L2319"
+        accessed: "2026-12-23"
+
+  - id: prism-launcher.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/PrismLauncher"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Prism Launcher 實例、世界與帳號
+        purpose: Prism Launcher 是 Minecraft 的第三方啟動器。這裡預設保存各個實例（各自獨立的遊戲安裝，包含世界存檔與模組）、帳號清單、外觀主題和玩家造型，也有啟動器下載的遊戲檔案、Java（執行遊戲所需的軟體）和快取（方便下次讀取的副本）。
+        if_deleted: 存在這裡的實例會連同世界存檔與模組一起消失，啟動器也會失去帳號清單和自訂外觀，並需要重新下載遊戲檔案。
+        advice: 實例資料夾可以在設定中改放別處。可攜版（資料跟著程式資料夾走）和透過 Scoop（Windows 軟體安裝工具）安裝的版本，資料位置也不同。
+      en:
+        name: Prism Launcher Instances, Worlds and Accounts
+        purpose: Prism Launcher is a third-party launcher for Minecraft. By default this folder keeps instances (separate game setups, each with its own worlds and mods), the account list, themes and player skins. It also holds game files downloaded by the launcher, Java (software needed to run the game) and caches (copies kept for quicker access).
+        if_deleted: Instances stored here are lost together with their worlds and mods. The launcher also loses its account list and custom appearance, and game files have to be downloaded again.
+        advice: The instances folder can be moved elsewhere in the settings. The portable version (data stays with the program folder) and versions installed through Scoop (a software installation tool for Windows) also keep data in other places.
+    sources:
+      - url: "https://prismlauncher.org/wiki/getting-started/data-location/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/PrismLauncher/PrismLauncher/blob/40dc36e340238f6966c5f343d2ecd05712079fbc/launcher/Application.cpp#L1011-L1017"
+        accessed: "2026-12-23"
+      - url: "https://github.com/PrismLauncher/PrismLauncher/blob/40dc36e340238f6966c5f343d2ecd05712079fbc/launcher/minecraft/MinecraftInstance.cpp#L414-L467"
+        accessed: "2026-12-23"
+
+  - id: vortex.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Vortex"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vortex 模組管理器資料
+        purpose: Vortex 是 Nexus Mods 推出的遊戲模組管理器（安裝與整理遊戲改造檔案的程式）。這裡保存它的狀態與資料庫，預設也包含各遊戲已解開的模組，以及下載的模組壓縮檔。
+        if_deleted: Vortex 會失去模組的管理紀錄與設定。若沒有改過存放位置，已安裝的模組和下載的壓縮檔也會一起消失，需要重新下載與安裝。
+        advice: 模組與下載檔的位置可以在設定中分別更改。若啟用多人共用模式，主要資料會改放在 ProgramData 裡的 Vortex 資料夾。
+      en:
+        name: Vortex Mod Manager Data
+        purpose: Vortex is the game mod manager from Nexus Mods (a program that installs and organizes files that modify games). This folder keeps its state and databases. By default it also contains the unpacked mods for each game and the downloaded mod archives.
+        if_deleted: Vortex loses its mod management records and settings. If the storage locations were never changed, installed mods and downloaded archives are lost as well and have to be downloaded and installed again.
+        advice: The locations of mods and downloads can each be changed in the settings. When the shared multi-user mode is on, the main data is kept in the Vortex folder inside ProgramData instead.
+    sources:
+      - url: "https://github.com/Nexus-Mods/Vortex/wiki/MODDINGWIKI-Users-General-Moving-Vortex-to-a-new-PC/e13e66a7f519fd780de406717b531ce0d6b33974"
+        accessed: "2026-12-23"
+
+  - id: cemu.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Cemu"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cemu 模擬器存檔與設定
+        purpose: Cemu 是在電腦上執行 Wii U 遊戲的模擬器（模仿遊戲主機運作的程式）。這裡保存設定與快取（方便下次讀取的副本），預設還有 mlc01 子資料夾，也就是虛擬的主機儲存空間，內含遊戲存檔與模擬器裡的使用者帳號。
+        if_deleted: 設定會消失。若虛擬主機儲存空間放在這裡，遊戲存檔與模擬器裡的使用者帳號也會一起消失。
+        advice: 虛擬主機儲存空間可以在設定中改放別處。較舊的版本，或以可攜模式（資料跟著程式資料夾走）使用時，資料會放在模擬器程式所在的位置。
+      en:
+        name: Cemu Emulator Saves and Settings
+        purpose: Cemu is an emulator (a program that imitates a game console) for running Wii U games on a computer. This folder keeps settings and caches (copies kept for quicker access). By default it also has an mlc01 subfolder, a virtual version of the console's storage that contains game saves and the user accounts inside the emulator.
+        if_deleted: Settings are lost. If the virtual console storage is kept here, game saves and the user accounts inside the emulator are lost as well.
+        advice: The virtual console storage can be moved elsewhere in the settings. Older versions, and portable mode (data stays with the program folder), keep the data where the emulator program is.
+    sources:
+      - url: "https://github.com/cemu-project/Cemu/blob/c9f3f1b43562e819a393f1cc92ce877484aeb368/src/gui/wxgui/CemuApp.cpp#L92-L123"
+        accessed: "2026-12-23"
+      - url: "https://github.com/cemu-project/Cemu/blob/c9f3f1b43562e819a393f1cc92ce877484aeb368/src/config/ActiveSettings.cpp#L269-L295"
+        accessed: "2026-12-23"
+      - url: "https://github.com/cemu-project/Cemu/blob/c9f3f1b43562e819a393f1cc92ce877484aeb368/src/Cafe/TitleList/SaveList.cpp#L63-L80"
+        accessed: "2026-12-23"
+      - url: "https://github.com/cemu-project/Cemu/blob/c9f3f1b43562e819a393f1cc92ce877484aeb368/src/Cafe/Account/Account.cpp#L414-L420"
+        accessed: "2026-12-23"
+
+  - id: duckstation.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/DuckStation"
+        - "{Documents}/DuckStation"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DuckStation 模擬器記憶卡與設定
+        purpose: DuckStation 是在電腦上執行初代 PlayStation 遊戲的模擬器（模仿遊戲主機運作的程式）。這裡保存設定，預設也存放虛擬記憶卡（遊戲進度）和即時存檔（遊戲當下狀態的快照），以及使用者放入的 BIOS 檔（主機的啟動程式）。
+        if_deleted: 存在這裡的遊戲進度、即時存檔和設定會消失，BIOS 檔也需要重新準備。
+        advice: 目前的版本使用 AppData 裡的位置，較早安裝的則沿用「文件」裡的資料夾。以可攜模式（資料跟著程式資料夾走）使用時，資料會放在模擬器程式旁。
+      en:
+        name: DuckStation Memory Cards and Settings
+        purpose: DuckStation is an emulator (a program that imitates a game console) for running original PlayStation games on a computer. This folder keeps settings and, by default, virtual memory cards (game progress) and save states (snapshots of a game at a given moment), plus the BIOS files (the console's startup program) supplied by the user.
+        if_deleted: Game progress, save states and settings stored here are lost, and BIOS files have to be supplied again.
+        advice: Current versions use the AppData location, while older installations keep using the folder in Documents. In portable mode (data stays with the program folder), the data is kept next to the emulator program.
+    sources:
+      - url: "https://github.com/stenzek/duckstation/blob/6fcf5c2885e5af104e45f77ae5e00e0f3e382602/README.md?plain=1#L237-L247"
+        accessed: "2026-12-23"
+
+  - id: heroic.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/heroic"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Heroic Games Launcher 登入資料與設定
+        purpose: Heroic Games Launcher 是可以連接 Epic、GOG 等遊戲商店的第三方啟動器。這裡保存啟動器設定、各遊戲的個別設定、商店登入資料，以及已安裝遊戲的清單。
+        if_deleted: 啟動器設定和各遊戲的個別設定會消失，遊戲商店可能需要重新登入，啟動器也可能認不出已安裝的遊戲。
+        advice: 遊戲本體預設安裝在使用者資料夾的 Games/Heroic 裡，不在這個資料夾。這裡含有登入資料，分享或上傳內容可能洩漏帳號資訊。
+      en:
+        name: Heroic Games Launcher Sign-in Data and Settings
+        purpose: Heroic Games Launcher is a third-party launcher that connects to game stores such as Epic and GOG. This folder keeps launcher settings, settings for individual games, store sign-in data and lists of installed games.
+        if_deleted: Launcher settings and settings for individual games are lost. Game stores may require signing in again, and the launcher may no longer recognize installed games.
+        advice: The games themselves are installed by default in Games/Heroic inside the user folder, not here. This folder contains sign-in data, so sharing or uploading its contents may expose account information.
+    sources:
+      - url: "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/blob/c0b7c4cb6947eb79bd0c651dbbcbdd646f6c41f6/src/backend/constants/paths.ts#L41-L49"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/blob/c0b7c4cb6947eb79bd0c651dbbcbdd646f6c41f6/src/backend/storeManagers/legendary/constants.ts#L4-L15"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/blob/c0b7c4cb6947eb79bd0c651dbbcbdd646f6c41f6/src/backend/storeManagers/gog/constants.ts#L4-L10"
+        accessed: "2026-12-23"
+
+  - id: mod-organizer.instances
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/ModOrganizer"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mod Organizer 2 模組與設定檔
+        purpose: Mod Organizer 2 是遊戲模組管理器（安裝與整理遊戲改造檔案的程式）。這裡存放它的全域實例（每個實例是一套獨立的管理資料），預設包含已安裝的模組、下載檔、設定檔組合，以及 overwrite 子資料夾。
+        if_deleted: 放在這裡的實例會消失，連同其中的模組、下載檔和設定檔組合，需要重新下載並整理。
+        advice: 模組、下載檔等位置可以在各實例的設定中改放別處。可攜實例（資料跟著程式資料夾走）不會放在這裡。
+      en:
+        name: Mod Organizer 2 Mods and Profiles
+        purpose: Mod Organizer 2 is a game mod manager (a program that installs and organizes files that modify games). This folder holds its global instances (each one a separate set of managed data). By default an instance contains installed mods, downloads, profiles and an overwrite subfolder.
+        if_deleted: Instances stored here are lost along with their mods, downloads and profiles, which then have to be downloaded and arranged again.
+        advice: Mods, downloads and similar items can be moved elsewhere in each instance's settings. Portable instances (data stays with the program folder) are not kept here.
+    sources:
+      - url: "https://github.com/ModOrganizer2/modorganizer/blob/4ba22f0d8b6f9e08e44008b8395cd774551b4ebe/src/instancemanager.h#L293-L301"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ModOrganizer2/modorganizer/blob/4ba22f0d8b6f9e08e44008b8395cd774551b4ebe/src/settings.cpp#L1701-L1737"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ModOrganizer2/modorganizer/blob/4ba22f0d8b6f9e08e44008b8395cd774551b4ebe/src/shared/appconfig.inc#L3-L6"
+        accessed: "2026-12-23"
+
+  - id: playnite.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Playnite"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Playnite 遊戲庫與設定
+        purpose: Playnite 是把不同平台的遊戲集中管理的遊戲庫軟體。這裡保存設定、擴充功能和佈景主題，預設也包含 library 子資料夾，也就是遊戲庫資料庫與相關檔案。另有快取（方便下次讀取的副本）和紀錄檔（程式運作過程的文字記錄）。
+        if_deleted: 設定、安裝在這裡的擴充功能和佈景主題會消失。若遊戲庫也放在這裡，自行整理的遊戲清單、分類和標籤會一起消失。
+        advice: 可攜版（資料跟著程式資料夾走）的資料不在這裡，遊戲庫也可能被設定放在其他位置。
+      en:
+        name: Playnite Game Library and Settings
+        purpose: Playnite is a game library program that brings games from different platforms together. This folder keeps settings, extensions and themes. By default it also contains a library subfolder with the game library database and related files, plus caches (copies kept for quicker access) and log files (text records of what a program did).
+        if_deleted: Settings, and extensions and themes installed here, are lost. If the game library is also kept here, the game list, categories and tags you arranged are lost with it.
+        advice: The portable version (data stays with the program folder) does not keep its data here, and the game library may also be set to another location.
+    sources:
+      - url: "https://github.com/JosefNemec/Playnite/blob/868b7cff3ec40f4c176308a332385a7caca425a9/source/Playnite/Settings/PlaynitePaths.cs#L70-L108"
+        accessed: "2026-12-23"
+      - url: "https://github.com/JosefNemec/Playnite/blob/868b7cff3ec40f4c176308a332385a7caca425a9/source/Playnite/Database/GameDatabase.cs#L144-L157"
+        accessed: "2026-12-23"
+      - url: "https://github.com/JosefNemec/Playnite/blob/868b7cff3ec40f4c176308a332385a7caca425a9/source/Playnite/Database/GameDatabase.cs#L429-L444"
+        accessed: "2026-12-23"
+
+  - id: ppsspp.memory-stick
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/PPSSPP"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PPSSPP 模擬器存檔與設定
+        purpose: PPSSPP 是在電腦上執行 PSP 遊戲的模擬器（模仿遊戲主機運作的程式）。這個資料夾扮演 PSP 的記憶卡，存放遊戲存檔、即時存檔（遊戲當下狀態的快照）、截圖和模擬器的系統資料。
+        if_deleted: 存在這裡的遊戲進度、即時存檔和截圖會消失。
+        advice: 資料是否放在這裡，取決於模擬器程式旁的 installed.txt 檔案。沒有這個檔案時，資料通常在程式旁的 memstick 資料夾；檔案裡寫了其他路徑時，則放在該路徑。
+      en:
+        name: PPSSPP Emulator Saves and Settings
+        purpose: PPSSPP is an emulator (a program that imitates a game console) for running PSP games on a computer. This folder acts as the PSP's memory card and holds game saves, save states (snapshots of a game at a given moment), screenshots and the emulator's system data.
+        if_deleted: Game progress, save states and screenshots stored here are lost.
+        advice: Whether data is kept here depends on the installed.txt file next to the emulator program. Without that file, data is usually in a memstick folder next to the program. If the file contains another path, data is kept at that path.
+    sources:
+      - url: "https://www.ppsspp.org/docs/getting-started/save-data-and-storage-windows/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/hrydgard/ppsspp/blob/facf1f401c5fe1cf56c66463352c80ec1f2f7419/Windows/main.cpp#L1016-L1060"
+        accessed: "2026-12-23"
+      - url: "https://github.com/hrydgard/ppsspp/blob/facf1f401c5fe1cf56c66463352c80ec1f2f7419/Core/Util/PathUtil.cpp#L108-L130"
+        accessed: "2026-12-23"

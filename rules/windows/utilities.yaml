@@ -1,0 +1,559 @@
+schema: 1
+rules:
+  - id: ditto.clipboard-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Ditto"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Ditto 剪貼簿歷史
+        purpose: 剪貼簿管理工具 Ditto 預設在這裡存放資料庫（集中保存紀錄的檔案），內容是曾經複製過的文字、圖片等項目；部分安裝的設定檔也在這裡。
+        if_deleted: Ditto 下次啟動時會建立空白的資料庫，先前保存的剪貼簿項目不會跟著回來，除非另有備份。
+        advice: 剪貼簿歷史可能含有曾複製過的密碼或私人文字。資料庫位置可在 Ditto 中更改，免安裝版、Microsoft Store 版與 Chocolatey 版也使用其他位置，因此這裡不一定是目前使用中的資料。
+      en:
+        name: Ditto Clipboard History
+        purpose: The default location where Ditto, a clipboard manager, keeps its database (the file that holds its records) of text, images and other items you have copied. Some installations also keep their settings file here.
+        if_deleted: Ditto creates an empty database the next time it starts. Previously saved clipboard items do not come back unless you have a separate backup.
+        advice: Clipboard history may include passwords or private text you once copied. The database location can be changed in Ditto, and the portable, Microsoft Store and Chocolatey editions use other locations, so this may not be the data currently in use.
+    sources:
+      - url: "https://github.com/sabrogden/Ditto/blob/a80fd3536bc407cac8cce43b5682022282ace983/src/Options.cpp#L452-L535"
+        accessed: "2026-12-23"
+      - url: "https://github.com/sabrogden/Ditto/blob/a80fd3536bc407cac8cce43b5682022282ace983/src/DatabaseUtilities.cpp#L71-L194"
+        accessed: "2026-12-23"
+
+  - id: greenshot.user-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Greenshot"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Greenshot 截圖工具設定
+        purpose: 存放截圖工具 Greenshot 的設定檔 greenshot.ini；較新版本也會把使用者自訂的上傳目標與外部命令等定義放在同一處。
+        if_deleted: 個人設定與放在這裡的自訂定義會遺失；沒有備份時能否完整取回尚無官方說明。
+        advice: 截圖成品的儲存位置由 Greenshot 設定決定，不一定在這裡。免安裝版的設定可能改放在程式旁邊。
+      en:
+        name: Greenshot Screenshot Tool Settings
+        purpose: Stores greenshot.ini, the settings file of the Greenshot screenshot tool. Newer versions also keep user-made definitions here, such as custom upload targets and external commands.
+        if_deleted: Personal settings and any custom definitions stored here are lost. Whether they can be fully recovered without a backup is not officially documented.
+        advice: Where finished screenshots are saved depends on Greenshot's settings and is not necessarily this folder. Portable copies may keep their settings next to the program instead.
+    sources:
+      - url: "https://github.com/greenshot/greenshot/blob/c51715c05ec7c0496ef89347b86664a077272f25/src/Greenshot/GreenshotMain.cs#L135-L150"
+        accessed: "2026-12-23"
+      - url: "https://github.com/greenshot/greenshot/blob/c51715c05ec7c0496ef89347b86664a077272f25/src/Greenshot.Base/Definitions/DefinitionFolder.cs#L130-L143"
+        accessed: "2026-12-23"
+
+  - id: greenshot.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Greenshot"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Greenshot 本機執行資料
+        purpose: 存放截圖工具 Greenshot 在這台電腦上產生的執行紀錄與通知圖示；較新版本還會放加快啟動的輔助檔、通知用的截圖暫存，以及使用者核准過的自動化流程紀錄。
+        if_deleted: 執行紀錄與尚未處理的通知截圖會消失，核准過的自動化流程可能需要重新確認。圖示等檔案可由程式再次產生，其餘內容能否取回尚未確認。
+        advice: 內容會因 Greenshot 版本而不同。主要設定檔 greenshot.ini 預設在漫遊應用程式資料（AppData 的 Roaming）底下的另一個 Greenshot 資料夾。
+      en:
+        name: Greenshot Local Runtime Data
+        purpose: Stores activity logs and notification icons that the Greenshot screenshot tool creates on this computer. Newer versions also keep a startup speed-up file, temporary captures used by notifications, and a record of automated workflows you have approved.
+        if_deleted: Logs and captures from notifications you have not handled yet disappear, and approved workflows may need to be confirmed again. The program can recreate files such as icons; whether the rest can be recovered is not confirmed.
+        advice: Contents vary by Greenshot version. The main settings file, greenshot.ini, is kept by default in a separate Greenshot folder under roaming application data (the Roaming folder in AppData).
+    sources:
+      - url: "https://github.com/greenshot/greenshot/blob/c51715c05ec7c0496ef89347b86664a077272f25/src/Greenshot.Base/Core/GreenshotEnvironment.cs#L47-L50"
+        accessed: "2026-12-23"
+      - url: "https://github.com/greenshot/greenshot/blob/c51715c05ec7c0496ef89347b86664a077272f25/src/Greenshot-Installer/includes/cleanup.iss#L94-L106"
+        accessed: "2026-12-23"
+      - url: "https://github.com/greenshot/greenshot/blob/c51715c05ec7c0496ef89347b86664a077272f25/src/Greenshot/Notifications/NotificationCaptures.cs#L46-L66"
+        accessed: "2026-12-23"
+      - url: "https://github.com/greenshot/greenshot/blob/c51715c05ec7c0496ef89347b86664a077272f25/src/Greenshot/Recipes/Approval/RecipeTrustStore.cs#L37-L53"
+        accessed: "2026-12-23"
+
+  - id: rainmeter.settings-layouts
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Rainmeter"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Rainmeter 設定與版面配置
+        purpose: 存放桌面小工具程式 Rainmeter 的設定，以及使用者儲存的版面配置（哪些小工具顯示在桌面的什麼位置）。
+        if_deleted: Rainmeter 下次啟動時會改用內建的預設配置，原本的設定與儲存的版面配置會遺失；沒有備份時不一定能取回。
+        advice: 小工具面板本身通常在「文件」裡的 Rainmeter 資料夾，與這裡是分開的。免安裝版會把設定放在程式資料夾內。
+      en:
+        name: Rainmeter Settings & Layouts
+        purpose: Stores the settings of Rainmeter, a desktop widget program, and the layouts you have saved (which widgets appear and where they sit on the desktop).
+        if_deleted: Rainmeter falls back to its built-in default layout the next time it starts. Your previous settings and saved layouts are lost and may not be recoverable without a backup.
+        advice: The widget skins themselves are usually kept separately in the Rainmeter folder inside Documents. Portable installations keep their settings in the program folder.
+    sources:
+      - url: "https://docs.rainmeter.net/manual/installing-rainmeter/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rainmeter/rainmeter/blob/73aa82c4d75e3e2679dadee3f760add13ab248ad/Library/Rainmeter.cpp#L249-L261"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rainmeter/rainmeter/blob/73aa82c4d75e3e2679dadee3f760add13ab248ad/Library/Rainmeter.cpp#L885-L890"
+        accessed: "2026-12-23"
+
+  - id: rainmeter.skins
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Rainmeter"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Rainmeter 桌面面板
+        purpose: 存放桌面小工具程式 Rainmeter 的面板（Skins，決定小工具外觀與功能的檔案），包含內建範例，以及使用者自行安裝或修改的面板。
+        if_deleted: 桌面上的小工具會無法載入。Rainmeter 下次啟動時只會補回內建的預設面板，自行安裝的面板需重新取得，自己修改或製作的內容沒有備份就可能無法取回。
+        advice: 面板位置可以在設定中更改，免安裝版則放在程式資料夾內。版面配置與其他設定存放在另一個位置。
+      en:
+        name: Rainmeter Desktop Skins
+        purpose: Stores skins (files that define how widgets look and work) for Rainmeter, a desktop widget program. This includes the built-in samples and any skins you installed or edited yourself.
+        if_deleted: Widgets on the desktop fail to load. Rainmeter only restores its built-in default skins the next time it starts. Skins you installed must be obtained again, and anything you edited or created may not be recoverable without a backup.
+        advice: The skin location can be changed in the settings, and portable installations keep skins in the program folder. Layouts and other settings are stored in a different location.
+    sources:
+      - url: "https://docs.rainmeter.net/manual/installing-rainmeter/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rainmeter/rainmeter/blob/73aa82c4d75e3e2679dadee3f760add13ab248ad/Library/Rainmeter.cpp#L397-L420"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rainmeter/rainmeter/blob/73aa82c4d75e3e2679dadee3f760add13ab248ad/Library/Rainmeter.cpp#L910-L920"
+        accessed: "2026-12-23"
+
+  - id: rime-weasel.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Rime"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小狼毫輸入法個人詞庫與設定
+        purpose: 小狼毫（Rime 輸入法引擎的 Windows 版）的預設使用者資料夾，存放個人詞庫（輸入法記住的用詞）與自訂設定檔。
+        if_deleted: 累積的個人詞庫與自訂設定會遺失；沒有備份或同步副本時，不一定能恢復原本的輸入習慣。
+        advice: 使用者資料夾可以在安裝設定中改到其他位置，因此這裡不一定是目前使用中的資料。修改這裡的設定後，要在輸入法中重新部署（讓新設定生效的動作）才會套用。
+      en:
+        name: Weasel (Rime) Personal Dictionary & Settings
+        purpose: The default user folder of Weasel, the Windows edition of the Rime input method engine for typing Chinese. It holds your personal dictionary (words the input method has learned) and custom configuration files.
+        if_deleted: Your accumulated personal dictionary and custom settings are lost. Without a backup or synced copy, your previous typing setup may not be recoverable.
+        advice: The user folder can be moved elsewhere in the installation options, so this may not be the data currently in use. Changes to settings here take effect only after redeploying (the action that applies new settings) in the input method.
+    sources:
+      - url: "https://github.com/rime/weasel/blob/e019e31f8b38b10c9a32f79285e07ea8eea6b7e5/README.md#L39-L46"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rime/weasel/blob/e019e31f8b38b10c9a32f79285e07ea8eea6b7e5/RimeWithWeasel/WeaselUtility.cpp#L8-L25"
+        accessed: "2026-12-23"
+
+  - id: autohotkey.user-library
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/AutoHotkey"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AutoHotkey 使用者函式庫與範本
+        purpose: 存放自動化工具 AutoHotkey 的使用者函式庫（Lib，可供多個腳本共用的程式片段）與新腳本範本；使用者也可能把自己的腳本放在這裡。
+        if_deleted: 引用這裡共用程式片段的腳本可能無法執行，自己撰寫的函式、範本或腳本沒有備份就可能無法取回。
+        advice: AutoHotkey 程式本體安裝在其他位置。腳本可以放在任何資料夾，因此這裡不一定包含全部腳本。
+      en:
+        name: AutoHotkey User Library & Templates
+        purpose: Stores the user library (Lib, code shared by multiple scripts) and new-script templates for AutoHotkey, an automation tool. You may also have saved your own scripts here.
+        if_deleted: Scripts that rely on shared code in this folder may stop working. Functions, templates or scripts you wrote may not be recoverable without a backup.
+        advice: The AutoHotkey program itself is installed elsewhere. Scripts can be kept in any folder, so this may not contain all of them.
+    sources:
+      - url: "https://github.com/AutoHotkey/AutoHotkeyDocs/blob/99e341fd14885cecceddee9ec3be975bfbaaa7a4/docs/Scripts.htm#L170-L177"
+        accessed: "2026-12-23"
+      - url: "https://github.com/AutoHotkey/AutoHotkeyDocs/blob/99e341fd14885cecceddee9ec3be975bfbaaa7a4/docs/Program.htm#L362-L363"
+        accessed: "2026-12-23"
+
+  - id: directory-opus.configuration
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/GPSoftware/Directory Opus"
+        - "{ProgramData}/GPSoftware/Directory Opus"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Directory Opus 設定資料
+        purpose: 存放檔案管理員 Directory Opus 的設定資料。一處屬於目前帳號，另一處位於整台電腦共用的程式資料區；實際使用哪裡會因共用或個人設定模式而異。
+        if_deleted: 自訂的介面與操作設定可能遺失；沒有事先備份時，不一定能恢復原狀。
+        advice: Directory Opus 執行時會把部分設定留在記憶體中，結束時才寫回檔案，因此執行期間複製出來的內容可能不完整。程式本身提供設定的備份與還原功能。
+      en:
+        name: Directory Opus Configuration
+        purpose: Stores configuration data for the Directory Opus file manager. One location belongs to the current account and the other is in the program data area shared by the whole computer. Which one is used depends on whether the shared or private configuration mode is active.
+        if_deleted: Your customized interface and behavior settings may be lost, and may not be restorable without an earlier backup.
+        advice: While running, Directory Opus holds some settings in memory and writes them back when it exits, so copies made while it is open may be incomplete. The program has its own backup and restore feature for its configuration.
+    sources:
+      - url: "https://resource.dopus.com/t/how-to-backup-or-locate-your-opus-configuration-simple/5465"
+        accessed: "2026-12-23"
+
+  - id: elgato-stream-deck.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Elgato/StreamDeck"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Stream Deck 按鍵配置與資料
+        purpose: 存放 Elgato Stream Deck（可自訂按鍵的桌上控制器）軟體的使用者資料，包含按鍵設定檔、設定檔備份與執行紀錄。
+        if_deleted: 自訂的按鍵配置會遺失，放在同一處的備份也會一起消失；若沒有另外匯出或保存的副本，可能需要重新設定。
+        advice: 這裡的備份與使用中的按鍵配置位於同一個資料夾，不能取代存放在其他位置的副本。
+      en:
+        name: Stream Deck Key Profiles & Data
+        purpose: Stores user data for the software of Elgato Stream Deck, a desktop controller with customizable keys. It includes key profiles, profile backups and activity logs.
+        if_deleted: Your customized key layouts are lost, along with the backups kept in the same place. Without a copy exported or saved elsewhere, you may need to set them up again.
+        advice: The backups here sit in the same folder as the profiles in use, so they do not replace a copy stored somewhere else.
+    sources:
+      - url: "https://www.elgato.com/us/en/explorer/products/stream-deck/stream-deck-profiles-at-scale/"
+        accessed: "2026-12-23"
+      - url: "https://docs.elgato.com/streamdeck/sdk/guides/logging/"
+        accessed: "2026-12-23"
+
+  - id: flow-launcher.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/FlowLauncher"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Flow Launcher 設定與外掛
+        purpose: 存放快速啟動工具 Flow Launcher 的個人設定、外掛（額外安裝的功能）、佈景主題、快取（可再次產生的暫存資料）與執行紀錄。
+        if_deleted: 個人設定會遺失，自行安裝的外掛與佈景主題需重新取得；自訂內容沒有備份就可能無法取回。
+        advice: 啟用可攜模式（把資料放在程式旁邊的使用方式）時，資料改存於程式資料夾內，這裡就不一定是使用中的資料。
+      en:
+        name: Flow Launcher Settings & Plugins
+        purpose: Stores personal settings, plugins (extra features you installed), themes, cache (temporary data that can be produced again) and activity logs for the Flow Launcher quick-launch tool.
+        if_deleted: Personal settings are lost, and plugins and themes you installed must be obtained again. Custom content may not be recoverable without a backup.
+        advice: When portable mode (keeping data next to the program) is on, data is stored in the program folder instead, so this may not be the data currently in use.
+    sources:
+      - url: "https://github.com/Flow-Launcher/Flow.Launcher/blob/68c71d2190de1c2f37fb3515048c2df95b300270/Flow.Launcher.Infrastructure/UserSettings/DataLocation.cs#L8-L44"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Flow-Launcher/Flow.Launcher/blob/68c71d2190de1c2f37fb3515048c2df95b300270/Flow.Launcher.Infrastructure/Storage/FlowLauncherJsonStorage.cs"
+        accessed: "2026-12-23"
+
+  - id: flow-launcher.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/FlowLauncher"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Flow Launcher 程式本體
+        purpose: 快速啟動工具 Flow Launcher 的預設安裝位置，存放執行所需的程式檔。啟用可攜模式（把資料放在程式旁邊的使用方式）時，個人設定與外掛也會在這裡。
+        if_deleted: Flow Launcher 會無法啟動，需要重新安裝；若使用可攜模式，個人設定與外掛也會一起遺失。
+        advice: 未使用可攜模式時，個人設定存放在漫遊應用程式資料（AppData 的 Roaming）底下的另一個 FlowLauncher 資料夾。
+      en:
+        name: Flow Launcher Program Files
+        purpose: The default installation location of the Flow Launcher quick-launch tool, holding the program files it needs to run. When portable mode (keeping data next to the program) is on, personal settings and plugins are stored here too.
+        if_deleted: Flow Launcher can no longer start and must be reinstalled. If portable mode is in use, personal settings and plugins are lost as well.
+        advice: Without portable mode, personal settings are kept in a separate FlowLauncher folder under roaming application data (the Roaming folder in AppData).
+    sources:
+      - url: "https://github.com/Flow-Launcher/Flow.Launcher/blob/68c71d2190de1c2f37fb3515048c2df95b300270/README.md#L226-L232"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Flow-Launcher/Flow.Launcher/blob/68c71d2190de1c2f37fb3515048c2df95b300270/Scripts/post_build.ps1#L109-L114"
+        accessed: "2026-12-23"
+
+  - id: listary.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Listary"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Listary 設定與快取資料
+        purpose: 存放檔案搜尋工具 Listary 的偏好設定、快取（加快使用的暫存資料）與執行紀錄。
+        if_deleted: 所有 Listary 設定與快取資料會被移除，程式會失去原本的個人化設定；沒有設定檔備份時不一定能取回。
+        advice: 安裝時若指定了其他資料位置，使用中的設定可能不在這裡。不同版本的設定檔所在子資料夾也不同。
+      en:
+        name: Listary Settings & Cached Data
+        purpose: Stores preferences, cache (temporary data that speeds up use) and activity logs for the Listary file search tool.
+        if_deleted: All Listary settings and cached data are removed, and the program loses your personalization. Settings may not be recoverable without a backup of the settings file.
+        advice: If a different data location was chosen during installation, the settings in use may not be here. The subfolder holding the settings file also differs between versions.
+    sources:
+      - url: "https://help.listary.com/faq"
+        accessed: "2026-12-23"
+      - url: "https://www.listary.com/help-center"
+        accessed: "2026-12-23"
+
+  - id: lively-wallpaper.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Lively Wallpaper"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Lively Wallpaper 設定與桌布庫
+        purpose: 存放動態桌布程式 Lively Wallpaper 的設定、螢幕配置、執行紀錄與暫存資料；預設的桌布庫（已加入的桌布與其調整值）也在這裡。
+        if_deleted: 程式設定、桌布配置與存在這裡的桌布會遺失；自行加入或調整的桌布若沒有原始檔或備份，可能無法取回。
+        advice: 桌布庫可以在設定中移到其他位置。Microsoft Store 版的資料可能實際存放在 Windows 為該應用程式另設的資料夾。
+      en:
+        name: Lively Wallpaper Settings & Library
+        purpose: Stores settings, screen layouts, activity logs and temporary data for Lively Wallpaper, an animated wallpaper program. The default wallpaper library (wallpapers you added and their adjustments) is also here.
+        if_deleted: Program settings, wallpaper layouts and any wallpapers stored here are lost. Wallpapers you added or adjusted may not be recoverable without the original files or a backup.
+        advice: The wallpaper library can be moved elsewhere in the settings. Data for the Microsoft Store edition may actually be kept in a separate folder that Windows sets aside for that app.
+    sources:
+      - url: "https://github.com/rocksdanister/lively/blob/bbffe033a85e5b4b6f65e127bd01efef72ffa703/src/Lively/Lively.Common/Constants.cs#L10-L41"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rocksdanister/lively/blob/bbffe033a85e5b4b6f65e127bd01efef72ffa703/src/Lively/Lively.Models/SettingsModel.cs#L195-L196"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rocksdanister/lively/blob/bbffe033a85e5b4b6f65e127bd01efef72ffa703/src/Lively/Lively.Common/Helpers/PackageUtil.cs#L40-L48"
+        accessed: "2026-12-23"
+
+  - id: quicklook.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/pooi.moe/QuickLook"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: QuickLook 設定與外掛
+        purpose: 存放檔案快速預覽工具 QuickLook 的設定檔、使用者安裝的外掛（增加可預覽格式的額外功能），以及預覽網頁內容時產生的瀏覽資料。
+        if_deleted: 個人設定會遺失，自行安裝的外掛需重新安裝，部分檔案格式在那之前可能無法預覽。程式會重新建立設定檔，但不會帶回原本的設定值。
+        advice: 免安裝版把這些資料放在程式資料夾內，不使用這個位置。
+      en:
+        name: QuickLook Settings & Plugins
+        purpose: Stores settings files for the QuickLook file preview tool, plugins you installed (extras that add previewable formats), and browsing data created when previewing web content.
+        if_deleted: Personal settings are lost and plugins you installed must be installed again, so some file formats may not be previewable until then. The program creates new settings files, but they do not bring back your previous choices.
+        advice: Portable copies keep this data in the program folder and do not use this location.
+    sources:
+      - url: "https://github.com/QL-Win/QuickLook/blob/930529a2a27803dbe92cd6da55800e0a3e4733d9/OPTIONS.md#L3-L9"
+        accessed: "2026-12-23"
+      - url: "https://github.com/QL-Win/QuickLook/blob/930529a2a27803dbe92cd6da55800e0a3e4733d9/QuickLook.Common/Helpers/SettingHelper.cs#L33-L125"
+        accessed: "2026-12-23"
+      - url: "https://github.com/QL-Win/QuickLook/blob/930529a2a27803dbe92cd6da55800e0a3e4733d9/QuickLook/App.xaml.cs#L43-L44"
+        accessed: "2026-12-23"
+      - url: "https://github.com/QL-Win/QuickLook/blob/930529a2a27803dbe92cd6da55800e0a3e4733d9/QuickLook.Plugin/QuickLook.Plugin.HtmlViewer/WebpagePanel.cs#L62-L69"
+        accessed: "2026-12-23"
+
+  - id: rufus.downloaded-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Rufus"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Rufus 下載檔與執行紀錄
+        purpose: 存放開機隨身碟製作工具 Rufus 的執行紀錄，以及製作過程中額外下載的輔助檔（例如讓隨身碟能開機的小程式）。
+        if_deleted: 先前的執行紀錄會消失。之後製作隨身碟若需要同樣的輔助檔，Rufus 會再詢問是否下載，屆時需要網路連線。
+        advice: 這裡不是開機隨身碟的內容。若要排查先前製作失敗的原因，紀錄檔可能還有參考價值。免安裝版可能把資料放在程式旁邊。
+      en:
+        name: Rufus Downloads & Activity Log
+        purpose: Stores the activity log of Rufus, a tool for making bootable USB drives, and helper files it downloaded along the way (such as small programs that let a drive start a computer).
+        if_deleted: The earlier log is gone. If the same helper files are needed for a later drive, Rufus asks to download them again, which requires an internet connection.
+        advice: This is not the content of your bootable drive. The log may still be useful for working out why an earlier attempt failed. Portable copies may keep this data next to the program.
+    sources:
+      - url: "https://github.com/pbatard/rufus/blob/067e3d382aac96a122e6d7890faea751a982d010/src/rufus.c#L1853-L1885"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pbatard/rufus/blob/067e3d382aac96a122e6d7890faea751a982d010/src/rufus.c#L2380-L2396"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pbatard/rufus/blob/067e3d382aac96a122e6d7890faea751a982d010/src/rufus.c#L4034-L4041"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pbatard/rufus/blob/067e3d382aac96a122e6d7890faea751a982d010/src/net.c#L552-L578"
+        accessed: "2026-12-23"
+
+  - id: sandboxie.sandbox-root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SystemDrive}/Sandbox"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sandboxie 預設沙箱根目錄
+        purpose: Sandboxie 預設存放沙箱（把程式與系統隔開執行的空間）的根目錄，底下依使用者與沙箱名稱分層。
+        if_deleted: 若這台電腦使用 Sandboxie，所有沙箱內的檔案、程式設定與只安裝在沙箱裡的程式會一起消失；還沒移出沙箱的下載檔或文件可能無法取回。
+        advice: Sandboxie 的沙箱位置可以更改；由於 Sandbox 是常見名稱，若電腦沒有使用 Sandboxie，這個資料夾可能屬於其他用途。
+      en:
+        name: Sandboxie Default Sandbox Root
+        purpose: The default root folder where Sandboxie keeps sandboxes (spaces that run programs apart from the rest of the system), organized by user and sandbox name underneath.
+        if_deleted: If this computer uses Sandboxie, files, program settings and any programs installed only inside its sandboxes disappear together. Downloads or documents not yet moved out may not be recoverable.
+        advice: Sandboxie's sandbox location can be changed. Because Sandbox is a common folder name, if this computer does not use Sandboxie, this folder may serve another purpose.
+    sources:
+      - url: "https://sandboxie-plus.github.io/sandboxie-docs/Content/FileRootPath.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/sandboxie-plus/sandboxie-docs/blob/22ae262d61f4e5e0807370253cfddb8c6a371ce5/docs/Content/SandboxHierarchy.md"
+        accessed: "2026-12-23"
+
+  - id: sandboxie.sandbox-contents
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{SystemDrive}/Sandbox/*/*"
+      self_contains:
+        - "RegHive"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sandboxie 沙箱內容
+        purpose: Sandboxie 個別沙箱（把程式與系統隔開執行的空間）的資料夾，含登錄檔映像 RegHive。沙箱內的程式新增或修改的檔案與設定都寫在這裡，而不是原本的位置。
+        if_deleted: 這個沙箱內的檔案、程式設定，以及只安裝在沙箱裡的程式會一起消失；還沒移到沙箱外的下載檔或文件可能無法取回。
+        advice: 在沙箱中存到「文件」或「桌面」的檔案，實際上可能只存在這裡。Sandboxie 提供把檔案移出沙箱的復原功能。
+      en:
+        name: Sandboxie Sandbox Contents
+        purpose: An individual Sandboxie sandbox folder (a space that runs programs apart from the rest of the system), containing the RegHive registry file. Files and settings that sandboxed programs create or change are written here instead of their usual locations.
+        if_deleted: Files, program settings and any programs installed only inside this sandbox disappear together. Downloads or documents not yet moved out of the sandbox may not be recoverable.
+        advice: Files saved to Documents or Desktop from inside a sandbox may actually exist only here. Sandboxie has a recovery feature that moves files out of a sandbox.
+    sources:
+      - url: "https://sandboxie-plus.github.io/sandboxie-docs/Content/FileRootPath.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/sandboxie-plus/sandboxie-docs/blob/22ae262d61f4e5e0807370253cfddb8c6a371ce5/docs/Content/SandboxHierarchy.md"
+        accessed: "2026-12-23"
+      - url: "https://github.com/sandboxie-plus/sandboxie-docs/blob/22ae262d61f4e5e0807370253cfddb8c6a371ce5/docs/Content/QuickRecovery.md"
+        accessed: "2026-12-23"
+
+  - id: total-commander.settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/GHISLER"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Total Commander 設定與 FTP 連線
+        purpose: 檔案管理員 Total Commander 常用的設定位置，存放介面設定、常用資料夾清單、操作歷史，以及 FTP（在電腦與伺服器之間傳檔的方式）連線資料。
+        if_deleted: 個人化設定、常用資料夾清單與已儲存的 FTP 連線會遺失；沒有備份時不一定能取回，可能需要重新設定。
+        advice: 若沒有設定主密碼，儲存的 FTP 密碼只經過簡單遮蔽，並未加密；設定主密碼後才會加密保存，因此這些檔案適合當成私人資料保管。設定檔也可能被指定放在其他位置，例如程式資料夾。
+      en:
+        name: Total Commander Settings & FTP Connections
+        purpose: A common settings location for the Total Commander file manager. It holds interface settings, the list of favorite folders, usage history and connection details for FTP (a way to transfer files between a computer and a server).
+        if_deleted: Your personalization, favorite folder list and saved FTP connections are lost. They may not be recoverable without a backup and may need to be set up again.
+        advice: Unless a master password is set, saved FTP passwords are only lightly disguised, not encrypted, so these files are best treated as private. The settings files may also have been placed elsewhere, such as the program folder.
+    sources:
+      - url: "https://www.ghisler.ch/wiki/index.php/Finding_the_paths_of_Total_Commander_files"
+        accessed: "2026-12-23"
+      - url: "https://www.ghisler.ch/wiki/index.php/Wincmd.ini"
+        accessed: "2026-12-23"
+      - url: "https://www.ghisler.ch/wiki/index.php/Wcx_ftp.ini"
+        accessed: "2026-12-23"
+      - url: "https://www.ghisler.com/screenshots/en/04.html"
+        accessed: "2026-12-23"
+
+  - id: unigetui.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/UniGetUI"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: UniGetUI 設定與快取
+        purpose: 存放軟體安裝管理工具 UniGetUI 的設定、各軟體的個別安裝選項，以及圖示、軟體資訊與語言檔的快取（可再次取得的暫存資料）。
+        if_deleted: 個人設定與各軟體的安裝選項會遺失，沒有備份就可能要重新調整。快取資料夾會由程式重新建立。已安裝的軟體本身不存放在這裡。
+        advice: 軟體清單備份預設在「文件」裡的 UniGetUI 資料夾，與這裡是分開的。免安裝版把資料放在程式資料夾內。
+      en:
+        name: UniGetUI Settings & Cache
+        purpose: Stores settings for UniGetUI, a tool for managing software installations, along with install options for individual packages and a cache (temporary data that can be obtained again) of icons, package information and language files.
+        if_deleted: Personal settings and per-package install options are lost and may need to be set again without a backup. The program recreates its cache folders. The installed software itself is not stored here.
+        advice: Package list backups are kept separately by default in the UniGetUI folder inside Documents. Portable copies keep their data in the program folder.
+    sources:
+      - url: "https://github.com/Devolutions/UniGetUI/blob/b4120db84e9db763b2306b2afcc7f7ab5f26c2db/docs/PORTABLE.md#L74-L86"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Devolutions/UniGetUI/blob/b4120db84e9db763b2306b2afcc7f7ab5f26c2db/src/UniGetUI.Core.Data/CoreData.cs#L138-L325"
+        accessed: "2026-12-23"

@@ -1,6 +1,6 @@
 # 待收集資料夾清單（Windows）
 
-建立日期：2026-12-22（最後更新：2026-12-23）。Wave 1 與 Wave 2 可直接以官方文件／開源原始碼查證的項目皆已完成收錄與獨立複核（目前全庫 **194 條**有效 Windows 規則）；下方保留尚待 E3 乾淨環境實測項目與後續細化追蹤清單。
+建立日期：2026-12-22（最後更新：2026-12-23）。Wave 1、Wave 2 與 Wave 3A（6 大類 90 項快道）皆已完成收錄與獨立複核（目前全庫 **304 條**有效 Windows 規則，**504 條** `match_cases`）；下方保留尚待收錄之 **Wave 3B（95 項快道）**、待 E3 乾淨環境實測項目與後續細化追蹤清單。
 
 > 未標記 ✅ 的路徑與來源方向都是**選題假設，尚未查證**。收錄時依 [WORKFLOW.md](WORKFLOW.md) 逐欄查證，查無實證的欄位填 `unknown`。部分項目位於現有總目錄規則底下（如 `{RoamingAppData}/Microsoft`），目的是補上更精確的子資料夾說明。
 
@@ -122,6 +122,7 @@
 - **Batch 2（2026-12-22，已完成 ✅）**：完成 **34 條**（含最終 3 條 E1/E2 尾項 `windows.recent-items`、`windows.inetcache`、`google.gemini-cli`；跳過缺乏一手依據的 `Windows\Explorer` 縮圖快取改列 E3 實測），補齊 71 條新契約正反例、建立 GitHub Actions CI 並完成 `revision 3` 打包，全庫達 **147 條**。
 - **早期規則品質翻修與 CI 整併（2026-12-23，已完成 ✅）**：翻修全 5 份 YAML 共 **68 條**早期規則（收緊 8 條過度寬鬆綠燈、升級 9 條含個人設定／憑證／主程式規則為 🔴、修正 OneDrive 路徑、替換數十個首頁／轉址／不對題來源），整併重複 CI 工作流並鎖定 `uv.lock`，完成 `revision 4` 打包（連同新增的 3 條 `windows.users-*` 規則，全庫 **150 條**）。
 - **Wave 2 擴充（2026-12-23，已完成 ✅）**：以 4 組 Claude Opus 5.6 分區平行查證撰寫並由 2 組獨立複核代理交叉複核全部 113 個來源網址與三欄事實，共新增 **44 條**有效規則（覆蓋 40 項候選中之 36 項，含多路徑拆分；另修訂 11 條複核建議，零未實證綠燈），補齊 **95 條**契約測試正反例與 `subtree` 繼承案例（累計 **257 條** `match_cases`），完成 `revision 5` 打包，全庫達 **194 條**。剩餘缺官方明文路徑之項目（`#79` WhatsApp、`#95` `{RoamingAppData}/VMware`、`#99` Riot Games、`#102` `{ProgramData}/Razer`、`#104` MSI Afterburner）轉列待 E3／人工核對；`#98`（`.npm`/`.yarn`）經一手來源確認非 Windows 預設且已有既有規則涵蓋，不收錄。
+- **Wave 3 擴大搜索與 Wave 3A 提速版擴充（2026-12-23，已完成 ✅）**：以雙組研究員合法盤點並排重 **214 項**全新候選（`fast` 快道 185 項預配官方 Repo／文件起點、`slow` 慢道 29 項）；建立 [scripts/check_sources.py](scripts/check_sources.py) 自動化來源速檢並拆分為多檔結構（新增 `utilities.yaml`、`office_notes.yaml`、`security_net.yaml`、`creative.yaml`、`dev_infra.yaml`）。以 6 組 Claude Opus 5.6 平行撰寫 Wave 3A（90 項快道，命中 89 項，僅 `Azure Storage Explorer` 轉待 E3），經腳本即時網址速檢與 2 組風險分級獨立複核並套用 17 項修訂（含 `docker.desktop-program-data` 補 Hyper-V 虛擬硬碟 `subtree`、`sandboxie` 拆為 `sandbox-root` ＋ `RegHive` 錨點 `subtree`、`drawio`/`zerotier`/`bitwarden`/`IDM` 收緊 🔴，唯一新增 🟢 `mpv.cache` 與 🟡 `rufus.downloaded-files` 均經原始碼核實通過），共新增 **110 條**有效規則、補齊 **247 條**契約測試（累計 **504 條** `match_cases`），完成 `revision 6` 打包，全庫達 **304 條**。剩餘 **Wave 3B（95 項快道）**已分類排重就緒：`browsers_mail`（9）、`editors_terminals`（20）、`languages_pkg`（24）、`databases`（12）、`git_api`（11）、`ai_ml`（19）。
 
 ---
 

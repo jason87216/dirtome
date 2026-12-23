@@ -1,0 +1,685 @@
+schema: 1
+rules:
+  - id: 1password.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/1Password"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 1Password 本機資料
+        purpose: 存放 1Password（密碼管理程式）在這台電腦上的本機資料，也包含診斷用的執行紀錄。
+        if_deleted: 這台電腦上的 1Password 資料會全部移除，需要重新登入帳號。沒有同步到 1Password.com 或其他裝置的內容可能無法取回。
+        advice: 更動前請先確認能從其他裝置或 1Password.com 看到所有項目，並且手邊有登入所需的資料。解除安裝程式與移除這裡的資料是兩個分開的步驟。
+      en:
+        name: 1Password Local Data
+        purpose: Stores the local data that 1Password, a password manager, keeps on this computer, including diagnostic logs.
+        if_deleted: All 1Password data on this computer is removed and you must sign in to your account again. Anything not synced to 1Password.com or another device may be unrecoverable.
+        advice: Before changing anything here, confirm that every item is visible on another device or on 1Password.com and that you have your sign-in details at hand. Uninstalling the app and removing this data are two separate steps.
+    sources:
+      - url: "https://support.1password.com/uninstall-1password/"
+        accessed: "2026-12-23"
+      - url: "https://support.1password.com/diagnostics-privacy/"
+        accessed: "2026-12-23"
+
+  - id: bitwarden.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Bitwarden"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Bitwarden 電腦版資料
+        purpose: 存放 Bitwarden（密碼管理程式）電腦版的本機資料，包含加密過的密碼庫副本、僅存在本機的密碼產生器歷史，以及受信任裝置的登入金鑰。密碼庫的主要資料存放在帳號所屬的 Bitwarden 伺服器。
+        if_deleted: 需要重新登入 Bitwarden，登入後會從伺服器同步密碼庫；程式偏好設定可能需要重新調整。產生過但沒有存進密碼庫的密碼紀錄無法從伺服器取回；使用受信任裝置登入者，可能需要重新核准這台裝置。如果無法登入帳號，就不能從伺服器取回密碼庫。
+        advice: 更動前請先確認記得主密碼（開啟密碼庫的密碼），也能完成兩步驟驗證。從 Microsoft Store 安裝的版本與免安裝版，資料存放在其他位置。
+      en:
+        name: Bitwarden Desktop App Data
+        purpose: Stores the local data of the desktop app of Bitwarden, a password manager, including an encrypted copy of the vault, local-only password generator history, and trusted device login keys. The main vault data is kept on the Bitwarden server that hosts the account.
+        if_deleted: You must sign in to Bitwarden again, after which the vault syncs from the server. App preferences may need to be set again. Generated passwords that were never saved to the vault cannot be retrieved from the server, and accounts using trusted device login may need to approve this device again. If you cannot sign in to the account, the vault cannot be recovered from the server.
+        advice: Before changing anything here, make sure you remember the master password (the password that opens the vault) and can complete two-step login. The Microsoft Store and portable versions keep their data in other locations.
+    sources:
+      - url: "https://bitwarden.com/help/data-storage/"
+        accessed: "2026-12-23"
+      - url: "https://bitwarden.com/help/vault-sync/"
+        accessed: "2026-12-23"
+      - url: "https://bitwarden.com/help/generator/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/bitwarden/clients/blob/04bd9bad13330d50e9626b76057c37fe91f2fb8f/apps/desktop/src/main.ts#L136-L160"
+        accessed: "2026-12-23"
+      - url: "https://github.com/bitwarden/clients/blob/04bd9bad13330d50e9626b76057c37fe91f2fb8f/libs/common/src/key-management/device-trust/services/device-trust.service.implementation.ts#L38-L44"
+        accessed: "2026-12-23"
+
+  - id: openvpn.user-profiles
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/OpenVPN"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenVPN 個人連線設定
+        purpose: 存放目前使用者的 OpenVPN 連線設定檔（.ovpn，記錄如何連到某個 VPN，也就是加密的遠端網路連線）與連線紀錄。
+        if_deleted: 放在這裡的 VPN 連線會從 OpenVPN 選單消失，需要重新匯入設定檔。沒有備份，也無法向 VPN 管理者重新索取時，可能無法取回。
+        advice: 設定檔可能含有登入 VPN 用的金鑰或憑證（證明身分的檔案），不宜分享給他人。給所有使用者共用的設定檔通常放在 OpenVPN 的安裝資料夾，不在這裡。
+      en:
+        name: OpenVPN Personal Connection Profiles
+        purpose: Stores the current user's OpenVPN connection profiles (.ovpn files that describe how to reach a VPN, an encrypted connection to a remote network) and connection logs.
+        if_deleted: VPN connections kept here disappear from the OpenVPN menu and their profiles must be imported again. They may be unrecoverable if there is no backup and the VPN administrator cannot provide them again.
+        advice: Profiles may contain keys or certificates (files that prove identity) used to sign in to the VPN, so they should not be shared. Profiles shared by all users are usually kept in the OpenVPN install folder, not here.
+    sources:
+      - url: "https://github.com/OpenVPN/openvpn-gui/blob/d0a31b51ae2ab2d18d88c6e94cf6e38922ea1ba5/registry.c#L51-L53"
+        accessed: "2026-12-23"
+      - url: "https://github.com/OpenVPN/openvpn-gui/blob/d0a31b51ae2ab2d18d88c6e94cf6e38922ea1ba5/README.rst?plain=1#L48-L88"
+        accessed: "2026-12-23"
+
+  - id: rustdesk.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/RustDesk"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RustDesk 遠端桌面設定
+        purpose: 存放 RustDesk（從遠端操作另一台電腦的程式）在目前帳號底下的設定，包含裝置識別資料與金鑰、密碼設定，以及曾連線過的電腦與其連線選項。
+        if_deleted: 連線過的電腦清單與已儲存的連線選項會消失，伺服器與密碼等設定也要重新填寫；沒有備份時可能無法取回。
+        advice: 如果平常靠 RustDesk 從遠端連入這台電腦，失去設定後可能無法照原本的方式連線。以 Windows 服務（在背景自動執行的程式）方式執行時，另有一份設定存放在系統帳號的資料夾。
+      en:
+        name: RustDesk Remote Desktop Settings
+        purpose: Stores the current account's settings for RustDesk, which controls another computer remotely. It includes device identity data and keys, password settings, and previously connected computers with their connection options.
+        if_deleted: The list of previously connected computers and their saved options disappears, and settings such as servers and passwords must be entered again. They may be unrecoverable without a backup.
+        advice: If you normally reach this computer remotely through RustDesk, losing these settings may stop the usual way of connecting. When RustDesk runs as a Windows service (a program that runs automatically in the background), a separate set of settings is kept in a system account's folder.
+    sources:
+      - url: "https://github.com/rustdesk/hbb_common/blob/4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae/src/config.rs#L206-L225"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rustdesk/hbb_common/blob/4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae/src/config.rs#L468-L477"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rustdesk/hbb_common/blob/4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae/src/config.rs#L941-L964"
+        accessed: "2026-12-23"
+      - url: "https://github.com/rustdesk/hbb_common/blob/4aa4ed26519b15ede45ca3fa5b955c687b4cd3ae/src/config.rs#L1911-L1928"
+        accessed: "2026-12-23"
+      - url: "https://docs.rs/directories-next/2.0.0/directories_next/struct.ProjectDirs.html"
+        accessed: "2026-12-23"
+
+  - id: veracrypt.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/VeraCrypt"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VeraCrypt 使用者設定
+        purpose: 存放 VeraCrypt（磁碟與檔案加密程式）的設定檔，可能包含常用加密磁區（需要密碼才能開啟的儲存空間）清單、預設金鑰檔設定，以及最近開啟過的紀錄。
+        if_deleted: 程式偏好、常用磁區清單與預設金鑰檔設定需要重新建立，沒有備份時可能無法取回。
+        advice: 正在加密或解密系統磁碟或其他磁碟區時，這裡會有記錄該程序的暫時設定檔，此時不宜更動。這些設定檔本身沒有經過 VeraCrypt 加密，除非系統磁碟已經加密。
+      en:
+        name: VeraCrypt User Settings
+        purpose: Stores settings files for VeraCrypt, a disk and file encryption program. They may include the list of favorite encrypted volumes (storage that needs a password to open), default keyfile settings, and a history of recently opened items.
+        if_deleted: Program preferences, the favorite volume list and default keyfile settings must be set up again, and may be unrecoverable without a backup.
+        advice: While the system drive or another volume is being encrypted or decrypted, a temporary settings file for that process is kept here, so the folder should not be changed at that time. VeraCrypt does not encrypt these settings files unless the system drive itself is encrypted.
+    sources:
+      - url: "https://veracrypt.io/en/VeraCrypt%20System%20Files.html"
+        accessed: "2026-12-23"
+
+  - id: zerotier.node-state
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/ZeroTier"
+        - "{ProgramData}/ZeroTier/One"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ZeroTier 背景服務、裝置身分與網路設定
+        purpose: 存放 ZeroTier（把多台裝置連成虛擬區域網路的程式）背景服務的程式檔，以及在這台電腦上的身分金鑰（證明這台裝置身分的密碼資料）、已加入的網路與本機設定。
+        if_deleted: ZeroTier 會無法運作，需要重新安裝；這台電腦也會失去原本的裝置身分與已加入的網路紀錄，可能需要重新加入網路並由網路管理者重新核准，其他本機狀態不一定能取回。
+        advice: 如果平常靠 ZeroTier 遠端連入這台電腦，失去這些資料後可能無法再從遠端連線。這裡也有控制 ZeroTier 用的權杖（相當於通行密碼的檔案），不宜分享給他人。
+      en:
+        name: ZeroTier Service, Device Identity & Network Settings
+        purpose: Stores the background service program files for ZeroTier (which links multiple devices into a virtual local network), along with this computer's identity keys (secrets that prove the device's identity), joined networks and local settings.
+        if_deleted: ZeroTier stops working and must be reinstalled. This computer also loses its existing device identity and its record of joined networks, so it may have to join the networks again and be approved again by the network administrator. Other local state may not be recoverable.
+        advice: If you normally reach this computer remotely over ZeroTier, losing this data may cut off that remote access. The folder also holds a token (a file that works like a password) used to control ZeroTier, so it should not be shared.
+    sources:
+      - url: "https://docs.zerotier.com/config/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zerotier/ZeroTierOne/blob/899352e38405968516bb12a770f0ac02f6058fa8/ext/installfiles/windows/ZeroTier%20One.aip#L51-L97"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zerotier/ZeroTierOne/blob/899352e38405968516bb12a770f0ac02f6058fa8/osdep/OSUtils.cpp#L457-L463"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zerotier/ZeroTierOne/blob/899352e38405968516bb12a770f0ac02f6058fa8/service/OneService.cpp#L4174-L4200"
+        accessed: "2026-12-23"
+
+  - id: cloudflare-warp.service-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Cloudflare"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cloudflare WARP 服務資料
+        purpose: 存放 Cloudflare WARP（現稱 Cloudflare One Client，讓裝置透過 Cloudflare 連線的程式）背景服務的執行紀錄；由公司或學校管理的電腦，也可能有統一派送的設定檔。
+        if_deleted: 執行紀錄會消失；如果有組織派送的設定檔，連線設定可能失效，需要由管理者重新派送。官方沒有逐項說明這裡的內容，因此無法確認其他資料能否取回。
+        advice: 由公司或學校管理的電腦，更動前請先詢問資訊人員。
+      en:
+        name: Cloudflare WARP Service Data
+        purpose: Stores activity logs of the background service of Cloudflare WARP (now called Cloudflare One Client), which connects a device through Cloudflare. On computers managed by a company or school it may also hold a centrally deployed settings file.
+        if_deleted: The logs are lost. If an organization deployed a settings file, connection settings may stop working until an administrator deploys it again. The contents are not itemized in official documentation, so it is not confirmed whether other data can be recovered.
+        advice: On a computer managed by a company or school, ask the IT staff before changing anything here.
+    sources:
+      - url: "https://developers.cloudflare.com/cloudflare-one/troubleshooting/warp-client/"
+        accessed: "2026-12-23"
+      - url: "https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/mdm-deployment/"
+        accessed: "2026-12-23"
+
+  - id: cloudflare-warp.gui-logs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Cloudflare"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cloudflare WARP 介面紀錄
+        purpose: 存放 Cloudflare WARP（現稱 Cloudflare One Client，讓裝置透過 Cloudflare 連線的程式）操作介面的執行紀錄。
+        if_deleted: 過去的介面執行紀錄會消失，之後回報問題時可能缺少線索。官方只說明這裡有執行紀錄，因此無法確認是否還有其他資料，以及能否取回。
+        advice: 背景服務的紀錄存放在 ProgramData 底下的 Cloudflare 資料夾，與這裡是不同位置。
+      en:
+        name: Cloudflare WARP Interface Logs
+        purpose: Stores activity logs from the user interface of Cloudflare WARP (now called Cloudflare One Client), which connects a device through Cloudflare.
+        if_deleted: Past interface logs are lost, which may leave fewer clues when reporting a problem. Official documentation only mentions logs here, so it is not confirmed whether other data exists or can be recovered.
+        advice: Logs from the background service are kept in the Cloudflare folder under ProgramData, which is a separate location.
+    sources:
+      - url: "https://developers.cloudflare.com/cloudflare-one/troubleshooting/warp-client/"
+        accessed: "2026-12-23"
+
+  - id: cryptomator.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Cryptomator"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cryptomator 設定與保管庫清單
+        purpose: 存放 Cryptomator（把檔案加密後再放到雲端的程式）的設定、加密保管庫（需要密碼才能開啟的加密資料夾）清單，以及裝置金鑰與選擇記住的密碼資料。
+        if_deleted: 保管庫會從程式清單中消失，需要重新加入並輸入密碼，偏好設定也要重新調整。只靠程式記住、沒有另外記下的密碼可能無法取回。
+        advice: 加密的檔案存放在建立保管庫時選擇的位置，不在這裡。更動前請先確認記得每個保管庫的密碼，或保有復原金鑰（忘記密碼時用來重設的字串）。
+      en:
+        name: Cryptomator Settings & Vault List
+        purpose: Stores settings for Cryptomator, which encrypts files before they go to the cloud, along with the list of vaults (encrypted folders that need a password to open), a device key and any passwords you chose to save.
+        if_deleted: Vaults disappear from the app's list and must be added again with their passwords, and preferences must be set again. Passwords that were only saved in the app and not written down elsewhere may be unrecoverable.
+        advice: Encrypted files are kept in the location chosen when each vault was created, not here. Before changing anything, make sure you remember each vault's password or have its recovery key (text used to reset a forgotten password).
+    sources:
+      - url: "https://github.com/cryptomator/cryptomator/blob/ba97d53e665087b5164bd1b5eac816a9b17e6e8f/.github/workflows/win-exe.yml#L219-L230"
+        accessed: "2026-12-23"
+      - url: "https://github.com/cryptomator/cryptomator/blob/ba97d53e665087b5164bd1b5eac816a9b17e6e8f/dist/win/build.ps1#L174-L183"
+        accessed: "2026-12-23"
+
+  - id: cryptomator.logs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Cryptomator"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cryptomator 執行紀錄
+        purpose: 存放 Cryptomator（把檔案加密後再放到雲端的程式）的執行紀錄，以及程式執行時內部溝通用的檔案。
+        if_deleted: 過去的執行紀錄會消失，之後回報問題時可能缺少線索。目前無法確認是否還有其他資料，以及能否取回。
+        advice: 設定與保管庫清單存放在 Roaming 底下的 Cryptomator 資料夾，與這裡是不同位置。程式執行中時可能正在使用這裡的檔案。
+      en:
+        name: Cryptomator Logs
+        purpose: Stores activity logs for Cryptomator, which encrypts files before they go to the cloud, and a file the app uses for internal communication while running.
+        if_deleted: Past logs are lost, which may leave fewer clues when reporting a problem. It is not confirmed whether other data exists here or can be recovered.
+        advice: Settings and the vault list are kept in the Cryptomator folder under Roaming, which is a separate location. Files here may be in use while the app is running.
+    sources:
+      - url: "https://github.com/cryptomator/cryptomator/blob/ba97d53e665087b5164bd1b5eac816a9b17e6e8f/.github/workflows/win-exe.yml#L219-L222"
+        accessed: "2026-12-23"
+      - url: "https://github.com/cryptomator/cryptomator/blob/ba97d53e665087b5164bd1b5eac816a9b17e6e8f/dist/win/build.ps1#L174"
+        accessed: "2026-12-23"
+
+  - id: mremoteng.connections
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/mRemoteNG"
+        - "{RoamingAppData}/mRemoteNG Connection Manager"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: mRemoteNG 連線清單與設定
+        purpose: 存放 mRemoteNG（集中管理多台遠端電腦連線的程式）的連線清單，以及視窗配置、外部工具與佈景主題設定。資料夾名稱會因版本而不同。
+        if_deleted: 自行建立的遠端連線項目會消失，視窗配置與外部工具也要重新設定；沒有備份或匯出檔時可能無法取回。
+        advice: 連線清單可能含有伺服器位址與登入資料，不宜分享給他人。免安裝版的資料存放在程式所在的資料夾，連線清單也可能另存在自行選擇的位置。
+      en:
+        name: mRemoteNG Connection List & Settings
+        purpose: Stores the connection list of mRemoteNG, which manages connections to many remote computers in one place, along with window layout, external tool and theme settings. The folder name differs between versions.
+        if_deleted: Remote connections you created disappear, and window layout and external tools must be set up again. They may be unrecoverable without a backup or an exported file.
+        advice: The connection list may contain server addresses and sign-in details, so it should not be shared. The portable version keeps its data in the program's own folder, and the connection list may also have been saved to a location you chose.
+    sources:
+      - url: "https://github.com/mRemoteNG/mRemoteNG/blob/068f5942e73a0b4e3c461d861216788ac5a4958a/mRemoteV1/App/Info/SettingsFileInfo.cs#L13"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mRemoteNG/mRemoteNG/blob/068f5942e73a0b4e3c461d861216788ac5a4958a/mRemoteV1/App/Info/ConnectionsFileInfo.cs#L6"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mRemoteNG/mRemoteNG/blob/068f5942e73a0b4e3c461d861216788ac5a4958a/mRemoteV1/Properties/AssemblyInfo.cs#L16"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mRemoteNG/mRemoteNG/blob/7621cfcee0194e4d353b3e6fe0a7d69eb1eb6a35/mRemoteNG/App/Info/SettingsFileInfo.cs#L16-L21"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mRemoteNG/mRemoteNG/blob/7621cfcee0194e4d353b3e6fe0a7d69eb1eb6a35/mRemoteNG/Properties/AssemblyInfo.cs#L20"
+        accessed: "2026-12-23"
+
+  - id: mremoteng.local-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/mRemoteNG"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: mRemoteNG 本機設定
+        purpose: 存放 mRemoteNG（集中管理多台遠端電腦連線的程式）在目前帳號底下的本機設定檔。
+        if_deleted: 程式偏好可能要重新設定；官方沒有逐項說明這裡的內容，因此無法確認哪些資料能取回。
+        advice: 連線清單預設存放在 Roaming 底下的 mRemoteNG 資料夾，與這裡是不同位置。
+      en:
+        name: mRemoteNG Local Settings
+        purpose: Stores local settings files that mRemoteNG, which manages connections to many remote computers in one place, keeps under the current account.
+        if_deleted: App preferences may need to be set again. The contents are not itemized in official documentation, so it is not confirmed which data can be recovered.
+        advice: The connection list is stored by default in the mRemoteNG folder under Roaming, which is a separate location.
+    sources:
+      - url: "https://github.com/mRemoteNG/mRemoteNG/blob/7621cfcee0194e4d353b3e6fe0a7d69eb1eb6a35/mRemoteNGDocumentation/migrate.rst?plain=1#L22-L35"
+        accessed: "2026-12-23"
+
+  - id: wireguard.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/WireGuard"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WireGuard 程式與通道設定
+        purpose: WireGuard（建立 VPN，也就是加密網路連線的程式）的安裝位置，底下的 Data 資料夾另外存放連線通道設定。
+        if_deleted: WireGuard 將無法使用，已建立的 VPN 連線會中斷，通道設定也會一併消失；沒有匯出備份時可能無法取回。
+        advice: 從 Windows 解除安裝 WireGuard 時，解除安裝程式也會移除通道設定。若之後還會用到，可先在程式內匯出通道設定。
+      en:
+        name: WireGuard Program & Tunnel Settings
+        purpose: Install location of WireGuard, which creates VPNs (encrypted network connections). Its Data subfolder also stores the connection tunnel settings.
+        if_deleted: WireGuard stops working, existing VPN connections drop, and the tunnel settings are lost as well. They may be unrecoverable without an exported backup.
+        advice: When WireGuard is uninstalled through Windows, its uninstaller also removes the tunnel settings. If they will be needed later, export the tunnels from within the app first.
+    sources:
+      - url: "https://github.com/WireGuard/wireguard-windows/blob/6ece77bc487c8aa697e3c092197621c4f3e5ccb8/docs/enterprise.md?plain=1#L57"
+        accessed: "2026-12-23"
+      - url: "https://github.com/WireGuard/wireguard-windows/blob/6ece77bc487c8aa697e3c092197621c4f3e5ccb8/docs/enterprise.md?plain=1#L98"
+        accessed: "2026-12-23"
+      - url: "https://github.com/WireGuard/wireguard-windows/blob/6ece77bc487c8aa697e3c092197621c4f3e5ccb8/installer/wireguard.wxs#L67-L68"
+        accessed: "2026-12-23"
+      - url: "https://github.com/WireGuard/wireguard-windows/blob/6ece77bc487c8aa697e3c092197621c4f3e5ccb8/installer/customactions.c#L565-L580"
+        accessed: "2026-12-23"
+
+  - id: wireguard.tunnel-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/WireGuard/Data"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WireGuard 通道設定資料
+        purpose: 存放 WireGuard（建立 VPN，也就是加密網路連線的程式）加密保存的通道設定（記錄如何連到某個 VPN）與執行紀錄。
+        if_deleted: 所有通道設定會消失，需要重新匯入或建立。沒有匯出備份，也無法向 VPN 管理者重新索取時，可能無法取回。
+        advice: 這裡的設定檔經過加密，直接複製到別台電腦不一定能使用；需要備份時，可用 WireGuard 程式內的匯出功能。匯出檔含有連線金鑰，請妥善保管。
+      en:
+        name: WireGuard Tunnel Settings Data
+        purpose: Stores the encrypted tunnel settings (which describe how to reach a VPN) and activity log of WireGuard, which creates VPNs, or encrypted network connections.
+        if_deleted: All tunnel settings are lost and must be imported or created again. They may be unrecoverable if there is no exported backup and the VPN administrator cannot provide them again.
+        advice: The settings files here are encrypted, so copying them directly to another computer may not work. For a backup, use the export feature in the WireGuard app. Exported files contain connection keys and should be kept safe.
+    sources:
+      - url: "https://github.com/WireGuard/wireguard-windows/blob/6ece77bc487c8aa697e3c092197621c4f3e5ccb8/docs/enterprise.md?plain=1#L57"
+        accessed: "2026-12-23"
+      - url: "https://github.com/WireGuard/wireguard-windows/blob/6ece77bc487c8aa697e3c092197621c4f3e5ccb8/conf/path_windows.go#L23-L57"
+        accessed: "2026-12-23"
+      - url: "https://github.com/WireGuard/wireguard-windows/blob/6ece77bc487c8aa697e3c092197621c4f3e5ccb8/conf/path_windows.go#L132-L138"
+        accessed: "2026-12-23"
+
+  - id: internet-download-manager.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/IDM"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Internet Download Manager 使用者資料
+        purpose: 存放 Internet Download Manager（IDM，下載加速程式）在目前帳號底下的資料，包含新增下載時顯示的網址歷史。
+        if_deleted: 網址歷史會消失。官方沒有逐項說明這裡的其他內容，因此無法確認哪些資料能取回。
+        advice: 未完成的下載會放在 IDM 選項中設定的暫存資料夾。更動前可先到「儲存至」設定頁查看該位置，確認是否就在這個資料夾底下。
+      en:
+        name: Internet Download Manager User Data
+        purpose: Stores data that Internet Download Manager (IDM), a download accelerator, keeps under the current account, including the address history shown when adding a download.
+        if_deleted: The address history is lost. The other contents are not itemized in official documentation, so it is not confirmed which data can be recovered.
+        advice: Unfinished downloads are kept in the temporary folder set in IDM's options. Before changing anything, check that location on the Save To options page to see whether it is inside this folder.
+    sources:
+      - url: "https://www.internetdownloadmanager.com/register/new_faq/functions16.html"
+        accessed: "2026-12-23"
+      - url: "https://www.internetdownloadmanager.com/register/new_faq/functions17.html"
+        accessed: "2026-12-23"
+
+  - id: qbittorrent.settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/qBittorrent"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: qBittorrent 設定
+        purpose: 存放 qBittorrent（BT 下載程式）的偏好設定、下載分類，以及 RSS 訂閱（自動接收網站更新的清單）。
+        if_deleted: 程式會回到預設設定，自訂的分類與 RSS 訂閱需要重新建立；沒有備份時可能無法取回。
+        advice: 下載工作清單與進度存放在 Local 底下的 qBittorrent 資料夾，與這裡是不同位置。
+      en:
+        name: qBittorrent Settings
+        purpose: Stores preferences, download categories and RSS subscriptions (lists that receive website updates automatically) for qBittorrent, a BitTorrent download app.
+        if_deleted: The app returns to default settings, and custom categories and RSS subscriptions must be created again. They may be unrecoverable without a backup.
+        advice: The list of downloads and their progress is kept in the qBittorrent folder under Local, which is a separate location.
+    sources:
+      - url: "https://github.com/qbittorrent/qBittorrent/blob/80e00eecd5db01336a4a3146c8335a9ac6a6cea1/dist/windows/uninstaller.nsh#L40-L48"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qbittorrent/qBittorrent/blob/80e00eecd5db01336a4a3146c8335a9ac6a6cea1/src/base/profile_p.cpp#L77-L85"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qbittorrent/qBittorrent/blob/80e00eecd5db01336a4a3146c8335a9ac6a6cea1/src/base/bittorrent/sessionimpl.cpp#L5990"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qbittorrent/qBittorrent/blob/80e00eecd5db01336a4a3146c8335a9ac6a6cea1/src/base/rss/rss_session.cpp#L75"
+        accessed: "2026-12-23"
+
+  - id: qbittorrent.torrent-state
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/qBittorrent"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: qBittorrent 下載工作與進度
+        purpose: 存放 qBittorrent（BT 下載程式）的下載工作清單與續傳資料（記錄下載到哪裡），以及搜尋外掛和 RSS 文章。
+        if_deleted: 下載與分享中的工作會從清單消失，需要重新加入種子檔或磁力連結（下載來源的網址），並重新檢查已下載的檔案。找不到原本的來源時可能無法取回。
+        advice: 已下載的檔案預設存放在「下載」資料夾，不在這裡。qBittorrent 的解除安裝程式把這個位置列為可選擇移除的項目。
+      en:
+        name: qBittorrent Downloads & Progress
+        purpose: Stores the list of downloads and resume data (records of how far each download got) for qBittorrent, a BitTorrent download app, along with search plugins and RSS articles.
+        if_deleted: Active downloads and shares disappear from the list. Their torrent files or magnet links (addresses of download sources) must be added again and the downloaded files rechecked. They may be unrecoverable if the original source cannot be found.
+        advice: Downloaded files are saved to the Downloads folder by default, not here. The qBittorrent uninstaller lists this location as an optional item to remove.
+    sources:
+      - url: "https://github.com/qbittorrent/qBittorrent/blob/80e00eecd5db01336a4a3146c8335a9ac6a6cea1/dist/windows/uninstaller.nsh#L50-L58"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qbittorrent/qBittorrent/blob/80e00eecd5db01336a4a3146c8335a9ac6a6cea1/src/base/profile_p.cpp#L87-L91"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qbittorrent/qBittorrent/blob/80e00eecd5db01336a4a3146c8335a9ac6a6cea1/src/base/bittorrent/sessionimpl.cpp#L1473-L1500"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qbittorrent/qBittorrent/blob/80e00eecd5db01336a4a3146c8335a9ac6a6cea1/src/base/bittorrent/sessionimpl.cpp#L611"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qbittorrent/qBittorrent/blob/80e00eecd5db01336a4a3146c8335a9ac6a6cea1/src/base/search/searchpluginmanager.cpp#L450"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qbittorrent/qBittorrent/blob/80e00eecd5db01336a4a3146c8335a9ac6a6cea1/src/base/rss/rss_session.cpp#L84"
+        accessed: "2026-12-23"
+
+  - id: syncthing.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Syncthing"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Syncthing 裝置身分與同步設定
+        purpose: 存放 Syncthing（在自己的裝置之間直接同步檔案的程式）的設定檔、裝置金鑰（證明這台裝置身分的密碼資料）與檔案索引（記錄檔案狀態的資料庫）。
+        if_deleted: 這台電腦會失去原本的裝置識別碼，需要重新設定同步資料夾，並在其他裝置上重新配對。沒有備份時，原本的金鑰與設定可能無法取回。
+        advice: 同步的檔案存放在設定時選擇的資料夾，不在這裡。裝置金鑰必須保密，不宜分享給他人。
+      en:
+        name: Syncthing Device Identity & Sync Settings
+        purpose: Stores the settings file, device key (a secret that proves the device's identity) and file index (a database of file states) for Syncthing, which syncs files directly between your own devices.
+        if_deleted: This computer loses its existing device ID, so synced folders must be set up again and the other devices paired again. The original key and settings may be unrecoverable without a backup.
+        advice: Synced files are kept in the folders chosen during setup, not here. The device key must be kept private and should not be shared.
+    sources:
+      - url: "https://docs.syncthing.net/users/config.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/syncthing/syncthing/blob/3875bc41607eb4843d7d95deb607ac5fe5d6efde/lib/locations/locations.go#L206-L211"
+        accessed: "2026-12-23"
+
+  - id: yt-dlp.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/yt-dlp"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: yt-dlp 使用者設定與外掛
+        purpose: 存放 yt-dlp（以文字指令操作的影片下載程式）的個人設定檔，以及自行安裝的外掛（擴充功能）。
+        if_deleted: yt-dlp 仍可執行，但不會再套用這裡的自訂選項與外掛，需要重新撰寫設定並安裝外掛；沒有備份時，自訂設定可能無法取回。
+        advice: 這個資料夾通常由使用者自行建立。設定檔可能含有登入資料，不宜分享給他人。
+      en:
+        name: yt-dlp User Settings & Plugins
+        purpose: Stores the personal settings file and any plugins (add-on features) you installed for yt-dlp, a video download program operated with text commands.
+        if_deleted: yt-dlp still runs but no longer applies the custom options and plugins kept here, so the settings must be written and the plugins installed again. Custom settings may be unrecoverable without a backup.
+        advice: This folder is usually created by the user. The settings file may contain sign-in details, so it should not be shared.
+    sources:
+      - url: "https://github.com/yt-dlp/yt-dlp/blob/525b8ebc637f3b8c85172755d6a606bd741b4080/README.md?plain=1#L1190-L1212"
+        accessed: "2026-12-23"
+      - url: "https://github.com/yt-dlp/yt-dlp/blob/525b8ebc637f3b8c85172755d6a606bd741b4080/README.md?plain=1#L2028-L2040"
+        accessed: "2026-12-23"
+
+  - id: cyberduck.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Cyberduck"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cyberduck 書籤與設定
+        purpose: 存放 Cyberduck（連到遠端伺服器或雲端空間傳輸檔案的程式）的書籤（已儲存的連線）、連線紀錄、連線設定檔與偏好設定。
+        if_deleted: 已儲存的連線、連線紀錄與偏好設定會消失，需要重新建立；沒有備份時可能無法取回。
+        advice: 遠端伺服器上的檔案不在這裡。從 Microsoft Store 安裝的版本，資料存放在其他位置。
+      en:
+        name: Cyberduck Bookmarks & Settings
+        purpose: Stores bookmarks (saved connections), connection history, connection profiles and preferences for Cyberduck, which transfers files to and from remote servers or cloud storage.
+        if_deleted: Saved connections, connection history and preferences are lost and must be set up again. They may be unrecoverable without a backup.
+        advice: Files on remote servers are not kept here. The Microsoft Store version keeps its data in another location.
+    sources:
+      - url: "https://docs.cyberduck.io/cyberduck/faq/"
+        accessed: "2026-12-23"
+
+  - id: duplicati.server-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Duplicati"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Duplicati 備份工作設定
+        purpose: 存放 Duplicati（把檔案加密備份到其他位置的程式）的備份工作設定、紀錄與本機索引資料庫（記錄備份內容的清單），其中可能包含備份的加密密碼與儲存空間的登入資料。
+        if_deleted: 已設定的備份工作會消失，排定的備份也會停止，需要重新設定。索引資料庫可從備份檔重建，但如果沒有另外記下加密密碼，已加密的備份可能無法還原。
+        advice: 備份出去的檔案存放在設定時選擇的位置，不在這裡。更動前請先確認已在別處記下加密密碼，並匯出備份工作設定。以 Windows 服務（在背景自動執行的程式）方式執行時，資料會存放在其他位置。
+      en:
+        name: Duplicati Backup Job Settings
+        purpose: Stores backup job settings, logs and local index databases (lists of what was backed up) for Duplicati, which makes encrypted backups of files to another location. It may include the backup encryption password and storage sign-in details.
+        if_deleted: Configured backup jobs disappear and scheduled backups stop until they are set up again. The index databases can be rebuilt from the backup files, but encrypted backups may not be restorable if the encryption password was not recorded elsewhere.
+        advice: The backup files themselves are kept in the location chosen during setup, not here. Before changing anything, make sure the encryption password is recorded elsewhere and the backup job settings have been exported. When Duplicati runs as a Windows service (a program that runs automatically in the background), its data is kept in another location.
+    sources:
+      - url: "https://docs.duplicati.com/detailed-descriptions/the-server-database"
+        accessed: "2026-12-23"
+      - url: "https://docs.duplicati.com/detailed-descriptions/the-local-database"
+        accessed: "2026-12-23"
+      - url: "https://github.com/duplicati/duplicati/blob/8891a29606ffa9dd5740c51a1d4e0865bf5c059e/Duplicati/Library/AutoUpdater/DataFolderLocator.cs#L86-L116"
+        accessed: "2026-12-23"
+
+  - id: localsend.settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/LocalSend"
+        - "{RoamingAppData}/org.localsend"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LocalSend 設定
+        purpose: 存放 LocalSend（在同一個區域網路內互傳檔案的程式）的偏好設定、裝置名稱、我的最愛裝置、接收紀錄，以及加密連線用的識別資料。org.localsend 是舊版使用的位置。
+        if_deleted: 程式下次開啟時會產生新的裝置名稱與識別資料，但我的最愛、接收紀錄與偏好設定不會回來；沒有備份時可能無法取回。
+        advice: 這裡保存的是接收紀錄，不是收到的檔案本身。舊版位置的設定會在新版程式首次開啟時搬到新位置，還沒搬移前，舊資料夾仍是目前使用的設定。
+      en:
+        name: LocalSend Settings
+        purpose: Stores preferences, the device name, favorite devices, receive history and identity data for encrypted connections for LocalSend, which transfers files within the same local network. The org.localsend folder is the location used by older versions.
+        if_deleted: The app creates a new device name and identity data the next time it opens, but favorites, receive history and preferences do not come back and may be unrecoverable without a backup.
+        advice: This folder holds the history of received files, not the files themselves. Settings in the older location are moved to the new one when a newer version first opens, and until then the old folder still holds the settings in use.
+    sources:
+      - url: "https://github.com/localsend/localsend/blob/c9c3e3fc01fbf96a835838b067a30f51787344bc/app/lib/provider/persistence_provider.dart#L35-L98"
+        accessed: "2026-12-23"
+      - url: "https://github.com/localsend/localsend/blob/c9c3e3fc01fbf96a835838b067a30f51787344bc/app/lib/provider/persistence_provider.dart#L116-L178"
+        accessed: "2026-12-23"
+      - url: "https://github.com/localsend/localsend/blob/c9c3e3fc01fbf96a835838b067a30f51787344bc/app/lib/provider/persistence_provider_migrations.dart#L25-L37"
+        accessed: "2026-12-23"
+
+  - id: transmission.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/transmission"
+        - "{LocalAppData}/transmission-daemon"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Transmission 設定與下載工作
+        purpose: 存放 Transmission（BT 下載程式）的設定、已加入的種子檔（描述下載內容的小檔案）、續傳資料（記錄下載到哪裡）與封鎖清單。transmission-daemon 是背景執行版本使用的資料夾。
+        if_deleted: 下載與分享中的工作會從清單消失，偏好設定也要重新調整，需要重新加入種子檔並檢查已下載的檔案；找不到原本的種子時可能無法取回。
+        advice: 已下載的檔案存放在程式設定的下載位置，通常不在這裡。更動前可先在程式設定中查看下載位置。
+      en:
+        name: Transmission Settings & Downloads List
+        purpose: Stores settings, added torrent files (small files that describe a download), resume data (records of how far each download got) and blocklists for Transmission, a BitTorrent download app. The transmission-daemon folder is used by the version that runs in the background.
+        if_deleted: Active downloads and shares disappear from the list and preferences must be set again. Torrent files must be added again and the downloaded files checked. They may be unrecoverable if the original torrents cannot be found.
+        advice: Downloaded files are kept in the download location set in the app, which is usually not here. Check that location in the app's settings before changing anything.
+    sources:
+      - url: "https://github.com/transmission/transmission/blob/4c99ee734cd91797f003b66efc371c7e5915ece2/docs/Configuration-Files.md?plain=1#L24-L57"
+        accessed: "2026-12-23"
+      - url: "https://github.com/transmission/transmission/blob/4c99ee734cd91797f003b66efc371c7e5915ece2/libtransmission/platform.cc#L159-L178"
+        accessed: "2026-12-23"
