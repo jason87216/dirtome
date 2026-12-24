@@ -134,6 +134,46 @@
     ],
     "C:/Users/TestUser/AppData/Local/Thorium/User Data/NoPrefs": [
       "Cache"
+    ],
+    "D:/Wave5/angular_build-cache": [
+      "angular.json",
+      ".angular"
+    ],
+    "C:/Program Files/Vendor/angular_build-cache": [
+      "angular.json",
+      ".angular"
+    ],
+    "D:/Wave5/nuxt_build-output": [
+      "package.json",
+      ".nuxt"
+    ],
+    "C:/Program Files/Vendor/nuxt_build-output": [
+      "package.json",
+      ".nuxt"
+    ],
+    "D:/Wave5/sveltekit_build-output": [
+      "package.json",
+      ".svelte-kit"
+    ],
+    "C:/Program Files/Vendor/sveltekit_build-output": [
+      "package.json",
+      ".svelte-kit"
+    ],
+    "D:/Wave5/parcel_cache": [
+      "package.json",
+      ".parcel-cache"
+    ],
+    "C:/Program Files/Vendor/parcel_cache": [
+      "package.json",
+      ".parcel-cache"
+    ],
+    "D:/Wave5/nx_workspace-folder": [
+      "nx.json",
+      ".nx"
+    ],
+    "C:/Program Files/Vendor/nx_workspace-folder": [
+      "nx.json",
+      ".nx"
     ]
   },
   "unreadable_dirs": [],
@@ -7847,6 +7887,1272 @@
     {
       "name": "w4b_zig_global_cache_neg",
       "path": "D:\\UnrelatedTestRoot\\zig_global-cache\\zig",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_chroma_cache_pos",
+      "path": "C:\\Users\\TestUser\\.cache\\chroma",
+      "expected_light": "white",
+      "expected_rule_id": "chroma.cache"
+    },
+    {
+      "name": "w5_chroma_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\chroma_cache\\chroma",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_chroma_onnx_models_pos",
+      "path": "C:\\Users\\TestUser\\.cache\\chroma\\onnx_models",
+      "expected_light": "green",
+      "expected_rule_id": "chroma.onnx-models"
+    },
+    {
+      "name": "w5_chroma_onnx_models_neg",
+      "path": "D:\\UnrelatedTestRoot\\chroma_onnx-models\\onnx_models",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_docling_model_cache_pos",
+      "path": "C:\\Users\\TestUser\\.cache\\docling",
+      "expected_light": "yellow",
+      "expected_rule_id": "docling.model-cache"
+    },
+    {
+      "name": "w5_docling_model_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\docling_model-cache\\docling",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_dvc_user_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\iterative\\dvc",
+      "expected_light": "red",
+      "expected_rule_id": "dvc.user-config"
+    },
+    {
+      "name": "w5_dvc_user_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\dvc_user-config\\dvc",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_dvc_shared_data_pos",
+      "path": "C:\\ProgramData\\iterative\\dvc",
+      "expected_light": "red",
+      "expected_rule_id": "dvc.shared-data"
+    },
+    {
+      "name": "w5_dvc_shared_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\dvc_shared-data\\dvc",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_easyocr_home_pos",
+      "path": "C:\\Users\\TestUser\\.EasyOCR",
+      "expected_light": "red",
+      "expected_rule_id": "easyocr.home"
+    },
+    {
+      "name": "w5_easyocr_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\easyocr_home\\.EasyOCR",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_fabric_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\fabric",
+      "expected_light": "red",
+      "expected_rule_id": "fabric.config"
+    },
+    {
+      "name": "w5_fabric_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\fabric_config\\fabric",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_flowise_home_pos",
+      "path": "C:\\Users\\TestUser\\.flowise",
+      "expected_light": "red",
+      "expected_rule_id": "flowise.home"
+    },
+    {
+      "name": "w5_flowise_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\flowise_home\\.flowise",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_gensim_data_pos",
+      "path": "C:\\Users\\TestUser\\gensim-data",
+      "expected_light": "green",
+      "expected_rule_id": "gensim.data"
+    },
+    {
+      "name": "w5_gensim_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\gensim_data\\gensim-data",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_insightface_home_pos",
+      "path": "C:\\Users\\TestUser\\.insightface",
+      "expected_light": "red",
+      "expected_rule_id": "insightface.home"
+    },
+    {
+      "name": "w5_insightface_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\insightface_home\\.insightface",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_invokeai_root_pos",
+      "path": "C:\\Users\\TestUser\\invokeai",
+      "expected_light": "red",
+      "expected_rule_id": "invokeai.root"
+    },
+    {
+      "name": "w5_invokeai_root_neg",
+      "path": "D:\\UnrelatedTestRoot\\invokeai_root\\invokeai",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_langflow_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\langflow",
+      "expected_light": "red",
+      "expected_rule_id": "langflow.config"
+    },
+    {
+      "name": "w5_langflow_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\langflow_config\\langflow",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_langflow_desktop_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\com.LangflowDesktop",
+      "expected_light": "red",
+      "expected_rule_id": "langflow-desktop.data"
+    },
+    {
+      "name": "w5_langflow_desktop_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\langflow-desktop_data\\com.LangflowDesktop",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_langflow_desktop_logs_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\com.LangflowDesktop",
+      "expected_light": "white",
+      "expected_rule_id": "langflow-desktop.logs"
+    },
+    {
+      "name": "w5_langflow_desktop_logs_neg",
+      "path": "D:\\UnrelatedTestRoot\\langflow-desktop_logs\\com.LangflowDesktop",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_llama_index_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\llama_index",
+      "expected_light": "red",
+      "expected_rule_id": "llama-index.cache"
+    },
+    {
+      "name": "w5_llama_index_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\llama-index_cache\\llama_index",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_llm_cli_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\io.datasette.llm",
+      "expected_light": "red",
+      "expected_rule_id": "llm-cli.user-data"
+    },
+    {
+      "name": "w5_llm_cli_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\llm-cli_user-data\\io.datasette.llm",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_n8n_user_folder_pos",
+      "path": "C:\\Users\\TestUser\\.n8n",
+      "expected_light": "red",
+      "expected_rule_id": "n8n.user-folder"
+    },
+    {
+      "name": "w5_n8n_user_folder_neg",
+      "path": "D:\\UnrelatedTestRoot\\n8n_user-folder\\.n8n",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_openhands_home_pos",
+      "path": "C:\\Users\\TestUser\\.openhands",
+      "expected_light": "red",
+      "expected_rule_id": "openhands.home"
+    },
+    {
+      "name": "w5_openhands_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\openhands_home\\.openhands",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_rembg_models_pos_0",
+      "path": "C:\\Users\\TestUser\\.u2net",
+      "expected_light": "red",
+      "expected_rule_id": "rembg.models"
+    },
+    {
+      "name": "w5_rembg_models_neg",
+      "path": "D:\\UnrelatedTestRoot\\rembg_models\\.u2net",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_rembg_models_pos_1",
+      "path": "C:\\Users\\TestUser\\.rembg",
+      "expected_light": "red",
+      "expected_rule_id": "rembg.models"
+    },
+    {
+      "name": "w5_scikit_learn_data_pos",
+      "path": "C:\\Users\\TestUser\\scikit_learn_data",
+      "expected_light": "green",
+      "expected_rule_id": "scikit-learn.data"
+    },
+    {
+      "name": "w5_scikit_learn_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\scikit-learn_data\\scikit_learn_data",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_streamlit_home_pos",
+      "path": "C:\\Users\\TestUser\\.streamlit",
+      "expected_light": "red",
+      "expected_rule_id": "streamlit.home"
+    },
+    {
+      "name": "w5_streamlit_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\streamlit_home\\.streamlit",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_tensorflow_datasets_data_pos",
+      "path": "C:\\Users\\TestUser\\tensorflow_datasets",
+      "expected_light": "red",
+      "expected_rule_id": "tensorflow-datasets.data"
+    },
+    {
+      "name": "w5_tensorflow_datasets_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\tensorflow-datasets_data\\tensorflow_datasets",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_wandb_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\wandb",
+      "expected_light": "red",
+      "expected_rule_id": "wandb.config"
+    },
+    {
+      "name": "w5_wandb_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\wandb_config\\wandb",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_wandb_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\wandb",
+      "expected_light": "red",
+      "expected_rule_id": "wandb.local-data"
+    },
+    {
+      "name": "w5_wandb_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\wandb_local-data\\wandb",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_aider_home_pos",
+      "path": "C:\\Users\\TestUser\\.aider",
+      "expected_light": "red",
+      "expected_rule_id": "aider.home"
+    },
+    {
+      "name": "w5_aider_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\aider_home\\.aider",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_aider_caches_pos",
+      "path": "C:\\Users\\TestUser\\.aider\\caches",
+      "expected_light": "green",
+      "expected_rule_id": "aider.caches"
+    },
+    {
+      "name": "w5_aider_caches_neg",
+      "path": "D:\\UnrelatedTestRoot\\aider_caches\\caches",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_amp_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\amp",
+      "expected_light": "red",
+      "expected_rule_id": "amp.config"
+    },
+    {
+      "name": "w5_amp_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\amp_config\\amp",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_chatbox_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\xyz.chatboxapp.app",
+      "expected_light": "red",
+      "expected_rule_id": "chatbox.user-data"
+    },
+    {
+      "name": "w5_chatbox_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\chatbox_user-data\\xyz.chatboxapp.app",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_cline_home_pos",
+      "path": "C:\\Users\\TestUser\\.cline",
+      "expected_light": "red",
+      "expected_rule_id": "cline.home"
+    },
+    {
+      "name": "w5_cline_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\cline_home\\.cline",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_cline_documents_pos",
+      "path": "D:\\OneDrive\\Documents\\Cline",
+      "expected_light": "red",
+      "expected_rule_id": "cline.documents"
+    },
+    {
+      "name": "w5_cline_documents_neg",
+      "path": "D:\\UnrelatedTestRoot\\cline_documents\\Cline",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_crush_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\crush",
+      "expected_light": "red",
+      "expected_rule_id": "crush.data"
+    },
+    {
+      "name": "w5_crush_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\crush_data\\crush",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_factory_droid_home_pos",
+      "path": "C:\\Users\\TestUser\\.factory",
+      "expected_light": "red",
+      "expected_rule_id": "factory-droid.home"
+    },
+    {
+      "name": "w5_factory_droid_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\factory-droid_home\\.factory",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_github_copilot_cli_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\copilot",
+      "expected_light": "white",
+      "expected_rule_id": "github-copilot.cli-cache"
+    },
+    {
+      "name": "w5_github_copilot_cli_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\github-copilot_cli-cache\\copilot",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_kilo_code_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\kilo",
+      "expected_light": "red",
+      "expected_rule_id": "kilo-code.config"
+    },
+    {
+      "name": "w5_kilo_code_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\kilo-code_config\\kilo",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_kiro_home_pos",
+      "path": "C:\\Users\\TestUser\\.kiro",
+      "expected_light": "red",
+      "expected_rule_id": "kiro.home"
+    },
+    {
+      "name": "w5_kiro_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\kiro_home\\.kiro",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_kiro_ide_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Kiro",
+      "expected_light": "white",
+      "expected_rule_id": "kiro.ide-data"
+    },
+    {
+      "name": "w5_kiro_ide_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\kiro_ide-data\\Kiro",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_mistral_vibe_home_pos",
+      "path": "C:\\Users\\TestUser\\.vibe",
+      "expected_light": "red",
+      "expected_rule_id": "mistral-vibe.home"
+    },
+    {
+      "name": "w5_mistral_vibe_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\mistral-vibe_home\\.vibe",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_msty_app_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Msty",
+      "expected_light": "white",
+      "expected_rule_id": "msty.app-data"
+    },
+    {
+      "name": "w5_msty_app_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\msty_app-data\\Msty",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_qwen_code_home_pos",
+      "path": "C:\\Users\\TestUser\\.qwen",
+      "expected_light": "red",
+      "expected_rule_id": "qwen-code.home"
+    },
+    {
+      "name": "w5_qwen_code_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\qwen-code_home\\.qwen",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_sillytavern_global_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\SillyTavern",
+      "expected_light": "red",
+      "expected_rule_id": "sillytavern.global-data"
+    },
+    {
+      "name": "w5_sillytavern_global_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\sillytavern_global-data\\SillyTavern",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_t3_code_home_pos",
+      "path": "C:\\Users\\TestUser\\.t3",
+      "expected_light": "red",
+      "expected_rule_id": "t3-code.home"
+    },
+    {
+      "name": "w5_t3_code_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\t3-code_home\\.t3",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_t3_code_desktop_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\t3code-v2",
+      "expected_light": "red",
+      "expected_rule_id": "t3-code.desktop-data"
+    },
+    {
+      "name": "w5_t3_code_desktop_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\t3-code_desktop-data\\t3code-v2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_tabnine_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\TabNine",
+      "expected_light": "white",
+      "expected_rule_id": "tabnine.data"
+    },
+    {
+      "name": "w5_tabnine_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\tabnine_data\\TabNine",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_trae_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Trae",
+      "expected_light": "red",
+      "expected_rule_id": "trae.user-data"
+    },
+    {
+      "name": "w5_trae_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\trae_user-data\\Trae",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_void_editor_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Void",
+      "expected_light": "red",
+      "expected_rule_id": "void-editor.user-data"
+    },
+    {
+      "name": "w5_void_editor_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\void-editor_user-data\\Void",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_windsurf_codeium_home_pos",
+      "path": "C:\\Users\\TestUser\\.codeium",
+      "expected_light": "red",
+      "expected_rule_id": "windsurf.codeium-home"
+    },
+    {
+      "name": "w5_windsurf_codeium_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\windsurf_codeium-home\\.codeium",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_windsurf_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Windsurf",
+      "expected_light": "red",
+      "expected_rule_id": "windsurf.user-data"
+    },
+    {
+      "name": "w5_windsurf_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\windsurf_user-data\\Windsurf",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_dotnet_template_engine_pos",
+      "path": "C:\\Users\\TestUser\\.templateengine",
+      "expected_light": "white",
+      "expected_rule_id": "dotnet.template-engine"
+    },
+    {
+      "name": "w5_dotnet_template_engine_neg",
+      "path": "D:\\UnrelatedTestRoot\\dotnet_template-engine\\.templateengine",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_expo_cli_data_pos",
+      "path": "C:\\Users\\TestUser\\.expo",
+      "expected_light": "red",
+      "expected_rule_id": "expo.cli-data"
+    },
+    {
+      "name": "w5_expo_cli_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\expo_cli-data\\.expo",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_powershell_psreadline_history_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Windows\\PowerShell\\PSReadLine",
+      "expected_light": "red",
+      "expected_rule_id": "powershell.psreadline-history"
+    },
+    {
+      "name": "w5_powershell_psreadline_history_neg",
+      "path": "D:\\UnrelatedTestRoot\\powershell_psreadline-history\\PSReadLine",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_selenium_manager_cache_pos",
+      "path": "C:\\Users\\TestUser\\.cache\\selenium",
+      "expected_light": "red",
+      "expected_rule_id": "selenium.manager-cache"
+    },
+    {
+      "name": "w5_selenium_manager_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\selenium_manager-cache\\selenium",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_typescript_typings_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\TypeScript",
+      "expected_light": "green",
+      "expected_rule_id": "typescript.typings-cache"
+    },
+    {
+      "name": "w5_typescript_typings_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\typescript_typings-cache\\TypeScript",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_visual_studio_local_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\VisualStudio",
+      "expected_light": "red",
+      "expected_rule_id": "visual-studio.local-user-data"
+    },
+    {
+      "name": "w5_visual_studio_local_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\visual-studio_local-user-data\\VisualStudio",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_visual_studio_roaming_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\VisualStudio",
+      "expected_light": "white",
+      "expected_rule_id": "visual-studio.roaming-data"
+    },
+    {
+      "name": "w5_visual_studio_roaming_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\visual-studio_roaming-data\\VisualStudio",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_visual_studio_installer_pos",
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer",
+      "expected_light": "red",
+      "expected_rule_id": "visual-studio.installer"
+    },
+    {
+      "name": "w5_visual_studio_installer_child",
+      "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\Installer\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "visual-studio.installer",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "visual-studio.installer"
+    },
+    {
+      "name": "w5_visual_studio_installer_neg",
+      "path": "D:\\UnrelatedTestRoot\\visual-studio_installer\\Installer",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_visual_studio_package_cache_pos",
+      "path": "C:\\ProgramData\\Microsoft\\VisualStudio\\Packages",
+      "expected_light": "white",
+      "expected_rule_id": "visual-studio.package-cache"
+    },
+    {
+      "name": "w5_visual_studio_package_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\visual-studio_package-cache\\Packages",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_windows_sdk_installation_pos",
+      "path": "C:\\Program Files (x86)\\Windows Kits",
+      "expected_light": "red",
+      "expected_rule_id": "windows-sdk.installation"
+    },
+    {
+      "name": "w5_windows_sdk_installation_child",
+      "path": "C:\\Program Files (x86)\\Windows Kits\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "windows-sdk.installation",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows-sdk.installation"
+    },
+    {
+      "name": "w5_windows_sdk_installation_neg",
+      "path": "D:\\UnrelatedTestRoot\\windows-sdk_installation\\Windows Kits",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_angular_build_cache_neg_no_marker",
+      "path": "D:\\UnrelatedTestRoot\\angular_build-cache\\.angular",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_angular_build_cache_pos",
+      "path": "D:\\Wave5\\angular_build-cache\\.angular",
+      "expected_light": "white",
+      "expected_rule_id": "angular.build-cache"
+    },
+    {
+      "name": "w5_angular_build_cache_neg_program_files",
+      "path": "C:\\Program Files\\Vendor\\angular_build-cache\\.angular",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_astro_cli_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\astro",
+      "expected_light": "yellow",
+      "expected_rule_id": "astro.cli-config"
+    },
+    {
+      "name": "w5_astro_cli_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\astro_cli-config\\astro",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_biome_logs_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\biomejs",
+      "expected_light": "white",
+      "expected_rule_id": "biome.logs"
+    },
+    {
+      "name": "w5_biome_logs_neg",
+      "path": "D:\\UnrelatedTestRoot\\biome_logs\\biomejs",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_nextjs_cli_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\nextjs-nodejs",
+      "expected_light": "yellow",
+      "expected_rule_id": "nextjs.cli-config"
+    },
+    {
+      "name": "w5_nextjs_cli_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\nextjs_cli-config\\nextjs-nodejs",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_nuxt_build_output_neg_no_marker",
+      "path": "D:\\UnrelatedTestRoot\\nuxt_build-output\\.nuxt",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_nuxt_build_output_pos",
+      "path": "D:\\Wave5\\nuxt_build-output\\.nuxt",
+      "expected_light": "green",
+      "expected_rule_id": "nuxt.build-output"
+    },
+    {
+      "name": "w5_nuxt_build_output_neg_program_files",
+      "path": "C:\\Program Files\\Vendor\\nuxt_build-output\\.nuxt",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_nx_user_data_pos",
+      "path": "C:\\Users\\TestUser\\.nx",
+      "expected_light": "red",
+      "expected_rule_id": "nx.user-data"
+    },
+    {
+      "name": "w5_nx_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\nx_user-data\\.nx",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_nx_task_cache_pos",
+      "path": "C:\\Users\\TestUser\\.nx\\a1b2c3\\cache",
+      "expected_light": "green",
+      "expected_rule_id": "nx.task-cache"
+    },
+    {
+      "name": "w5_nx_task_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\nx_task-cache\\cache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_nx_workspace_folder_pos",
+      "path": "D:\\Wave5\\nx_workspace-folder\\.nx",
+      "expected_light": "red",
+      "expected_rule_id": "nx.workspace-folder"
+    },
+    {
+      "name": "w5_nx_workspace_folder_neg_program_files",
+      "path": "C:\\Program Files\\Vendor\\nx_workspace-folder\\.nx",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_powershell_core_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\PowerShell",
+      "expected_light": "red",
+      "expected_rule_id": "powershell.core-local-data"
+    },
+    {
+      "name": "w5_powershell_core_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\powershell_core-local-data\\PowerShell",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_powershell_windows_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\PowerShell",
+      "expected_light": "red",
+      "expected_rule_id": "powershell.windows-local-data"
+    },
+    {
+      "name": "w5_powershell_windows_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\powershell_windows-local-data\\PowerShell",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_sveltekit_build_output_neg_no_marker",
+      "path": "D:\\UnrelatedTestRoot\\sveltekit_build-output\\.svelte-kit",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_sveltekit_build_output_pos",
+      "path": "D:\\Wave5\\sveltekit_build-output\\.svelte-kit",
+      "expected_light": "green",
+      "expected_rule_id": "sveltekit.build-output"
+    },
+    {
+      "name": "w5_sveltekit_build_output_neg_program_files",
+      "path": "C:\\Program Files\\Vendor\\sveltekit_build-output\\.svelte-kit",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_turborepo_cli_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\turborepo",
+      "expected_light": "red",
+      "expected_rule_id": "turborepo.cli-config"
+    },
+    {
+      "name": "w5_turborepo_cli_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\turborepo_cli-config\\turborepo",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_verdaccio_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\verdaccio",
+      "expected_light": "red",
+      "expected_rule_id": "verdaccio.data"
+    },
+    {
+      "name": "w5_verdaccio_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\verdaccio_data\\verdaccio",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_windbg_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\DBG",
+      "expected_light": "red",
+      "expected_rule_id": "windbg.user-data"
+    },
+    {
+      "name": "w5_windbg_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\windbg_user-data\\DBG",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_parcel_cache_neg_no_marker",
+      "path": "D:\\UnrelatedTestRoot\\parcel_cache\\.parcel-cache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_parcel_cache_pos",
+      "path": "D:\\Wave5\\parcel_cache\\.parcel-cache",
+      "expected_light": "green",
+      "expected_rule_id": "parcel.cache"
+    },
+    {
+      "name": "w5_parcel_cache_neg_program_files",
+      "path": "C:\\Program Files\\Vendor\\parcel_cache\\.parcel-cache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_ghostscript_program_pos",
+      "path": "C:\\Program Files\\gs",
+      "expected_light": "red",
+      "expected_rule_id": "ghostscript.program"
+    },
+    {
+      "name": "w5_ghostscript_program_child",
+      "path": "C:\\Program Files\\gs\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "ghostscript.program",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "ghostscript.program"
+    },
+    {
+      "name": "w5_ghostscript_program_neg",
+      "path": "D:\\UnrelatedTestRoot\\ghostscript_program\\gs",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_hugo_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\hugo_cache",
+      "expected_light": "green",
+      "expected_rule_id": "hugo.cache"
+    },
+    {
+      "name": "w5_hugo_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\hugo_cache\\hugo_cache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_lyx_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\lyx2.4",
+      "expected_light": "red",
+      "expected_rule_id": "lyx.user-data"
+    },
+    {
+      "name": "w5_lyx_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\lyx_user-data\\lyx2.4",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_pandoc_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\pandoc",
+      "expected_light": "red",
+      "expected_rule_id": "pandoc.user-data"
+    },
+    {
+      "name": "w5_pandoc_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\pandoc_user-data\\pandoc",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_quarto_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\quarto",
+      "expected_light": "red",
+      "expected_rule_id": "quarto.user-data"
+    },
+    {
+      "name": "w5_quarto_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\quarto_user-data\\quarto",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_scribus_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Scribus",
+      "expected_light": "red",
+      "expected_rule_id": "scribus.user-data"
+    },
+    {
+      "name": "w5_scribus_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\scribus_user-data\\Scribus",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_sigil_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\sigil-ebook\\sigil",
+      "expected_light": "red",
+      "expected_rule_id": "sigil.user-data"
+    },
+    {
+      "name": "w5_sigil_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\sigil_user-data\\sigil",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_tectonic_cache_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\TectonicProject\\Tectonic",
+      "expected_light": "green",
+      "expected_rule_id": "tectonic.cache"
+    },
+    {
+      "name": "w5_tectonic_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\tectonic_cache\\Tectonic",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_tectonic_cache_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\TectonicProject\\Tectonic\\cache",
+      "expected_light": "green",
+      "expected_rule_id": "tectonic.cache"
+    },
+    {
+      "name": "w5_texworks_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\TUG\\TeXworks",
+      "expected_light": "red",
+      "expected_rule_id": "texworks.user-data"
+    },
+    {
+      "name": "w5_texworks_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\texworks_user-data\\TeXworks",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_typst_package_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\typst",
+      "expected_light": "green",
+      "expected_rule_id": "typst.package-cache"
+    },
+    {
+      "name": "w5_typst_package_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\typst_package-cache\\typst",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_typst_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\typst",
+      "expected_light": "red",
+      "expected_rule_id": "typst.user-data"
+    },
+    {
+      "name": "w5_typst_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\typst_user-data\\typst",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_clamav_program_files_pos",
+      "path": "C:\\Program Files\\ClamAV",
+      "expected_light": "red",
+      "expected_rule_id": "clamav.program-files"
+    },
+    {
+      "name": "w5_clamav_program_files_neg",
+      "path": "D:\\UnrelatedTestRoot\\clamav_program-files\\ClamAV",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_clamav_signature_database_pos",
+      "path": "C:\\Program Files\\ClamAV\\database",
+      "expected_light": "red",
+      "expected_rule_id": "clamav.signature-database"
+    },
+    {
+      "name": "w5_clamav_signature_database_neg",
+      "path": "D:\\UnrelatedTestRoot\\clamav_signature-database\\database",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_keepassxc_user_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\KeePassXC",
+      "expected_light": "red",
+      "expected_rule_id": "keepassxc.user-settings"
+    },
+    {
+      "name": "w5_keepassxc_user_settings_neg",
+      "path": "D:\\UnrelatedTestRoot\\keepassxc_user-settings\\KeePassXC",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_keepassxc_local_state_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\KeePassXC",
+      "expected_light": "red",
+      "expected_rule_id": "keepassxc.local-state"
+    },
+    {
+      "name": "w5_keepassxc_local_state_neg",
+      "path": "D:\\UnrelatedTestRoot\\keepassxc_local-state\\KeePassXC",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_portmaster_app_data_pos",
+      "path": "C:\\ProgramData\\Portmaster",
+      "expected_light": "red",
+      "expected_rule_id": "portmaster.app-data"
+    },
+    {
+      "name": "w5_portmaster_app_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\portmaster_app-data\\Portmaster",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_portmaster_v1_install_pos",
+      "path": "C:\\ProgramData\\Safing\\Portmaster",
+      "expected_light": "red",
+      "expected_rule_id": "portmaster.v1-install"
+    },
+    {
+      "name": "w5_portmaster_v1_install_neg",
+      "path": "D:\\UnrelatedTestRoot\\portmaster_v1-install\\Portmaster",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_simplewall_profile_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Henry++\\simplewall",
+      "expected_light": "red",
+      "expected_rule_id": "simplewall.profile"
+    },
+    {
+      "name": "w5_simplewall_profile_neg",
+      "path": "D:\\UnrelatedTestRoot\\simplewall_profile\\simplewall",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_adguard_app_data_pos",
+      "path": "C:\\ProgramData\\Adguard",
+      "expected_light": "red",
+      "expected_rule_id": "adguard.app-data"
+    },
+    {
+      "name": "w5_adguard_app_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\adguard_app-data\\Adguard",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_fort_firewall_app_data_pos_0",
+      "path": "C:\\ProgramData\\Fort Firewall",
+      "expected_light": "red",
+      "expected_rule_id": "fort-firewall.app-data"
+    },
+    {
+      "name": "w5_fort_firewall_app_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\fort-firewall_app-data\\Fort Firewall",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_fort_firewall_app_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Fort Firewall",
+      "expected_light": "red",
+      "expected_rule_id": "fort-firewall.app-data"
+    },
+    {
+      "name": "w5_mullvad_vpn_logs_cache_pos",
+      "path": "C:\\ProgramData\\Mullvad VPN",
+      "expected_light": "white",
+      "expected_rule_id": "mullvad-vpn.logs-cache"
+    },
+    {
+      "name": "w5_mullvad_vpn_logs_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\mullvad-vpn_logs-cache\\Mullvad VPN",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_proton_vpn_user_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Proton\\Proton VPN",
+      "expected_light": "red",
+      "expected_rule_id": "proton-vpn.user-data"
+    },
+    {
+      "name": "w5_proton_vpn_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\proton-vpn_user-data\\Proton VPN",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_proton_vpn_user_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ProtonVPN",
+      "expected_light": "red",
+      "expected_rule_id": "proton-vpn.user-data"
+    },
+    {
+      "name": "w5_boundary_nx_cache_unrelated",
+      "path": "D:\\Photos\\.nx\\cache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_boundary_nx_cache_deep_program_files",
+      "path": "C:\\Program Files\\a\\b\\c\\d\\e\\.nx\\cache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_boundary_nx_cache_wrong_depth",
+      "path": "C:\\Users\\TestUser\\.nx\\a\\b\\cache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_boundary_nx_workspace_no_marker",
+      "path": "D:\\Photos\\.nx",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_boundary_aider_caches_similar_name",
+      "path": "C:\\Users\\TestUser\\.aider\\caches-backup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_boundary_aider_caches_child",
+      "path": "C:\\Users\\TestUser\\.aider\\caches\\other",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_boundary_chroma_cache_sibling",
+      "path": "C:\\Users\\TestUser\\.cache\\chroma\\other",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_boundary_chroma_onnx_child",
+      "path": "C:\\Users\\TestUser\\.cache\\chroma\\onnx_models\\other",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_boundary_clamav_database_similar_name",
+      "path": "C:\\Program Files\\ClamAV\\database-backup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_boundary_clamav_database_child",
+      "path": "C:\\Program Files\\ClamAV\\database\\custom",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w5_boundary_lyx_similar_name",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\lyxBackup",
       "expected_light": "white",
       "expected_rule_id": null
     }

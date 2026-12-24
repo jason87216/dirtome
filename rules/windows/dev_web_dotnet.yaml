@@ -1,0 +1,872 @@
+schema: 1
+
+rules:
+  - id: dotnet.template-engine
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.templateengine"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: .NET 範本引擎資料
+        purpose: .NET 範本引擎（dotnet new 指令用來產生新專案的元件）的預設資料夾，存放已安裝範本套件的清單與套件檔案，並依主機程式與版本分開保存設定和範本索引快取（加快查詢用的暫存清單）。
+        if_deleted: 自行加裝的範本會從清單中消失，需要時得用原本的套件名稱或檔案重新安裝。只存在於這裡的自製範本套件，沒有其他副本就找不回來。
+        advice: 這裡只關係到建立新專案時可用的範本，與已經建立好的專案資料夾是分開的。
+      en:
+        name: .NET Template Engine Data
+        purpose: The default folder of the .NET template engine (the component the dotnet new command uses to create new projects). It stores the list and files of installed template packages, and keeps settings and a template index cache (a temporary list that speeds up lookups) separately for each host program and version.
+        if_deleted: Templates you added yourself disappear from the list and have to be installed again from the original package name or file when needed. A self-made template package that exists only here cannot be recovered without another copy.
+        advice: This only concerns the templates available when creating new projects, and is separate from the folders of projects that already exist.
+    sources:
+      - url: "https://github.com/dotnet/sdk/blob/e0fd7ebdbe751e8bdd43a0b5a58cd7998fe98920/src/TemplateEngine/Microsoft.TemplateEngine.Edge/DefaultPathInfo.cs#L95-L134"
+        accessed: "2026-12-24"
+      - url: "https://github.com/dotnet/sdk/blob/e0fd7ebdbe751e8bdd43a0b5a58cd7998fe98920/src/TemplateEngine/Microsoft.TemplateEngine.Edge/Settings/SettingsFilePaths.cs#L23-L37"
+        accessed: "2026-12-24"
+      - url: "https://github.com/dotnet/sdk/blob/e0fd7ebdbe751e8bdd43a0b5a58cd7998fe98920/src/TemplateEngine/Microsoft.TemplateEngine.Edge/BuiltInManagedProvider/GlobalSettingsTemplatePackageProvider.cs#L27-L44"
+        accessed: "2026-12-24"
+      - url: "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-new-install"
+        accessed: "2026-12-24"
+      - url: "https://github.com/dotnet/sdk/blob/e0fd7ebdbe751e8bdd43a0b5a58cd7998fe98920/src/TemplateEngine/Microsoft.TemplateEngine.Edge/Installers/NuGet/NuGetInstaller.cs#L410-L419"
+        accessed: "2026-12-24"
+
+  - id: expo.cli-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.expo"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Expo 登入狀態與工具資料
+        purpose: Expo（用 JavaScript 開發手機 App 的工具組）的命令列工具在使用者資料夾中保存的資料，包含與 EAS CLI（Expo 的雲端建置工具）共用的登入狀態、開發用的程式碼簽章（證明程式來源的數位憑證）資料，以及下載的 Expo Go 測試程式快取。
+        if_deleted: 保存在這裡的登入狀態會消失，需要重新登入 Expo 帳號。下載過的測試程式會在需要時重新下載，其他本機設定則會回到未設定的狀態。
+        advice: 裡面的 state.json 含有登入用的密鑰，不適合分享或上傳。專案資料夾裡也可能有同名的 .expo 資料夾，那是另一份資料。
+      en:
+        name: Expo Sign-in State and Tool Data
+        purpose: Data kept in the user folder by the command-line tool of Expo (a toolkit for building mobile apps with JavaScript). It includes the sign-in state shared with EAS CLI (the Expo cloud build tool), development code signing data (digital certificates that prove where a program comes from), and a cache of downloaded Expo Go test apps.
+        if_deleted: The sign-in state stored here is lost, so you need to sign in to your Expo account again. Downloaded test apps are downloaded again when needed, and other local settings go back to being unset.
+        advice: The state.json file inside contains a sign-in secret and is not suitable for sharing or uploading. A project folder may also contain a folder named .expo, which holds different data.
+    sources:
+      - url: "https://github.com/expo/expo/blob/c63d6e96bf5b82b9a09591294b29f1fa6b14dd41/packages/@expo/cli/src/api/user/UserSettings.ts#L15-L66"
+        accessed: "2026-12-24"
+      - url: "https://github.com/expo/expo/blob/c63d6e96bf5b82b9a09591294b29f1fa6b14dd41/packages/@expo/cli/src/utils/codesigning.ts#L60"
+        accessed: "2026-12-24"
+      - url: "https://github.com/expo/expo/blob/c63d6e96bf5b82b9a09591294b29f1fa6b14dd41/packages/@expo/cli/src/utils/downloadExpoGoAsync.ts#L21-L27"
+        accessed: "2026-12-24"
+      - url: "https://github.com/expo/expo/blob/c63d6e96bf5b82b9a09591294b29f1fa6b14dd41/packages/@expo/cli/src/start/project/dotExpo.ts#L44-L52"
+        accessed: "2026-12-24"
+
+  - id: powershell.psreadline-history
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/Windows/PowerShell/PSReadLine"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: PowerShell 指令輸入紀錄
+        purpose: PSReadLine（PowerShell 中負責編輯輸入內容與歷史紀錄的模組）保存指令歷史的位置。每種主控程式各有一個文字檔，記錄曾在命令列輸入的指令與內容。
+        if_deleted: 過去輸入的指令紀錄會消失，無法再用歷史搜尋或方向鍵叫出，也不會自動恢復。之後輸入新指令時會重新建立紀錄檔。
+        advice: 紀錄是一般文字檔，可能含有曾直接打在指令裡的密碼或權杖（代替密碼的登入憑證），分享或備份前需要留意。
+      en:
+        name: PowerShell Command History
+        purpose: The place where PSReadLine (the PowerShell module that handles input editing and history) keeps command history. Each host program has its own text file that records commands and data entered at the command line.
+        if_deleted: The record of past commands is lost. It can no longer be brought up with history search or the arrow keys, and it does not come back by itself. A new history file is created when new commands are entered.
+        advice: The history is a plain text file and may contain passwords or tokens (sign-in credentials used in place of a password) that were typed directly in commands, so take care before sharing or backing it up.
+    sources:
+      - url: "https://github.com/MicrosoftDocs/PowerShell-Docs/blob/7fc681d1cd5cfb1a3129621e5be5d53fcee80f66/reference/7.4/PSReadLine/About/about_PSReadLine.md?plain=1#L153-L162"
+        accessed: "2026-12-24"
+      - url: "https://github.com/PowerShell/PSReadLine/blob/a2d143f78904f8a954f8d4b055e55ceca6939bfc/PSReadLine/Cmdlets.cs#L225-L234"
+        accessed: "2026-12-24"
+      - url: "https://github.com/PowerShell/PSReadLine/blob/a2d143f78904f8a954f8d4b055e55ceca6939bfc/PSReadLine/History.cs#L380-L391"
+        accessed: "2026-12-24"
+      - url: "https://github.com/PowerShell/PSReadLine/blob/a2d143f78904f8a954f8d4b055e55ceca6939bfc/PSReadLine/History.cs#L454-L462"
+        accessed: "2026-12-24"
+
+  - id: selenium.manager-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cache/selenium"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Selenium Manager 下載快取與設定
+        purpose: Selenium Manager（網頁自動化測試工具 Selenium 內建的下載管理程式）的預設資料夾，存放自動下載的瀏覽器驅動程式（讓測試程式操控瀏覽器的元件）、測試用瀏覽器與版本資訊，也是自訂設定檔 se-config.toml 的預設位置。
+        if_deleted: 下次執行測試時，找不到的驅動程式或瀏覽器會重新下載，需要網路連線。如果自行放了 se-config.toml，其中的設定會一併消失，沒有備份時可能無法取回。
+        advice: 沒有建立過 se-config.toml 時，這裡主要是可重新下載的檔案。資料夾位置可以用設定變更。
+      en:
+        name: Selenium Manager Download Cache and Settings
+        purpose: The default folder of Selenium Manager (the download manager built into the Selenium web automation testing tool). It stores automatically downloaded browser drivers (components that let test programs control a browser), test browsers, and version information, and is also the default location of the custom settings file se-config.toml.
+        if_deleted: The next time tests run, any driver or browser that is not found is downloaded again, which requires an internet connection. If you placed your own se-config.toml here, its settings are lost too and may be unrecoverable without a backup.
+        advice: If se-config.toml was never created, this folder mainly holds files that can be downloaded again. The folder location can be changed in the settings.
+    sources:
+      - url: "https://www.selenium.dev/documentation/selenium_manager/"
+        accessed: "2026-12-24"
+      - url: "https://github.com/SeleniumHQ/selenium/blob/8e3196d3672b1962ff82b8b2b959e4adebbb151c/rust/src/files.rs#L50"
+        accessed: "2026-12-24"
+      - url: "https://github.com/SeleniumHQ/selenium/blob/8e3196d3672b1962ff82b8b2b959e4adebbb151c/rust/src/files.rs#L613-L619"
+        accessed: "2026-12-24"
+
+  - id: typescript.typings-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/TypeScript"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: TypeScript 型別定義快取
+        purpose: TypeScript 語言服務（在編輯器中提供 JavaScript 與 TypeScript 自動完成和錯誤提示的背景程式）自動下載的型別定義（描述套件有哪些功能的檔案），依 TypeScript 版本分開存放。
+        if_deleted: 語言服務再次需要時會重建資料夾並重新下載型別定義。下載完成前，JavaScript 專案的自動完成提示可能較少，離線時則要等恢復連線。
+        advice: 這裡是編輯器共用的快取，與各專案 node_modules 資料夾中自行安裝的型別套件是分開的。
+      en:
+        name: TypeScript Type Definition Cache
+        purpose: Type definitions (files that describe what a package offers) downloaded automatically by the TypeScript language service (the background program that provides completion and error hints for JavaScript and TypeScript in editors), stored separately for each TypeScript version.
+        if_deleted: The language service recreates the folder and downloads the type definitions again when it needs them. Until that finishes, JavaScript projects may show fewer completion hints, and when offline this waits until the connection returns.
+        advice: This is a cache shared by editors and is separate from type packages you installed in the node_modules folder of each project.
+    sources:
+      - url: "https://github.com/microsoft/TypeScript/blob/c63de15a992d37f0d6cec03ac7631872838602cb/src/tsserver/nodeServer.ts#L624-L634"
+        accessed: "2026-12-24"
+      - url: "https://github.com/microsoft/TypeScript/blob/c63de15a992d37f0d6cec03ac7631872838602cb/src/typingsInstallerCore/typingsInstaller.ts#L387-L400"
+        accessed: "2026-12-24"
+      - url: "https://github.com/microsoft/typescript-go/blob/89d5d5b2849a0db0957065889ca58536fa6d2e4a/internal/vfs/osvfs/os.go#L230-L243"
+        accessed: "2026-12-24"
+      - url: "https://github.com/microsoft/typescript-go/blob/89d5d5b2849a0db0957065889ca58536fa6d2e4a/internal/project/ata/ata.go#L466-L472"
+        accessed: "2026-12-24"
+
+  - id: visual-studio.local-user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/VisualStudio"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Visual Studio 個人設定與延伸模組
+        purpose: Visual Studio（微軟的程式開發軟體）各版本在本機保存的個人資料，包含關閉程式時自動備份的設定檔、只為目前使用者安裝的延伸模組（擴充功能），以及該版本專用的私有登錄檔（存放設定的資料庫檔案）。
+        if_deleted: 本機的設定備份與個人安裝的延伸模組會消失，延伸模組需要重新安裝。未同步到帳號或另外匯出的自訂設定可能無法找回。
+        advice: 每個 Visual Studio 版本有各自的子資料夾。這裡不是程式本體，也不是預設的專案存放位置。
+      en:
+        name: Visual Studio Personal Settings and Extensions
+        purpose: Personal data that each version of Visual Studio (Microsoft software for developing programs) keeps on this computer. It includes the settings file backed up automatically when the program closes, extensions (add-on features) installed only for the current user, and a private registry file (a database file that stores settings) for that version.
+        if_deleted: The local settings backup and personally installed extensions are lost, and the extensions have to be installed again. Custom settings that were not synchronized to an account or exported elsewhere may not be recoverable.
+        advice: Each Visual Studio version has its own subfolder. This is neither the program itself nor the default location for projects.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/visualstudio/ide/personalizing-the-visual-studio-ide"
+        accessed: "2026-12-24"
+      - url: "https://learn.microsoft.com/en-us/visualstudio/ide/finding-and-using-visual-studio-extensions"
+        accessed: "2026-12-24"
+      - url: "https://learn.microsoft.com/en-us/visualstudio/install/tools-for-managing-visual-studio-instances"
+        accessed: "2026-12-24"
+
+  - id: visual-studio.roaming-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/VisualStudio"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Visual Studio 漫遊資料夾
+        purpose: Visual Studio（微軟的程式開發軟體）在漫遊應用程式資料（公司網路環境中可隨帳號移動的資料區）下的資料夾，依版本分開。官方文件確認的內容是用記錄模式啟動後產生的活動記錄檔 ActivityLog.xml，用於排查問題。
+        if_deleted: 已產生的活動記錄會消失，再次用記錄模式啟動時才會產生新的記錄。其他內容的影響目前沒有查到官方說明。
+        advice: 個人設定備份與延伸模組（擴充功能）的主要位置在 AppData/Local 下的同名資料夾。
+      en:
+        name: Visual Studio Roaming Folder
+        purpose: The folder of Visual Studio (Microsoft software for developing programs) under roaming application data (an area that can follow an account across a company network), separated by version. The content confirmed by official documentation is ActivityLog.xml, an activity log created after starting in logging mode and used for troubleshooting.
+        if_deleted: Existing activity logs are lost, and a new log is created only when the program is started in logging mode again. No official description of the effect on other content was found.
+        advice: The main location for personal settings backups and extensions (add-on features) is the folder with the same name under AppData/Local.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/visualstudio/ide/reference/log-devenv-exe"
+        accessed: "2026-12-24"
+
+  - id: visual-studio.installer
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{ProgramFilesX86}/Microsoft Visual Studio/Installer"
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Visual Studio 安裝管理程式
+        purpose: Visual Studio Installer（安裝、更新、修復與移除 Visual Studio 的管理程式）本體所在的資料夾。Visual Studio 是微軟的程式開發軟體。
+        if_deleted: 無法再從這個管理程式更新、修改、修復或移除已安裝的 Visual Studio，需要重新取得微軟的安裝程式才能恢復。
+        advice: 這是管理工具，不是一次性的安裝檔。同一台電腦上的多個 Visual Studio 版本會共用它。
+      en:
+        name: Visual Studio Installer Program
+        purpose: The folder that holds Visual Studio Installer itself (the program that installs, updates, repairs, and removes Visual Studio). Visual Studio is Microsoft software for developing programs.
+        if_deleted: Installed copies of Visual Studio can no longer be updated, modified, repaired, or removed from this program until you obtain the Microsoft installer again.
+        advice: This is a management tool, not a one-time setup file. Multiple versions of Visual Studio on the same computer share it.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/visualstudio/install/uninstall-visual-studio"
+        accessed: "2026-12-24"
+      - url: "https://learn.microsoft.com/en-us/visualstudio/install/repair-visual-studio"
+        accessed: "2026-12-24"
+      - url: "https://learn.microsoft.com/en-us/visualstudio/install/install-visual-studio"
+        accessed: "2026-12-24"
+
+  - id: visual-studio.package-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Microsoft/VisualStudio/Packages"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Visual Studio 安裝套件快取
+        purpose: Visual Studio Installer（安裝與維護 Visual Studio 的管理程式）預設存放套件資訊清單與已下載安裝套件的位置，供修復或修改安裝時使用。
+        if_deleted: 安裝套件缺少時，管理程式會在需要時重新下載，沒有網路就可能無法修復。這裡也有套件資訊清單，微軟提醒快取位置處理不當可能讓日後的安裝出問題。其他內容的影響目前沒有查到官方說明。
+        advice: 即使設定為不保留下載的套件，這裡仍會留下套件資訊。快取位置可由系統管理員的原則設定變更。
+      en:
+        name: Visual Studio Installation Package Cache
+        purpose: The default location where Visual Studio Installer (the program that installs and maintains Visual Studio) keeps package manifests and downloaded installation packages, used when repairing or modifying an installation.
+        if_deleted: When installation packages are missing, the installer downloads them again as needed, and a repair may not be possible without an internet connection. Package manifests are kept here too, and Microsoft warns that mishandling the cache location might cause problems with future installations. No official description of the effect on other content was found.
+        advice: Package information remains here even when downloaded packages are set not to be kept. The cache location can be changed by an administrator policy.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/visualstudio/install/disable-or-move-the-package-cache"
+        accessed: "2026-12-24"
+      - url: "https://learn.microsoft.com/en-us/visualstudio/install/configure-policies-for-enterprise-deployments"
+        accessed: "2026-12-24"
+      - url: "https://learn.microsoft.com/en-us/visualstudio/install/change-installation-locations"
+        accessed: "2026-12-24"
+
+  - id: windows-sdk.installation
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{ProgramFilesX86}/Windows Kits"
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Windows SDK 開發工具
+        purpose: Windows SDK（開發 Windows 程式所需的工具組）的預設安裝位置，包含標頭檔與程式庫（供程式呼叫系統功能的定義與元件）、建置工具，以及替程式加上數位簽章的 SignTool 等工具。
+        if_deleted: 依賴這套工具的開發軟體可能無法建置 Windows 程式，簽章等工具也無法使用，需要重新安裝 Windows SDK 才能恢復。
+        advice: 同一處可能並存多個 SDK 版本，不同專案可能指定不同版本。Windows ADK（部署 Windows 用的工具組）預設也安裝在這裡。
+      en:
+        name: Windows SDK Development Tools
+        purpose: The default installation location of the Windows SDK (the set of tools needed to develop Windows programs). It includes headers and libraries (definitions and components that let programs call system features), build tools, and tools such as SignTool, which adds digital signatures to programs.
+        if_deleted: Development software that relies on these tools may be unable to build Windows programs, and tools such as the signing tool stop being available until the Windows SDK is installed again.
+        advice: Several SDK versions may exist side by side here, and different projects may require different versions. The Windows ADK (a set of tools for deploying Windows) is also installed here by default.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/seccrypto/signtool"
+        accessed: "2026-12-24"
+      - url: "https://learn.microsoft.com/en-us/windows/apps/windows-sdk/"
+        accessed: "2026-12-24"
+      - url: "https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads"
+        accessed: "2026-12-24"
+      - url: "https://learn.microsoft.com/en-us/windows/deployment/customize-boot-image"
+        accessed: "2026-12-24"
+
+  - id: angular.build-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.angular"
+      exclude_paths:
+        - "{Windows}/.angular"
+        - "{Windows}/*/.angular"
+        - "{Windows}/*/*/.angular"
+        - "{Windows}/*/*/*/.angular"
+        - "{Windows}/*/*/*/*/.angular"
+        - "{ProgramFiles}/.angular"
+        - "{ProgramFiles}/*/.angular"
+        - "{ProgramFiles}/*/*/.angular"
+        - "{ProgramFiles}/*/*/*/.angular"
+        - "{ProgramFiles}/*/*/*/*/.angular"
+        - "{ProgramFilesX86}/.angular"
+        - "{ProgramFilesX86}/*/.angular"
+        - "{ProgramFilesX86}/*/*/.angular"
+        - "{ProgramFilesX86}/*/*/*/.angular"
+        - "{ProgramFilesX86}/*/*/*/*/.angular"
+        - "{ProgramData}/.angular"
+        - "{ProgramData}/*/.angular"
+        - "{ProgramData}/*/*/.angular"
+        - "{ProgramData}/*/*/*/.angular"
+        - "{ProgramData}/*/*/*/*/.angular"
+      parent_contains: ["angular.json"]
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Angular 專案快取資料夾
+        purpose: Angular CLI（網頁框架 Angular 的命令列工具）在專案中建立的資料夾，預設將建置快取（保留上次編譯結果以加快下次處理的暫存檔）存放在其中的 cache 子資料夾。
+        if_deleted: 其中的建置快取會在下次建置或啟動開發伺服器時重新產生，第一次會比較慢。其他內容的影響目前沒有查到官方說明。
+        advice: 這是專案根目錄中與 angular.json 並列的資料夾。快取位置可在 angular.json 中變更，cache 以外的內容可能因專案設定或使用的工具而異。
+      en:
+        name: Angular Project Cache Folder
+        purpose: A folder created in a project by Angular CLI (the command-line tool of the Angular web framework). By default, the build cache (temporary files that keep earlier compilation results to speed up the next run) is stored in its cache subfolder.
+        if_deleted: The build cache in it is recreated by the next build or development server start, so the first run is slower. No official description of the effect on other content was found.
+        advice: This folder sits next to angular.json in the project root. The cache location can be changed in angular.json, and content outside the cache subfolder may vary with project settings and tools.
+    sources:
+      - url: "https://github.com/angular/angular-cli/blob/9f25602a1d055c878da7d5db0f6e823bd1656ec4/packages/angular/cli/src/commands/cache/long-description.md?plain=1#L1-L3"
+        accessed: "2026-12-24"
+      - url: "https://github.com/angular/angular-cli/blob/9f25602a1d055c878da7d5db0f6e823bd1656ec4/packages/angular/build/src/utils/normalize-cache.ts#L119-L142"
+        accessed: "2026-12-24"
+      - url: "https://github.com/angular/angular-cli/blob/9f25602a1d055c878da7d5db0f6e823bd1656ec4/packages/angular/cli/src/commands/cache/clean/cli.ts#L18-L42"
+        accessed: "2026-12-24"
+
+  - id: astro.cli-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/astro"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: manual
+    text:
+      zh-TW:
+        name: Astro 全域偏好與使用統計設定
+        purpose: Astro（製作網站的前端框架）命令列工具的全域設定資料夾。Config 子資料夾中的 config.json 記錄是否允許匿名使用統計、告知訊息的顯示時間與一組匿名識別碼；settings.json 則記錄套用到所有專案的偏好，例如是否顯示開發工具列、是否檢查更新。
+        if_deleted: Astro 會重新產生匿名識別碼，其他選項回到預設值。先前若關閉過使用統計、開發工具列或更新檢查，這些選擇會消失，需要重新設定。
+        advice: 這裡不是網站專案的位置，也不含網站內容。
+      en:
+        name: Astro Global Preferences & Usage Statistics Settings
+        purpose: The global settings folder of the command-line tool of Astro (a front-end framework for building websites). In the Config subfolder, config.json records whether anonymous usage statistics are allowed, when the notice was shown, and an anonymous identifier, while settings.json records preferences that apply to all projects, such as whether to show the development toolbar and check for updates.
+        if_deleted: Astro generates a new anonymous identifier, and other options return to their defaults. If you previously turned off usage statistics, the development toolbar, or update checks, those choices are lost and have to be set again.
+        advice: This is not where website projects are kept, and it contains no website content.
+    sources:
+      - url: "https://github.com/withastro/astro/blob/0101b4b7a77f747cfa61b72d4dcbe4b5ec2fd74d/packages/telemetry/src/config.ts#L12-L66"
+        accessed: "2026-12-24"
+      - url: "https://github.com/withastro/astro/blob/0101b4b7a77f747cfa61b72d4dcbe4b5ec2fd74d/packages/telemetry/src/config-keys.ts#L3-L8"
+        accessed: "2026-12-24"
+      - url: "https://github.com/withastro/astro/blob/0101b4b7a77f747cfa61b72d4dcbe4b5ec2fd74d/packages/telemetry/src/index.ts#L70-L103"
+        accessed: "2026-12-24"
+      - url: "https://github.com/withastro/astro/blob/0101b4b7a77f747cfa61b72d4dcbe4b5ec2fd74d/packages/astro/src/preferences/index.ts#L135-L142"
+        accessed: "2026-12-24"
+      - url: "https://github.com/withastro/astro/blob/0101b4b7a77f747cfa61b72d4dcbe4b5ec2fd74d/packages/astro/src/preferences/defaults.ts#L1-L10"
+        accessed: "2026-12-24"
+
+  - id: biome.logs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/biomejs"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Biome 執行記錄
+        purpose: Biome（檢查與整理 JavaScript 等程式碼格式的工具）的本機資料夾，在 biome/cache/biome-logs 下存放背景服務的執行記錄，供排查問題使用。
+        if_deleted: 過去的執行記錄會消失，無法再用來追查先前的問題。Biome 需要時會重新建立資料夾並寫入新的記錄。
+        advice: 記錄可能包含專案的檔案路徑，分享前需要留意。各專案的 Biome 設定檔通常放在專案資料夾裡，不在這裡。
+      en:
+        name: Biome Logs
+        purpose: The local folder of Biome (a tool that checks and formats code such as JavaScript). Logs of its background service are stored under biome/cache/biome-logs for troubleshooting.
+        if_deleted: Past logs are lost and can no longer be used to look into earlier problems. Biome recreates the folder and writes new logs when needed.
+        advice: The logs may contain file paths of projects, so take care before sharing them. The Biome settings file of each project is usually kept in the project folder, not here.
+    sources:
+      - url: "https://github.com/biomejs/biome/blob/fe187124fb362f8e52a74609199a9f3b736f55ec/crates/biome_fs/src/utils.rs#L18-L38"
+        accessed: "2026-12-24"
+      - url: "https://github.com/biomejs/biome/blob/fe187124fb362f8e52a74609199a9f3b736f55ec/crates/biome_cli/src/commands/daemon.rs#L203-L241"
+        accessed: "2026-12-24"
+      - url: "https://github.com/biomejs/biome/blob/fe187124fb362f8e52a74609199a9f3b736f55ec/crates/biome_cli/src/commands/clean.rs#L8-L19"
+        accessed: "2026-12-24"
+
+  - id: nextjs.cli-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/nextjs-nodejs"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: manual
+    text:
+      zh-TW:
+        name: Next.js 使用統計設定
+        purpose: Next.js（製作網站的前端框架）的全域設定資料夾。其中 Config/config.json 記錄是否允許匿名使用統計、告知訊息的顯示時間，以及產生匿名識別資料用的隨機值。
+        if_deleted: Next.js 會重新產生匿名識別資料並再次顯示告知訊息。先前若用命令關閉過使用統計，這個選擇會消失並回到預設的開啟狀態，需要重新關閉。
+        advice: 這裡不是網站專案的位置。專案的建置結果預設放在各專案的 .next 資料夾。
+      en:
+        name: Next.js Usage Statistics Settings
+        purpose: The global settings folder of Next.js (a front-end framework for building websites). Config/config.json inside records whether anonymous usage statistics are allowed, when the notice was shown, and random values used to create anonymous identification data.
+        if_deleted: Next.js generates new anonymous identification data and shows the notice again. If you previously turned off usage statistics by command, that choice is lost and returns to the default of being on, so it has to be turned off again.
+        advice: This is not where website projects are kept. The build output of a project is in the .next folder of that project by default.
+    sources:
+      - url: "https://github.com/vercel/next.js/blob/f4e2a0146342763467ae273d4413cf6896e30f71/packages/next/src/telemetry/storage.ts#L13-L57"
+        accessed: "2026-12-24"
+      - url: "https://github.com/vercel/next.js/blob/f4e2a0146342763467ae273d4413cf6896e30f71/packages/next/src/telemetry/storage.ts#L132-L173"
+        accessed: "2026-12-24"
+      - url: "https://github.com/vercel/next.js/blob/f4e2a0146342763467ae273d4413cf6896e30f71/packages/next/src/compiled/conf/index.js#L1"
+        accessed: "2026-12-24"
+
+  - id: nuxt.build-output
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.nuxt"
+      exclude_paths:
+        - "{Windows}/.nuxt"
+        - "{Windows}/*/.nuxt"
+        - "{Windows}/*/*/.nuxt"
+        - "{Windows}/*/*/*/.nuxt"
+        - "{Windows}/*/*/*/*/.nuxt"
+        - "{ProgramFiles}/.nuxt"
+        - "{ProgramFiles}/*/.nuxt"
+        - "{ProgramFiles}/*/*/.nuxt"
+        - "{ProgramFiles}/*/*/*/.nuxt"
+        - "{ProgramFiles}/*/*/*/*/.nuxt"
+        - "{ProgramFilesX86}/.nuxt"
+        - "{ProgramFilesX86}/*/.nuxt"
+        - "{ProgramFilesX86}/*/*/.nuxt"
+        - "{ProgramFilesX86}/*/*/*/.nuxt"
+        - "{ProgramFilesX86}/*/*/*/*/.nuxt"
+        - "{ProgramData}/.nuxt"
+        - "{ProgramData}/*/.nuxt"
+        - "{ProgramData}/*/*/.nuxt"
+        - "{ProgramData}/*/*/*/.nuxt"
+        - "{ProgramData}/*/*/*/*/.nuxt"
+      parent_contains: ["package.json"]
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Nuxt 開發產生檔
+        purpose: Nuxt（以 Vue 為基礎的網站框架）在專案中自動產生的資料夾，存放依專案目錄結構產生的程式碼與型別定義（描述程式功能、供編輯器提示的檔案）。
+        if_deleted: 下次啟動 Nuxt 開發模式時會重新產生整個資料夾。在那之前，編輯器可能暫時顯示找不到型別的錯誤。
+        advice: 這是專案根目錄中與 package.json 並列的資料夾。直接改在裡面的內容會在重新產生時被覆蓋。
+      en:
+        name: Nuxt Generated Development Files
+        purpose: A folder generated automatically in a project by Nuxt (a website framework based on Vue). It holds code generated from the project directory structure and type definitions (files that describe program features and provide editor hints).
+        if_deleted: The whole folder is generated again the next time Nuxt development mode starts. Until then, the editor may temporarily report missing types.
+        advice: This folder sits next to package.json in the project root. Changes made directly inside it are overwritten when it is generated again.
+    sources:
+      - url: "https://github.com/nuxt/nuxt/blob/013ad372c99b2619de7f0d43ad15584d1e131e80/docs/2.directory-structure/0.nuxt.md?plain=1#L12-L20"
+        accessed: "2026-12-24"
+
+  - id: nx.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.nx"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nx 使用者共用資料
+        purpose: Nx（管理多個程式專案建置工作的工具）在使用者資料夾中的共用資料。每個工作區（一組一起管理的專案）各有一個子資料夾，存放工作結果快取與資料庫，另外也可能有編輯器擴充功能 Nx Console 的偏好設定。
+        if_deleted: 各工作區需要重新執行建置或測試並再次累積快取，第一次會比較慢。工作執行紀錄與 Nx Console 的安裝偏好可能消失。
+        advice: 較新版本的 Nx 才會預設使用這個位置，同一個工作區的多份副本會共用它。
+      en:
+        name: Nx Shared User Data
+        purpose: Shared data in the user folder of Nx (a tool that manages build work across multiple code projects). Each workspace (a set of projects managed together) has a subfolder holding a cache of task results and databases, and preferences of the Nx Console editor extension may also be here.
+        if_deleted: Each workspace has to run builds or tests again and build up its cache, so the first run is slower. Task run records and the Nx Console installation preference may be lost.
+        advice: Only newer versions of Nx use this location by default, and multiple copies of the same workspace share it.
+    sources:
+      - url: "https://github.com/nrwl/nx/blob/89aa2d664d3d83dade04272cc65e5a58eca74cdc/astro-docs/src/content/docs/kb/change-cache-location.mdoc?plain=1#L9-L53"
+        accessed: "2026-12-24"
+      - url: "https://github.com/nrwl/nx/blob/89aa2d664d3d83dade04272cc65e5a58eca74cdc/packages/nx/src/native/config/dir.rs#L25-L31"
+        accessed: "2026-12-24"
+      - url: "https://github.com/nrwl/nx/blob/89aa2d664d3d83dade04272cc65e5a58eca74cdc/packages/nx/src/native/ide/preferences.rs#L8-L27"
+        accessed: "2026-12-24"
+
+  - id: nx.task-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.nx/*/cache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Nx 工作結果快取
+        purpose: Nx（管理多個程式專案建置工作的工具）保存建置、測試等工作結果的快取，包含產生的檔案與當時的畫面輸出，讓相同的工作可以直接取用先前結果。
+        if_deleted: 找不到先前結果時，Nx 會重新執行該項工作並再次存入快取，第一次會比較慢。
+        advice: 較新版本預設放在使用者資料夾的 .nx 下，舊版本或特定情況則放在專案的 .nx 資料夾內，不在這個位置。
+      en:
+        name: Nx Task Result Cache
+        purpose: A cache in which Nx (a tool that manages build work across multiple code projects) keeps the results of tasks such as builds and tests, including generated files and the screen output from that run, so identical tasks can reuse earlier results.
+        if_deleted: When an earlier result is not found, Nx runs the task again and stores the result in the cache again, so the first run is slower.
+        advice: Newer versions keep it under .nx in the user folder by default, while older versions or certain situations keep it inside the .nx folder of the project instead of here.
+    sources:
+      - url: "https://github.com/nrwl/nx/blob/89aa2d664d3d83dade04272cc65e5a58eca74cdc/astro-docs/src/content/docs/features/cache-task-results.mdoc?plain=1#L16-L34"
+        accessed: "2026-12-24"
+      - url: "https://github.com/nrwl/nx/blob/89aa2d664d3d83dade04272cc65e5a58eca74cdc/astro-docs/src/content/docs/kb/change-cache-location.mdoc?plain=1#L9-L50"
+        accessed: "2026-12-24"
+      - url: "https://github.com/nrwl/nx/blob/89aa2d664d3d83dade04272cc65e5a58eca74cdc/packages/nx/src/native/cache/cache.rs#L1569-L1572"
+        accessed: "2026-12-24"
+
+  - id: nx.workspace-folder
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.nx"
+      exclude_paths:
+        - "{UserProfile}/.nx"
+        - "{Windows}/.nx"
+        - "{Windows}/*/.nx"
+        - "{Windows}/*/*/.nx"
+        - "{Windows}/*/*/*/.nx"
+        - "{Windows}/*/*/*/*/.nx"
+        - "{ProgramFiles}/.nx"
+        - "{ProgramFiles}/*/.nx"
+        - "{ProgramFiles}/*/*/.nx"
+        - "{ProgramFiles}/*/*/*/.nx"
+        - "{ProgramFiles}/*/*/*/*/.nx"
+        - "{ProgramFilesX86}/.nx"
+        - "{ProgramFilesX86}/*/.nx"
+        - "{ProgramFilesX86}/*/*/.nx"
+        - "{ProgramFilesX86}/*/*/*/.nx"
+        - "{ProgramFilesX86}/*/*/*/*/.nx"
+        - "{ProgramData}/.nx"
+        - "{ProgramData}/*/.nx"
+        - "{ProgramData}/*/*/.nx"
+        - "{ProgramData}/*/*/*/.nx"
+        - "{ProgramData}/*/*/*/*/.nx"
+      parent_contains: ["nx.json"]
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nx 專案工作資料夾
+        purpose: Nx（管理多個程式專案建置工作的工具）在專案中的資料夾。除了快取與工作區資料，也可能存放版本計畫（說明下次發行要更新哪些內容的文字檔），或在沒有 package.json 的專案中存放 Nx 本身的安裝檔。
+        if_deleted: 快取可以重新累積，但尚未發行的版本計畫會消失，除非已納入版本控制（保存檔案歷次變更的系統，例如 Git）。使用專案內安裝方式時，Nx 需要重新安裝才能執行。
+        advice: 其中的 cache 子資料夾是工作結果快取，version-plans 子資料夾則是人工撰寫或由命令建立、應隨專案保存的內容。
+      en:
+        name: Nx Project Folder
+        purpose: The folder in a project used by Nx (a tool that manages build work across multiple code projects). Besides caches and workspace data, it may hold version plans (text files describing what the next release will update) or, in projects without package.json, the installation files of Nx itself.
+        if_deleted: Caches can build up again, but version plans that have not been released are lost unless they are in version control (a system that keeps the history of file changes, such as Git). Where Nx is installed inside the project, it has to be installed again before it can run.
+        advice: The cache subfolder is the task result cache, while the version-plans subfolder holds content written by hand or created by a command that should be kept with the project.
+    sources:
+      - url: "https://github.com/nrwl/nx/blob/89aa2d664d3d83dade04272cc65e5a58eca74cdc/astro-docs/src/content/docs/guides/Nx%20Release/file-based-versioning-version-plans.mdoc?plain=1#L36"
+        accessed: "2026-12-24"
+      - url: "https://github.com/nrwl/nx/blob/89aa2d664d3d83dade04272cc65e5a58eca74cdc/astro-docs/src/content/docs/kb/install-non-javascript.mdoc?plain=1#L40"
+        accessed: "2026-12-24"
+      - url: "https://github.com/nrwl/nx/blob/89aa2d664d3d83dade04272cc65e5a58eca74cdc/astro-docs/src/content/docs/kb/change-cache-location.mdoc?plain=1#L40-L50"
+        accessed: "2026-12-24"
+
+  - id: powershell.core-local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/PowerShell"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PowerShell 7 本機資料
+        purpose: PowerShell 6 以後版本（與 Windows 內建版本分開安裝的命令列工具）的本機資料夾，主要存放模組分析快取（記錄各模組有哪些指令，加快查詢的暫存檔）與啟動資料。在特別設定的遠端連線環境中，也可能有連線使用者的檔案區 DriveRoots。
+        if_deleted: 模組分析快取會在之後使用 PowerShell 時重新建立，起初查詢指令可能較慢。如果有 DriveRoots 資料夾，存放在裡面的使用者檔案不會自動恢復。
+        advice: 自行安裝的模組與啟動設定檔預設放在「文件」下的 PowerShell 資料夾，不在這裡。
+      en:
+        name: PowerShell 7 Local Data
+        purpose: The local folder of PowerShell 6 and later (a command-line tool installed separately from the version built into Windows). It mainly holds the module analysis cache (temporary files that record which commands each module has, to speed up lookups) and startup data. In specially configured remote connection environments, it may also contain DriveRoots, a file area for connected users.
+        if_deleted: The module analysis cache is recreated when PowerShell is used later, and command lookups may be slower at first. If there is a DriveRoots folder, user files stored in it do not come back by themselves.
+        advice: Modules you installed and startup profile files are in the PowerShell folder under Documents by default, not here.
+    sources:
+      - url: "https://github.com/MicrosoftDocs/PowerShell-Docs/blob/7fc681d1cd5cfb1a3129621e5be5d53fcee80f66/reference/7.4/Microsoft.PowerShell.Core/About/about_Environment_Variables.md?plain=1#L429-L449"
+        accessed: "2026-12-24"
+      - url: "https://github.com/PowerShell/PowerShell/blob/6460b241f9291c850a0df92000b3544191739748/src/System.Management.Automation/CoreCLR/CorePsPlatform.cs#L169-L172"
+        accessed: "2026-12-24"
+      - url: "https://github.com/PowerShell/PowerShell/blob/6460b241f9291c850a0df92000b3544191739748/src/System.Management.Automation/engine/Modules/AnalysisCache.cs#L758-L768"
+        accessed: "2026-12-24"
+      - url: "https://github.com/PowerShell/PowerShell/blob/6460b241f9291c850a0df92000b3544191739748/src/System.Management.Automation/engine/InitialSessionState.cs#L2819-L2830"
+        accessed: "2026-12-24"
+
+  - id: powershell.windows-local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/Windows/PowerShell"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows PowerShell 快取與套件來源設定
+        purpose: Windows PowerShell 5.1（Windows 內建的命令列工具）的本機資料夾，存放模組分析快取（記錄各模組有哪些指令的暫存檔）。PowerShellGet（下載與安裝模組的工具）也在這裡保存自行登記的套件來源與相關設定。
+        if_deleted: 模組分析快取會自動重建，但自行加入的套件來源（例如公司內部的模組伺服器）與 PowerShellGet 設定會消失，需要重新登記。
+        advice: 套件來源設定位於 PowerShellGet 子資料夾，使用 PowerShellGet 的 PowerShell 7 也可能共用。
+      en:
+        name: Windows PowerShell Cache and Package Source Settings
+        purpose: The local folder of Windows PowerShell 5.1 (the command-line tool built into Windows), which holds the module analysis cache (temporary files that record which commands each module has). PowerShellGet (a tool that downloads and installs modules) also keeps package sources you registered and related settings here.
+        if_deleted: The module analysis cache is recreated automatically, but package sources you added (such as an internal company module server) and PowerShellGet settings are lost and have to be registered again.
+        advice: The package source settings are in the PowerShellGet subfolder, and PowerShell 7 may share them when it uses PowerShellGet.
+    sources:
+      - url: "https://github.com/MicrosoftDocs/PowerShell-Docs/blob/7fc681d1cd5cfb1a3129621e5be5d53fcee80f66/reference/5.1/Microsoft.PowerShell.Core/About/about_Environment_Variables.md?plain=1#L356-L374"
+        accessed: "2026-12-24"
+      - url: "https://github.com/PowerShell/PowerShellGetv2/blob/3b38eec8742d6b6f26cf0f010e0dd95691ed5ade/src/PowerShellGet/private/modulefile/PartOne.ps1#L92-L104"
+        accessed: "2026-12-24"
+
+  - id: sveltekit.build-output
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.svelte-kit"
+      exclude_paths:
+        - "{Windows}/.svelte-kit"
+        - "{Windows}/*/.svelte-kit"
+        - "{Windows}/*/*/.svelte-kit"
+        - "{Windows}/*/*/*/.svelte-kit"
+        - "{Windows}/*/*/*/*/.svelte-kit"
+        - "{ProgramFiles}/.svelte-kit"
+        - "{ProgramFiles}/*/.svelte-kit"
+        - "{ProgramFiles}/*/*/.svelte-kit"
+        - "{ProgramFiles}/*/*/*/.svelte-kit"
+        - "{ProgramFiles}/*/*/*/*/.svelte-kit"
+        - "{ProgramFilesX86}/.svelte-kit"
+        - "{ProgramFilesX86}/*/.svelte-kit"
+        - "{ProgramFilesX86}/*/*/.svelte-kit"
+        - "{ProgramFilesX86}/*/*/*/.svelte-kit"
+        - "{ProgramFilesX86}/*/*/*/*/.svelte-kit"
+        - "{ProgramData}/.svelte-kit"
+        - "{ProgramData}/*/.svelte-kit"
+        - "{ProgramData}/*/*/.svelte-kit"
+        - "{ProgramData}/*/*/*/.svelte-kit"
+        - "{ProgramData}/*/*/*/*/.svelte-kit"
+      parent_contains: ["package.json"]
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: SvelteKit 開發產生檔
+        purpose: SvelteKit（以 Svelte 為基礎的網站框架）在開發與建置專案時自動產生的資料夾，存放型別定義（描述程式功能、供編輯器提示的檔案）與建置過程的中間檔案。
+        if_deleted: 下次啟動開發模式或建置專案時會重新產生。在那之前，編輯器可能暫時顯示找不到型別的錯誤。已建置好的結果也會消失，預覽正式版前需要重新建置。
+        advice: 這是專案根目錄中與 package.json 並列的資料夾，不含自己撰寫的原始碼。位置可在專案設定中變更。
+      en:
+        name: SvelteKit Generated Files
+        purpose: A folder generated automatically by SvelteKit (a website framework based on Svelte) while a project is developed and built. It holds type definitions (files that describe program features and provide editor hints) and intermediate files from the build.
+        if_deleted: It is generated again the next time development mode starts or the project is built. Until then, the editor may temporarily report missing types. Existing build results are also lost, so the project has to be built again before previewing the production version.
+        advice: This folder sits next to package.json in the project root and does not contain source code you wrote. Its location can be changed in the project settings.
+    sources:
+      - url: "https://github.com/sveltejs/kit/blob/de9b4a19ba3dc29880ddd432fb5c1eff24709c79/documentation/docs/10-getting-started/30-project-structure.md?plain=1#L88-L90"
+        accessed: "2026-12-24"
+      - url: "https://github.com/sveltejs/kit/blob/de9b4a19ba3dc29880ddd432fb5c1eff24709c79/packages/kit/src/core/config/options.js#L161"
+        accessed: "2026-12-24"
+      - url: "https://github.com/sveltejs/kit/blob/de9b4a19ba3dc29880ddd432fb5c1eff24709c79/packages/kit/src/exports/vite/preview/index.js#L30-L34"
+        accessed: "2026-12-24"
+
+  - id: turborepo.cli-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/turborepo"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Turborepo 登入與全域設定
+        purpose: Turborepo（加快多專案建置的工具）的全域設定資料夾，存放登入權杖（代替密碼的登入憑證）、全域設定，以及匿名使用統計的偏好。
+        if_deleted: 保存在這裡的登入狀態與全域設定會消失。使用遠端快取（與團隊共用建置結果的線上空間）時需要重新登入，使用統計的選擇也會回到預設值。
+        advice: 裡面的 auth.json 與 config.json 可能含有登入權杖，不適合分享或上傳。各專案的 turbo.json 設定檔不在這裡。
+      en:
+        name: Turborepo Sign-in and Global Settings
+        purpose: The global settings folder of Turborepo (a tool that speeds up builds across multiple projects). It stores sign-in tokens (credentials used in place of a password), global settings, and the preference for anonymous usage statistics.
+        if_deleted: The sign-in state and global settings stored here are lost. You need to sign in again to use the remote cache (online space for sharing build results with a team), and the usage statistics choice returns to its default.
+        advice: The auth.json and config.json files inside may contain sign-in tokens and are not suitable for sharing or uploading. The turbo.json settings file of each project is not here.
+    sources:
+      - url: "https://github.com/vercel/turborepo/blob/445f19dce5af58ea183db33a4cad133b08b53451/crates/turborepo-auth/src/paths.rs#L6-L47"
+        accessed: "2026-12-24"
+      - url: "https://github.com/vercel/turborepo/blob/445f19dce5af58ea183db33a4cad133b08b53451/crates/turborepo-dirs/src/lib.rs#L121-L127"
+        accessed: "2026-12-24"
+      - url: "https://github.com/vercel/turborepo/blob/445f19dce5af58ea183db33a4cad133b08b53451/crates/turborepo-telemetry/src/config.rs#L156-L164"
+        accessed: "2026-12-24"
+
+  - id: verdaccio.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/verdaccio"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Verdaccio 設定與套件庫
+        purpose: Verdaccio（在自己的電腦或內部網路架設 npm 套件伺服器的工具）的預設資料夾，存放設定檔 config.yaml、使用者帳號檔 htpasswd，以及套件儲存區 storage。npm 是 JavaScript 常用的套件系統。
+        if_deleted: 伺服器設定與登入帳號會消失，下次啟動時會建立一份預設設定。只發佈到這台伺服器的私有套件，沒有其他備份就無法找回。
+        advice: 啟動時若指定其他設定檔，資料可能不在這裡。設定檔中的 storage 項目會標示套件實際存放的位置。
+      en:
+        name: Verdaccio Settings and Package Storage
+        purpose: The default folder of Verdaccio (a tool for running an npm package server on your own computer or internal network). It holds the config.yaml settings file, the htpasswd user account file, and the package storage area named storage. npm is a package system commonly used with JavaScript.
+        if_deleted: Server settings and sign-in accounts are lost, and a default settings file is created at the next start. Private packages published only to this server cannot be recovered without another backup.
+        advice: If a different settings file is specified at startup, the data may not be here. The storage entry in the settings file shows where packages are actually kept.
+    sources:
+      - url: "https://github.com/verdaccio/verdaccio/blob/bad4f6a6ac2e6e090221dc953d1adc60279535a3/packages/config/src/config-path.ts#L181-L189"
+        accessed: "2026-12-24"
+      - url: "https://github.com/verdaccio/verdaccio/blob/bad4f6a6ac2e6e090221dc953d1adc60279535a3/packages/config/src/config-path.ts#L42-L75"
+        accessed: "2026-12-24"
+      - url: "https://github.com/verdaccio/verdaccio/blob/bad4f6a6ac2e6e090221dc953d1adc60279535a3/packages/config/src/conf/default.yaml#L12-L13"
+        accessed: "2026-12-24"
+      - url: "https://github.com/verdaccio/verdaccio/blob/bad4f6a6ac2e6e090221dc953d1adc60279535a3/packages/config/src/conf/default.yaml#L82-L86"
+        accessed: "2026-12-24"
+
+  - id: windbg.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/DBG"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WinDbg 工作區與偵錯設定
+        purpose: WinDbg（微軟用來分析程式當機與系統問題的偵錯工具）的個人資料，包含視窗配置、符號路徑（對照程式內部名稱的檔案位置）等工作區設定，以及最近開啟過的偵錯目標。
+        if_deleted: 自訂的工作區設定與保存的偵錯目標清單會消失，WinDbg 的外觀與路徑設定需要重新調整。
+        advice: 偵錯目標檔可能記錄傾印檔（程式當機時保存的記憶體內容）的位置或連線資訊。傾印檔本身由使用者另選位置存放。
+      en:
+        name: WinDbg Workspaces and Debugging Settings
+        purpose: Personal data of WinDbg (a Microsoft debugging tool for analyzing program crashes and system problems). It includes workspace settings such as window layout and symbol paths (locations of files that map internal program names), and recently opened debugging targets.
+        if_deleted: Custom workspace settings and the saved list of debugging targets are lost, and the WinDbg appearance and path settings have to be adjusted again.
+        advice: Debugging target files may record the location of a dump file (memory contents saved when a program crashes) or connection information. The dump files themselves are kept wherever the user chose.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/windbg-setup-preview"
+        accessed: "2026-12-24"
+
+  - id: parcel.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.parcel-cache"
+      exclude_paths:
+        - "{Windows}/.parcel-cache"
+        - "{Windows}/*/.parcel-cache"
+        - "{Windows}/*/*/.parcel-cache"
+        - "{Windows}/*/*/*/.parcel-cache"
+        - "{Windows}/*/*/*/*/.parcel-cache"
+        - "{ProgramFiles}/.parcel-cache"
+        - "{ProgramFiles}/*/.parcel-cache"
+        - "{ProgramFiles}/*/*/.parcel-cache"
+        - "{ProgramFiles}/*/*/*/.parcel-cache"
+        - "{ProgramFiles}/*/*/*/*/.parcel-cache"
+        - "{ProgramFilesX86}/.parcel-cache"
+        - "{ProgramFilesX86}/*/.parcel-cache"
+        - "{ProgramFilesX86}/*/*/.parcel-cache"
+        - "{ProgramFilesX86}/*/*/*/.parcel-cache"
+        - "{ProgramFilesX86}/*/*/*/*/.parcel-cache"
+        - "{ProgramData}/.parcel-cache"
+        - "{ProgramData}/*/.parcel-cache"
+        - "{ProgramData}/*/*/.parcel-cache"
+        - "{ProgramData}/*/*/*/.parcel-cache"
+        - "{ProgramData}/*/*/*/*/.parcel-cache"
+      parent_contains: ["package.json"]
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Parcel 打包快取
+        purpose: Parcel（把網頁程式碼與素材整理成可發佈檔案的打包工具）在專案中建立的快取，保留先前處理過的結果，讓下次只需重新處理有變動的檔案。
+        if_deleted: 下次啟動 Parcel 時會重新處理全部檔案並再次產生快取，第一次會比較慢。
+        advice: 這是專案根目錄中與 package.json 並列的資料夾，不含自己撰寫的原始碼。快取位置可以變更。
+      en:
+        name: Parcel Bundler Cache
+        purpose: A cache created in a project by Parcel (a bundler that turns web code and assets into files ready to publish). It keeps earlier results so that only changed files need to be processed the next time.
+        if_deleted: The next time Parcel starts, it processes all files again and recreates the cache, so the first run is slower.
+        advice: This folder sits next to package.json in the project root and does not contain source code you wrote. The cache location can be changed.
+    sources:
+      - url: "https://parceljs.org/features/development/"
+        accessed: "2026-12-24"

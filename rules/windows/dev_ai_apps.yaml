@@ -1,0 +1,685 @@
+schema: 1
+rules:
+  - id: aider.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.aider"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aider 登入金鑰與共用資料
+        purpose: Aider（在終端機中協助修改程式的 AI 工具）在此保存跨專案共用的資料。透過瀏覽器連接 OpenRouter（轉接多家 AI 模型的服務）後取得的金鑰會存成 oauth-keys.env，另外還有使用統計設定、版本紀錄與 caches 快取資料夾。
+        if_deleted: 存在這裡的 OpenRouter 金鑰會消失，若沒有在別處設定金鑰，就需要重新連接服務；使用統計的選擇也會一併遺失。caches 內的資料可由工具重新產生。
+        advice: oauth-keys.env 內是可使用付費服務的金鑰，分享或複製整個資料夾時需要留意。
+      en:
+        name: Aider Sign-in Key and Shared Data
+        purpose: Aider (an AI tool that helps edit code in a terminal) keeps data shared across projects here. The key obtained by connecting OpenRouter (a service that relays many AI models) through a browser is saved as oauth-keys.env, alongside usage statistics choices, version records and the caches folder.
+        if_deleted: The OpenRouter key stored here is lost, and the service has to be connected again unless a key is set elsewhere; usage statistics choices are lost too. The tool can recreate the data inside caches.
+        advice: oauth-keys.env holds a key that can use a paid service, which matters when sharing or copying the whole folder.
+    sources:
+      - url: "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/onboarding.py#L358-L370"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/main.py#L369-L375"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/analytics.py#L130-L175"
+        accessed: "2026-12-24"
+
+  - id: aider.caches
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.aider/caches"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Aider 模型資訊與說明快取
+        purpose: Aider（在終端機中協助修改程式的 AI 工具）在此暫存從網路取得的模型價格與規格、內建說明的搜尋索引（加快查找的資料），以及上次檢查新版本的時間。
+        if_deleted: Aider 會在需要時重新下載模型資訊並重建說明索引，第一次使用時可能較慢。離線時暫時無法取得這些模型的價格與規格。
+        advice: OpenRouter 金鑰存放在上一層的 .aider 資料夾，不在這個快取資料夾內。
+      en:
+        name: Aider Model Information and Help Cache
+        purpose: Aider (an AI tool that helps edit code in a terminal) temporarily stores model prices and specifications fetched from the internet here, along with a search index for its built-in help (data that speeds up lookups) and the time of the last version check.
+        if_deleted: Aider downloads model information and rebuilds the help index again when needed, so the first use may be slower. While offline, prices and specifications for these models are temporarily unavailable.
+        advice: The OpenRouter key is stored in the parent .aider folder, not in this cache folder.
+    sources:
+      - url: "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py#L169-L221"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/openrouter.py#L91-L128"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/help.py#L93-L128"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/versioncheck.py#L64-L95"
+        accessed: "2026-12-24"
+
+  - id: amp.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/amp"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Amp 個人設定、指示與擴充
+        purpose: Amp（協助撰寫程式的 AI 代理工具）在此保存套用到所有專案的個人設定檔 settings.json 或 settings.jsonc，也可放置給 AI 的共用指示檔 AGENTS.md、個人技能（可重複使用的工作說明）與外掛程式。
+        if_deleted: 個人設定、共用指示，以及只存在這裡的技能與外掛會遺失，工具可能改用預設值。各專案資料夾內的指示檔另外存放。
+        advice: 環境變數（系統提供給程式讀取的設定值）XDG_CONFIG_HOME 可改變外掛資料夾的位置。
+      en:
+        name: Amp Personal Settings, Instructions and Add-ons
+        purpose: Amp (an AI agent that helps write code) keeps the personal settings file that applies to every project here, named settings.json or settings.jsonc. The folder can also hold AGENTS.md, a file of shared instructions for the AI, plus personal skills (reusable task instructions) and plugins.
+        if_deleted: Personal settings, shared instructions, and skills and plugins kept only here are lost, and the tool may use defaults instead. Instruction files inside individual project folders are stored separately.
+        advice: The XDG_CONFIG_HOME environment variable (a setting programs read from the system) can change the location of the plugins folder.
+    sources:
+      - url: "https://ampcode.com/docs/cli/settings"
+        accessed: "2026-12-24"
+      - url: "https://ampcode.com/docs/markdown/customize/agents-md"
+        accessed: "2026-12-24"
+      - url: "https://ampcode.com/docs/markdown/customize/plugins"
+        accessed: "2026-12-24"
+
+  - id: chatbox.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/xyz.chatboxapp.app"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Chatbox 對話、設定與知識庫
+        purpose: Chatbox（連接多種 AI 模型的桌面對話程式）在此保存設定檔與設定備份、對話內容、圖片與附件、知識庫（供 AI 查找的文件資料）、已安裝的技能，以及工作模式產生的檔案。
+        if_deleted: 只存在這台電腦的對話、附件、知識庫與設定會遺失，AI 服務也需要重新設定。
+        advice: 自動產生的設定備份只包含設定，不含完整對話與附件，而且同樣放在這個資料夾裡。
+      en:
+        name: Chatbox Chats, Settings and Knowledge Base
+        purpose: Chatbox (a desktop chat program that connects to many AI models) keeps its settings and settings backups, chats, images and attachments, knowledge bases (documents the AI can look things up in), installed skills, and files produced in its work mode here.
+        if_deleted: Chats, attachments, knowledge bases and settings kept only on this computer are lost, and AI services have to be set up again.
+        advice: The automatic settings backups contain settings only, not full chats or attachments, and they are kept in this same folder.
+    sources:
+      - url: "https://github.com/chatboxai/chatbox/blob/4d524f2636a9ee6698013b4c821d9e6a23aa9b6e/docs/technical/storage-map.md?plain=1#L110-L131"
+        accessed: "2026-12-24"
+      - url: "https://github.com/chatboxai/chatbox/blob/4d524f2636a9ee6698013b4c821d9e6a23aa9b6e/docs/technical/storage-map.md?plain=1#L13-L17"
+        accessed: "2026-12-24"
+
+  - id: cline.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cline"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cline 設定、金鑰與對話紀錄
+        purpose: Cline（協助撰寫程式的 AI 代理工具）在此保存 AI 服務的金鑰與設定、每次工作階段的訊息、日誌，以及套用到所有專案的規則、技能（可重複使用的工作說明）、代理與外掛程式。
+        if_deleted: 只存在這裡的對話紀錄、自訂規則與技能會遺失，也需要重新輸入 AI 服務的金鑰並重裝外掛。若使用過工作樹（同一專案的另一份工作副本），放在 worktrees 內且尚未提交的修改也會消失。
+        advice: providers.json 含有 AI 服務金鑰，分享或複製時需要留意。環境變數（系統提供給程式讀取的設定值）CLINE_DIR 與 CLINE_DATA_DIR 可改變位置。
+      en:
+        name: Cline Settings, Keys and Chat History
+        purpose: Cline (an AI agent that helps write code) keeps keys and settings for AI services, messages from each session, logs, and the rules, skills (reusable task instructions), agents and plugins that apply to every project here.
+        if_deleted: Chat history, custom rules and skills kept only here are lost, AI service keys have to be entered again, and plugins have to be reinstalled. If worktrees (additional working copies of the same project) were used, uncommitted changes inside the worktrees folder are lost as well.
+        advice: providers.json contains AI service keys, which matters when sharing or copying the folder. The CLINE_DIR and CLINE_DATA_DIR environment variables (settings programs read from the system) can change the location.
+    sources:
+      - url: "https://github.com/cline/cline/blob/9989d14323e87ca176c90916100e9437751b9129/docs/cli/cli-reference.mdx?plain=1#L395-L426"
+        accessed: "2026-12-24"
+      - url: "https://github.com/cline/cline/blob/9989d14323e87ca176c90916100e9437751b9129/docs/cli/cli-reference.mdx?plain=1#L86-L99"
+        accessed: "2026-12-24"
+
+  - id: cline.documents
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Cline"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cline 全域規則與工作流程
+        purpose: Cline（協助撰寫程式的 AI 代理工具）在「文件」中保存套用到所有專案的自訂內容，包括給 AI 遵守的規則 Rules、可重複使用的工作流程 Workflows、在特定時機執行的腳本 Hooks，以及 MCP 伺服器（讓 AI 連接外部工具的服務）的檔案。建立工作樹（同一專案的另一份工作副本）時，建議位置也在這裡的 Worktrees。
+        if_deleted: 只存在這裡的規則、工作流程、腳本與 MCP 伺服器檔案會遺失，AI 不再套用這些自訂內容。若使用過 Worktrees，其中尚未提交的程式修改也會消失。
+        advice: 金鑰、設定與命令列版的對話紀錄存放在使用者目錄下的 .cline。「文件」若由 OneDrive 同步，此資料夾也可能出現在 OneDrive 內。
+      en:
+        name: Cline Global Rules and Workflows
+        purpose: Cline (an AI agent that helps write code) keeps custom content that applies to every project in Documents. It includes Rules for the AI to follow, reusable Workflows, Hooks (scripts that run at specific moments), and files for MCP servers (services that connect the AI to external tools). Worktrees inside this folder is also the suggested location when creating worktrees (additional working copies of the same project).
+        if_deleted: Rules, workflows, scripts and MCP server files kept only here are lost, and the AI no longer applies them. If Worktrees was used, uncommitted code changes inside it are lost as well.
+        advice: Keys, settings and chat history from the command-line version are stored in .cline under the user folder. If OneDrive syncs Documents, this folder may also appear inside OneDrive.
+    sources:
+      - url: "https://github.com/cline/cline/blob/9989d14323e87ca176c90916100e9437751b9129/docs/customization/cline-rules.mdx?plain=1#L58-L68"
+        accessed: "2026-12-24"
+      - url: "https://github.com/cline/cline/blob/9989d14323e87ca176c90916100e9437751b9129/apps/vscode/src/core/storage/disk.ts#L56-L96"
+        accessed: "2026-12-24"
+      - url: "https://github.com/cline/cline/blob/9989d14323e87ca176c90916100e9437751b9129/apps/vscode/src/core/controller/worktree/getWorktreeDefaults.ts#L33-L43"
+        accessed: "2026-12-24"
+
+  - id: crush.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/crush"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Crush 狀態、設定與技能
+        purpose: Crush（在終端機中協助撰寫程式的 AI 工具）在此保存由程式自行管理的狀態檔 crush.json，其中會記下在程式內變更的設定。這裡也可放置個人技能（可重複使用的工作說明），另有 cache 快取資料夾。
+        if_deleted: 程式記下的設定與狀態，以及只存在這裡的個人技能會遺失，可能需要重新設定 AI 服務。
+        advice: crush.json 可能含有 AI 服務金鑰或登入權杖，分享或複製時需要留意。自行編寫的主要設定檔預設放在使用者目錄下的 .config/crush，各專案的資料則預設放在專案內的 .crush。環境變數（系統提供給程式讀取的設定值）可改變這些位置。
+      en:
+        name: Crush State, Settings and Skills
+        purpose: Crush (an AI tool that helps write code in a terminal) keeps crush.json here, a state file managed by the program that records settings changed inside it. The folder can also hold personal skills (reusable task instructions) and contains a cache folder.
+        if_deleted: Settings and state recorded by the program, and personal skills kept only here, are lost, and AI services may need to be set up again.
+        advice: crush.json may contain AI service keys or sign-in tokens, which matters when sharing or copying the folder. The main hand-written settings file is kept in .config/crush under the user folder by default, and data for each project is kept in .crush inside the project by default. Environment variables (settings programs read from the system) can change these locations.
+    sources:
+      - url: "https://github.com/charmbracelet/crush/blob/815e0190c71da066da4161a827114d9486cd13cf/docs/configuration/index.md?plain=1#L233-L242"
+        accessed: "2026-12-24"
+      - url: "https://github.com/charmbracelet/crush/blob/815e0190c71da066da4161a827114d9486cd13cf/internal/config/load.go#L1628-L1675"
+        accessed: "2026-12-24"
+      - url: "https://github.com/charmbracelet/crush/blob/815e0190c71da066da4161a827114d9486cd13cf/docs/integrations/03-skills.md?plain=1#L38-L44"
+        accessed: "2026-12-24"
+      - url: "https://github.com/charmbracelet/crush/blob/815e0190c71da066da4161a827114d9486cd13cf/internal/config/store.go#L848-L880"
+        accessed: "2026-12-24"
+
+  - id: factory-droid.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.factory"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Factory Droid 個人設定與技能
+        purpose: Factory Droid（協助撰寫程式的 AI 代理工具）在此保存套用到所有專案的設定檔 settings.json、工作階段的對話紀錄、自行加入的 AI 模型、個人技能（可重複使用的工作說明），以及預設存放的規格文件。
+        if_deleted: 個人設定、尚未同步到雲端的對話紀錄、自訂模型，以及只存在這裡的技能與規格文件會遺失。程式下次執行時會建立新的設定檔，但不會帶回原本的內容。若使用過工作樹（同一專案的另一份工作副本），放在 worktrees 內且尚未提交的修改也會消失。
+        advice: 自訂模型的設定可能含有 AI 服務金鑰，分享或複製時需要留意。各專案資料夾內的 .factory 另外存放。
+      en:
+        name: Factory Droid Personal Settings and Skills
+        purpose: Factory Droid (an AI agent that helps write code) keeps settings.json, the settings file that applies to every project, here. The folder also holds session transcripts, AI models added by the user, personal skills (reusable task instructions), and specification documents saved in the default location.
+        if_deleted: Personal settings, session transcripts not synced to the cloud, custom models, and skills and specification documents kept only here are lost. The program creates a new settings file the next time it runs, but the previous content does not come back. If worktrees (additional working copies of the same project) were used, uncommitted changes inside the worktrees folder are lost as well.
+        advice: Custom model settings may contain AI service keys, which matters when sharing or copying the folder. The .factory folder inside an individual project is stored separately.
+    sources:
+      - url: "https://docs.factory.com/droid-cli/settings"
+        accessed: "2026-12-24"
+      - url: "https://docs.factory.com/model-independence/byok"
+        accessed: "2026-12-24"
+      - url: "https://docs.factory.com/harness/skills"
+        accessed: "2026-12-24"
+
+  - id: github-copilot.cli-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/copilot"
+    facts:
+      required_by: unknown
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GitHub Copilot CLI 快取與更新套件
+        purpose: GitHub Copilot CLI（在終端機中使用的 AI 程式助理）在此存放外掛市集的快取、自動更新下載的程式套件，以及其他暫時性資料。
+        if_deleted: 市集快取與已下載的更新套件會消失。官方文件沒有說明刪除後是否都會自動補回，也沒有說明執行中的版本是否會用到這裡的套件。
+        advice: 個人設定、對話紀錄與已安裝的外掛存放在使用者目錄下的 .copilot，不在這裡。環境變數（系統提供給程式讀取的設定值）COPILOT_CACHE_HOME 可改變此快取位置。
+      en:
+        name: GitHub Copilot CLI Cache and Update Packages
+        purpose: GitHub Copilot CLI (an AI coding assistant used in a terminal) keeps plugin marketplace caches, program packages downloaded for automatic updates, and other temporary data here.
+        if_deleted: Marketplace caches and downloaded update packages are removed. The official documentation does not say whether all of them are restored automatically, or whether the running version uses packages stored here.
+        advice: Personal settings, session history and installed plugins are stored in .copilot under the user folder, not here. The COPILOT_CACHE_HOME environment variable (a setting programs read from the system) can change this cache location.
+    sources:
+      - url: "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference"
+        accessed: "2026-12-24"
+
+  - id: kilo-code.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/kilo"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kilo Code 個人設定與自訂代理
+        purpose: Kilo Code（協助撰寫程式的 AI 代理工具）在此保存套用到所有專案的設定檔 kilo.json 或 kilo.jsonc，內容可包含 AI 模型供應商與外部工具連線。這裡也可放置給 AI 的共用指示檔 AGENTS.md、自訂代理與外掛程式。
+        if_deleted: 共用設定、自訂指示，以及只存在這裡的代理與外掛會遺失，工具可能改用預設值。各專案資料夾內的設定另外存放。
+        advice: 設定檔可能含有 AI 服務金鑰，分享或複製時需要留意。對話資料庫預設存放在使用者目錄下的 .local/share/kilo，不在這裡。環境變數（系統提供給程式讀取的設定值）XDG_CONFIG_HOME 可改變設定位置。
+      en:
+        name: Kilo Code Personal Settings and Custom Agents
+        purpose: Kilo Code (an AI agent that helps write code) keeps the settings file that applies to every project here, named kilo.json or kilo.jsonc. It can include AI model providers and connections to external tools. The folder can also hold AGENTS.md, a file of shared instructions for the AI, plus custom agents and plugins.
+        if_deleted: Shared settings, custom instructions, and agents and plugins kept only here are lost, and the tool may use defaults instead. Settings inside individual project folders are stored separately.
+        advice: The settings file may contain AI service keys, which matters when sharing or copying it. The chat database is stored in .local/share/kilo under the user folder by default, not here. The XDG_CONFIG_HOME environment variable (a setting programs read from the system) can change the settings location.
+    sources:
+      - url: "https://github.com/Kilo-Org/kilocode/blob/bfe5c7f2edba540ef0129a80064c2b1774cde02f/packages/core/src/global.ts#L12-L24"
+        accessed: "2026-12-24"
+      - url: "https://github.com/sindresorhus/xdg-basedir/blob/4c068bce91132119b8590627ee51b70790551b80/index.js#L4-L11"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Kilo-Org/kilocode/blob/bfe5c7f2edba540ef0129a80064c2b1774cde02f/packages/kilo-docs/pages/automate/mcp/using-in-cli.md?plain=1#L14-L23"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Kilo-Org/kilocode/blob/bfe5c7f2edba540ef0129a80064c2b1774cde02f/packages/kilo-docs/pages/code-with-ai/agents/session-history.md?plain=1#L156-L166"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Kilo-Org/kilocode/blob/bfe5c7f2edba540ef0129a80064c2b1774cde02f/packages/kilo-docs/pages/customize/custom-instructions.md?plain=1#L44"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Kilo-Org/kilocode/blob/bfe5c7f2edba540ef0129a80064c2b1774cde02f/packages/kilo-docs/pages/customize/custom-subagents.md?plain=1#L93"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Kilo-Org/kilocode/blob/bfe5c7f2edba540ef0129a80064c2b1774cde02f/packages/kilo-docs/pages/automate/extending/plugins.md?plain=1#L69"
+        accessed: "2026-12-24"
+
+  - id: kiro.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.kiro"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kiro 全域設定與對話紀錄
+        purpose: Kiro（AWS 推出的 AI 程式開發工具）在此保存套用到所有專案的設定、MCP 伺服器（讓 AI 連接外部工具的服務）清單、自訂代理，以及引導 AI 的 steering 說明文件。命令列版也把每次對話存進這裡的資料庫。
+        if_deleted: 只存在這裡的對話紀錄、自訂代理、說明文件與工具連線設定會遺失，需要重新設定。
+        advice: 各專案資料夾內也可能有自己的 .kiro，兩者分開存放。MCP 設定可能含有連線用的密鑰，分享或複製時需要留意。
+      en:
+        name: Kiro Global Settings and Chat History
+        purpose: Kiro (an AI development tool from AWS) keeps settings that apply to every project, a list of MCP servers (services that connect the AI to external tools), custom agents, and steering documents that guide the AI here. The command-line version also saves every conversation to a database in this folder.
+        if_deleted: Chat history, custom agents, steering documents and tool connection settings kept only here are lost and have to be set up again.
+        advice: Individual project folders may have their own .kiro folder, which is stored separately. MCP settings may contain secrets used for connections, which matters when sharing or copying the folder.
+    sources:
+      - url: "https://kiro.dev/docs/configuration/"
+        accessed: "2026-12-24"
+      - url: "https://kiro.dev/docs/cli/chat/session-management/"
+        accessed: "2026-12-24"
+      - url: "https://kiro.dev/docs/mcp/configuration/"
+        accessed: "2026-12-24"
+
+  - id: kiro.ide-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Kiro"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kiro IDE 應用程式資料與日誌
+        purpose: Kiro IDE（AWS 推出的 AI 程式編輯器）在此存放應用程式資料。官方文件指出其中的 logs 是執行日誌（程式運作紀錄），用於排查問題。
+        if_deleted: 日誌會消失，過去的問題紀錄無法再查看。官方文件沒有完整列出其他內容，因此無法確認是否會一併失去編輯器設定或對話狀態。
+        advice: 全域設定、自訂代理與 MCP（讓 AI 連接外部工具的方式）設定存放在使用者目錄下的 .kiro，與這裡分開。
+      en:
+        name: Kiro IDE Application Data and Logs
+        purpose: Kiro IDE (an AI code editor from AWS) keeps application data here. The official documentation identifies the logs folder inside it as run logs (records of what the program did), used for troubleshooting.
+        if_deleted: Logs are removed, and past problem records can no longer be viewed. The official documentation does not fully list the other contents, so it is not confirmed whether editor settings or chat state would be lost too.
+        advice: Global settings, custom agents and MCP settings (a way to connect the AI to external tools) are stored in .kiro under the user folder, separately from this folder.
+    sources:
+      - url: "https://kiro.dev/docs/ide/troubleshooting/"
+        accessed: "2026-12-24"
+
+  - id: mistral-vibe.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.vibe"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mistral Vibe 設定、登入資料與工作紀錄
+        purpose: Mistral Vibe（在終端機中協助撰寫程式的 AI 工具）在此保存設定檔 config.toml、存放金鑰的 .env、登入權杖（證明已登入的資料）、工作階段紀錄，以及自訂的代理、技能與提示內容。
+        if_deleted: 只存在這裡的工作階段紀錄與自訂內容會遺失，也需要重新設定並登入。若使用過工作樹（同一專案的另一份工作副本），放在 worktrees 內且尚未提交的修改也會消失。
+        advice: 這裡含有可存取 AI 服務的金鑰與權杖，分享或複製時需要留意。環境變數（系統提供給程式讀取的設定值）VIBE_HOME 可改變位置。
+      en:
+        name: Mistral Vibe Settings, Sign-in Data and Session Records
+        purpose: Mistral Vibe (an AI tool that helps write code in a terminal) keeps its config.toml settings file, a .env file for keys, sign-in tokens (data proving that you are signed in), session records, and custom agents, skills and prompts here.
+        if_deleted: Session records and custom content kept only here are lost, and setup and sign-in have to be done again. If worktrees (additional working copies of the same project) were used, uncommitted changes inside the worktrees folder are lost as well.
+        advice: The folder contains keys and tokens that can access AI services, which matters when sharing or copying it. The VIBE_HOME environment variable (a setting programs read from the system) can change the location.
+    sources:
+      - url: "https://docs.mistral.ai/vibe/code/cli/configuration"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/utils/vibe_home.py#L7-L14"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/paths/_vibe_home.py#L18-L34"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mistralai/mistral-vibe/blob/41cad90b80efbb33d2f6f6d23acca4cdef74d737/vibe/core/config/harness_files/_paths.py#L5-L12"
+        accessed: "2026-12-24"
+
+  - id: msty.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Msty"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Msty 應用程式資料與本機 AI 元件
+        purpose: Msty（可使用本機或雲端模型的 AI 桌面對話程式）在此存放應用程式檔案。官方文件指出，其中的 msty-local.exe 與 lib 資料夾是在自己電腦上執行 AI 模型的服務元件。
+        if_deleted: 本機 AI 服務的元件會消失，在自己電腦上執行模型的功能可能無法使用。官方文件沒有完整列出其他內容，因此無法確認對話或設定是否也會遺失。
+        advice: Msty 的工作區（集中保存對話、設定、金鑰與知識庫的資料）可另存到使用者指定的資料夾，實際位置依個人設定而定。
+      en:
+        name: Msty Application Data and Local AI Components
+        purpose: Msty (a desktop AI chat program that can use local or cloud models) keeps application files here. The official documentation identifies msty-local.exe and the lib folder inside it as components of the service that runs AI models on your own computer.
+        if_deleted: Components of the local AI service are removed, and running models on your own computer may stop working. The official documentation does not fully list the other contents, so it is not confirmed whether chats or settings would be lost too.
+        advice: Msty workspaces (collections of chats, settings, keys and knowledge bases) can be saved to a folder chosen by the user, so the actual location depends on personal settings.
+    sources:
+      - url: "https://docs.msty.app/how-to-guides/get-the-latest-version-of-local-ai-service"
+        accessed: "2026-12-24"
+      - url: "https://docs.msty.app/troubleshooting/amd-rocm-windows-issues"
+        accessed: "2026-12-24"
+      - url: "https://docs.msty.app/how-to-guides/sync-msty-between-devices"
+        accessed: "2026-12-24"
+
+  - id: qwen-code.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.qwen"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Qwen Code 設定、對話與記憶
+        purpose: Qwen Code（在終端機中協助撰寫程式的 AI 工具）在此保存設定檔 settings.json、外部工具的登入權杖（證明已登入的資料）、各專案的對話紀錄、AI 記下的專案資訊、個人技能（可重複使用的工作說明）與指令歷史。
+        if_deleted: 只存在這裡的對話紀錄、AI 記憶、個人技能與設定會遺失，也需要重新設定 AI 服務的金鑰或登入。
+        advice: settings.json 與 .env 可能含有 AI 服務金鑰，分享或複製時需要留意。環境變數（系統提供給程式讀取的設定值）QWEN_HOME 可改變位置，QWEN_RUNTIME_DIR 可另外指定對話與日誌的位置。
+      en:
+        name: Qwen Code Settings, Chats and Memory
+        purpose: Qwen Code (an AI tool that helps write code in a terminal) keeps its settings.json file, sign-in tokens for external tools (data proving that you are signed in), chat history for each project, project information remembered by the AI, personal skills (reusable task instructions) and command history here.
+        if_deleted: Chat history, AI memory, personal skills and settings kept only here are lost, and AI service keys or sign-in have to be set up again.
+        advice: settings.json and .env may contain AI service keys, which matters when sharing or copying the folder. The QWEN_HOME environment variable (a setting programs read from the system) can change the location, and QWEN_RUNTIME_DIR can set a separate location for chats and logs.
+    sources:
+      - url: "https://github.com/QwenLM/qwen-code/blob/20d1005c0602f88104099bb5f2865dfe7124cbfe/packages/core/src/config/storage.ts#L193-L211"
+        accessed: "2026-12-24"
+      - url: "https://github.com/QwenLM/qwen-code/blob/20d1005c0602f88104099bb5f2865dfe7124cbfe/docs/users/configuration/settings.md?plain=1#L895-L925"
+        accessed: "2026-12-24"
+      - url: "https://github.com/QwenLM/qwen-code/blob/20d1005c0602f88104099bb5f2865dfe7124cbfe/docs/users/features/headless.md?plain=1#L58"
+        accessed: "2026-12-24"
+      - url: "https://github.com/QwenLM/qwen-code/blob/20d1005c0602f88104099bb5f2865dfe7124cbfe/docs/users/features/memory.md?plain=1#L100-L121"
+        accessed: "2026-12-24"
+
+  - id: sillytavern.global-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/SillyTavern"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SillyTavern 全域模式的角色、對話與設定
+        purpose: SillyTavern（與 AI 角色對話的網頁介面程式）以全域模式執行時，會把資料放在這裡的 Data 資料夾，包括設定檔 config.yaml，以及角色、世界書（補充故事背景的資料）、對話與背景圖片。
+        if_deleted: 只存在這裡的角色、對話、世界書與設定會遺失。程式下次以全域模式執行時會建立新的資料夾，但不會帶回原本的內容。
+        advice: 一般下載後直接執行的方式，資料預設放在 SillyTavern 程式資料夾內的 data，不在這裡。
+      en:
+        name: SillyTavern Global Mode Characters, Chats and Settings
+        purpose: When SillyTavern (a web interface for chatting with AI characters) runs in global mode, it keeps its data in the Data folder here. This includes the config.yaml settings file, characters, world info (extra story background), chats and background images.
+        if_deleted: Characters, chats, world info and settings kept only here are lost. The program creates new folders the next time it runs in global mode, but the previous content does not come back.
+        advice: When SillyTavern is downloaded and run directly in the usual way, data is kept in the data folder inside the SillyTavern program folder by default, not here.
+    sources:
+      - url: "https://github.com/SillyTavern/SillyTavern/blob/591f1ebe607ef8939317be695b4c6235b98ae4fc/src/command-line.js#L53-L59"
+        accessed: "2026-12-24"
+      - url: "https://github.com/sindresorhus/env-paths/blob/f1729272888f45f6584e74dc4d0af3aecba9e7e8/index.js#L21-L33"
+        accessed: "2026-12-24"
+      - url: "https://github.com/SillyTavern/SillyTavern/blob/591f1ebe607ef8939317be695b4c6235b98ae4fc/src/constants.js#L18-L30"
+        accessed: "2026-12-24"
+
+  - id: t3-code.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.t3"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: T3 Code 對話資料庫、設定與工作樹
+        purpose: T3 Code（集中操作多種 AI 程式代理的控制介面）在此保存狀態資料庫、設定、快速鍵、佈景主題、附件、連線密鑰與日誌。worktrees 內則是工作樹（同一專案的另一份工作副本），供 AI 代理修改程式。
+        if_deleted: 只存在這裡的對話狀態、附件與設定會遺失，已保存的連線也需要重新設定。worktrees 內尚未提交的程式修改會一併消失。
+        advice: 環境變數（系統提供給程式讀取的設定值）T3CODE_HOME 可改變位置。桌面版的視窗與瀏覽器元件資料另外存放在 AppData 的 t3code-v2。
+      en:
+        name: T3 Code Chat Database, Settings and Worktrees
+        purpose: T3 Code (a control interface for several AI coding agents) keeps its state database, settings, keyboard shortcuts, themes, attachments, connection secrets and logs here. The worktrees folder holds worktrees (additional working copies of the same project) in which AI agents edit code.
+        if_deleted: Chat state, attachments and settings kept only here are lost, and saved connections have to be set up again. Uncommitted code changes inside worktrees are lost as well.
+        advice: The T3CODE_HOME environment variable (a setting programs read from the system) can change the location. Window and browser component data for the desktop version is stored separately in t3code-v2 under AppData.
+    sources:
+      - url: "https://github.com/pingdotgg/t3code/blob/d9cf66e4930a00de1519d28febd58b2e52c36650/apps/server/src/config.ts#L152-L189"
+        accessed: "2026-12-24"
+      - url: "https://github.com/pingdotgg/t3code/blob/d9cf66e4930a00de1519d28febd58b2e52c36650/apps/desktop/src/app/DesktopStatePaths.ts#L13-L32"
+        accessed: "2026-12-24"
+
+  - id: t3-code.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/t3code-v2"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: T3 Code 桌面版介面資料與加密金鑰
+        purpose: T3 Code 桌面版（集中操作多種 AI 程式代理的控制介面）在此保存內建瀏覽器元件的資料，包括介面偏好、內建瀏覽器的瀏覽紀錄、圖形快取，以及用來解開已保存連線資料的加密金鑰。
+        if_deleted: 介面偏好與內建瀏覽器紀錄會遺失。加密金鑰消失後，先前加密保存的連線資料可能無法讀取，需要重新連接。圖形快取可由程式重新產生。
+        advice: 對話資料庫、設定與工作樹（同一專案的另一份工作副本）存放在使用者目錄下的 .t3，不在這裡。
+      en:
+        name: T3 Code Desktop Interface Data and Encryption Key
+        purpose: T3 Code desktop (a control interface for several AI coding agents) keeps data for its built-in browser components here. This includes interface preferences, browsing history from the built-in browser, graphics caches, and the encryption key used to unlock saved connection data.
+        if_deleted: Interface preferences and built-in browser history are lost. Without the encryption key, connection data that was saved in encrypted form may become unreadable and need to be connected again. The program can recreate graphics caches.
+        advice: The chat database, settings and worktrees (additional working copies of the same project) are stored in .t3 under the user folder, not here.
+    sources:
+      - url: "https://github.com/pingdotgg/t3code/blob/d9cf66e4930a00de1519d28febd58b2e52c36650/apps/desktop/src/app/DesktopUserData.ts#L46-L110"
+        accessed: "2026-12-24"
+      - url: "https://github.com/pingdotgg/t3code/blob/d9cf66e4930a00de1519d28febd58b2e52c36650/apps/desktop/src/app/DesktopEnvironment.ts#L155-L162"
+        accessed: "2026-12-24"
+      - url: "https://github.com/pingdotgg/t3code/blob/d9cf66e4930a00de1519d28febd58b2e52c36650/apps/web/src/browserHistoryStore.ts#L294-L306"
+        accessed: "2026-12-24"
+      - url: "https://github.com/pingdotgg/t3code/blob/d9cf66e4930a00de1519d28febd58b2e52c36650/apps/desktop/src/app/DesktopConnectionCatalogStore.ts#L381-L415"
+        accessed: "2026-12-24"
+
+  - id: tabnine.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/TabNine"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tabnine 本機索引服務資料與日誌
+        purpose: Tabnine（在程式編輯器中提供 AI 補全與對話的工具）在此存放本機服務的檔案。官方文件指出，servers/vdb 內有向量資料庫（依內容相似度查找程式碼的服務）的執行日誌。
+        if_deleted: 索引服務的日誌會消失，排查索引問題時就少了紀錄。官方文件沒有完整列出其他內容，因此無法確認是否會影響 Tabnine 運作或個人設定。
+        advice: 程式碼本身保存在各專案資料夾，這裡的索引服務只用於輔助查找。
+      en:
+        name: Tabnine Local Index Service Data and Logs
+        purpose: Tabnine (a tool that provides AI completion and chat in code editors) keeps files for its local services here. The official documentation says servers/vdb contains run logs for a vector database (a service that finds code by similarity of content).
+        if_deleted: Logs from the index service are removed, leaving fewer records for investigating indexing problems. The official documentation does not fully list the other contents, so it is not confirmed whether Tabnine's operation or personal settings would be affected.
+        advice: Source code itself is kept in individual project folders, and the index service here only helps with lookups.
+    sources:
+      - url: "https://docs.tabnine.com/main/welcome/readme/personalization/tabnines-personalization-in-depth"
+        accessed: "2026-12-24"
+
+  - id: trae.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Trae"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TRAE 對話紀錄與程式碼快照
+        purpose: TRAE（內建 AI 的程式編輯器）在此保存應用程式資料。其中 ModularData 是 AI 對話的資料庫，包含對話歷史、尚未接受的程式修改，以及用來回到某次對話之前狀態的快照（當時內容的備份）。
+        if_deleted: AI 對話歷史、尚未接受的程式修改與快照會遺失，之後無法再用這些快照還原。
+        advice: 這裡是國際版 TRAE 的位置，其他版本可能使用不同名稱的資料夾。已寫入專案資料夾的程式檔案另外存放。
+      en:
+        name: TRAE Chat History and Code Snapshots
+        purpose: TRAE (a code editor with built-in AI) keeps application data here. The ModularData folder inside it is the AI chat database, containing chat history, code changes not yet accepted, and snapshots (copies of earlier content) used to return to the state before a particular chat.
+        if_deleted: AI chat history, code changes not yet accepted and snapshots are lost, and those snapshots can no longer be used to go back.
+        advice: This is the location for the international edition of TRAE, and other editions may use folders with different names. Code files already written to project folders are stored separately.
+    sources:
+      - url: "https://docs.trae.ai/ide/troubleshoot-general-issues"
+        accessed: "2026-12-24"
+
+  - id: void-editor.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Void"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Void 編輯器設定與 AI 對話
+        purpose: 舊版 Void（以 VS Code 為基礎的 AI 程式編輯器）在此保存編輯器的使用者資料，包括個人設定、AI 模型設定與 AI 對話紀錄。
+        if_deleted: 舊版 Void 的個人設定、AI 模型設定與只存在這裡的對話會遺失，需要重新設定。
+        advice: 新版 Void 已改用另一個名為 Void Desktop 的資料夾，與這裡分開。各專案的程式檔案也另外存放。
+      en:
+        name: Void Editor Settings and AI Chats
+        purpose: The older Void (an AI code editor based on VS Code) keeps the editor's user data here, including personal settings, AI model settings and AI chat history.
+        if_deleted: Personal settings, AI model settings and chats kept only here for the older Void are lost and have to be set up again.
+        advice: The newer Void uses a different folder named Void Desktop, separate from this one. Code files for individual projects are also stored separately.
+    sources:
+      - url: "https://github.com/voideditor/void/blob/6703a7d1c6af8af358639ce6dbd06a86363a760a/src/vs/platform/environment/node/userDataPath.ts#L63-L86"
+        accessed: "2026-12-24"
+      - url: "https://github.com/voideditor/void/blob/6703a7d1c6af8af358639ce6dbd06a86363a760a/src/vs/workbench/contrib/void/browser/chatThreadService.ts#L405-L424"
+        accessed: "2026-12-24"
+      - url: "https://github.com/voideditor/void/blob/6703a7d1c6af8af358639ce6dbd06a86363a760a/src/vs/workbench/contrib/void/common/voidSettingsService.ts#L350-L366"
+        accessed: "2026-12-24"
+      - url: "https://github.com/voideditor/void/blob/c90f515ae8661bf9238eca2d6d384268ab604ddf/apps/desktop/electron-builder.yml#L8-L17"
+        accessed: "2026-12-24"
+
+  - id: windsurf.codeium-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.codeium"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windsurf 與 Codeium 使用者設定
+        purpose: Windsurf（內建 AI 的程式編輯器，現已改名為 Devin Desktop）在此保存使用者設定、AI 自動記下的內容與全域規則、MCP（讓 AI 連接外部工具的方式）設定、全域工作流程與全域技能（可重複使用的工作說明）。
+        if_deleted: 使用者設定、AI 記憶與全域規則、外部工具連線，以及只存在這裡的工作流程與技能會遺失，需要重新設定。
+        advice: 改名為 Devin Desktop 後仍繼續使用這個資料夾，因此它不是舊版留下的殘留檔案。MCP 設定可能含有連線用的密鑰，分享或複製時需要留意。
+      en:
+        name: Windsurf and Codeium User Settings
+        purpose: Windsurf (a code editor with built-in AI, now renamed Devin Desktop) keeps user settings, memories saved by the AI and global rules, MCP settings (a way to connect the AI to external tools), global workflows and global skills (reusable task instructions) here.
+        if_deleted: User settings, AI memories and global rules, external tool connections, and workflows and skills kept only here are lost and have to be set up again.
+        advice: The folder is still used after the rename to Devin Desktop, so it is not a leftover from the old version. MCP settings may contain secrets used for connections, which matters when sharing or copying the folder.
+    sources:
+      - url: "https://docs.devin.ai/desktop/devin-desktop-faq"
+        accessed: "2026-12-24"
+      - url: "https://docs.devin.ai/windsurf/plugins/cascade/mcp"
+        accessed: "2026-12-24"
+      - url: "https://docs.devin.ai/windsurf/plugins/cascade/memories"
+        accessed: "2026-12-24"
+
+  - id: windsurf.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Windsurf"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windsurf 編輯器設定與工作區狀態
+        purpose: Windsurf（內建 AI 的程式編輯器，現已改名為 Devin Desktop）在此保存編輯器設定、快速鍵、程式碼片段、擴充功能的資料與工作區狀態，另外也有快取和日誌。
+        if_deleted: 只存在這裡的設定、快速鍵、程式碼片段與工作區狀態會遺失。若尚未移轉到 Devin Desktop，之後就沒有舊資料可供移轉。
+        advice: Devin Desktop 改用 AppData 中名為 Devin 的資料夾。首次執行時選擇移轉，會把這裡的設定複製過去；選擇重新開始則不會複製。移轉不包含編輯器的本機檔案修改歷史。
+      en:
+        name: Windsurf Editor Settings and Workspace State
+        purpose: Windsurf (a code editor with built-in AI, now renamed Devin Desktop) keeps editor settings, keyboard shortcuts, code snippets, extension data and workspace state here, along with caches and logs.
+        if_deleted: Settings, keyboard shortcuts, code snippets and workspace state kept only here are lost. If they have not been migrated to Devin Desktop, there is no old data left to migrate later.
+        advice: Devin Desktop uses a folder named Devin in AppData instead. Choosing to migrate on first run copies the settings from here, while choosing to start fresh does not. Migration does not include the editor's local file history.
+    sources:
+      - url: "https://docs.devin.ai/desktop/devin-desktop-faq"
+        accessed: "2026-12-24"

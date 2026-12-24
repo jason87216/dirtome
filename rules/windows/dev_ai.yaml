@@ -667,3 +667,740 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/ultralytics/ultralytics/blob/79f88e835df27c0bb4f73da29fcc597378df5b26/ultralytics/utils/checks.py#L455-L480"
         accessed: "2026-12-23"
+
+  - id: chroma.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cache/chroma"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Chroma 模型快取與識別碼
+        purpose: Chroma（供 AI 程式依語意搜尋資料的向量資料庫）的 Python 套件在此存放預設文字模型，並可能留有一個隨機產生、用於使用統計的識別碼。
+        if_deleted: 預設文字模型會在下次使用時重新下載，使用統計需要時會產生新的識別碼。離線時，依賴預設模型的功能無法運作。
+        advice: 使用者建立的 Chroma 資料庫通常存放在程式指定的其他位置。自行放進這裡的檔案不會自動恢復。
+      en:
+        name: Chroma Model Cache and Identifier
+        purpose: The Python package of Chroma (a vector database that lets AI programs search data by meaning) keeps its default text model here, and may also leave a randomly generated identifier used for usage statistics.
+        if_deleted: The default text model is downloaded again the next time it is used, and a new identifier is created when usage statistics need one. Features that rely on the default model do not work offline.
+        advice: Chroma databases created by users are normally kept in another location chosen by the program. Files added here by hand do not come back automatically.
+    sources:
+      - url: "https://github.com/chroma-core/chroma/blob/de23e66316caa9edbc571427c9d9e617a8abf458/chromadb/utils/embedding_functions/onnx_mini_lm_l6_v2.py#L281-L322"
+        accessed: "2026-12-24"
+      - url: "https://github.com/chroma-core/chroma/blob/de23e66316caa9edbc571427c9d9e617a8abf458/chromadb/telemetry/product/__init__.py#L51-L96"
+        accessed: "2026-12-24"
+
+  - id: chroma.onnx-models
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cache/chroma/onnx_models"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Chroma 預設文字模型
+        purpose: Chroma（供 AI 程式依語意搜尋資料的向量資料庫）把自動下載的預設文字模型 all-MiniLM-L6-v2 放在這裡，用來把文字轉成可比對語意的數字。
+        if_deleted: 下次使用預設模型時，Chroma 會自動重新下載並解開檔案。離線時無法取得缺少的模型，依賴它的功能會無法運作。
+        advice: 改用其他文字模型的程式不一定會用到這個資料夾，那些模型通常存放在別處。
+      en:
+        name: Chroma Default Text Model
+        purpose: Chroma (a vector database that lets AI programs search data by meaning) keeps its automatically downloaded default text model, all-MiniLM-L6-v2, here. The model turns text into numbers that can be compared by meaning.
+        if_deleted: Chroma downloads and unpacks the default model again the next time it is used. A missing model cannot be fetched offline, and features that rely on it do not work until it is available.
+        advice: Programs that use other text models may not need this folder, and those models are normally kept elsewhere.
+    sources:
+      - url: "https://github.com/chroma-core/chroma/blob/de23e66316caa9edbc571427c9d9e617a8abf458/chromadb/utils/embedding_functions/onnx_mini_lm_l6_v2.py#L38-L39"
+        accessed: "2026-12-24"
+      - url: "https://github.com/chroma-core/chroma/blob/de23e66316caa9edbc571427c9d9e617a8abf458/chromadb/utils/embedding_functions/onnx_mini_lm_l6_v2.py#L281-L322"
+        accessed: "2026-12-24"
+
+  - id: docling.model-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cache/docling"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Docling 預先下載的模型
+        purpose: Docling（把 PDF 等文件轉成結構化文字的工具）的模型下載功能預設把版面、表格與文字辨識模型放在這裡，供離線使用。
+        if_deleted: 指定從這裡讀取模型的程式會找不到檔案，需要重新執行模型下載。未指定模型位置時，Docling 預設會在首次使用時自動下載所需模型。
+        advice: 下載時可以選擇其他輸出位置。離線環境需要先在能連網的電腦取得模型。
+      en:
+        name: Docling Prefetched Models
+        purpose: The model download feature of Docling (a tool that turns PDFs and other documents into structured text) places layout, table and text recognition models here by default for offline use.
+        if_deleted: Programs told to read models from this folder cannot find them until the model download is run again. When no model location is specified, Docling by default downloads the models it needs automatically on first use.
+        advice: Another output location can be chosen when downloading. Offline environments need the models to be obtained first on a computer with internet access.
+    sources:
+      - url: "https://github.com/docling-project/docling/blob/1e2a3945af208aed7074a92f6db3228ffa04b90e/docling/datamodel/settings.py#L85"
+        accessed: "2026-12-24"
+      - url: "https://github.com/docling-project/docling/blob/1e2a3945af208aed7074a92f6db3228ffa04b90e/docs/reference/cli.md#L273"
+        accessed: "2026-12-24"
+      - url: "https://github.com/docling-project/docling/blob/1e2a3945af208aed7074a92f6db3228ffa04b90e/docs/usage/advanced_options.md#L1-L21"
+        accessed: "2026-12-24"
+
+  - id: dvc.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/iterative/dvc"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DVC 使用者層級設定
+        purpose: DVC（管理資料集與機器學習模型版本的工具）在此保存套用到目前 Windows 帳號所有專案的設定，例如遠端儲存位置，也可能含有服務權杖（代替密碼的登入憑證）。
+        if_deleted: 只存在這裡的設定與權杖會遺失，依賴它們的專案可能無法連到遠端儲存位置，需要重新設定。
+        advice: 各專案自己的設定保存在專案內的 .dvc 資料夾，不在這裡。環境變數（系統提供給程式讀取的設定值）DVC_GLOBAL_CONFIG_DIR 可改變位置。
+      en:
+        name: DVC User-Level Settings
+        purpose: DVC (a tool that manages versions of datasets and machine learning models) keeps settings here that apply to all projects of the current Windows account, such as remote storage locations. They may also include service tokens (sign-in credentials used in place of a password).
+        if_deleted: Settings and tokens kept only here are lost. Projects that depend on them may be unable to reach their remote storage until it is set up again.
+        advice: Settings of individual projects are kept in the .dvc folder inside each project, not here. The DVC_GLOBAL_CONFIG_DIR environment variable (a setting programs read from the system) can change the location.
+    sources:
+      - url: "https://doc.dvc.org/user-guide/project-structure/configuration"
+        accessed: "2026-12-24"
+      - url: "https://github.com/treeverse/dvc/blob/b91f3bfbf6f4125ebbc945f669a46a228ccc28f5/dvc/dirs.py#L18-L21"
+        accessed: "2026-12-24"
+
+  - id: dvc.shared-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/iterative/dvc"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DVC 全機設定與暫存紀錄
+        purpose: DVC（管理資料集與機器學習模型版本的工具）在此存放整台電腦共用的設定，以及遠端檔案索引、檔案雜湊值（用來辨認內容是否改變的指紋）與工作區連結紀錄。
+        if_deleted: 只存在這裡的全機設定會遺失，需要重新設定。索引與雜湊值等暫存紀錄也會消失，之後的操作可能需要重新計算或向遠端查詢。
+        advice: 同一台電腦的其他使用者也可能使用這裡的設定。暫存紀錄的位置可以在 DVC 設定中變更。
+      en:
+        name: DVC Machine-Wide Settings and Temporary Records
+        purpose: DVC (a tool that manages versions of datasets and machine learning models) keeps settings shared by the whole computer here, along with indexes of remote files, file hashes (fingerprints used to tell whether content changed) and records of workspace links.
+        if_deleted: Machine-wide settings kept only here are lost and have to be set up again. Temporary records such as indexes and hashes also disappear, so later operations may have to recalculate them or query the remote storage.
+        advice: Other users of the same computer may also rely on the settings here. The location of the temporary records can be changed in the DVC settings.
+    sources:
+      - url: "https://doc.dvc.org/user-guide/project-structure/configuration"
+        accessed: "2026-12-24"
+      - url: "https://doc.dvc.org/user-guide/project-structure/internal-files"
+        accessed: "2026-12-24"
+      - url: "https://github.com/treeverse/dvc/blob/b91f3bfbf6f4125ebbc945f669a46a228ccc28f5/dvc/dirs.py#L12-L44"
+        accessed: "2026-12-24"
+
+  - id: easyocr.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.EasyOCR"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: EasyOCR 模型與自訂網路
+        purpose: EasyOCR（從圖片讀出文字的 Python 工具）在此存放下載的文字偵測與辨識模型。user_network 子資料夾是使用者放置自訂辨識網路（模型的程式與設定）的預設位置。
+        if_deleted: 官方模型通常會在下次使用時重新下載，但程式關閉下載功能或離線時無法取得。只存在這裡的自訂模型、程式與設定會遺失。
+        advice: 程式可以指定其他存放位置，環境變數（系統提供給程式讀取的設定值）EASYOCR_MODULE_PATH 也會改變位置。
+      en:
+        name: EasyOCR Models and Custom Networks
+        purpose: EasyOCR (a Python tool that reads text from images) keeps downloaded text detection and recognition models here. The user_network subfolder is the default place for users to put custom recognition networks (the code and settings of a model).
+        if_deleted: Official models are normally downloaded again on next use, but not when the program has downloading turned off or the computer is offline. Custom models, code and settings kept only here are lost.
+        advice: Programs can choose another location, and the EASYOCR_MODULE_PATH environment variable (a setting programs read from the system) also changes it.
+    sources:
+      - url: "https://github.com/JaidedAI/EasyOCR/blob/2f77e2e8125d666af859a57d49014731ecbf40c6/easyocr/config.py#L6-L8"
+        accessed: "2026-12-24"
+      - url: "https://github.com/JaidedAI/EasyOCR/blob/2f77e2e8125d666af859a57d49014731ecbf40c6/easyocr/easyocr.py#L57-L66"
+        accessed: "2026-12-24"
+      - url: "https://github.com/JaidedAI/EasyOCR/blob/2f77e2e8125d666af859a57d49014731ecbf40c6/custom_model.md#L19-L24"
+        accessed: "2026-12-24"
+
+  - id: fabric.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/fabric"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fabric 設定、提示詞與對話
+        purpose: Fabric（用現成提示詞處理文字的 AI 命令列工具）在此保存 .env 設定檔、提示詞範本、背景資料與對話紀錄。設定檔可能含有 AI 服務的 API 金鑰（程式連線服務用的密碼）。
+        if_deleted: 只存在這裡的金鑰、自訂提示詞、背景資料與對話紀錄會遺失。官方提示詞可以重新下載，服務連線需要重新設定。
+        advice: 自訂提示詞也可以設定放在其他資料夾。分享或備份這個資料夾時，內容可能包含金鑰與私人文字。
+      en:
+        name: Fabric Settings, Prompts and Conversations
+        purpose: Fabric (a command-line AI tool that processes text with ready-made prompts) keeps its .env settings file, prompt templates, background information and conversation records here. The settings file may contain API keys (passwords programs use to connect to services) for AI services.
+        if_deleted: Keys, custom prompts, background information and conversations kept only here are lost. Official prompts can be downloaded again, and service connections have to be set up again.
+        advice: Custom prompts can also be set to use another folder. Shared or backed-up copies of this folder may include keys and private text.
+    sources:
+      - url: "https://github.com/danielmiessler/fabric/blob/eb7dcd30504aefedbfecf35f5f4cd086cf3c7c1c/internal/cli/initialization.go#L16-L42"
+        accessed: "2026-12-24"
+      - url: "https://github.com/danielmiessler/fabric/blob/eb7dcd30504aefedbfecf35f5f4cd086cf3c7c1c/internal/plugins/db/fsdb/db.go#L16-L36"
+        accessed: "2026-12-24"
+      - url: "https://github.com/danielmiessler/fabric/blob/eb7dcd30504aefedbfecf35f5f4cd086cf3c7c1c/README.md#L989"
+        accessed: "2026-12-24"
+
+  - id: flowise.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.flowise"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Flowise 資料庫、檔案與金鑰
+        purpose: Flowise（以拖拉方式建立 AI 聊天與代理流程的工具）預設在此保存 SQLite 資料庫（單一檔案形式的資料庫）與上傳的檔案，也可能存放用來保護已存憑證的加密金鑰。
+        if_deleted: 使用預設位置時，只存在這裡的流程、紀錄與上傳檔案會遺失。加密金鑰遺失後，先前以它加密的憑證可能無法再讀取。
+        advice: 資料庫、檔案與金鑰的位置都能各自更改，也可能改用外部資料庫，因此部分資料可能不在這裡。
+      en:
+        name: Flowise Database, Files and Key
+        purpose: Flowise (a drag-and-drop tool for building AI chat and agent flows) keeps its SQLite database (a database stored as a single file) and uploaded files here by default. It may also hold the encryption key that protects saved credentials.
+        if_deleted: With the default location, flows, records and uploaded files kept only here are lost. Without the encryption key, credentials previously encrypted with it may no longer be readable.
+        advice: The locations of the database, files and key can each be changed, and an external database may be used instead, so some data may not be here.
+    sources:
+      - url: "https://github.com/FlowiseAI/Flowise/blob/9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb/packages/server/src/DataSource.ts#L15-L33"
+        accessed: "2026-12-24"
+      - url: "https://github.com/FlowiseAI/Flowise/blob/9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb/packages/server/src/utils/index.ts#L114-L126"
+        accessed: "2026-12-24"
+      - url: "https://github.com/FlowiseAI/Flowise/blob/9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb/packages/components/src/storageUtils.ts#L50-L54"
+        accessed: "2026-12-24"
+      - url: "https://github.com/FlowiseAI/Flowise/blob/9291856d1ea4a4ceea9f8fef8ce14f4f6c81e8eb/packages/components/src/utils.ts#L563"
+        accessed: "2026-12-24"
+
+  - id: gensim.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/gensim-data"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Gensim 下載的模型與語料
+        purpose: Gensim（分析文字主題與詞義的 Python 工具）的下載功能把公開的詞向量模型（以數字表示詞義的資料）與語料庫（供分析用的大量文字）放在這裡。
+        if_deleted: 程式下次透過 Gensim 的下載功能載入同一份資料時，會自動重新下載。離線時無法取得，較大的資料需要較長的下載時間。
+        advice: 環境變數（系統提供給程式讀取的設定值）GENSIM_DATA_DIR 可改變位置。使用者自行訓練的模型由程式決定存放位置，通常不在這裡。
+      en:
+        name: Gensim Downloaded Models and Corpora
+        purpose: The download feature of Gensim (a Python tool that analyzes topics and word meanings in text) keeps public word vector models (data that represents word meanings as numbers) and corpora (large collections of text for analysis) here.
+        if_deleted: The same data is downloaded again automatically the next time a program loads it through the Gensim download feature. It cannot be fetched offline, and larger data takes longer to download.
+        advice: The GENSIM_DATA_DIR environment variable (a setting programs read from the system) can change the location. Programs decide where models trained by users are saved, which is normally not here.
+    sources:
+      - url: "https://github.com/piskvorky/gensim/blob/37f90ec121eb7cd401448a947e80953e0c53ccdc/gensim/downloader.py#L43-L50"
+        accessed: "2026-12-24"
+      - url: "https://github.com/piskvorky/gensim/blob/37f90ec121eb7cd401448a947e80953e0c53ccdc/gensim/downloader.py#L76-L77"
+        accessed: "2026-12-24"
+      - url: "https://github.com/piskvorky/gensim/blob/37f90ec121eb7cd401448a947e80953e0c53ccdc/gensim/downloader.py#L488-L497"
+        accessed: "2026-12-24"
+
+  - id: insightface.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.insightface"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: InsightFace 模型與人臉資料庫
+        purpose: InsightFace（偵測與比對人臉的 Python 工具）在此存放下載的模型包，使用者也可以放入自己的模型。它的圖形介面程式預設把工作區放在 gui 子資料夾，包含人物姓名、備註與人臉特徵的資料庫，以及匯出檔、報告和日誌。
+        if_deleted: 只存在這裡的人物資料、匯出檔、報告與自行放入的模型會遺失。官方模型包通常會在下次使用時重新下載，離線時無法取得。
+        advice: 其他人臉處理軟體也可能共用這裡的模型。資料庫可能含有他人的姓名與人臉特徵，分享或複製時需要留意。程式可以指定其他存放位置。
+      en:
+        name: InsightFace Models and Face Database
+        purpose: InsightFace (a Python tool that detects and compares faces) keeps downloaded model packages here, and users can add their own models. Its graphical app keeps its workspace in the gui subfolder by default, including a database of people's names, notes and facial features, plus exports, reports and logs.
+        if_deleted: People records, exports, reports and user-added models kept only here are lost. Official model packages are normally downloaded again on next use, but cannot be fetched offline.
+        advice: Other face processing software may share the models here. The database may contain other people's names and facial features, which matters when sharing or copying the folder. Programs can choose another location.
+    sources:
+      - url: "https://github.com/deepinsight/insightface/blob/c183a873e3c9e049d384ecb4c819da0da9b3084b/python-package/README.md#L81-L84"
+        accessed: "2026-12-24"
+      - url: "https://github.com/deepinsight/insightface/blob/c183a873e3c9e049d384ecb4c819da0da9b3084b/python-package/README.md#L238-L241"
+        accessed: "2026-12-24"
+      - url: "https://github.com/deepinsight/insightface/blob/c183a873e3c9e049d384ecb4c819da0da9b3084b/python-package/insightface/utils/storage.py#L21-L40"
+        accessed: "2026-12-24"
+      - url: "https://github.com/deepinsight/insightface/blob/c183a873e3c9e049d384ecb4c819da0da9b3084b/python-package/docs/gui.md?plain=1#L310-L312"
+        accessed: "2026-12-24"
+      - url: "https://github.com/deepinsight/insightface/blob/c183a873e3c9e049d384ecb4c819da0da9b3084b/python-package/docs/model_zoo.md?plain=1#L149-L160"
+        accessed: "2026-12-24"
+      - url: "https://github.com/deepinsight/insightface/blob/c183a873e3c9e049d384ecb4c819da0da9b3084b/python-package/insightface/gui/core/storage.py#L63-L89"
+        accessed: "2026-12-24"
+
+  - id: invokeai.root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/invokeai"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: InvokeAI 圖片、模型與設定
+        purpose: InvokeAI（在自己電腦上產生圖片的 AI 工具）未指定其他位置時，會以此作為主資料夾，存放生成的圖片、資料庫、模型、風格範本、擴充節點與設定檔。
+        if_deleted: 只存在這裡的圖片、圖庫紀錄、風格範本與設定會遺失，模型與擴充節點需要重新取得。
+        advice: 以安裝程式安裝時，主資料夾是當時選擇的安裝位置；從 Python 虛擬環境（獨立的套件資料夾）執行時，也可能位於該環境旁邊。
+      en:
+        name: InvokeAI Images, Models and Settings
+        purpose: InvokeAI (an AI tool that generates images on your own computer) uses this as its main folder when no other location is specified. It holds generated images, the database, models, style presets, add-on nodes and the settings file.
+        if_deleted: Images, gallery records, style presets and settings kept only here are lost, and models and add-on nodes have to be obtained again.
+        advice: With the launcher, the main folder is the install location chosen at the time. When run from a Python virtual environment (a separate folder of packages), it may instead be next to that environment.
+    sources:
+      - url: "https://github.com/invoke-ai/InvokeAI/blob/9a934dcda375d71b14e576013338a53a352709d3/docs/src/content/docs/configuration/01.invokeai-yaml.mdx#L19-L52"
+        accessed: "2026-12-24"
+      - url: "https://github.com/invoke-ai/InvokeAI/blob/9a934dcda375d71b14e576013338a53a352709d3/invokeai/app/services/config/config_default.py#L560-L568"
+        accessed: "2026-12-24"
+
+  - id: langflow.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/langflow"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Langflow 設定資料與金鑰
+        purpose: 以 Python 套件安裝的 Langflow（以拖拉方式建立 AI 流程的工具）預設在此存放設定資料、金鑰檔與使用者上傳的檔案。雖然內層資料夾名為 Cache（快取），選用相關設定時，流程資料庫也會存放在這裡。
+        if_deleted: 只存在這裡的上傳檔案會遺失，用到它們的流程可能無法執行。沒有另外指定金鑰時，Langflow 會產生新的金鑰，先前以舊金鑰保護的憑證可能無法再使用。資料庫設定存放在這裡時，流程與對話紀錄也會遺失。
+        advice: 資料庫預設位於 Python 套件的安裝位置，不在這裡。環境變數（系統提供給程式讀取的設定值）LANGFLOW_CONFIG_DIR 可改變此資料夾的位置。
+      en:
+        name: Langflow Configuration Data and Key
+        purpose: Langflow (a drag-and-drop tool for building AI flows) installed as a Python package keeps configuration data, a key file and files uploaded by the user here by default. Although the inner folder is named Cache, the flow database is also stored here when the related setting is turned on.
+        if_deleted: Uploaded files kept only here are lost, and flows that use them may not run. If no key is specified elsewhere, Langflow creates a new one, and credentials protected with the old key may no longer be usable. If the database is set to be stored here, flows and conversation records are lost as well.
+        advice: By default the database is in the install location of the Python package, not here. The LANGFLOW_CONFIG_DIR environment variable (a setting programs read from the system) can change the location of this folder.
+    sources:
+      - url: "https://github.com/langflow-ai/langflow/blob/b5ba8b0c219808e92c3d3478fd21886f049a8e8e/src/lfx/src/lfx/services/settings/groups/paths.py#L67-L87"
+        accessed: "2026-12-24"
+      - url: "https://github.com/langflow-ai/langflow/blob/b5ba8b0c219808e92c3d3478fd21886f049a8e8e/src/lfx/src/lfx/services/settings/auth.py#L359-L390"
+        accessed: "2026-12-24"
+      - url: "https://github.com/langflow-ai/langflow/blob/b5ba8b0c219808e92c3d3478fd21886f049a8e8e/docs/docs/Develop/logging.mdx#L14-L27"
+        accessed: "2026-12-24"
+      - url: "https://github.com/langflow-ai/langflow/blob/b5ba8b0c219808e92c3d3478fd21886f049a8e8e/docs/docs/Develop/memory.mdx#L14-L26"
+        accessed: "2026-12-24"
+      - url: "https://github.com/langflow-ai/langflow/blob/b5ba8b0c219808e92c3d3478fd21886f049a8e8e/docs/docs/Develop/concepts-file-management.mdx?plain=1#L128-L130"
+        accessed: "2026-12-24"
+
+  - id: langflow-desktop.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/com.LangflowDesktop"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Langflow 桌面版資料庫與設定
+        purpose: Langflow 桌面版（以拖拉方式建立 AI 流程的工具）在此保存資料庫與 .env 設定檔。資料庫包含流程、對話、檔案紀錄與服務連線資料，設定檔可能含有金鑰。
+        if_deleted: 只存在這裡的流程、對話紀錄、設定與金鑰會遺失，需要重新建立或從備份還原。
+        advice: 以 Python 套件安裝的 Langflow 使用其他位置，資料不會自動與桌面版共用。
+      en:
+        name: Langflow Desktop Database and Settings
+        purpose: Langflow Desktop (a drag-and-drop tool for building AI flows) keeps its database and .env settings file here. The database holds flows, conversations, file records and service connection data, and the settings file may contain keys.
+        if_deleted: Flows, conversation records, settings and keys kept only here are lost and have to be created again or restored from a backup.
+        advice: Langflow installed as a Python package uses other locations and does not automatically share data with the desktop version.
+    sources:
+      - url: "https://github.com/langflow-ai/langflow/blob/b5ba8b0c219808e92c3d3478fd21886f049a8e8e/docs/docs/Develop/memory.mdx#L14-L18"
+        accessed: "2026-12-24"
+      - url: "https://github.com/langflow-ai/langflow/blob/b5ba8b0c219808e92c3d3478fd21886f049a8e8e/docs/docs/Develop/memory.mdx#L38-L60"
+        accessed: "2026-12-24"
+      - url: "https://github.com/langflow-ai/langflow/blob/b5ba8b0c219808e92c3d3478fd21886f049a8e8e/docs/docs/Develop/environment-variables.mdx#L343-L364"
+        accessed: "2026-12-24"
+
+  - id: langflow-desktop.logs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/com.LangflowDesktop"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Langflow 桌面版日誌與本機檔案
+        purpose: Langflow 桌面版（以拖拉方式建立 AI 流程的工具）在此存放執行所需的 Python 環境（程式與套件）、日誌（程式執行過程的紀錄）與其他本機檔案。
+        if_deleted: 既有日誌會消失。Python 環境需要重新建立，過程需要網路與時間。官方文件沒有清楚說明上傳的檔案是否也存放在這裡，因此無法確認是否會一併遺失。
+        advice: 流程資料庫與設定檔位於漫遊應用程式資料夾（AppData 的 Roaming）中的同名資料夾。
+      en:
+        name: Langflow Desktop Logs and Local Files
+        purpose: Langflow Desktop (a drag-and-drop tool for building AI flows) keeps the Python environment it needs to run (programs and packages), logs (records of what the program did) and other local files here.
+        if_deleted: Existing logs disappear. The Python environment has to be set up again, which takes time and an internet connection. The official documentation does not clearly say whether uploaded files are also kept here, so it is not confirmed whether they would be lost too.
+        advice: The flow database and settings file are in the folder of the same name in the roaming application data folder (Roaming inside AppData).
+    sources:
+      - url: "https://github.com/langflow-ai/langflow/blob/b5ba8b0c219808e92c3d3478fd21886f049a8e8e/docs/docs/Develop/logging.mdx#L18-L21"
+        accessed: "2026-12-24"
+      - url: "https://github.com/langflow-ai/langflow/blob/b5ba8b0c219808e92c3d3478fd21886f049a8e8e/docs/docs/Develop/logging.mdx#L174-L188"
+        accessed: "2026-12-24"
+      - url: "https://github.com/langflow-ai/langflow/blob/b5ba8b0c219808e92c3d3478fd21886f049a8e8e/docs/docs/Support/troubleshooting.mdx?plain=1#L137-L144"
+        accessed: "2026-12-24"
+
+  - id: llama-index.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/llama_index"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LlamaIndex 模型快取與文件索引
+        purpose: LlamaIndex（讓 AI 模型查詢使用者文件的 Python 工具）預設在此存放下載的文字嵌入模型（把文字轉成可比對語意的數字）、文字處理資料與評測用資料集。部分版本附帶的文件問答命令列工具，也會把使用者文件的索引與檔案清單存放在 rag_cli 子資料夾。
+        if_deleted: rag_cli 內的文件索引與檔案清單會遺失，需要用原始文件重新建立；原始文件另外存放。線上模型通常可以重新下載，離線時無法載入，自行放入的檔案不會自動恢復。
+        advice: 其他以 LlamaIndex 開發的程式會自行決定索引的存放位置，可能不在這裡。環境變數（系統提供給程式讀取的設定值）LLAMA_INDEX_CACHE_DIR 可改變位置。
+      en:
+        name: LlamaIndex Model Cache and Document Index
+        purpose: LlamaIndex (a Python tool that lets AI models query a user's documents) keeps downloaded text embedding models (which turn text into numbers that can be compared by meaning), text processing data and evaluation datasets here by default. The document question-answering command-line tool included with some versions also stores an index of the user's documents and a file list in the rag_cli subfolder.
+        if_deleted: The document index and file list in rag_cli are lost and have to be rebuilt from the original documents, which are stored separately. Online models can normally be downloaded again but cannot be loaded offline, and files added by hand do not come back automatically.
+        advice: Other programs built with LlamaIndex decide where their own indexes are saved, which may not be here. The LLAMA_INDEX_CACHE_DIR environment variable (a setting programs read from the system) can change the location.
+    sources:
+      - url: "https://github.com/run-llama/llama_index/blob/84453fa82764fb8053e4ab9e32d68be486f1230d/llama-index-core/llama_index/core/utils.py#L436-L450"
+        accessed: "2026-12-24"
+      - url: "https://github.com/run-llama/llama_index/blob/84453fa82764fb8053e4ab9e32d68be486f1230d/llama-index-core/llama_index/core/embeddings/utils.py#L106-L112"
+        accessed: "2026-12-24"
+      - url: "https://github.com/run-llama/llama_index/blob/84453fa82764fb8053e4ab9e32d68be486f1230d/llama-index-integrations/embeddings/llama-index-embeddings-huggingface/llama_index/embeddings/huggingface/base.py#L145"
+        accessed: "2026-12-24"
+      - url: "https://github.com/tox-dev/platformdirs/blob/17cc55352f7b0392be5ef000e87e70afb51692fb/src/platformdirs/windows.py#L48-L80"
+        accessed: "2026-12-24"
+      - url: "https://github.com/run-llama/llama_index/blob/136f44743c1d338111e679918af5361931c6c4e7/llama-index-cli/llama_index/cli/rag/base.py#L42-L46"
+        accessed: "2026-12-24"
+      - url: "https://github.com/run-llama/llama_index/blob/136f44743c1d338111e679918af5361931c6c4e7/llama-index-cli/llama_index/cli/rag/base.py#L183-L191"
+        accessed: "2026-12-24"
+
+  - id: llm-cli.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/io.datasette.llm"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LLM 命令列工具對話與金鑰
+        purpose: LLM（Simon Willison 開發、可從命令列使用多種 AI 模型的工具）在此保存 API 金鑰（程式連線服務用的密碼）、提示詞範本、模型別名、偏好設定，以及記錄提問與回答的資料庫。
+        if_deleted: 只存在這裡的對話紀錄、範本、別名與偏好設定會遺失，AI 服務的金鑰需要重新輸入。
+        advice: 工具預設會記錄每次提問與回答，因此這裡可能有私人內容。環境變數（系統提供給程式讀取的設定值）LLM_USER_PATH 可改變位置。
+      en:
+        name: LLM Command-Line Tool Conversations and Keys
+        purpose: LLM (a tool by Simon Willison for using many AI models from the command line) keeps API keys (passwords programs use to connect to services), prompt templates, model aliases, preferences and a database of prompts and responses here.
+        if_deleted: Conversation records, templates, aliases and preferences kept only here are lost, and keys for AI services have to be entered again.
+        advice: The tool records every prompt and response by default, so private content may be here. The LLM_USER_PATH environment variable (a setting programs read from the system) can change the location.
+    sources:
+      - url: "https://github.com/simonw/llm/blob/57caccaf48cd7cac0db6b8c20d38d2d24bb1e077/llm/__init__.py#L433-L440"
+        accessed: "2026-12-24"
+      - url: "https://github.com/simonw/llm/blob/57caccaf48cd7cac0db6b8c20d38d2d24bb1e077/docs/setup.md#L193-L208"
+        accessed: "2026-12-24"
+      - url: "https://github.com/pallets/click/blob/656c391b60c93f2cb052967f7e9c66a8d678900d/src/click/utils.py#L437-L474"
+        accessed: "2026-12-24"
+
+  - id: n8n.user-folder
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.n8n"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: n8n 工作流程、憑證與金鑰
+        purpose: n8n（把不同服務串成自動化流程的工具）在本機執行時，預設在此保存 SQLite 資料庫（單一檔案形式的資料庫）、加密金鑰，以及另外安裝或自訂的節點（流程中的功能元件）。
+        if_deleted: 使用預設資料庫時，只存在這裡的工作流程、執行紀錄與憑證會遺失。加密金鑰若沒有其他副本，即使另有資料庫備份，其中的憑證也可能無法解開。
+        advice: 資料庫與加密金鑰需要搭配使用。環境變數（系統提供給程式讀取的設定值）N8N_USER_FOLDER 可改變位置，使用外部資料庫時流程不會存放在這裡。
+      en:
+        name: n8n Workflows, Credentials and Key
+        purpose: When run locally, n8n (a tool that connects different services into automated workflows) keeps its SQLite database (a database stored as a single file), encryption key, and separately installed or custom nodes (building blocks of a workflow) here by default.
+        if_deleted: With the default database, workflows, execution records and credentials kept only here are lost. If there is no other copy of the encryption key, credentials may not be decryptable even from a separate database backup.
+        advice: The database and the encryption key are needed together. The N8N_USER_FOLDER environment variable (a setting programs read from the system) can change the location, and workflows are not stored here when an external database is used.
+    sources:
+      - url: "https://docs.n8n.io/hosting/configuration/configuration-examples/user-folder/"
+        accessed: "2026-12-24"
+      - url: "https://github.com/n8n-io/n8n/blob/c4521438055a1030f7f5791139a07ab0fe7c1161/packages/@n8n/config/src/utils/utils.ts#L3-L11"
+        accessed: "2026-12-24"
+      - url: "https://github.com/n8n-io/n8n/blob/c4521438055a1030f7f5791139a07ab0fe7c1161/packages/core/src/instance-settings/instance-settings.ts#L48-L62"
+        accessed: "2026-12-24"
+
+  - id: openhands.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.openhands"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenHands 設定、對話與金鑰
+        purpose: OpenHands（能自行撰寫與修改程式的 AI 代理）在此保存設定、對話、自動化工作的資料庫，以及連線與加密用的金鑰。依官方 Windows 說明以 Docker（在隔離環境執行程式的工具）啟動時，也會使用這個資料夾。
+        if_deleted: 只存在這裡的對話、設定、自動化工作與服務憑證會遺失，需要重新設定。加密金鑰遺失後，先前加密的設定可能無法讀取。
+        advice: 使用者指定的專案通常位於其他資料夾，但代理建立的工作區檔案也可能存放在這裡。改用 Docker 自己管理的儲存區，或在 WSL（Windows 內的 Linux 環境）中執行時，資料可能不在這裡。
+      en:
+        name: OpenHands Settings, Conversations and Keys
+        purpose: OpenHands (an AI agent that writes and changes code on its own) keeps settings, conversations, the database of automated tasks, and keys for connections and encryption here. It also uses this folder when started with Docker (a tool that runs programs in isolated environments) as described in the official Windows instructions.
+        if_deleted: Conversations, settings, automated tasks and service credentials kept only here are lost and have to be set up again. Without the encryption key, previously encrypted settings may not be readable.
+        advice: Projects chosen by the user are normally in another folder, but workspace files created by the agent may also be kept here. The data may be elsewhere when storage managed by Docker itself is used, or when running in WSL (a Linux environment inside Windows).
+    sources:
+      - url: "https://github.com/OpenHands/OpenHands/blob/c7815b7b0e35dc63bbd06a5812d14b1ff29e4a3b/README.windows.md#L38-L47"
+        accessed: "2026-12-24"
+      - url: "https://github.com/OpenHands/OpenHands/blob/c7815b7b0e35dc63bbd06a5812d14b1ff29e4a3b/docker/Dockerfile#L209-L221"
+        accessed: "2026-12-24"
+      - url: "https://github.com/OpenHands/OpenHands/blob/c7815b7b0e35dc63bbd06a5812d14b1ff29e4a3b/.agents/skills/local-stack-runtime/references/guide.md#L105-L109"
+        accessed: "2026-12-24"
+
+  - id: rembg.models
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.u2net"
+        - "{UserProfile}/.rembg"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: rembg 去背模型
+        purpose: rembg（移除圖片背景的 Python 工具）在此存放下載的去背模型。較早的版本使用 .u2net，較新的版本改用 .rembg，但仍會讀取舊資料夾。使用者也可以在這裡放入自訂模型。
+        if_deleted: 官方模型通常會在下次使用時重新下載，離線時無法取得。只存在這裡的自訂模型會遺失。
+        advice: 兩個資料夾可能同時存在並含有相同模型。環境變數（系統提供給程式讀取的設定值）U2NET_HOME 或 REMBG_HOME 可改變位置。
+      en:
+        name: rembg Background Removal Models
+        purpose: rembg (a Python tool that removes image backgrounds) keeps downloaded background removal models here. Earlier versions use .u2net, while newer versions use .rembg but still read the old folder. Users can also place custom models here.
+        if_deleted: Official models are normally downloaded again on next use, but cannot be fetched offline. Custom models kept only here are lost.
+        advice: Both folders may exist at the same time and contain the same models. The U2NET_HOME or REMBG_HOME environment variable (a setting programs read from the system) can change the location.
+    sources:
+      - url: "https://github.com/danielgatis/rembg/blob/a3ca81c096c110db568eda70e812ec5ebdbc2313/rembg/sessions/base.py#L151-L180"
+        accessed: "2026-12-24"
+      - url: "https://github.com/danielgatis/rembg/blob/a3ca81c096c110db568eda70e812ec5ebdbc2313/rembg/sessions/base.py#L196-L222"
+        accessed: "2026-12-24"
+      - url: "https://github.com/danielgatis/rembg/blob/a3ca81c096c110db568eda70e812ec5ebdbc2313/README.md#L568-L600"
+        accessed: "2026-12-24"
+
+  - id: scikit-learn.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/scikit_learn_data"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: scikit-learn 下載的資料集
+        purpose: scikit-learn（Python 的機器學習工具）把透過內建功能下載的公開範例資料集放在這裡，避免每次使用都重新下載。這裡也可能有程式從指定網址下載的檔案。
+        if_deleted: 程式下次載入同一份資料集時，預設會自動重新下載。離線或程式關閉下載功能時無法載入，較大的資料集需要較長的下載時間。
+        advice: 程式可以指定其他位置，環境變數（系統提供給程式讀取的設定值）SCIKIT_LEARN_DATA 也會改變位置。使用者自己的資料與訓練好的模型通常存放在別處。
+      en:
+        name: scikit-learn Downloaded Datasets
+        purpose: scikit-learn (a machine learning tool for Python) keeps public sample datasets downloaded through its built-in features here so they do not have to be downloaded each time. It may also hold files that programs download from a specified web address.
+        if_deleted: By default the same dataset is downloaded again automatically the next time a program loads it. It cannot be loaded when offline or when the program has downloading turned off, and larger datasets take longer to download.
+        advice: Programs can choose another location, and the SCIKIT_LEARN_DATA environment variable (a setting programs read from the system) also changes it. Users' own data and trained models are normally kept elsewhere.
+    sources:
+      - url: "https://github.com/scikit-learn/scikit-learn/blob/50481bbcb2556b040d1470ab90b8b99f38c43b93/sklearn/datasets/_base.py#L48-L110"
+        accessed: "2026-12-24"
+      - url: "https://github.com/scikit-learn/scikit-learn/blob/50481bbcb2556b040d1470ab90b8b99f38c43b93/sklearn/datasets/_california_housing.py#L157-L170"
+        accessed: "2026-12-24"
+      - url: "https://github.com/scikit-learn/scikit-learn/blob/50481bbcb2556b040d1470ab90b8b99f38c43b93/sklearn/datasets/_base.py#L1534-L1552"
+        accessed: "2026-12-24"
+
+  - id: streamlit.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.streamlit"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Streamlit 全域設定與密鑰
+        purpose: Streamlit（用 Python 製作資料網頁的工具）在此保存套用到所有專案的設定、選填的電子郵件、識別碼與磁碟快取，也可能有 secrets.toml（存放密碼與服務金鑰的檔案）。
+        if_deleted: 只存在這裡的全域設定與密鑰會遺失，依賴它們的網頁程式可能無法連線，需要重新設定。快取的計算結果會在需要時重新產生。
+        advice: 各專案也可以有自己的 .streamlit 資料夾，內容與這裡分開。
+      en:
+        name: Streamlit Global Settings and Secrets
+        purpose: Streamlit (a tool for building data web apps with Python) keeps settings that apply to all projects, an optional email address, an identifier and a disk cache here. It may also hold secrets.toml (a file for passwords and service keys).
+        if_deleted: Global settings and secrets kept only here are lost, and web apps that depend on them may be unable to connect until they are set up again. Cached results are calculated again when needed.
+        advice: Individual projects can also have their own .streamlit folder, which is separate from this one.
+    sources:
+      - url: "https://github.com/streamlit/streamlit/blob/eb633a12fd0ae07c2ee9fbcdf2efb4c66d54a40f/lib/streamlit/file_util.py#L140-L149"
+        accessed: "2026-12-24"
+      - url: "https://github.com/streamlit/streamlit/blob/eb633a12fd0ae07c2ee9fbcdf2efb4c66d54a40f/lib/streamlit/config.py#L3452-L3463"
+        accessed: "2026-12-24"
+      - url: "https://github.com/streamlit/streamlit/blob/eb633a12fd0ae07c2ee9fbcdf2efb4c66d54a40f/lib/streamlit/runtime/credentials.py#L264-L278"
+        accessed: "2026-12-24"
+      - url: "https://github.com/streamlit/streamlit/blob/eb633a12fd0ae07c2ee9fbcdf2efb4c66d54a40f/lib/streamlit/runtime/caching/storage/local_disk_cache_storage.py#L225"
+        accessed: "2026-12-24"
+
+  - id: tensorflow-datasets.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/tensorflow_datasets"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TensorFlow Datasets 資料集
+        purpose: TensorFlow Datasets（替機器學習程式準備資料集的 Python 工具）在此存放下載並轉換好的資料集。使用者自行製作的資料集，以及需要手動下載的原始檔，預設也放在這裡。
+        if_deleted: 公開資料集通常可以重新下載並轉換，可能需要很長時間。downloads/manual 中手動取得的檔案不會自動恢復，自製資料集需要原始資料與程式才能重新產生。
+        advice: 部分資料集需要登入或申請後才能取得。程式可以指定其他位置，環境變數（系統提供給程式讀取的設定值）TFDS_DATA_DIR 也會改變位置。
+      en:
+        name: TensorFlow Datasets Data
+        purpose: TensorFlow Datasets (a Python tool that prepares datasets for machine learning programs) keeps downloaded and converted datasets here. Datasets made by users and source files that must be downloaded by hand are also placed here by default.
+        if_deleted: Public datasets can normally be downloaded and converted again, which may take a long time. Files obtained by hand in downloads/manual do not come back automatically, and user-made datasets need their source data and code to be produced again.
+        advice: Some datasets are only available after signing in or applying for access. Programs can choose another location, and the TFDS_DATA_DIR environment variable (a setting programs read from the system) also changes it.
+    sources:
+      - url: "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/tensorflow_datasets/core/constants.py#L33-L41"
+        accessed: "2026-12-24"
+      - url: "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/docs/add_dataset.md#L17-L26"
+        accessed: "2026-12-24"
+      - url: "https://github.com/tensorflow/datasets/blob/252301af4a62f264bddf16491fd0bfe57db8140f/docs/add_dataset.md#L255-L260"
+        accessed: "2026-12-24"
+
+  - id: wandb.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/wandb"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Weights & Biases 設定
+        purpose: Weights & Biases（記錄機器學習實驗過程與結果的服務，簡稱 wandb）在此保存全域設定，也可能有暫時的存取權杖（代替密碼的登入憑證）與遠端啟動工作的設定。
+        if_deleted: 只存在這裡的預設專案、伺服器位址與工作啟動設定會遺失，工具會改用預設值，部分連線可能需要重新登入或設定。
+        advice: 實驗紀錄通常位於各專案的 wandb 資料夾或雲端，不在這裡。環境變數（系統提供給程式讀取的設定值）WANDB_CONFIG_DIR 可改變全域設定的位置。
+      en:
+        name: Weights & Biases Settings
+        purpose: Weights & Biases (a service that records machine learning experiments and their results, wandb for short) keeps global settings here. It may also hold temporary access tokens (sign-in credentials used in place of a password) and settings for launching remote jobs.
+        if_deleted: Default project, server address and job launch settings kept only here are lost. The tool uses default values instead, and some connections may need signing in or setting up again.
+        advice: Experiment records are normally in the wandb folder of each project or in the cloud, not here. The WANDB_CONFIG_DIR environment variable (a setting programs read from the system) can change the location of the global settings.
+    sources:
+      - url: "https://github.com/wandb/wandb/blob/aa78f4713e25d59f5dd25a1753af351fd7b44945/wandb/sdk/wandb_settings.py#L119-L126"
+        accessed: "2026-12-24"
+      - url: "https://github.com/wandb/wandb/blob/aa78f4713e25d59f5dd25a1753af351fd7b44945/wandb/sdk/wandb_settings.py#L282-L287"
+        accessed: "2026-12-24"
+      - url: "https://github.com/wandb/wandb/blob/aa78f4713e25d59f5dd25a1753af351fd7b44945/wandb/sdk/wandb_setup.py#L218-L226"
+        accessed: "2026-12-24"
+      - url: "https://github.com/wandb/wandb/blob/aa78f4713e25d59f5dd25a1753af351fd7b44945/wandb/sdk/launch/utils.py#L87"
+        accessed: "2026-12-24"
+
+  - id: wandb.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/wandb"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Weights & Biases 上傳暫存與快取
+        purpose: Weights & Biases（記錄機器學習實驗過程與結果的服務，簡稱 wandb）在 Windows 上預設以此存放資料集、模型等成品檔案的快取，以及等待上傳的檔案副本。
+        if_deleted: 已上傳的成品通常可以從服務重新下載。尚未上傳完成的檔案副本會遺失，若原始檔已變更或不存在，可能無法補回。
+        advice: 上傳進行中時，這裡的檔案仍在使用。環境變數（系統提供給程式讀取的設定值）WANDB_CACHE_DIR 與 WANDB_DATA_DIR 可分別改變快取與等待上傳檔案的位置。
+      en:
+        name: Weights & Biases Upload Staging and Cache
+        purpose: On Windows, Weights & Biases (a service that records machine learning experiments and their results, wandb for short) uses this folder by default for a cache of artifact files such as datasets and models, and for copies of files waiting to be uploaded.
+        if_deleted: Artifacts already uploaded can normally be downloaded from the service again. Copies of files not yet fully uploaded are lost, and may not be replaceable if the original files have changed or no longer exist.
+        advice: Files here are still in use while an upload is in progress. The WANDB_CACHE_DIR and WANDB_DATA_DIR environment variables (settings programs read from the system) can change the locations of the cache and of files waiting to be uploaded, respectively.
+    sources:
+      - url: "https://github.com/wandb/wandb/blob/aa78f4713e25d59f5dd25a1753af351fd7b44945/wandb/env.py#L412-L438"
+        accessed: "2026-12-24"
+      - url: "https://github.com/wandb/wandb/blob/aa78f4713e25d59f5dd25a1753af351fd7b44945/wandb/sdk/artifacts/staging.py#L1-L27"
+        accessed: "2026-12-24"
+      - url: "https://github.com/wandb/wandb/blob/aa78f4713e25d59f5dd25a1753af351fd7b44945/wandb/sdk/artifacts/artifact_file_cache.py#L31-L33"
+        accessed: "2026-12-24"
+      - url: "https://github.com/tox-dev/platformdirs/blob/17cc55352f7b0392be5ef000e87e70afb51692fb/src/platformdirs/windows.py#L48-L80"
+        accessed: "2026-12-24"

@@ -683,3 +683,339 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/transmission/transmission/blob/4c99ee734cd91797f003b66efc371c7e5915ece2/libtransmission/platform.cc#L159-L178"
         accessed: "2026-12-23"
+
+  - id: clamav.program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/ClamAV"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ClamAV 程式與設定檔
+        purpose: ClamAV（開放原始碼的防毒掃描程式）的預設安裝位置，存放執行檔、病毒特徵碼（用來辨認惡意程式的比對資料），以及使用者依需要建立的 clamd.conf 與 freshclam.conf 設定檔。
+        if_deleted: ClamAV 將無法執行，需要重新安裝。自行調整過的設定檔也會消失，沒有備份時可能無法取回。
+        advice: 不再使用時，可從 Windows 的應用程式清單移除。免安裝版的位置由使用者自行決定，不一定在這裡；設定檔與特徵碼的位置也可能被改到別處。
+      en:
+        name: ClamAV Program & Settings Files
+        purpose: The default install location of ClamAV, an open-source antivirus scanner. It holds the program files, virus signatures (reference data used to recognize malware), and the clamd.conf and freshclam.conf settings files that users create as needed.
+        if_deleted: ClamAV can no longer run and must be reinstalled. Customized settings files are also lost and may be unrecoverable without a backup.
+        advice: When it is no longer used, ClamAV can be removed from the Windows apps list. The portable version is kept wherever the user chose, which may not be here, and the settings and signatures may also have been moved elsewhere.
+    sources:
+      - url: "https://github.com/Cisco-Talos/clamav-documentation/blob/cf1523c08bfc85e9e5b1d06d3ad67bb649df1c89/src/manual/Usage/Configuration.md?plain=1#L66-L93"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Cisco-Talos/clamav-documentation/blob/cf1523c08bfc85e9e5b1d06d3ad67bb649df1c89/src/faq/faq-win32.md?plain=1#L5-L11"
+        accessed: "2026-12-24"
+
+  - id: clamav.signature-database
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/ClamAV/database"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ClamAV 病毒特徵碼資料庫
+        purpose: 存放 ClamAV（開放原始碼的防毒掃描程式）用來辨認惡意程式的病毒特徵碼（比對資料），也可能放有使用者自行加入的特徵碼檔案。
+        if_deleted: 缺少特徵碼時，ClamAV 的掃描功能無法啟動。官方特徵碼可用內附的 freshclam 更新工具重新下載，但需要網路與可用的設定檔；自行加入的特徵碼不會隨之恢復。
+        advice: 更動前請先確認這裡是否有自行加入的特徵碼檔案。特徵碼的存放位置可以更改，因此不一定在這裡。
+      en:
+        name: ClamAV Virus Signature Database
+        purpose: Stores the virus signatures (reference data) that ClamAV, an open-source antivirus scanner, uses to recognize malware. It may also hold signature files added by the user.
+        if_deleted: ClamAV's scanning cannot start without signatures. The official ones can be downloaded again with the included freshclam update tool, which needs an internet connection and a working settings file. Signatures added by the user do not come back with them.
+        advice: Before changing anything, check whether this folder contains signature files you added yourself. The signature location can be changed, so it may not be here.
+    sources:
+      - url: "https://github.com/Cisco-Talos/clamav-documentation/blob/cf1523c08bfc85e9e5b1d06d3ad67bb649df1c89/src/manual/Usage/Configuration.md?plain=1#L87-L93"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Cisco-Talos/clamav-documentation/blob/cf1523c08bfc85e9e5b1d06d3ad67bb649df1c89/src/manual/Usage/SignatureManagement.md?plain=1#L16-L26"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Cisco-Talos/clamav-documentation/blob/cf1523c08bfc85e9e5b1d06d3ad67bb649df1c89/src/manual/Signatures.md?plain=1#L36"
+        accessed: "2026-12-24"
+
+  - id: keepassxc.user-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/KeePassXC"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: KeePassXC 使用者設定
+        purpose: 存放 KeePassXC（把密碼加密保存在自己電腦上的密碼管理程式）的個人偏好設定，例如自動儲存、備份方式與瀏覽器整合等選項。
+        if_deleted: 程式會改用預設設定，調整過的選項需要重新設定；沒有備份時，原本的設定可能無法取回。
+        advice: 保存密碼的資料庫檔（副檔名通常是 .kdbx）存放在使用者自己選擇的位置，通常不在這裡。免安裝版會把設定放在程式所在的資料夾。
+      en:
+        name: KeePassXC User Settings
+        purpose: Stores personal preferences for KeePassXC, a password manager that keeps passwords encrypted on your own computer. Examples include automatic saving, backup and browser integration options.
+        if_deleted: The app falls back to its default settings and customized options must be set again. The original settings may be unrecoverable without a backup.
+        advice: The database file that holds the passwords (usually ending in .kdbx) is kept wherever the user chose to save it, which is usually not here. The portable version keeps its settings in the program's own folder.
+    sources:
+      - url: "https://github.com/keepassxreboot/keepassxc/blob/2413eacab4915fedc98ea90e58400374bcb70429/docs/topics/AdminOptions.adoc?plain=1#L6-L19"
+        accessed: "2026-12-24"
+      - url: "https://github.com/keepassxreboot/keepassxc/blob/2413eacab4915fedc98ea90e58400374bcb70429/src/core/Config.cpp#L58-L68"
+        accessed: "2026-12-24"
+      - url: "https://github.com/keepassxreboot/keepassxc/blob/2413eacab4915fedc98ea90e58400374bcb70429/src/core/Config.cpp#L589-L601"
+        accessed: "2026-12-24"
+
+  - id: keepassxc.local-state
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/KeePassXC"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: KeePassXC 本機使用狀態
+        purpose: 存放 KeePassXC（把密碼加密保存在自己電腦上的密碼管理程式）在這台電腦上的使用狀態，包括最近開啟的密碼資料庫清單、金鑰檔（開啟資料庫用的額外憑證檔）的位置紀錄與視窗配置，以及讓瀏覽器找到 KeePassXC 的連接檔。
+        if_deleted: 最近開啟的清單、金鑰檔位置紀錄與視窗配置會消失，下次需要自行找出密碼資料庫檔並重新開啟。瀏覽器可能暫時無法連上 KeePassXC；啟用瀏覽器整合時，程式預設會在啟動時重新寫入連接檔。
+        advice: 這裡記錄的是檔案位置，保存密碼的資料庫檔通常不在這裡。更動前請先記下密碼資料庫檔與金鑰檔存放在哪裡。
+      en:
+        name: KeePassXC Local Usage State
+        purpose: Stores this computer's usage state for KeePassXC, a password manager that keeps passwords encrypted on your own computer. It includes the list of recently opened password databases, the remembered locations of key files (extra credential files used to open a database), the window layout, and the connection files that let browsers find KeePassXC.
+        if_deleted: The recent list, remembered key file locations and window layout are lost, so you must locate and reopen the password database file yourself next time. Browsers may temporarily be unable to connect to KeePassXC. When browser integration is on, the app by default rewrites the connection files at startup.
+        advice: This folder records file locations, and the database file that holds the passwords is usually not here. Before changing anything, note where the password database and key files are kept.
+    sources:
+      - url: "https://github.com/keepassxreboot/keepassxc/blob/2413eacab4915fedc98ea90e58400374bcb70429/docs/topics/AdminOptions.adoc?plain=1#L13-L19"
+        accessed: "2026-12-24"
+      - url: "https://github.com/keepassxreboot/keepassxc/blob/2413eacab4915fedc98ea90e58400374bcb70429/src/core/Config.cpp#L99-L143"
+        accessed: "2026-12-24"
+      - url: "https://github.com/keepassxreboot/keepassxc/blob/2413eacab4915fedc98ea90e58400374bcb70429/src/browser/NativeMessageInstaller.cpp#L207-L217"
+        accessed: "2026-12-24"
+      - url: "https://github.com/keepassxreboot/keepassxc/blob/2413eacab4915fedc98ea90e58400374bcb70429/src/browser/BrowserService.cpp#L103-L104"
+        accessed: "2026-12-24"
+
+  - id: portmaster.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Portmaster"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Portmaster 設定與連線資料
+        purpose: 存放 Portmaster（控管各程式能否連上網路的防火牆程式）第 2 版的設定、各程式的個別設定、網路連線歷史、判斷連線用的情報資料與運作紀錄。
+        if_deleted: 自訂設定與各程式的個別設定會消失，連線歷史也可能一併失去；沒有備份時可能無法取回。原本設定的連線限制可能不再生效。
+        advice: 解除安裝時，連線歷史、情報資料與運作紀錄會直接移除，設定等其餘資料則可選擇是否保留。第 1 版使用的是 ProgramData 裡的 Safing\Portmaster 資料夾。
+      en:
+        name: Portmaster Settings & Connection Data
+        purpose: Stores settings, per-app settings, network connection history, the intelligence data used to judge connections, and logs for version 2 of Portmaster, a firewall that controls which apps can reach the network.
+        if_deleted: Custom settings and per-app settings are lost, and connection history may be lost with them. They may be unrecoverable without a backup. Connection limits you had set may no longer apply.
+        advice: Uninstalling removes the connection history, intelligence data and logs, while you can choose whether to keep the remaining data such as settings. Version 1 used the Safing\Portmaster folder inside ProgramData.
+    sources:
+      - url: "https://github.com/safing/portmaster/blob/f6d4471bbb13d886e4dcdcd01e38e94f25b4518f/service/config.go#L42-L47"
+        accessed: "2026-12-24"
+      - url: "https://github.com/safing/portmaster/blob/f6d4471bbb13d886e4dcdcd01e38e94f25b4518f/service/core/base/databases.go#L24-L45"
+        accessed: "2026-12-24"
+      - url: "https://github.com/safing/portmaster/blob/f6d4471bbb13d886e4dcdcd01e38e94f25b4518f/desktop/tauri/src-tauri/templates/nsis/install_hooks.nsh#L184-L202"
+        accessed: "2026-12-24"
+
+  - id: portmaster.v1-install
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Safing/Portmaster"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Portmaster 第 1 版程式與設定
+        purpose: Portmaster（控管各程式能否連上網路的防火牆程式）第 1 版的安裝位置，同時存放程式檔、設定與資料庫。升級到第 2 版後，這裡可能還留有舊的設定與資料庫。
+        if_deleted: 仍在使用第 1 版時，Portmaster 將無法正常執行，設定與各程式的個別設定也會消失，沒有備份時可能無法取回。已升級到第 2 版時，失去的是留在這裡的舊資料。
+        advice: 第 2 版安裝時會把設定與資料庫複製到 ProgramData 裡的 Portmaster 資料夾，並在這裡留下 migrated.txt 作為已搬移的標記。更動前請先確認目前使用的版本，以及新版的設定是否完整。
+      en:
+        name: Portmaster Version 1 Program & Settings
+        purpose: The install location of version 1 of Portmaster, a firewall that controls which apps can reach the network. It holds program files, settings and databases together. After an upgrade to version 2, old settings and databases may remain here.
+        if_deleted: If version 1 is still in use, Portmaster can no longer run properly, and its settings and per-app settings are lost and may be unrecoverable without a backup. If it has been upgraded to version 2, what is lost is the old data left here.
+        advice: The version 2 installer copies settings and databases to the Portmaster folder inside ProgramData and leaves migrated.txt here to mark that they were moved. Before changing anything, check which version is in use and whether the newer version has all of your settings.
+    sources:
+      - url: "https://github.com/safing/portmaster/blob/f6d4471bbb13d886e4dcdcd01e38e94f25b4518f/desktop/tauri/src-tauri/templates/nsis/install_hooks.nsh#L90-L128"
+        accessed: "2026-12-24"
+
+  - id: simplewall.profile
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Henry++/simplewall"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: simplewall 連線規則與設定
+        purpose: 存放 simplewall（控管各程式能否連上網路的防火牆工具）的設定檔、允許或封鎖的程式清單、自訂連線規則，以及規則檔的備份。
+        if_deleted: 程式仍可開啟，但允許清單與自訂規則會消失，需要重新逐一設定；規則備份也放在同一個資料夾，沒有另外備份時可能無法取回。
+        advice: 更動前可先用程式內的匯出功能，把規則存到別處。免安裝版會把設定放在程式所在的資料夾。
+      en:
+        name: simplewall Connection Rules & Settings
+        purpose: Stores the settings file, the list of allowed or blocked apps, custom connection rules and a backup of the rules file for simplewall, a firewall tool that controls which apps can reach the network.
+        if_deleted: The app still opens, but the allowed list and custom rules are lost and must be set up again one by one. The rules backup is kept in the same folder, so they may be unrecoverable without a separate backup.
+        advice: Before changing anything, the app's export feature can save the rules elsewhere. The portable version keeps its settings in the program's own folder.
+    sources:
+      - url: "https://github.com/henrypp/simplewall/blob/6847c5ce15d7f53d5c17414edcb145a345f32325/README.md?plain=1#L46"
+        accessed: "2026-12-24"
+      - url: "https://github.com/henrypp/simplewall/blob/6847c5ce15d7f53d5c17414edcb145a345f32325/src/profile.c#L1473-L1484"
+        accessed: "2026-12-24"
+      - url: "https://github.com/henrypp/simplewall/blob/6847c5ce15d7f53d5c17414edcb145a345f32325/src/profile.c#L1668-L1715"
+        accessed: "2026-12-24"
+      - url: "https://github.com/henrypp/routine/blob/f768aeaaf69b63819fe0500ed64f456b60ba02f7/src/rapp.c#L559-L582"
+        accessed: "2026-12-24"
+
+  - id: adguard.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Adguard"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AdGuard 設定與過濾規則
+        purpose: 存放 AdGuard for Windows（在整台電腦上過濾廣告與追蹤的程式）的主要設定資料庫、過濾器與自訂規則，以及更新或解除安裝時自動建立的設定備份。
+        if_deleted: 偏好設定、過濾器選擇與自訂規則會消失。自動備份也放在這個資料夾裡，會一起失去；沒有另外匯出設定時可能無法取回。
+        advice: 重新安裝 AdGuard 時，這個資料夾會被清空。需要保留設定時，請先在程式內匯出，或把 Backups 子資料夾裡的備份檔複製到別處。
+      en:
+        name: AdGuard Settings & Filter Rules
+        purpose: Stores the main settings database, filters and custom rules for AdGuard for Windows, which filters ads and trackers across the whole computer, along with settings backups created automatically during updates or uninstallation.
+        if_deleted: Preferences, filter choices and custom rules are lost. The automatic backups are kept in this folder too and are lost with it, so the settings may be unrecoverable unless they were exported elsewhere.
+        advice: This folder is cleaned when AdGuard is reinstalled. To keep the settings, first export them in the app or copy the backup files in the Backups subfolder to another location.
+    sources:
+      - url: "https://adguard.com/kb/adguard-for-windows/installation/"
+        accessed: "2026-12-24"
+      - url: "https://github.com/AdguardTeam/KnowledgeBase/blob/acbcd3b576e0934fccd6b1914679f8d5097f9202/docs/adguard-for-windows/solving-problems/backup-and-restore.md?plain=1#L12-L45"
+        accessed: "2026-12-24"
+
+  - id: fort-firewall.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Fort Firewall"
+        - "{LocalAppData}/Fort Firewall"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fort Firewall 規則與設定
+        purpose: 存放 Fort Firewall（控管各程式能否連上網路的防火牆程式）的設定、程式規則、流量統計、快取與運作紀錄。以 Windows 服務（在背景自動執行的程式）方式執行時，主要資料在 ProgramData，個人介面設定在 LocalAppData；否則都在 LocalAppData。
+        if_deleted: 所在位置保存的設定、程式規則或流量統計會消失，需要重新設定；沒有備份時可能無法取回。原本設定的連線限制可能不再生效。
+        advice: 解除安裝時會詢問是否一併移除這兩個位置的資料。免安裝版會把資料放在程式所在的資料夾，存放位置也可以在設定檔中更改。
+      en:
+        name: Fort Firewall Rules & Settings
+        purpose: Stores settings, app rules, traffic statistics, cache and logs for Fort Firewall, which controls which apps can reach the network. When it runs as a Windows service (a program that runs automatically in the background), the main data is in ProgramData and personal interface settings are in LocalAppData. Otherwise everything is in LocalAppData.
+        if_deleted: The settings, app rules or traffic statistics kept in that location are lost and must be set up again. They may be unrecoverable without a backup. Connection limits you had set may no longer apply.
+        advice: The uninstaller asks whether to remove the data in both locations as well. The portable version keeps its data in the program's own folder, and the locations can also be changed in a settings file.
+    sources:
+      - url: "https://github.com/tnodir/fort/blob/b4ba54af2a7c5029a13381d5e3193bd52ebda1e7/deploy/data/FortFirewall.exe.example.ini#L28-L50"
+        accessed: "2026-12-24"
+      - url: "https://github.com/tnodir/fort/blob/b4ba54af2a7c5029a13381d5e3193bd52ebda1e7/src/ui/fortsettings.cpp#L475-L566"
+        accessed: "2026-12-24"
+      - url: "https://github.com/tnodir/fort/blob/b4ba54af2a7c5029a13381d5e3193bd52ebda1e7/src/ui/conf/migrations/1.sql#L95-L181"
+        accessed: "2026-12-24"
+      - url: "https://github.com/tnodir/fort/blob/b4ba54af2a7c5029a13381d5e3193bd52ebda1e7/deploy/FortFirewall.iss#L612-L624"
+        accessed: "2026-12-24"
+
+  - id: mullvad-vpn.logs-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Mullvad VPN"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mullvad VPN 運作紀錄與快取
+        purpose: 存放 Mullvad VPN（把網路流量加密後轉送的連線服務）背景服務的運作紀錄，以及伺服器清單、連線狀態等快取（可加快啟動的暫存資料）。
+        if_deleted: 過去的運作紀錄會消失，回報問題時可參考的資訊會變少。缺少伺服器清單快取時，程式會改用安裝時內附的清單；連線狀態紀錄若遺失，背景服務下次啟動時可能不會自動恢復先前的連線。
+        advice: 主要設定存放在其他位置，不在這裡。VPN 連線中或背景服務正在執行時，這裡的檔案可能正在使用。
+      en:
+        name: Mullvad VPN Logs & Cache
+        purpose: Stores logs from the background service of Mullvad VPN, which encrypts and relays network traffic, along with cached data (temporary data that can speed up startup) such as the server list and connection state.
+        if_deleted: Past logs are lost, leaving less information for problem reports. Without the cached server list, the app uses the list included with the installation. If the connection state record is lost, the background service may not automatically restore the previous connection the next time it starts.
+        advice: The main settings are kept in another location, not here. Files here may be in use while the VPN is connected or the background service is running.
+    sources:
+      - url: "https://github.com/mullvad/mullvadvpn-app/blob/d039dc6a1ecd2aae6a4e2786513d9795bec9bf3e/README.md?plain=1#L368-L405"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mullvad/mullvadvpn-app/blob/d039dc6a1ecd2aae6a4e2786513d9795bec9bf3e/mullvad-daemon-relay-selector/src/relay_list/parsed_relays.rs#L12-L39"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mullvad/mullvadvpn-app/blob/d039dc6a1ecd2aae6a4e2786513d9795bec9bf3e/mullvad-daemon/src/target_state.rs#L10-L83"
+        accessed: "2026-12-24"
+
+  - id: proton-vpn.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Proton/Proton VPN"
+        - "{LocalAppData}/ProtonVPN"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Proton VPN 使用者設定與登入資料
+        purpose: 存放 Proton VPN（把網路流量加密後轉送的連線服務）的偏好設定、登入資料、連線設定檔、最近連線、伺服器清單與運作紀錄。LocalAppData 裡的 ProtonVPN 是舊版使用的位置。
+        if_deleted: 可能需要重新登入，偏好設定、自訂的連線設定檔與最近連線會消失；沒有備份時，這些內容可能無法取回。
+        advice: 新版首次搬移舊設定成功後，會移除舊位置的資料夾；還沒搬移前，舊資料夾仍可能保有原本的設定。這裡含有登入資料，不宜分享給他人。
+      en:
+        name: Proton VPN User Settings & Sign-in Data
+        purpose: Stores preferences, sign-in data, connection profiles, recent connections, the server list and logs for Proton VPN, which encrypts and relays network traffic. The ProtonVPN folder in LocalAppData is the location used by older versions.
+        if_deleted: You may need to sign in again, and preferences, custom connection profiles and recent connections are lost. They may be unrecoverable without a backup.
+        advice: After a newer version first moves the old settings successfully, it removes the folder in the older location. Until then, the old folder may still hold the original settings. This data includes sign-in details, so it should not be shared.
+    sources:
+      - url: "https://github.com/ProtonVPN/win-app/blob/52b9967ae9b196117adce7a52774dc148672b72c/src/Configurations/ProtonVPN.Configurations/Defaults/DefaultConfiguration.cs#L56-L68"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ProtonVPN/win-app/blob/52b9967ae9b196117adce7a52774dc148672b72c/src/Configurations/ProtonVPN.Configurations/Defaults/DefaultConfiguration.cs#L148"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ProtonVPN/win-app/blob/52b9967ae9b196117adce7a52774dc148672b72c/src/Client/Settings/ProtonVPN.Client.Settings/GlobalSettings.cs#L53-L63"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ProtonVPN/win-app/blob/52b9967ae9b196117adce7a52774dc148672b72c/src/Client/Settings/ProtonVPN.Client.Settings/Files/GlobalSettingsFileReaderWriter.cs#L47"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ProtonVPN/win-app/blob/52b9967ae9b196117adce7a52774dc148672b72c/src/Client/Logic/Profiles/ProtonVPN.Client.Logic.Profiles/Files/ProfilesFileReaderWriter.cs#L56"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ProtonVPN/win-app/blob/52b9967ae9b196117adce7a52774dc148672b72c/src/Client/Settings/ProtonVPN.Client.Settings/Migrations/GlobalSettingsMigrator.cs#L62-L110"
+        accessed: "2026-12-24"

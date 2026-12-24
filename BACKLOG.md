@@ -1,6 +1,6 @@
 # 待收集資料夾清單（Windows）
 
-建立日期：2026-12-22（最後更新：2026-12-24）。Wave 1–4 全部可查證快道項目皆已完成收錄與獨立複核（目前全庫 **625 條**有效 Windows 規則）；下方保留尚待 E3 乾淨環境實測項目與後續細化追蹤清單。
+建立日期：2026-12-22（最後更新：2026-12-24）。Wave 1–5 全部可查證快道項目皆已完成收錄與獨立複核（目前全庫 **719 條**有效 Windows 規則）；下方保留尚待 E3 乾淨環境實測項目與後續細化追蹤清單。
 
 > 未標記 ✅ 的路徑與來源方向都是**選題假設，尚未查證**。收錄時依 [WORKFLOW.md](WORKFLOW.md) 逐欄查證，查無實證的欄位填 `unknown`。部分項目位於現有總目錄規則底下（如 `{RoamingAppData}/Microsoft`），目的是補上更精確的子資料夾說明。
 
@@ -126,6 +126,7 @@
 - **Wave 3B 提速版擴充（2026-12-23，已完成 ✅）**：以 6 組 Claude Opus 5.6 平行撰寫剩餘 95 項快道候選（`browsers_mail` 9、`editors_terminals` 20、`languages_pkg` 24、`databases` 12、`git_api` 11、`ai_ml` 19），**95/95 項全數命中**並拆出 **123 條**新規則（新增 `dev_editors.yaml`、`dev_languages.yaml`、`dev_databases.yaml`、`dev_git_api.yaml`、`dev_ai.yaml` 並擴充 `browsers.yaml`）。經 [scripts/check_sources.py](scripts/check_sources.py) 速檢與 2 組風險分級獨立複核套用 19 項修訂（`paddlex.cache` 因 `predict_input/` 收緊為 ⚪、`android-studio.system` 因 `LocalHistory` 升 🔴、`msys2.installation` 升 `subtree`、`sublime-text.data` 替換社群來源、`python.pipx` 補 `pipx/pipx` 雙層路徑、其餘 8 條新增 🟢 與 1 條 🟡 經原始碼核實成立，並移除 `browsers.yaml` 2 個舊 404 連結），補齊契約測試並完成 `revision 7` 打包，全庫達 **427 條**。
 - **Wave 4A 提速版擴充（2026-12-24，已完成 ✅）**：提前以雙組 Gemini 擴大盤點並排重 **166 項**全新 Wave 4 候選（164 項快道實測 HTTP 200）；以 4 組 Claude Opus 5.6 平行撰寫 Wave 4A（84 項：`utilities_hw` 25、`office_notes_read` 20、`creative_audio` 21、`comms_browsers` 18），共新增 **103 條**有效規則（新建 `comms_browsers.yaml` 並擴充 `utilities.yaml`、`office_notes.yaml`、`creative.yaml`；僅 Filen 主目錄、Duplicacy 使用者路徑等局部項目轉待 E3）。473 個不重複來源網址 100% 即時存活，經 2 組風險分級獨立複核套用 5 項修訂（`delta-chat.desktop-state` 因 `persist:webxdc` 收緊為 🔴、`kopia.local-cache` 收緊 `user_data: unknown`、`glazewm.user-data` 移除共用 `.glzr` 上層、`thorium-reader.library` 與 `jabref.app-data` 補齊關鍵資料說明；全部 8 條新增 🟢 與 11 條 `subtree` 均經原始碼核實通過），補齊契約測試並完成 `revision 8` 打包，全庫達 **530 條**。
 - **Wave 4B 提速版擴充（2026-12-24，已完成 ✅）**：以 4 組 Claude Opus 5.6 平行撰寫剩餘 80 項快道候選（`dev_tools_term` 20、`dev_lang_build` 22、`dev_cloud_sec` 20、`gamedev_emu` 18），命中 78 項（RPCS3、Flycast 經原始碼確認 Windows 預設放程式旁而剔除），共新增 **95 條**有效規則（擴充 `dev_editors.yaml`、`dev_languages.yaml`、`dev_infra.yaml`、`gaming_media.yaml`）。經 [scripts/check_sources.py](scripts/check_sources.py) 速檢與 2 組風險分級獨立複核套用 9 項修訂（`pixi.rattler-cache` 因 `detached-environments` 收緊為 ⚪、`pre-commit.store` 因未提交修改 patch 備份收緊為 🔴、`julia.depot` 補 Juliaup 主程式風險、`dosbox-staging.config` 補音色檔／ROM 與安裝矛盾、`nmap.zenmap-config` 補 `zenmap.db`、`zaproxy.home` 補 `sessions`、`firebase.cli-cache` 補獨立版 `tools`、`godot.editor-cache` 消歧義、`bazel.output-user-root` 補白話術語；其餘 3 條新增 🟢 與 3 條 `subtree` 全數核實通過），補齊契約測試並完成 `revision 9` 打包，全庫達 **625 條**。
+- **Wave 5 AI／開發／文書／安全工具擴充（2026-12-24，已完成 ✅）**：依既有分類搜尋候選，新增 **94 條**有效規則（`dev_ai.yaml` 24、新檔 `dev_ai_apps.yaml` 23、新檔 `dev_web_dotnet.yaml` 25、`office_notes.yaml` 11、`security_net.yaml` 11；🔴 67｜🟡 3｜🟢 12｜⚪ 12）。2 組獨立複核結果為 69 PASS、25 FIX，全部處理完畢（`lyx.user-data` 改為收窄至 `lyx2.*`），其中 5 條因混放使用者資料升級為 🔴（`insightface.home`、`llama-index.cache`、`selenium.manager-cache`、`powershell.core-local-data`、`nx.user-data`）。Codex 最終審查後再收斂 4 條：`angular.build-cache` 因來源只涵蓋 `.angular/cache` 由 🟢 改 ⚪、`nx.task-cache` 移除無法辨識的 `**/.nx/cache`、`nx.workspace-folder` 補 `nx.json` 條件、`lyx.user-data` 收窄。新增 210 條契約案例並完成 `revision 11` 本機打包，全庫達 **719 條**。
 
 ---
 
@@ -212,3 +213,4 @@
   - `windows.local-system-misc`：六個系統子路徑缺乏逐一完整一手依據，建議後續拆分逐條查證。
   - `windows.users-defaultuser0`：現行來源為通用 OOBE 文件，尚未找到直接提及 `defaultuser0` 之微軟一手文件，需決定補 E3 實測或改保守為 ⚪。
   - `line.desktop-data`、`wechat.files`、`spotify.data`、`steam.htmlcache`：尚缺官方明文路徑頁，可於 E3 實測批次補證。
+  - `nx.task-cache`：專案內的 `.nx/cache`（舊版 Nx 或自訂位置）因契約只能檢查直接父層、無法確認上上層的 `nx.json`，暫不收錄。

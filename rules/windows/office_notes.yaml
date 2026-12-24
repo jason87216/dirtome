@@ -1253,3 +1253,357 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/zim-desktop-wiki/zim-desktop-wiki/blob/6f6cef50d9394ec1686981df905ae31fd50e6c5f/PLUGIN_WRITING.md#L29-L31"
         accessed: "2026-12-23"
+
+  - id: ghostscript.program
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    stop_descend: true
+    match:
+      paths:
+        - "{ProgramFiles}/gs"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Ghostscript 安裝資料夾
+        purpose: Ghostscript（讀取與轉換 PostScript、PDF 這類列印與文件格式的程式）64 位元版在 Windows 上的預設安裝位置，依版本分成子資料夾，存放主程式、程式庫（供其他軟體呼叫的共用元件）、字型與色彩等資源檔。
+        if_deleted: Ghostscript 會無法使用，呼叫它來轉換或列印文件的其他軟體，相關功能也可能失效，需要重新安裝。自行放入這裡或修改過的檔案若沒有備份，也會遺失。
+        advice: 不再需要時，一般是透過 Windows 的應用程式清單解除安裝。同一台電腦可能裝有多個版本；安裝時也可以選擇其他位置。
+      en:
+        name: Ghostscript Installation Folder
+        purpose: The default installation location on Windows for the 64-bit edition of Ghostscript, a program that reads and converts printing and document formats such as PostScript and PDF. It is divided into subfolders by version and holds the main program, libraries (shared components that other software can call), and resource files such as fonts and color data.
+        if_deleted: Ghostscript stops working and must be installed again, and related features may also fail in other software that calls it to convert or print documents. Files the user added here or modified are also lost if there is no backup.
+        advice: When no longer needed, it is normally uninstalled through the Windows list of apps. Several versions may be installed on the same computer, and another location can be chosen during installation.
+    sources:
+      - url: "https://github.com/ArtifexSoftware/ghostpdl/blob/08c174469786167ef285beaf72906a4a3b38abf8/psi/nsisinst.nsi#L254-L280"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ArtifexSoftware/ghostpdl/blob/08c174469786167ef285beaf72906a4a3b38abf8/doc/src/Install.rst?plain=1#L134-L165"
+        accessed: "2026-12-24"
+
+  - id: hugo.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/hugo_cache"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Hugo 建置快取
+        purpose: 靜態網站產生器 Hugo（把文章與範本轉成網頁檔案的工具）的預設快取資料夾，存放下載過的模組（可重複使用的佈景主題或元件）、從網路取得的遠端資源，以及部分運算結果，供下次產生網站時重複使用。
+        if_deleted: Hugo 之後產生網站時會重新建立這個資料夾，並重新下載需要的模組與遠端資源，因此第一次會比較慢。
+        advice: 沒有網路，或模組與遠端資源已從原始來源移除或更改時，可能無法取得相同的內容。網站的文章與設定儲存在各自的專案資料夾，不在這裡。快取位置可以在 Hugo 設定中更改。
+      en:
+        name: Hugo Build Cache
+        purpose: The default cache folder of the static site generator Hugo, a tool that turns articles and templates into web page files. It holds downloaded modules (reusable themes or components), remote resources fetched from the internet, and some computed results, so they can be reused the next time a site is generated.
+        if_deleted: Hugo creates this folder again the next time a site is generated and downloads the modules and remote resources it needs, so the first run is slower.
+        advice: The same content may not be available when offline, or if a module or remote resource was removed or changed at its original source. The articles and settings of a site are kept in its own project folder, not here. The cache location can be changed in the Hugo settings.
+    sources:
+      - url: "https://github.com/gohugoio/hugo/blob/d15d5cb464d7c656f1c7e379dc2c15624222cc54/docs/content/en/configuration/all.md?plain=1#L324-L330"
+        accessed: "2026-12-24"
+      - url: "https://github.com/gohugoio/hugo/blob/d15d5cb464d7c656f1c7e379dc2c15624222cc54/docs/content/en/configuration/caches.md?plain=1#L13-L36"
+        accessed: "2026-12-24"
+      - url: "https://github.com/gohugoio/hugo/blob/d15d5cb464d7c656f1c7e379dc2c15624222cc54/helpers/path.go#L259-L271"
+        accessed: "2026-12-24"
+      - url: "https://github.com/gohugoio/hugo/blob/d15d5cb464d7c656f1c7e379dc2c15624222cc54/cache/filecache/filecache_config.go#L62-L98"
+        accessed: "2026-12-24"
+
+  - id: lyx.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/lyx2.*"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LyX 個人設定與範本
+        purpose: 文件處理器 LyX（以圖形介面編寫 LaTeX 排版文件的軟體）的使用者資料夾，資料夾名稱後面帶有版本號。裡面存放偏好設定、自訂快捷鍵與選單、自行加入的版面配置檔與範本，以及最近開啟的檔案和書籤等紀錄。
+        if_deleted: 偏好設定、自訂快捷鍵、自行加入的版面配置與範本會遺失，沒有備份時可能無法取回。
+        advice: 使用自訂版面配置的文件，少了對應的檔案後可能無法正常排版。不同版本的 LyX 各有自己的資料夾；實際位置可以在 LyX 的「關於」視窗查看。
+      en:
+        name: LyX User Settings & Templates
+        purpose: The user folder of the document processor LyX, which provides a graphical interface for writing LaTeX typeset documents. The folder name ends with a version number. It holds preferences, custom keyboard shortcuts and menus, layout files and templates the user added, and records such as recently opened files and bookmarks.
+        if_deleted: Preferences, custom keyboard shortcuts, and layouts and templates the user added are lost and may be unrecoverable without a backup.
+        advice: Documents that use a custom layout may not typeset properly once the matching file is gone. Each version of LyX has its own folder, and the actual location is shown in the About window of LyX.
+    sources:
+      - url: "https://wiki.lyx.org/LyX/UserDir"
+        accessed: "2026-12-24"
+
+  - id: pandoc.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/pandoc"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Pandoc 自訂範本與樣式
+        purpose: 文件格式轉換工具 Pandoc 的預設使用者資料夾，存放使用者自行放入的範本、參考樣式文件（例如決定 Word 輸出外觀的 reference.docx）、引用格式、預設選項檔與篩選器（轉換時自動修改內容的小程式）。
+        if_deleted: 自行放入的範本、樣式文件、引用格式、預設選項與篩選器會遺失，沒有備份時可能無法取回；用到這些檔案的轉換可能失敗，或改用 Pandoc 內建的樣式。
+        advice: 這個資料夾不是由 Pandoc 自動建立，而是使用者需要時自行建立。資料夾位置也可以另外指定。
+      en:
+        name: Pandoc Custom Templates & Styles
+        purpose: "The default user folder of the document format converter Pandoc. It holds files the user placed here: templates, reference style documents (such as reference.docx, which determines the look of Word output), citation styles, default option files, and filters (small programs that automatically modify content during conversion)."
+        if_deleted: Templates, style documents, citation styles, default options, and filters the user placed here are lost and may be unrecoverable without a backup. Conversions that use these files may fail or fall back to the styles built into Pandoc.
+        advice: Pandoc does not create this folder automatically; users create it themselves when they need it. A different folder location can also be specified.
+    sources:
+      - url: "https://github.com/jgm/pandoc/blob/95e673f59867505ff92cb2b2a2afc381bb8df91f/MANUAL.txt#L403-L422"
+        accessed: "2026-12-24"
+      - url: "https://github.com/jgm/pandoc/blob/95e673f59867505ff92cb2b2a2afc381bb8df91f/MANUAL.txt#L1355-L1359"
+        accessed: "2026-12-24"
+      - url: "https://github.com/jgm/pandoc/blob/95e673f59867505ff92cb2b2a2afc381bb8df91f/src/Text/Pandoc/Data.hs#L240-L254"
+        accessed: "2026-12-24"
+
+  - id: quarto.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/quarto"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Quarto 發佈帳號與本機資料
+        purpose: 技術文件出版工具 Quarto（把文字與程式碼轉成網頁、PDF 等文件的軟體）的資料夾，存放發佈網站時使用的帳號登入憑證與發佈紀錄、透過 Quarto 安裝的輔助工具（例如用來產生圖片的瀏覽器），以及樣式快取（加快處理速度的暫存資料）。
+        if_deleted: 發佈帳號的登入憑證與發佈紀錄會遺失，之後發佈可能需要重新登入；透過 Quarto 安裝在這裡的輔助工具也需要重新安裝。
+        advice: 登入憑證可以用來操作發佈帳號，不宜分享這個資料夾的內容。文件原始檔儲存在各自的專案資料夾，通常不在這裡。
+      en:
+        name: Quarto Publishing Accounts & Local Data
+        purpose: The folder of the technical publishing tool Quarto, which turns text and code into documents such as web pages and PDFs. It holds the account sign-in credentials and publishing records used when publishing sites, helper tools installed through Quarto (such as a browser used to produce images), and a style cache (temporary data that speeds up processing).
+        if_deleted: Sign-in credentials for publishing accounts and publishing records are lost, so publishing may require signing in again. Helper tools installed here through Quarto also need to be installed again.
+        advice: The sign-in credentials can be used to act on the publishing accounts, so the contents of this folder should not be shared. Source documents are kept in their own project folders and are normally not here.
+    sources:
+      - url: "https://github.com/quarto-dev/quarto-cli/blob/37ceb08601595ed145b874270ced7a931048db1d/src/core/appdirs.ts#L12-L49"
+        accessed: "2026-12-24"
+      - url: "https://github.com/quarto-dev/quarto-cli/blob/37ceb08601595ed145b874270ced7a931048db1d/src/core/appdirs.ts#L156-L159"
+        accessed: "2026-12-24"
+      - url: "https://github.com/quarto-dev/quarto-cli/blob/37ceb08601595ed145b874270ced7a931048db1d/src/publish/common/data.ts#L21-L33"
+        accessed: "2026-12-24"
+      - url: "https://github.com/quarto-dev/quarto-cli/blob/37ceb08601595ed145b874270ced7a931048db1d/src/publish/common/account.ts#L93-L140"
+        accessed: "2026-12-24"
+      - url: "https://github.com/quarto-dev/quarto-cli/blob/37ceb08601595ed145b874270ced7a931048db1d/src/tools/impl/chrome-headless-shell-paths.ts#L47-L50"
+        accessed: "2026-12-24"
+      - url: "https://github.com/quarto-dev/quarto-cli/blob/37ceb08601595ed145b874270ced7a931048db1d/src/core/sass.ts#L414-L417"
+        accessed: "2026-12-24"
+
+  - id: scribus.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Scribus"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Scribus 個人設定與素材
+        purpose: 桌面出版排版軟體 Scribus 的資料夾，存放偏好設定、自訂快捷鍵、字型選用紀錄、自訂色盤、素材簿（收藏常用物件供重複使用的功能）的內容、拼字字典與下載的字型，以及圖片快取（加快顯示速度的暫存資料）。
+        if_deleted: 偏好設定、快捷鍵、自訂色盤、素材簿內容與另外加入的字典和字型會遺失，沒有備份時可能無法取回。
+        advice: 排版文件儲存在使用者自己選擇的資料夾，通常不在這裡。啟動時可以另外指定偏好設定的位置。
+      en:
+        name: Scribus User Settings & Assets
+        purpose: The folder of the desktop publishing software Scribus. It holds preferences, custom keyboard shortcuts, font selection records, custom color palettes, scrapbook items (a built-in collection of frequently used objects), spelling dictionaries and downloaded fonts, along with an image cache (temporary data that speeds up display).
+        if_deleted: Preferences, keyboard shortcuts, custom palettes, scrapbook items, and dictionaries and fonts that were added are lost and may be unrecoverable without a backup.
+        advice: Layout documents are saved in folders you chose and are normally not here. A different location for preferences can be specified when the app starts.
+    sources:
+      - url: "https://github.com/scribusproject/scribus/blob/5aa8e710903e396cca7e3d6bd8326fe35d36c850/doc/en/configfiles.html#L18-L60"
+        accessed: "2026-12-24"
+      - url: "https://github.com/scribusproject/scribus/blob/5aa8e710903e396cca7e3d6bd8326fe35d36c850/scribus/scpaths.cpp#L525-L559"
+        accessed: "2026-12-24"
+
+  - id: sigil.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/sigil-ebook/sigil"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sigil 個人設定與書籍檢查點
+        purpose: EPUB 電子書編輯器 Sigil 的資料夾，存放偏好設定、已安裝的外掛、個人字典、儲存的搜尋與常用片段，以及書籍檢查點（使用者為電子書保留的歷史版本，在 repo 子資料夾）。編輯中的書籍也預設暫存在 workspace 子資料夾。
+        if_deleted: 偏好設定、外掛、個人字典與書籍檢查點會遺失，沒有備份時可能無法取回；若 Sigil 正在使用，尚未儲存的編輯內容也可能遺失。
+        advice: 電子書檔案本身儲存在使用者自己選擇的資料夾，通常不在這裡，但檢查點保存在這個資料夾。資料夾位置與暫存位置都可以另外指定。
+      en:
+        name: Sigil User Settings & Book Checkpoints
+        purpose: The folder of the EPUB ebook editor Sigil. It holds preferences, installed plugins, personal dictionaries, saved searches and reusable clips, and book checkpoints (earlier versions of ebooks that the user chose to keep, in the repo subfolder). Books being edited are also kept temporarily in the workspace subfolder by default.
+        if_deleted: Preferences, plugins, personal dictionaries, and book checkpoints are lost and may be unrecoverable without a backup. If Sigil is in use, edits that have not been saved may be lost as well.
+        advice: The ebook files themselves are saved in folders you chose and are normally not here, but checkpoints are kept in this folder. Both the folder location and the temporary location can be specified separately.
+    sources:
+      - url: "https://github.com/Sigil-Ebook/Sigil/blob/92229b6f44ceaf5e97fe9d5f3eb0131b62cf372a/src/main.cpp#L372-L401"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Sigil-Ebook/Sigil/blob/92229b6f44ceaf5e97fe9d5f3eb0131b62cf372a/src/Misc/Utility.cpp#L100-L109"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Sigil-Ebook/Sigil/blob/92229b6f44ceaf5e97fe9d5f3eb0131b62cf372a/src/Misc/PluginDB.cpp#L57-L60"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Sigil-Ebook/Sigil/blob/92229b6f44ceaf5e97fe9d5f3eb0131b62cf372a/src/Misc/SpellCheck.cpp#L570-L579"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Sigil-Ebook/Sigil/blob/92229b6f44ceaf5e97fe9d5f3eb0131b62cf372a/src/Misc/TempFolder.cpp#L74-L98"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Sigil-Ebook/Sigil/blob/92229b6f44ceaf5e97fe9d5f3eb0131b62cf372a/src/MainUI/MainWindow.cpp#L1064-L1118"
+        accessed: "2026-12-24"
+      - url: "https://github.com/qt/qtbase/blob/a68243296498cc8a6deb9ac0bce3b5d1a4ee554c/src/corelib/io/qstandardpaths_win.cpp#L42-L106"
+        accessed: "2026-12-24"
+
+  - id: tectonic.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/TectonicProject/Tectonic"
+        - "{LocalAppData}/TectonicProject/Tectonic/cache"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Tectonic 排版資源快取
+        purpose: Tectonic（把 TeX／LaTeX 原始檔轉成 PDF 的排版工具）的預設快取資料夾，存放排版時從網路下載的巨集套件與字型等支援檔案，以及由這些檔案產生的格式檔（預先處理好、用來加快啟動的資料）。
+        if_deleted: 之後排版文件時，Tectonic 會重新下載需要的支援檔案並重新產生格式檔，因此第一次會比較慢。
+        advice: 沒有網路時無法重新下載，排版可能失敗。文件原始檔與輸出的 PDF 儲存在使用者自己的資料夾，不在這裡。快取位置可以另外指定。
+      en:
+        name: Tectonic Typesetting Resource Cache
+        purpose: The default cache folder of Tectonic, a typesetting tool that turns TeX/LaTeX source files into PDFs. It holds support files downloaded from the internet while typesetting, such as macro packages and fonts, and the format files generated from them (preprocessed data that speeds up startup).
+        if_deleted: The next time a document is typeset, Tectonic downloads the support files it needs and generates the format files again, so the first run is slower.
+        advice: Files cannot be downloaded again when offline, and typesetting may fail. Source documents and output PDFs are kept in your own folders, not here. The cache location can be specified separately.
+    sources:
+      - url: "https://github.com/tectonic-typesetting/tectonic/blob/d2224d9ba4185f952fd3d982eccd1f444dbdf895/crates/io_base/src/app_dirs.rs#L58-L96"
+        accessed: "2026-12-24"
+      - url: "https://github.com/tectonic-typesetting/tectonic/blob/d2224d9ba4185f952fd3d982eccd1f444dbdf895/crates/bundles/src/cache.rs#L70-L78"
+        accessed: "2026-12-24"
+      - url: "https://github.com/tectonic-typesetting/tectonic/blob/d2224d9ba4185f952fd3d982eccd1f444dbdf895/crates/bundles/src/cache.rs#L127-L131"
+        accessed: "2026-12-24"
+      - url: "https://github.com/tectonic-typesetting/tectonic/blob/d2224d9ba4185f952fd3d982eccd1f444dbdf895/src/config.rs#L159-L166"
+        accessed: "2026-12-24"
+      - url: "https://github.com/tectonic-typesetting/tectonic/blob/d2224d9ba4185f952fd3d982eccd1f444dbdf895/src/driver.rs#L1469-L1487"
+        accessed: "2026-12-24"
+
+  - id: texworks.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/TUG/TeXworks"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TeXworks 個人設定檔與範本
+        purpose: LaTeX 編輯器 TeXworks 的資源資料夾，存放排版工具清單、快捷鍵與語法上色等設定檔，以及文件範本、自動補全詞庫（輸入時自動補上常用指令的清單）、腳本（擴充功能的小程式）與拼字字典。
+        if_deleted: 自訂的排版工具、快捷鍵、範本、詞庫與腳本，以及自行加入的字典會遺失，沒有備份時可能無法取回。
+        advice: TeXworks 需要時會重新建立資料夾並放入內建的預設檔案，但不包含使用者自行加入或修改的內容。文件儲存在使用者自己選擇的資料夾，通常不在這裡。可攜模式會改用其他位置。
+      en:
+        name: TeXworks User Configuration & Templates
+        purpose: The resource folder of the LaTeX editor TeXworks. It holds configuration files such as the list of typesetting tools, keyboard shortcuts, and syntax coloring, along with document templates, auto-completion lists (which fill in common commands while typing), scripts (small programs that extend features), and spelling dictionaries.
+        if_deleted: Custom typesetting tools, keyboard shortcuts, templates, completion lists, and scripts, as well as dictionaries the user added, are lost and may be unrecoverable without a backup.
+        advice: TeXworks creates the folder again when needed and puts its built-in default files in it, but this does not include anything the user added or modified. Documents are saved in folders you chose and are normally not here. Portable mode uses another location instead.
+    sources:
+      - url: "https://github.com/TeXworks/texworks/blob/292bfd7dbd8f6b74aba4ea96e915fb82ac417122/src/TWApp.cpp#L157-L159"
+        accessed: "2026-12-24"
+      - url: "https://github.com/TeXworks/texworks/blob/292bfd7dbd8f6b74aba4ea96e915fb82ac417122/src/utils/ResourcesLibrary.cpp#L46-L53"
+        accessed: "2026-12-24"
+      - url: "https://github.com/TeXworks/texworks/blob/292bfd7dbd8f6b74aba4ea96e915fb82ac417122/src/utils/ResourcesLibrary.cpp#L118-L175"
+        accessed: "2026-12-24"
+      - url: "https://github.com/TeXworks/texworks/blob/292bfd7dbd8f6b74aba4ea96e915fb82ac417122/src/TWApp.cpp#L1151-L1162"
+        accessed: "2026-12-24"
+      - url: "https://github.com/TeXworks/texworks/blob/292bfd7dbd8f6b74aba4ea96e915fb82ac417122/src/TWUtils.cpp#L498-L503"
+        accessed: "2026-12-24"
+      - url: "https://github.com/TeXworks/texworks/blob/292bfd7dbd8f6b74aba4ea96e915fb82ac417122/src/TemplateDialog.cpp#L44-L45"
+        accessed: "2026-12-24"
+      - url: "https://github.com/qt/qtbase/blob/a68243296498cc8a6deb9ac0bce3b5d1a4ee554c/src/corelib/io/qstandardpaths_win.cpp#L42-L106"
+        accessed: "2026-12-24"
+
+  - id: typst.package-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/typst"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Typst 套件下載快取
+        purpose: 排版系統 Typst（以文字標記編寫並輸出 PDF 等文件的工具）的下載快取，存放文件用到、從官方套件庫 Typst Universe 下載的套件（可重複使用的範本與功能），避免每次都重新下載。
+        if_deleted: 之後編譯文件（把原始檔轉成 PDF 等成品）時，會重新從網路下載用到的套件。
+        advice: 沒有網路時無法重新下載，用到這些套件的文件可能無法編譯。使用者自行安裝的本機套件另外放在 Roaming 底下的 typst 資料夾，不在這裡。
+      en:
+        name: Typst Package Download Cache
+        purpose: The download cache of the typesetting system Typst, a tool for writing documents in text markup and producing output such as PDFs. It holds packages (reusable templates and features) that documents use and that were downloaded from the official package registry, Typst Universe, so they do not have to be downloaded every time.
+        if_deleted: The packages in use are downloaded again from the internet the next time a document is compiled (turned from source files into output such as a PDF).
+        advice: Packages cannot be downloaded again when offline, and documents that use them may not compile. Local packages installed by the user are kept separately in the typst folder under Roaming, not here.
+    sources:
+      - url: "https://github.com/typst/packages/blob/5aa7faa0e0c5c5a9cbffc8cf61b346a414928d26/README.md?plain=1#L28-L42"
+        accessed: "2026-12-24"
+      - url: "https://github.com/typst/typst/blob/172df910adba27499c471d187b2b4461ea109828/crates/typst-kit/src/packages.rs#L84-L112"
+        accessed: "2026-12-24"
+      - url: "https://github.com/typst/typst/blob/172df910adba27499c471d187b2b4461ea109828/crates/typst-kit/src/packages.rs#L172-L182"
+        accessed: "2026-12-24"
+
+  - id: typst.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/typst"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Typst 本機套件
+        purpose: 排版系統 Typst（以文字標記編寫並輸出 PDF 等文件的工具）的使用者資料夾，存放使用者自行放入的本機套件（未公開發佈的範本與功能）。Typst 也可能在這裡留下歡迎訊息的顯示紀錄，以及更新程式時的舊版備份。
+        if_deleted: 自行放入的本機套件會遺失，沒有備份時可能無法取回，用到這些套件的文件也會無法編譯（從原始檔轉成 PDF 等成品）。
+        advice: 從官方套件庫下載的套件另外放在 Local 底下的 typst 資料夾，可以重新下載；這裡的本機套件則是由使用者自己放入，Typst 不會重新下載。
+      en:
+        name: Typst Local Packages
+        purpose: The user folder of the typesetting system Typst, a tool for writing documents in text markup and producing output such as PDFs. It holds local packages the user placed here (templates and features that were not published). Typst may also leave a record that its welcome message was shown and a backup of the previous version made during an update.
+        if_deleted: Local packages the user placed here are lost and may be unrecoverable without a backup, and documents that use them will no longer compile (turn from source files into output such as a PDF).
+        advice: Packages downloaded from the official registry are kept separately in the typst folder under Local and can be downloaded again. The local packages here were placed by the user, and Typst does not download them again.
+    sources:
+      - url: "https://github.com/typst/packages/blob/5aa7faa0e0c5c5a9cbffc8cf61b346a414928d26/README.md?plain=1#L44-L62"
+        accessed: "2026-12-24"
+      - url: "https://github.com/typst/typst/blob/172df910adba27499c471d187b2b4461ea109828/crates/typst-kit/src/packages.rs#L160-L170"
+        accessed: "2026-12-24"
+      - url: "https://github.com/typst/typst/blob/172df910adba27499c471d187b2b4461ea109828/crates/typst-cli/src/greet.rs#L27-L39"
+        accessed: "2026-12-24"
+      - url: "https://github.com/typst/typst/blob/172df910adba27499c471d187b2b4461ea109828/crates/typst-cli/src/update.rs#L238-L262"
+        accessed: "2026-12-24"
