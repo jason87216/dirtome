@@ -549,3 +549,707 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/siyuan-note/siyuan/blob/b490d02338e40b2e3b48f92120b0db8f63d99c82/kernel/model/shortcuts.go#L28-L75"
         accessed: "2026-12-23"
+
+  - id: affine.app-data
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{RoamingAppData}/AFFiNE"
+        - "{RoamingAppData}/AFFiNE-beta"
+        - "{RoamingAppData}/AFFiNE-canary"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AFFiNE 工作區與設定
+        purpose: 筆記與白板軟體 AFFiNE 桌面版的資料夾，存放各工作區（一組文件與白板的集合）的本機資料庫 storage.db、登入狀態與軟體設定。名稱結尾是 beta 或 canary 的資料夾屬於對應的測試版本。
+        if_deleted: 只存在這台電腦上的工作區會遺失，沒有另外備份時可能無法取回；軟體設定與登入狀態也會消失。
+        advice: 正式版與測試版各自使用不同的資料夾，內容不互通。已在 AFFiNE 裡刪除的工作區，資料可能還留在其中的 deleted-workspaces。
+      en:
+        name: AFFiNE Workspaces & Settings
+        purpose: The data folder of the desktop version of AFFiNE, a notes and whiteboard app. It holds the local database (storage.db) of each workspace (a collection of documents and whiteboards), sign-in state, and app settings. Folders ending in beta or canary belong to the corresponding test versions.
+        if_deleted: Workspaces that exist only on this computer are lost and may be unrecoverable without a separate backup. App settings and sign-in state are lost as well.
+        advice: The stable and test versions use separate folders and do not share contents. Data of workspaces already deleted inside AFFiNE may still be present in deleted-workspaces.
+    sources:
+      - url: "https://github.com/toeverything/AFFiNE/blob/11cdc80dfc44ebc14a9f179dadb082c9f72b6187/packages/frontend/apps/electron/forge.config.mjs#L403-L408"
+        accessed: "2026-12-23"
+      - url: "https://github.com/toeverything/AFFiNE/blob/11cdc80dfc44ebc14a9f179dadb082c9f72b6187/packages/frontend/apps/electron/scripts/make-env.ts#L10-L20"
+        accessed: "2026-12-23"
+      - url: "https://github.com/toeverything/AFFiNE/blob/11cdc80dfc44ebc14a9f179dadb082c9f72b6187/packages/frontend/apps/electron/src/helper/workspace/meta.ts#L11-L77"
+        accessed: "2026-12-23"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-23"
+
+  - id: anytype.app-data
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{RoamingAppData}/anytype"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Anytype 知識庫與設定
+        purpose: 筆記與知識庫軟體 Anytype 桌面版的預設資料夾，其中的 data 存放帳號與筆記內容在這台電腦上的資料，另有執行紀錄（logs）與軟體設定。
+        if_deleted: 這台電腦上的帳號資料與筆記內容會遺失，沒有同步到其他地方或另外備份時可能無法取回；軟體設定也會消失。
+        advice: 儲存位置可以在 Anytype 裡更改，因此資料不一定都在這裡。測試版（alpha、beta）會在這個資料夾裡使用各自的子資料夾。
+      en:
+        name: Anytype Vault & Settings
+        purpose: The default folder of the desktop version of Anytype, a notes and knowledge base app. Its data folder holds account data and note contents kept on this computer, alongside activity logs (logs) and app settings.
+        if_deleted: Account data and note contents on this computer are lost and may be unrecoverable if they were not synced elsewhere or backed up separately. App settings are lost as well.
+        advice: The storage location can be changed inside Anytype, so the data is not necessarily here. Test versions (alpha, beta) use their own subfolders inside this folder.
+    sources:
+      - url: "https://github.com/anyproto/anytype-ts/blob/a18a7e6de03581d73693aa635e3d54bfae46764d/electron/ts/util.ts#L119-L150"
+        accessed: "2026-12-23"
+      - url: "https://github.com/anyproto/anytype-ts/blob/a18a7e6de03581d73693aa635e3d54bfae46764d/electron/ts/main.ts#L261-L270"
+        accessed: "2026-12-23"
+      - url: "https://github.com/anyproto/anytype-ts/blob/a18a7e6de03581d73693aa635e3d54bfae46764d/src/ts/lib/api/command.ts#L63-L72"
+        accessed: "2026-12-23"
+      - url: "https://github.com/anyproto/anytype-ts/blob/a18a7e6de03581d73693aa635e3d54bfae46764d/package.json#L2"
+        accessed: "2026-12-23"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-23"
+
+  - id: appflowy.app-data
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{RoamingAppData}/io.appflowy"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AppFlowy 筆記資料與設定
+        purpose: 筆記與專案管理軟體 AppFlowy 的資料夾，內含 AppFlowy 子資料夾，其中的 data 是筆記等使用者資料的預設存放位置。
+        if_deleted: 存放在預設位置的筆記會遺失，沒有同步到雲端或另外備份時可能無法取回；軟體設定可能也會一併消失。
+        advice: 使用者資料的位置可以在 AppFlowy 裡自訂，改過位置時筆記會在另外指定的資料夾。
+      en:
+        name: AppFlowy Notes & Settings
+        purpose: The folder of the note-taking and project management app AppFlowy. It contains an AppFlowy subfolder, whose data folder is the default location for notes and other user data.
+        if_deleted: Notes kept in the default location are lost and may be unrecoverable if they were not synced to the cloud or backed up separately. App settings may be lost as well.
+        advice: The location of user data can be customized inside AppFlowy. If it was changed, the notes are in the folder chosen instead.
+    sources:
+      - url: "https://github.com/AppFlowy-IO/AppFlowy/blob/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/frontend/appflowy_flutter/lib/startup/tasks/rust_sdk.dart#L68-L82"
+        accessed: "2026-12-23"
+      - url: "https://github.com/AppFlowy-IO/AppFlowy/blob/8fcee27d9bd93aad4ee0191d5d8d915d6a9a4e93/frontend/appflowy_flutter/windows/runner/Runner.rc#L92-L98"
+        accessed: "2026-12-23"
+      - url: "https://github.com/flutter/packages/blob/b500bdf21dba8e6d83b84f6e2fa5d4582c7a615b/packages/path_provider/path_provider_windows/lib/src/path_provider_windows_real.dart#L117-L211"
+        accessed: "2026-12-23"
+
+  - id: cherrytree.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/cherrytree"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: CherryTree 個人設定
+        purpose: 樹狀筆記軟體 CherryTree 的設定資料夾，存放偏好設定與最近開啟的文件清單（config.cfg）、介面語言，以及自行加入的樣式與圖示。
+        if_deleted: 偏好設定、最近開啟清單，以及自行加入的樣式與圖示會遺失，沒有備份時可能無法取回。
+        advice: 筆記文件儲存在使用者自己選擇的位置，通常不在這個資料夾。免安裝的可攜版會改用自己的設定資料夾。
+      en:
+        name: CherryTree User Settings
+        purpose: The settings folder of the hierarchical note-taking app CherryTree. It holds preferences and the list of recently opened documents (config.cfg), the interface language, and any styles and icons you added.
+        if_deleted: Preferences, the recent documents list, and styles and icons you added are lost and may be unrecoverable without a backup.
+        advice: Note documents are saved wherever you chose and are normally not in this folder. The portable version, which runs without installation, uses its own settings folder instead.
+    sources:
+      - url: "https://github.com/giuspen/cherrytree/blob/4a1953852cf45d60c2e1ddff0e357a1eeeea7f59/src/ct/ct_filesystem.cc#L543-L600"
+        accessed: "2026-12-23"
+      - url: "https://github.com/giuspen/cherrytree/blob/4a1953852cf45d60c2e1ddff0e357a1eeeea7f59/src/ct/ct_config.cc#L31-L37"
+        accessed: "2026-12-23"
+      - url: "https://github.com/giuspen/cherrytree/blob/4a1953852cf45d60c2e1ddff0e357a1eeeea7f59/src/ct/ct_config.cc#L200-L215"
+        accessed: "2026-12-23"
+      - url: "https://docs.gtk.org/glib/func.get_user_config_dir.html"
+        accessed: "2026-12-23"
+
+  - id: freeplane.user-directory
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Freeplane"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Freeplane 個人資料與自動備份
+        purpose: 心智圖軟體 Freeplane 的個人資料夾，存放偏好設定、範本與執行紀錄。心智圖的自動儲存檔與舊版備份預設也放在其中的 .backup 資料夾。
+        if_deleted: 個人設定與自製範本會遺失，預設位置裡的心智圖自動備份也會一起消失，沒有另外備份時可能無法取回。
+        advice: 心智圖檔案本身儲存在使用者自己選擇的位置。這裡可能有以版本命名的子資料夾，升級時 Freeplane 會把前一版的設定複製到新版，但不會複製 .backup 裡的備份。
+      en:
+        name: Freeplane User Data & Automatic Backups
+        purpose: The personal folder of the mind-mapping app Freeplane, holding preferences, templates, and activity logs. By default, autosaved copies and older backups of mind maps are also kept in its .backup folder.
+        if_deleted: Personal settings and templates you made are lost, along with the automatic mind map backups kept in the default location, and may be unrecoverable without a separate backup.
+        advice: Mind map files themselves are saved wherever you chose. There may be subfolders named after versions. When upgrading, Freeplane copies settings from the previous version to the new one but does not copy the backups in .backup.
+    sources:
+      - url: "https://github.com/freeplane/freeplane/blob/260db3517e775959903a2cea616a981dd28055bb/freeplane_framework/launch4j/freeplaneGui.lj4.xml#L22"
+        accessed: "2026-12-23"
+      - url: "https://github.com/freeplane/freeplane/blob/260db3517e775959903a2cea616a981dd28055bb/freeplane/src/viewer/resources/freeplane.properties#L537-L538"
+        accessed: "2026-12-23"
+      - url: "https://github.com/freeplane/freeplane/blob/260db3517e775959903a2cea616a981dd28055bb/freeplane/src/main/java/org/freeplane/main/application/UserPropertiesUpdater.java#L74-L100"
+        accessed: "2026-12-23"
+
+  - id: jabref.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/org.jabref"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: JabRef 書目備份與本機資料
+        purpose: 文獻管理軟體 JabRef 的本機資料夾，存放書目檔（.bib，記錄參考文獻的檔案）的自動備份、AI 對話紀錄、全文搜尋索引（加快搜尋用的對照資料）與執行紀錄；較新的版本也在這裡暫存連不上共用資料庫時所做的修改。
+        if_deleted: 書目檔的自動備份與 AI 對話紀錄會遺失，沒有另外備份時可能無法取回；尚未同步到共用資料庫的修改也會消失。書目檔本身儲存在使用者選擇的位置，不在這裡。
+        advice: 書目檔損壞或誤改時，這裡的 backups 可能是找回舊內容的來源之一。
+      en:
+        name: JabRef Library Backups & Local Data
+        purpose: The local data folder of the reference manager JabRef. It holds automatic backups of library files (.bib files that store references), AI chat history, the full-text search index (lookup data that speeds up searching), and activity logs. Newer versions also keep changes made while a shared database could not be reached.
+        if_deleted: Automatic library backups and AI chat history are lost and may be unrecoverable without a separate backup. Changes not yet synced to a shared database are lost as well. The library files themselves are saved wherever you chose and are not kept here.
+        advice: If a library file is damaged or changed by mistake, the backups folder here may be one place to find earlier contents.
+    sources:
+      - url: "https://github.com/JabRef/jabref/blob/d1b3ec10fe2c8909510fb850d7a7c648e49c75a3/jablib/src/main/java/org/jabref/logic/util/Directories.java#L75-L120"
+        accessed: "2026-12-23"
+      - url: "https://github.com/JabRef/jabref/blob/d1b3ec10fe2c8909510fb850d7a7c648e49c75a3/jablib/src/main/java/org/jabref/logic/shared/OfflineChanges.java"
+        accessed: "2026-12-24"
+      - url: "https://github.com/JabRef/jabref/blob/d1b3ec10fe2c8909510fb850d7a7c648e49c75a3/jablib/src/main/java/org/jabref/logic/ai/AiService.java#L100-L152"
+        accessed: "2026-12-23"
+      - url: "https://github.com/JabRef/jabref/blob/d1b3ec10fe2c8909510fb850d7a7c648e49c75a3/docs/decisions/0032-store-chats-in-local-user-folder.md#L41-L48"
+        accessed: "2026-12-23"
+      - url: "https://github.com/harawata/appdirs/blob/1cc350a3e4b316bfa6d2a37690a7f60f7de25cab/src/main/java/net/harawata/appdirs/impl/WindowsAppDirs.java#L31-L35"
+        accessed: "2026-12-23"
+
+  - id: koodo-reader.library
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{RoamingAppData}/koodo-reader"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Koodo Reader 書庫與筆記
+        purpose: 電子書閱讀器 Koodo Reader 的預設資料夾，存放匯入的電子書檔案，以及記錄書目、筆記、書籤與生字的資料庫，另外也有語音朗讀、漫畫解壓縮等功能產生的暫存檔。
+        if_deleted: 匯入書庫的電子書，以及筆記、書籤與生字紀錄會遺失，沒有同步或另外備份時可能無法取回。
+        advice: 書庫位置可以在 Koodo Reader 裡更改，改過位置時書籍與筆記會在另外指定的資料夾。
+      en:
+        name: Koodo Reader Library & Notes
+        purpose: The default folder of the e-book reader Koodo Reader. It holds imported e-book files and the databases of books, notes, bookmarks, and saved words, along with temporary files produced by features such as read-aloud and comic unpacking.
+        if_deleted: E-books imported into the library, along with notes, bookmarks, and saved words, are lost and may be unrecoverable if they were not synced or backed up separately.
+        advice: The library location can be changed inside Koodo Reader. If it was changed, books and notes are in the folder chosen instead.
+    sources:
+      - url: "https://github.com/koodo-reader/koodo-reader/blob/14011fb37626f96a184bb35a9a672e881bacf3e0/main.js#L82-L94"
+        accessed: "2026-12-23"
+      - url: "https://github.com/koodo-reader/koodo-reader/blob/14011fb37626f96a184bb35a9a672e881bacf3e0/main.js#L463-L470"
+        accessed: "2026-12-23"
+      - url: "https://github.com/koodo-reader/koodo-reader/blob/14011fb37626f96a184bb35a9a672e881bacf3e0/src/utils/common.ts#L675-L682"
+        accessed: "2026-12-23"
+      - url: "https://github.com/koodo-reader/koodo-reader/blob/14011fb37626f96a184bb35a9a672e881bacf3e0/src/utils/file/backup.ts#L398-L404"
+        accessed: "2026-12-23"
+      - url: "https://github.com/koodo-reader/koodo-reader/blob/14011fb37626f96a184bb35a9a672e881bacf3e0/package.json#L2"
+        accessed: "2026-12-23"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-23"
+
+  - id: marktext.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/marktext"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MarkText 個人設定與復原資料
+        purpose: Markdown（以簡單符號標示格式的純文字寫法）編輯器 MarkText 的資料夾，存放偏好設定與自訂快速鍵。較新的版本也在這裡記錄視窗與開啟中的文件，並保存尚未存檔內容的復原資料。
+        if_deleted: 偏好設定與自訂快速鍵會遺失；較新版本中尚未存檔的文件內容也可能無法取回。
+        advice: 已存檔的文件放在使用者自己選擇的位置，不在這裡。可攜模式會改用另外的資料夾。
+      en:
+        name: MarkText User Settings & Recovery Data
+        purpose: The folder of MarkText, an editor for Markdown (plain text formatted with simple symbols). It holds preferences and custom keyboard shortcuts. Newer versions also record windows and open documents here and keep recovery data for content that has not been saved.
+        if_deleted: Preferences and custom keyboard shortcuts are lost. In newer versions, document content that was not saved yet may also be unrecoverable.
+        advice: Saved documents are kept wherever you chose and are not here. Portable mode uses a separate folder.
+    sources:
+      - url: "https://github.com/marktext/marktext/blob/b35418715b83cc1f83b66014a1d12c52886966fb/packages/website/content/docs/end-user/APPLICATION_DATA_DIRECTORY.md#L1-L22"
+        accessed: "2026-12-23"
+
+  - id: naps2.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/NAPS2"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NAPS2 掃描設定與復原資料
+        purpose: 文件掃描軟體 NAPS2 的資料夾，存放軟體設定（config.xml）、掃描設定檔（profiles.xml）、文字辨識（OCR，把圖片中的文字轉成可搜尋文字）元件，以及掃描影像的復原資料。
+        if_deleted: 掃描設定檔與軟體設定會遺失，需要重新設定；上次沒有正常結束而留在復原資料中的掃描影像可能無法取回；已下載的文字辨識元件可能需要重新下載。
+        advice: 已儲存的 PDF 與圖片放在使用者自己選擇的位置，通常不在這裡。可攜版的資料放在程式旁邊的 Data 資料夾。
+      en:
+        name: NAPS2 Scan Settings & Recovery Data
+        purpose: The folder of the document scanning app NAPS2. It holds app settings (config.xml), scan profiles (profiles.xml), components for text recognition (OCR, which turns text in images into searchable text), and recovery data for scanned images.
+        if_deleted: Scan profiles and app settings are lost and must be set up again. Scanned images left in the recovery data after the app did not close normally may be unrecoverable. Downloaded text recognition components may need to be downloaded again.
+        advice: Saved PDFs and images are kept wherever you chose and are normally not here. The portable version keeps its data in a Data folder next to the program.
+    sources:
+      - url: "https://github.com/cyanfish/naps2/blob/db7a65f452ac20fd2551ace720c45fe9e3f42f09/NAPS2.Lib/Paths.cs#L12-L52"
+        accessed: "2026-12-23"
+      - url: "https://github.com/cyanfish/naps2/blob/db7a65f452ac20fd2551ace720c45fe9e3f42f09/NAPS2.Lib/Modules/CommonModule.cs#L40-L120"
+        accessed: "2026-12-23"
+      - url: "https://github.com/cyanfish/naps2/blob/db7a65f452ac20fd2551ace720c45fe9e3f42f09/NAPS2.Lib/Modules/RecoveryModule.cs#L9-L17"
+        accessed: "2026-12-23"
+
+  - id: notesnook.app-data
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{RoamingAppData}/Notesnook"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Notesnook 筆記資料與設定
+        purpose: 加密筆記軟體 Notesnook 桌面版的資料夾，存放這台電腦上的筆記資料庫與軟體設定。
+        if_deleted: 這台電腦上的筆記會遺失，尚未同步或另外備份的內容可能無法取回；軟體設定也會消失。
+        advice: Notesnook 的備份檔預設放在「文件」資料夾底下的 Notesnook/backups，與這裡是不同位置，備份位置也可以自行更改。
+      en:
+        name: Notesnook Notes & Settings
+        purpose: The folder of the desktop version of the encrypted note-taking app Notesnook. It holds the note database on this computer and app settings.
+        if_deleted: Notes on this computer are lost, and content that was not synced or backed up separately may be unrecoverable. App settings are lost as well.
+        advice: Notesnook backup files are kept by default in Notesnook/backups under your Documents folder, which is a separate location, and the backup location can also be changed.
+    sources:
+      - url: "https://github.com/streetwriters/notesnook/blob/193d9549f2df3d1a05d803c7d1e4c6724bf3cb60/apps/desktop/src/api/sqlite-kysely.ts#L52-L58"
+        accessed: "2026-12-23"
+      - url: "https://github.com/streetwriters/notesnook/blob/193d9549f2df3d1a05d803c7d1e4c6724bf3cb60/apps/desktop/src/utils/json-storage.ts#L24"
+        accessed: "2026-12-23"
+      - url: "https://github.com/streetwriters/notesnook/blob/193d9549f2df3d1a05d803c7d1e4c6724bf3cb60/apps/desktop/src/constants.ts#L21"
+        accessed: "2026-12-23"
+      - url: "https://github.com/streetwriters/notesnook/blob/193d9549f2df3d1a05d803c7d1e4c6724bf3cb60/apps/desktop/package.json#L3"
+        accessed: "2026-12-23"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-23"
+
+  - id: okular.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/okular"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Okular 書籤與閱讀紀錄
+        purpose: 文件閱讀器 Okular 的資料夾，存放書籤（bookmarks.xml），以及每份文件的閱讀位置、瀏覽歷程與旋轉方向等紀錄（docdata）。舊版 Okular 也曾把註解與表單內容存在 docdata。
+        if_deleted: 書籤與各文件的閱讀位置會遺失；舊版留在這裡、尚未存進文件的註解與表單內容也會消失，沒有備份時可能無法取回。
+        advice: PDF 等文件檔案不在這裡。新版 Okular 不再把新的註解存在這個資料夾。
+      en:
+        name: Okular Bookmarks & Reading History
+        purpose: The folder of the document viewer Okular. It holds bookmarks (bookmarks.xml) and per-document records such as reading position, navigation history, and rotation (docdata). Older versions of Okular also stored annotations and form contents in docdata.
+        if_deleted: Bookmarks and the reading position of each document are lost. Annotations and form contents left here by older versions and not yet saved into the documents are lost too, and may be unrecoverable without a backup.
+        advice: PDFs and other document files are not kept here. Newer versions of Okular no longer store new annotations in this folder.
+    sources:
+      - url: "https://github.com/KDE/okular/blob/b011525f52302918b9380e923a28154e045a1bf6/core/document.cpp#L2266-L2279"
+        accessed: "2026-12-23"
+      - url: "https://github.com/KDE/okular/blob/b011525f52302918b9380e923a28154e045a1bf6/core/document.cpp#L1276-L1325"
+        accessed: "2026-12-23"
+      - url: "https://github.com/KDE/okular/blob/b011525f52302918b9380e923a28154e045a1bf6/core/bookmarkmanager.cpp#L121"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qt/qtbase/blob/a68243296498cc8a6deb9ac0bce3b5d1a4ee554c/src/corelib/io/qstandardpaths_win.cpp#L42-L106"
+        accessed: "2026-12-23"
+
+  - id: qownnotes.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/PBE/QOwnNotes"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: QOwnNotes 本機資料庫與字典
+        purpose: 筆記軟體 QOwnNotes 的資料夾，存放記錄筆記資料夾清單、雲端連線與指令稿（擴充功能的小程式）等設定的資料庫 QOwnNotes.sqlite，以及下載的指令稿、拼字字典與執行紀錄。
+        if_deleted: 筆記資料夾清單、雲端連線與指令稿設定會遺失，需要重新設定；自行修改過的指令稿沒有備份時可能無法取回。
+        advice: 筆記本身是存放在使用者所選筆記資料夾裡的檔案，通常不在這裡。可攜模式會改用另外的資料夾。
+      en:
+        name: QOwnNotes Local Database & Dictionaries
+        purpose: The folder of the note-taking app QOwnNotes. It holds the database QOwnNotes.sqlite, which records settings such as the list of note folders, cloud connections, and scripts (small programs that extend the app), along with downloaded scripts, spelling dictionaries, and activity logs.
+        if_deleted: The list of note folders, cloud connections, and script settings are lost and must be set up again. Scripts you modified yourself may be unrecoverable without a backup.
+        advice: The notes themselves are files in the note folder you chose and are normally not here. Portable mode uses a separate folder.
+    sources:
+      - url: "https://github.com/pbek/QOwnNotes/blob/1fbb464698a39b71c1c9441a8f3c315a3fcd0bf8/src/utils/misc.cpp#L1307-L1343"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pbek/QOwnNotes/blob/1fbb464698a39b71c1c9441a8f3c315a3fcd0bf8/src/main.cpp#L779-L781"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pbek/QOwnNotes/blob/1fbb464698a39b71c1c9441a8f3c315a3fcd0bf8/src/services/databaseservice.cpp#L196-L202"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pbek/QOwnNotes/blob/1fbb464698a39b71c1c9441a8f3c315a3fcd0bf8/src/services/databaseservice.cpp#L752-L791"
+        accessed: "2026-12-23"
+      - url: "https://github.com/pbek/QOwnNotes/blob/1fbb464698a39b71c1c9441a8f3c315a3fcd0bf8/src/entities/script.cpp#L449"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qt/qtbase/blob/a68243296498cc8a6deb9ac0bce3b5d1a4ee554c/src/corelib/io/qstandardpaths_win.cpp#L42-L106"
+        accessed: "2026-12-23"
+
+  - id: sioyek.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/sioyek"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sioyek 書籤、畫線與個人設定
+        purpose: 學術 PDF 閱讀器 Sioyek 安裝版的資料夾，存放記錄書籤、畫線重點、標記與閱讀位置的資料庫（shared.db、local.db）、個人偏好與快速鍵設定，以及透過軟體下載的論文。
+        if_deleted: 書籤、畫線重點與標記會遺失，個人設定與放在 downloads 裡的論文也會消失，沒有備份時可能無法取回。
+        advice: 可攜版會把資料庫與個人設定放在程式所在的資料夾，而不是這裡。
+      en:
+        name: Sioyek Bookmarks, Highlights & Settings
+        purpose: The folder of the installed version of Sioyek, a PDF reader for academic papers. It holds the databases of bookmarks, highlights, marks, and reading positions (shared.db, local.db), personal preferences and keyboard shortcuts, and papers downloaded through the app.
+        if_deleted: Bookmarks, highlights, and marks are lost, along with personal settings and papers in the downloads folder, and may be unrecoverable without a backup.
+        advice: The portable version keeps its databases and personal settings in the folder where the program is located instead of here.
+    sources:
+      - url: "https://github.com/ahrm/sioyek/blob/2f4645da091c99f3decc7563e4fea6c495ea5aeb/pdf_viewer/main.cpp#L306-L344"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ahrm/sioyek/blob/2f4645da091c99f3decc7563e4fea6c495ea5aeb/pdf_viewer/main.cpp#L88"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ahrm/sioyek/blob/2f4645da091c99f3decc7563e4fea6c495ea5aeb/pdf_viewer/database.cpp#L535-L645"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qt/qtbase/blob/a68243296498cc8a6deb9ac0bce3b5d1a4ee554c/src/corelib/io/qstandardpaths_win.cpp#L42-L106"
+        accessed: "2026-12-23"
+
+  - id: standard-notes.app-data
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{RoamingAppData}/Standard Notes"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Standard Notes 筆記資料與設定
+        purpose: 加密筆記軟體 Standard Notes 桌面版的資料夾，存放筆記在這台電腦上的資料庫、軟體設定與擴充元件（Extensions）。
+        if_deleted: 這台電腦上的筆記會遺失，尚未同步或另外備份的內容可能無法取回；軟體設定也會消失。
+        advice: 舊版文字備份功能的備份檔預設放在使用者資料夾底下的 Standard Notes Backups，與這裡是不同位置。
+      en:
+        name: Standard Notes Notes & Settings
+        purpose: The folder of the desktop version of the encrypted note-taking app Standard Notes. It holds the note database on this computer, app settings, and add-on components (Extensions).
+        if_deleted: Notes on this computer are lost, and content that was not synced or backed up separately may be unrecoverable. App settings are lost as well.
+        advice: Backup files from the older text backup feature are kept by default in Standard Notes Backups under your user folder, which is a separate location.
+    sources:
+      - url: "https://github.com/standardnotes/app/blob/9cd8ddcf6aca08cca504310ad3b3aa144dc93079/packages/desktop/app/javascripts/Main/Types/Paths.ts#L35-L67"
+        accessed: "2026-12-23"
+      - url: "https://github.com/standardnotes/app/blob/9cd8ddcf6aca08cca504310ad3b3aa144dc93079/packages/web/src/javascripts/Application/Database.ts#L82"
+        accessed: "2026-12-23"
+      - url: "https://github.com/standardnotes/app/blob/9cd8ddcf6aca08cca504310ad3b3aa144dc93079/packages/desktop/app/package.json#L3"
+        accessed: "2026-12-23"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-23"
+
+  - id: standard-notes.legacy-backups
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{UserProfile}/Standard Notes Backups"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Standard Notes 舊版自動備份
+        purpose: 加密筆記軟體 Standard Notes 桌面版舊有的文字備份功能預設使用的資料夾，存放自動匯出的筆記備份檔（.txt）。
+        if_deleted: 其中的筆記備份會消失；若帳號或軟體裡已經沒有同一份筆記，內容可能無法取回。
+        advice: 備份位置可以自行更改，因此備份檔不一定在這裡。
+      en:
+        name: Standard Notes Legacy Automatic Backups
+        purpose: The default folder of the older text backup feature in the desktop version of the encrypted note-taking app Standard Notes. It holds note backup files (.txt) exported automatically.
+        if_deleted: The note backups in it are lost. If the same notes no longer exist in the account or the app, their contents may be unrecoverable.
+        advice: The backup location can be changed, so backup files are not necessarily here.
+    sources:
+      - url: "https://github.com/standardnotes/app/blob/9cd8ddcf6aca08cca504310ad3b3aa144dc93079/packages/desktop/app/javascripts/Main/FileBackups/FileBackupsManager.ts#L101-L114"
+        accessed: "2026-12-23"
+      - url: "https://github.com/standardnotes/app/blob/9cd8ddcf6aca08cca504310ad3b3aa144dc93079/packages/desktop/app/javascripts/Main/FileBackups/FileBackupsManager.ts#L23"
+        accessed: "2026-12-23"
+      - url: "https://github.com/standardnotes/app/blob/9cd8ddcf6aca08cca504310ad3b3aa144dc93079/packages/desktop/app/javascripts/Main/Strings/index.ts#L60"
+        accessed: "2026-12-23"
+
+  - id: texstudio.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/texstudio"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TeXstudio 個人設定與巨集
+        purpose: LaTeX（以指令排版論文與數學文件的系統）編輯器 TeXstudio 的設定資料夾，存放偏好設定（texstudio.ini）、自製巨集（把常用動作或文字組合成一個指令）、自動完成清單（.cwl）與上次開啟的工作狀態。
+        if_deleted: 偏好設定、自製巨集與自行加入的自動完成清單會遺失，沒有備份時可能無法取回。
+        advice: LaTeX 文件儲存在使用者自己選擇的位置，不在這裡。可攜模式會改用另外的設定位置。
+      en:
+        name: TeXstudio User Settings & Macros
+        purpose: The settings folder of TeXstudio, an editor for LaTeX (a command-based typesetting system for papers and mathematical documents). It holds preferences (texstudio.ini), macros you made (frequently used actions or text combined into one command), auto-completion lists (.cwl), and the state of the last session.
+        if_deleted: Preferences, macros you made, and auto-completion lists you added are lost and may be unrecoverable without a backup.
+        advice: LaTeX documents are saved wherever you chose and are not here. Portable mode uses a different settings location.
+    sources:
+      - url: "https://github.com/texstudio-org/texstudio/blob/b80df0d34d23706924a937c003d74a3473ff403d/utilities/manual/source/configuration.md#L746-L753"
+        accessed: "2026-12-23"
+      - url: "https://github.com/texstudio-org/texstudio/blob/b80df0d34d23706924a937c003d74a3473ff403d/src/configmanager.cpp#L855-L876"
+        accessed: "2026-12-23"
+      - url: "https://github.com/texstudio-org/texstudio/blob/b80df0d34d23706924a937c003d74a3473ff403d/src/configmanager.cpp#L1391-L1407"
+        accessed: "2026-12-23"
+      - url: "https://github.com/texstudio-org/texstudio/blob/b80df0d34d23706924a937c003d74a3473ff403d/src/texstudio.cpp#L4999"
+        accessed: "2026-12-23"
+
+  - id: thorium-reader.library
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{RoamingAppData}/EDRLab.ThoriumReader"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Thorium Reader 書庫與閱讀紀錄
+        purpose: 電子書閱讀器 Thorium Reader 的資料夾，存放匯入書庫的電子書檔案（publications），書庫清單、每本書的閱讀位置與軟體設定（config-data-json），以及書中的筆記與標註（sqlite-database）。
+        if_deleted: 匯入書庫的電子書副本、書中的筆記與標註、閱讀位置與軟體設定會遺失，沒有保留原始檔案或另外備份時可能無法取回。
+        advice: 匯入時會把書籍另存一份到這裡，因此從電腦上匯入的原始檔案可能仍在當初的位置。書籍的存放位置也可以另外設定，改過時書籍檔案不一定在這裡。
+      en:
+        name: Thorium Reader Library & Reading History
+        purpose: The folder of the e-book reader Thorium Reader. It holds e-book files imported into the library (publications), the library list, the reading position of each book, app settings (config-data-json), and notes and annotations made in books (sqlite-database).
+        if_deleted: Copies of e-books imported into the library, notes and annotations, reading positions, and app settings are lost and may be unrecoverable if the original files were not kept or backed up separately.
+        advice: Importing saves a separate copy of the book here, so original files imported from this computer may still be in their earlier location. The storage location for books can also be configured, and if it was changed, the book files are not necessarily here.
+    sources:
+      - url: "https://github.com/edrlab/thorium-reader/blob/37f92cf3f059e53d05b797b60296f85ce00f35ab/src/main/di.ts#L70-L183"
+        accessed: "2026-12-23"
+      - url: "https://github.com/edrlab/thorium-reader/blob/37f92cf3f059e53d05b797b60296f85ce00f35ab/src/main/db/sqlite/index.ts#L21-L28"
+        accessed: "2026-12-24"
+      - url: "https://github.com/edrlab/thorium-reader/blob/37f92cf3f059e53d05b797b60296f85ce00f35ab/src/main/di.ts#L201-L209"
+        accessed: "2026-12-23"
+      - url: "https://github.com/edrlab/thorium-reader/blob/37f92cf3f059e53d05b797b60296f85ce00f35ab/src/main/storage/publication-storage.ts#L418-L452"
+        accessed: "2026-12-23"
+      - url: "https://github.com/edrlab/thorium-reader/blob/37f92cf3f059e53d05b797b60296f85ce00f35ab/src/main/redux/sagas/persist.ts#L58-L123"
+        accessed: "2026-12-23"
+      - url: "https://github.com/edrlab/thorium-reader/blob/37f92cf3f059e53d05b797b60296f85ce00f35ab/package.json#L2"
+        accessed: "2026-12-23"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-23"
+
+  - id: xournalpp.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/xournalpp"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Xournal++ 個人設定與外掛
+        purpose: 手寫筆記與 PDF 標註軟體 Xournal++ 的資料夾，存放偏好設定（settings.xml）、自行加入的外掛與調色盤，以及各文件上次瀏覽的頁面與縮放比例。
+        if_deleted: 偏好設定、自行加入的外掛與調色盤，以及各文件的瀏覽位置會遺失，沒有備份時可能無法取回。
+        advice: 筆記檔案（.xopp）儲存在使用者自己選擇的位置。自動儲存檔放在系統提供的暫存位置，在 Windows 上預設不是這個資料夾。
+      en:
+        name: Xournal++ User Settings & Plugins
+        purpose: The folder of the handwriting and PDF annotation app Xournal++. It holds preferences (settings.xml), plugins and color palettes you added, and the last viewed page and zoom level of each document.
+        if_deleted: Preferences, plugins and color palettes you added, and the viewing position of each document are lost and may be unrecoverable without a backup.
+        advice: Note files (.xopp) are saved wherever you chose. Autosave files go to a temporary location provided by the system, which by default on Windows is not this folder.
+    sources:
+      - url: "https://github.com/xournalpp/xournalpp/blob/f737cfc7b2442daed224797897512fb1e36800b2/src/util/PathUtil.cpp#L340-L409"
+        accessed: "2026-12-23"
+      - url: "https://github.com/xournalpp/xournalpp/blob/f737cfc7b2442daed224797897512fb1e36800b2/src/util/PathUtil.cpp#L573"
+        accessed: "2026-12-23"
+      - url: "https://github.com/xournalpp/xournalpp/blob/f737cfc7b2442daed224797897512fb1e36800b2/src/core/control/Control.cpp#L136-L137"
+        accessed: "2026-12-23"
+      - url: "https://github.com/xournalpp/xournalpp/blob/f737cfc7b2442daed224797897512fb1e36800b2/src/core/plugin/PluginController.cpp#L109"
+        accessed: "2026-12-23"
+      - url: "https://github.com/xournalpp/xournalpp/blob/f737cfc7b2442daed224797897512fb1e36800b2/src/core/control/settings/MetadataManager.h#L23-L33"
+        accessed: "2026-12-23"
+      - url: "https://docs.gtk.org/glib/func.get_user_config_dir.html"
+        accessed: "2026-12-23"
+      - url: "https://docs.gtk.org/glib/func.get_user_cache_dir.html"
+        accessed: "2026-12-23"
+
+  - id: yacreader.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/YACReader"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: YACReader 書籤與個人設定
+        purpose: 漫畫閱讀軟體 YACReader 的資料夾，依閱讀器（YACReader）與書庫管理程式（YACReaderLibrary）分成子資料夾，存放偏好設定、閱讀書籤（bookmarks.yacr）、自訂外觀主題與執行紀錄。
+        if_deleted: 閱讀書籤、自訂主題與偏好設定會遺失，沒有備份時可能無法取回。
+        advice: 漫畫檔案不在這裡。各書庫的封面與資料庫放在漫畫書庫資料夾裡的 .yacreaderlibrary，與這裡是不同位置。
+      en:
+        name: YACReader Bookmarks & Settings
+        purpose: The folder of the comic reading software YACReader. It is divided into subfolders for the reader (YACReader) and the library manager (YACReaderLibrary), and holds preferences, reading bookmarks (bookmarks.yacr), custom appearance themes, and activity logs.
+        if_deleted: Reading bookmarks, custom themes, and preferences are lost and may be unrecoverable without a backup.
+        advice: Comic files are not kept here. The covers and database of each library are in .yacreaderlibrary inside the comic library folder, which is a separate location.
+    sources:
+      - url: "https://github.com/YACReader/yacreader/blob/4605ab7f55626a31414dc7d1131b9ff92bc4a2e7/common/yacreader_global.cpp#L10-L13"
+        accessed: "2026-12-23"
+      - url: "https://github.com/YACReader/yacreader/blob/4605ab7f55626a31414dc7d1131b9ff92bc4a2e7/YACReader/main.cpp#L117-L124"
+        accessed: "2026-12-23"
+      - url: "https://github.com/YACReader/yacreader/blob/4605ab7f55626a31414dc7d1131b9ff92bc4a2e7/YACReaderLibrary/main.cpp#L151-L160"
+        accessed: "2026-12-23"
+      - url: "https://github.com/YACReader/yacreader/blob/4605ab7f55626a31414dc7d1131b9ff92bc4a2e7/common/bookmarks.cpp#L122-L146"
+        accessed: "2026-12-23"
+      - url: "https://github.com/YACReader/yacreader/blob/4605ab7f55626a31414dc7d1131b9ff92bc4a2e7/common/yacreader_global.h#L134-L157"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qt/qtbase/blob/a68243296498cc8a6deb9ac0bce3b5d1a4ee554c/src/corelib/io/qstandardpaths_win.cpp#L42-L106"
+        accessed: "2026-12-23"
+
+  - id: zettlr.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Zettlr"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Zettlr 個人設定與寫作資料
+        purpose: 學術寫作編輯器 Zettlr 的資料夾，存放軟體設定（config.json）、個人字典、常用片段（snippets）、匯出設定、自訂外觀、標籤與寫作目標、寫作統計，以及檔案快取（加快開啟速度的暫存資料）與執行紀錄。
+        if_deleted: 軟體設定、個人字典、常用片段、匯出設定、寫作目標與統計會遺失，沒有備份時可能無法取回。
+        advice: 文章檔案儲存在使用者自己選擇的資料夾，通常不在這裡。資料夾位置可以在啟動時另外指定。
+      en:
+        name: Zettlr User Settings & Writing Data
+        purpose: The folder of the academic writing editor Zettlr. It holds app settings (config.json), the personal dictionary, reusable text snippets, export settings, custom appearance, tags and writing targets, and writing statistics, along with a file cache (temporary data that speeds up opening) and activity logs.
+        if_deleted: App settings, the personal dictionary, snippets, export settings, writing targets, and statistics are lost and may be unrecoverable without a backup.
+        advice: Documents are saved in folders you chose and are normally not here. A different folder location can be specified when the app starts.
+    sources:
+      - url: "https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/README.md#L621-L633"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/source/app/service-providers/config/index.ts#L115"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/source/app/service-providers/assets/index.ts#L120-L122"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/source/app/service-providers/dictionary/index.ts#L59"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/source/app/service-providers/targets/index.ts#L45"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/source/app/service-providers/stats/index.ts#L51"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Zettlr/Zettlr/blob/661e6292c85dc60fe6ad73b0b10a9d9fdf08d6aa/source/app/service-providers/fsal/index.ts#L85-L86"
+        accessed: "2026-12-23"
+
+  - id: zim-wiki.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/zim"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Zim 個人設定與外掛
+        purpose: 桌面維基筆記軟體 Zim 的資料夾，config 存放偏好設定與筆記本清單，data 可放自行安裝的外掛，cache 存放快取（加快使用速度的暫存資料）。
+        if_deleted: 偏好設定、筆記本清單與自行安裝的外掛會遺失，需要重新設定或安裝，沒有備份時可能無法取回。
+        advice: 筆記本的頁面儲存在使用者自己選擇的資料夾，通常不在這裡。可攜版會改用自己的資料夾。
+      en:
+        name: Zim User Settings & Plugins
+        purpose: The folder of the desktop wiki and note-taking app Zim. Its config folder holds preferences and the list of notebooks, data can hold plugins you installed, and cache holds temporary data that speeds up use.
+        if_deleted: Preferences, the notebook list, and plugins you installed are lost, must be set up or installed again, and may be unrecoverable without a backup.
+        advice: Notebook pages are saved in folders you chose and are normally not here. The portable version uses its own folder instead.
+    sources:
+      - url: "https://github.com/zim-desktop-wiki/zim-desktop-wiki/blob/6f6cef50d9394ec1686981df905ae31fd50e6c5f/data/manual/Help/Config_Files.txt#L25-L43"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zim-desktop-wiki/zim-desktop-wiki/blob/6f6cef50d9394ec1686981df905ae31fd50e6c5f/zim/config/basedirs.py#L87-L100"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zim-desktop-wiki/zim-desktop-wiki/blob/6f6cef50d9394ec1686981df905ae31fd50e6c5f/zim/notebook/info.py#L18-L22"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zim-desktop-wiki/zim-desktop-wiki/blob/6f6cef50d9394ec1686981df905ae31fd50e6c5f/PLUGIN_WRITING.md#L29-L31"
+        accessed: "2026-12-23"

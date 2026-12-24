@@ -1,0 +1,946 @@
+schema: 1
+rules:
+  - id: floorp.profiles
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Floorp"
+        - "{RoamingAppData}/Floorp/Profiles"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Floorp 使用者設定檔
+        purpose: 存放以 Firefox 為基礎的瀏覽器 Floorp 的使用者設定檔（每位使用者各自的瀏覽器資料），包含書籤、瀏覽紀錄、已存密碼與個人設定。
+        if_deleted: 本機的書籤、已存密碼與設定會消失，沒有同步或另外備份的內容可能無法取回。
+        advice: 裡面可能同時有多個設定檔。瀏覽器程式本體安裝在另一個名為 Ablaze Floorp 的資料夾。
+      en:
+        name: Floorp User Profiles
+        purpose: Holds the user profiles (each user's own browser data) of Floorp, a Firefox-based browser, including bookmarks, history, saved passwords, and preferences.
+        if_deleted: Local bookmarks, saved passwords, and settings are lost, and content that was not synced or backed up elsewhere may be unrecoverable.
+        advice: There may be several profiles here. The browser program itself is installed in a different folder named Ablaze Floorp.
+    sources:
+      - url: "https://github.com/Floorp-Projects/Floorp-Runtime/blob/75ca0d64d57bf2797f074686ed0eb4e01feff348/.github/assets/config/moz.configure#L5-L21"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Floorp-Projects/Floorp-Runtime/blob/75ca0d64d57bf2797f074686ed0eb4e01feff348/toolkit/xre/nsXREDirProvider.cpp#L1576-L1622"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Floorp-Projects/Floorp-Runtime/blob/75ca0d64d57bf2797f074686ed0eb4e01feff348/toolkit/components/places/Database.cpp#L594-L602"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Floorp-Projects/Floorp-Runtime/blob/75ca0d64d57bf2797f074686ed0eb4e01feff348/toolkit/components/passwordmgr/storage-json.sys.mjs#L106-L109"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Floorp-Projects/Floorp/blob/ad9b0aa6bac832bc18cc161e2397dcc6f5702216/static/installers/stub-win64-installer/src-tauri/src/main.rs#L300-L316"
+        accessed: "2026-12-23"
+
+  - id: floorp.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Floorp"
+        - "{LocalAppData}/Floorp/Profiles"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Floorp 本機暫存與設定檔附屬資料
+        purpose: Floorp 為每個使用者設定檔（瀏覽器資料的集合）在本機另外建立的資料夾，網頁快取（為了加快載入而暫存的檔案）位於其中的 cache2 子資料夾。
+        if_deleted: 網頁快取會在之後瀏覽時重新建立；其他檔案是否都能重新產生，目前沒有找到官方說明。
+        advice: 書籤與密碼位於 AppData\Roaming 底下的 Floorp 資料夾，兩者名稱相同但內容不同。
+      en:
+        name: Floorp Local Cache and Profile Companion Data
+        purpose: A separate local folder that Floorp creates for each user profile (a set of browser data). The web cache (files kept temporarily to speed up loading) is in its cache2 subfolder.
+        if_deleted: The web cache is rebuilt during later browsing. No official statement was found on whether every other file here can be regenerated.
+        advice: Bookmarks and passwords are in the Floorp folder under AppData\Roaming, which has the same name but different contents.
+    sources:
+      - url: "https://github.com/Floorp-Projects/Floorp-Runtime/blob/75ca0d64d57bf2797f074686ed0eb4e01feff348/.github/assets/config/moz.configure#L5-L21"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Floorp-Projects/Floorp-Runtime/blob/75ca0d64d57bf2797f074686ed0eb4e01feff348/toolkit/xre/nsXREDirProvider.cpp#L1576-L1622"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Floorp-Projects/Floorp-Runtime/blob/75ca0d64d57bf2797f074686ed0eb4e01feff348/netwerk/cache2/CacheFileIOManager.cpp#L1399-L1412"
+        accessed: "2026-12-23"
+
+  - id: floorp.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Floorp/Profiles/*/cache2"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Floorp 網頁快取（cache2）
+        purpose: 暫存 Floorp 瀏覽網頁時下載的圖片與其他網頁資源，讓再次開啟相同網頁時不必全部重新下載。
+        if_deleted: Floorp 會在需要時重新建立這個資料夾；之後第一次開啟網頁可能較慢，並會重新下載內容。
+        advice: 書籤與密碼存放在 AppData\Roaming 底下的 Floorp 設定檔中。Floorp 執行時，部分檔案可能正在使用。
+      en:
+        name: Floorp Web Cache (cache2)
+        purpose: Temporarily keeps images and other web resources downloaded while browsing in Floorp, so that reopening the same pages does not require downloading everything again.
+        if_deleted: Floorp recreates this folder when it is needed. Pages may load more slowly the first time afterward while content is downloaded again.
+        advice: Bookmarks and passwords are kept in the Floorp profile under AppData\Roaming. Some files may be in use while Floorp is running.
+    sources:
+      - url: "https://github.com/Floorp-Projects/Floorp-Runtime/blob/75ca0d64d57bf2797f074686ed0eb4e01feff348/.github/assets/config/moz.configure#L5-L21"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Floorp-Projects/Floorp-Runtime/blob/75ca0d64d57bf2797f074686ed0eb4e01feff348/netwerk/cache2/CacheFileIOManager.cpp#L1399-L1412"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Floorp-Projects/Floorp-Runtime/blob/75ca0d64d57bf2797f074686ed0eb4e01feff348/netwerk/cache2/CacheFileIOManager.cpp#L4295-L4329"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Floorp-Projects/Floorp-Runtime/blob/75ca0d64d57bf2797f074686ed0eb4e01feff348/toolkit/xre/nsXREDirProvider.cpp#L1576-L1622"
+        accessed: "2026-12-23"
+
+  - id: mullvad-browser.profiles
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Mullvad/MullvadBrowser"
+        - "{RoamingAppData}/Mullvad/MullvadBrowser/Profiles"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mullvad Browser 使用者設定檔
+        purpose: 以標準方式安裝的隱私瀏覽器 Mullvad Browser，會把使用者設定檔（每位使用者各自的瀏覽器資料）放在這裡，內容包含書籤與偏好設定。
+        if_deleted: 本機的書籤與偏好設定會消失，沒有另外備份的內容可能無法取回。
+        advice: 解除安裝瀏覽器時，這個資料夾不會一併移除。獨立安裝版（standalone，整套放在單一資料夾的版本）的設定檔放在它自己的資料夾內，不在這個位置。
+      en:
+        name: Mullvad Browser User Profiles
+        purpose: With a standard installation, the privacy-focused Mullvad Browser keeps its user profiles (each user's own browser data) here, including bookmarks and preferences.
+        if_deleted: Local bookmarks and preferences are lost, and content without a separate backup may be unrecoverable.
+        advice: Uninstalling the browser does not remove this folder. The standalone installation (everything kept in one folder) keeps its profile inside its own folder rather than here.
+    sources:
+      - url: "https://mullvad.net/en/blog/mullvad-browser-135-released-with-letterboxing-improvements-and-new-installation-options"
+        accessed: "2026-12-23"
+      - url: "https://mullvad.net/en/help/install-mullvad-browser"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mullvad/mullvad-browser/blob/9748ed6c4d6c9a8df756fbeb2a3628896618d848/browser/moz.configure#L16"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mullvad/mullvad-browser/blob/9748ed6c4d6c9a8df756fbeb2a3628896618d848/browser/config/mozconfigs/mullvad-browser#L3"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mullvad/mullvad-browser/blob/9748ed6c4d6c9a8df756fbeb2a3628896618d848/toolkit/xre/nsXREDirProvider.cpp#L1753-L1806"
+        accessed: "2026-12-23"
+
+  - id: mullvad-browser.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Mullvad/MullvadBrowser"
+        - "{LocalAppData}/Mullvad/MullvadBrowser/Profiles"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mullvad Browser 本機設定檔附屬資料
+        purpose: 以標準方式安裝的 Mullvad Browser，會為每個使用者設定檔（瀏覽器資料的集合）在本機另外建立這個資料夾，放置只留在這台電腦的附屬資料。
+        if_deleted: 這裡的檔案是否都能重新產生，目前沒有找到官方說明。
+        advice: 書籤與偏好設定位於 AppData\Roaming 底下的同名資料夾。Mullvad Browser 預設關閉網頁的磁碟快取（把網頁內容暫存到硬碟），因此這裡的內容可能比其他瀏覽器少。
+      en:
+        name: Mullvad Browser Local Profile Companion Data
+        purpose: With a standard installation, Mullvad Browser creates this separate local folder for each user profile (a set of browser data) to hold companion data that stays on this computer.
+        if_deleted: No official statement was found on whether every file here can be regenerated.
+        advice: Bookmarks and preferences are in the folder of the same name under AppData\Roaming. Mullvad Browser turns off the on-disk web cache (saving web content to the drive) by default, so there may be less here than with other browsers.
+    sources:
+      - url: "https://github.com/mullvad/mullvad-browser/blob/9748ed6c4d6c9a8df756fbeb2a3628896618d848/browser/moz.configure#L16"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mullvad/mullvad-browser/blob/9748ed6c4d6c9a8df756fbeb2a3628896618d848/browser/config/mozconfigs/mullvad-browser#L3"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mullvad/mullvad-browser/blob/9748ed6c4d6c9a8df756fbeb2a3628896618d848/toolkit/xre/nsXREDirProvider.cpp#L1753-L1806"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mullvad/mullvad-browser/blob/9748ed6c4d6c9a8df756fbeb2a3628896618d848/browser/app/profile/001-base-profile.js#L57-L58"
+        accessed: "2026-12-23"
+
+  - id: pale-moon.profiles
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Moonchild Productions/Pale Moon"
+        - "{RoamingAppData}/Moonchild Productions/Pale Moon/Profiles"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Pale Moon 使用者設定檔
+        purpose: 存放瀏覽器 Pale Moon 的使用者設定檔（每位使用者各自的瀏覽器資料），包含書籤、瀏覽紀錄、已存密碼與個人設定。
+        if_deleted: 本機的書籤、已存密碼與設定會消失，沒有同步或另外備份的內容可能無法取回。
+        advice: 裡面可能同時有多個設定檔。上一層的 Moonchild Productions 是開發團隊的名稱，同團隊的其他軟體也可能使用。
+      en:
+        name: Pale Moon User Profiles
+        purpose: Holds the user profiles (each user's own browser data) of the Pale Moon browser, including bookmarks, history, saved passwords, and preferences.
+        if_deleted: Local bookmarks, saved passwords, and settings are lost, and content that was not synced or backed up elsewhere may be unrecoverable.
+        advice: There may be several profiles here. The parent folder, Moonchild Productions, is named after the development team and may also be used by its other software.
+    sources:
+      - url: "https://repo.palemoon.org/MoonchildProductions/Pale-Moon/src/commit/2993e6f58da3a7a8cda94caa27f9fc01140d5c65/palemoon/app/application.ini#L21-L33"
+        accessed: "2026-12-23"
+      - url: "https://repo.palemoon.org/MoonchildProductions/UXP/src/commit/789efe17ec2200b26c3034355a7a475e359bca15/toolkit/xre/nsXREDirProvider.cpp#L1479-L1534"
+        accessed: "2026-12-23"
+      - url: "https://repo.palemoon.org/MoonchildProductions/UXP/src/commit/789efe17ec2200b26c3034355a7a475e359bca15/toolkit/components/places/Database.cpp#L540-L546"
+        accessed: "2026-12-23"
+      - url: "https://repo.palemoon.org/MoonchildProductions/UXP/src/commit/789efe17ec2200b26c3034355a7a475e359bca15/toolkit/components/passwordmgr/storage-json.js#L50-L53"
+        accessed: "2026-12-23"
+
+  - id: pale-moon.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Moonchild Productions/Pale Moon"
+        - "{LocalAppData}/Moonchild Productions/Pale Moon/Profiles"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Pale Moon 本機暫存與設定檔附屬資料
+        purpose: Pale Moon 為每個使用者設定檔（瀏覽器資料的集合）在本機另外建立的資料夾，網頁快取（為了加快載入而暫存的檔案）位於其中的 cache2 子資料夾。
+        if_deleted: 網頁快取會在之後瀏覽時重新建立；其他檔案是否都能重新產生，目前沒有找到官方說明。
+        advice: 書籤與密碼位於 AppData\Roaming 底下的同名資料夾，兩者內容不同。
+      en:
+        name: Pale Moon Local Cache and Profile Companion Data
+        purpose: A separate local folder that Pale Moon creates for each user profile (a set of browser data). The web cache (files kept temporarily to speed up loading) is in its cache2 subfolder.
+        if_deleted: The web cache is rebuilt during later browsing. No official statement was found on whether every other file here can be regenerated.
+        advice: Bookmarks and passwords are in the folder of the same name under AppData\Roaming, which has different contents.
+    sources:
+      - url: "https://repo.palemoon.org/MoonchildProductions/Pale-Moon/src/commit/2993e6f58da3a7a8cda94caa27f9fc01140d5c65/palemoon/app/application.ini#L21-L33"
+        accessed: "2026-12-23"
+      - url: "https://repo.palemoon.org/MoonchildProductions/UXP/src/commit/789efe17ec2200b26c3034355a7a475e359bca15/toolkit/xre/nsXREDirProvider.cpp#L1308-L1324"
+        accessed: "2026-12-23"
+      - url: "https://repo.palemoon.org/MoonchildProductions/UXP/src/commit/789efe17ec2200b26c3034355a7a475e359bca15/toolkit/xre/nsXREDirProvider.cpp#L1479-L1534"
+        accessed: "2026-12-23"
+      - url: "https://repo.palemoon.org/MoonchildProductions/UXP/src/commit/789efe17ec2200b26c3034355a7a475e359bca15/netwerk/cache2/CacheFileIOManager.cpp#L1275-L1292"
+        accessed: "2026-12-23"
+
+  - id: pale-moon.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Moonchild Productions/Pale Moon/Profiles/*/cache2"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Pale Moon 網頁快取（cache2）
+        purpose: 暫存 Pale Moon 瀏覽網頁時下載的圖片與其他網頁資源，讓再次開啟相同網頁時不必全部重新下載。
+        if_deleted: Pale Moon 會在需要時重新建立這個資料夾；之後第一次開啟網頁可能較慢，並會重新下載內容。
+        advice: 書籤與密碼存放在 AppData\Roaming 底下的 Pale Moon 設定檔中。Pale Moon 執行時，部分檔案可能正在使用。
+      en:
+        name: Pale Moon Web Cache (cache2)
+        purpose: Temporarily keeps images and other web resources downloaded while browsing in Pale Moon, so that reopening the same pages does not require downloading everything again.
+        if_deleted: Pale Moon recreates this folder when it is needed. Pages may load more slowly the first time afterward while content is downloaded again.
+        advice: Bookmarks and passwords are kept in the Pale Moon profile under AppData\Roaming. Some files may be in use while Pale Moon is running.
+    sources:
+      - url: "https://repo.palemoon.org/MoonchildProductions/Pale-Moon/src/commit/2993e6f58da3a7a8cda94caa27f9fc01140d5c65/palemoon/app/application.ini#L21-L33"
+        accessed: "2026-12-23"
+      - url: "https://repo.palemoon.org/MoonchildProductions/UXP/src/commit/789efe17ec2200b26c3034355a7a475e359bca15/netwerk/cache2/CacheFileIOManager.cpp#L1275-L1292"
+        accessed: "2026-12-23"
+      - url: "https://repo.palemoon.org/MoonchildProductions/UXP/src/commit/789efe17ec2200b26c3034355a7a475e359bca15/netwerk/cache2/CacheFileIOManager.cpp#L3746-L3782"
+        accessed: "2026-12-23"
+      - url: "https://repo.palemoon.org/MoonchildProductions/UXP/src/commit/789efe17ec2200b26c3034355a7a475e359bca15/toolkit/xre/nsXREDirProvider.cpp#L1479-L1534"
+        accessed: "2026-12-23"
+
+  - id: qutebrowser.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/qutebrowser"
+        - "{RoamingAppData}/qutebrowser/config"
+        - "{RoamingAppData}/qutebrowser/data"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: qutebrowser 設定與瀏覽資料
+        purpose: 存放以鍵盤操作為主的瀏覽器 qutebrowser 的個人資料。config 子資料夾放設定檔（例如 config.py）、書籤與快速書籤；data 子資料夾放瀏覽紀錄、網站資料與使用者腳本（自訂的小程式）等內容。
+        if_deleted: 自訂設定、書籤、瀏覽紀錄與網站登入狀態會消失，沒有另外備份的內容可能無法取回。
+        advice: 啟動時若以參數指定了其他資料位置，實際使用的資料夾會不同；可在 qutebrowser 開啟 qute://version 查看目前的路徑。
+      en:
+        name: qutebrowser Settings and Browsing Data
+        purpose: Holds personal data for qutebrowser, a keyboard-driven browser. The config subfolder has settings files (such as config.py), bookmarks, and quickmarks. The data subfolder has browsing history, website data, userscripts (small custom programs), and similar content.
+        if_deleted: Custom settings, bookmarks, history, and website sign-ins are lost, and content without a separate backup may be unrecoverable.
+        advice: If another data location is given by an option at startup, a different folder is used. The current paths are shown at qute://version in qutebrowser.
+    sources:
+      - url: "https://github.com/qutebrowser/qutebrowser/blob/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c/doc/help/configuring.asciidoc?plain=1#L101-L104"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qutebrowser/qutebrowser/blob/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c/qutebrowser/utils/standarddir.py#L64-L131"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qutebrowser/qutebrowser/blob/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c/qutebrowser/browser/urlmarks.py#L128-L131"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qutebrowser/qutebrowser/blob/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c/qutebrowser/browser/urlmarks.py#L235-L243"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qutebrowser/qutebrowser/blob/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c/qutebrowser/app.py#L473"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qutebrowser/qutebrowser/blob/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c/qutebrowser/browser/webengine/webenginesettings.py#L516-L519"
+        accessed: "2026-12-23"
+
+  - id: qutebrowser.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/qutebrowser"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: qutebrowser 本機資料
+        purpose: qutebrowser 在本機（不隨帳號漫遊到其他電腦）使用的資料夾，網頁快取（為了加快載入而暫存的檔案）位於其中的 cache 子資料夾。
+        if_deleted: cache 子資料夾會在下次啟動時重新建立；若還有其他檔案，是否都能重新產生，目前沒有找到官方說明。
+        advice: 設定、書籤與瀏覽紀錄位於 AppData\Roaming 底下的 qutebrowser 資料夾，兩者名稱相同但內容不同。
+      en:
+        name: qutebrowser Local Data
+        purpose: The folder qutebrowser uses for data that stays on this computer (it does not roam with the account to other computers). The web cache (files kept temporarily to speed up loading) is in its cache subfolder.
+        if_deleted: The cache subfolder is recreated at the next start. If other files are present, no official statement was found on whether they can all be regenerated.
+        advice: Settings, bookmarks, and history are in the qutebrowser folder under AppData\Roaming, which has the same name but different contents.
+    sources:
+      - url: "https://github.com/qutebrowser/qutebrowser/blob/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c/qutebrowser/utils/standarddir.py#L156-L169"
+        accessed: "2026-12-23"
+
+  - id: qutebrowser.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/qutebrowser/cache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: qutebrowser 網頁快取
+        purpose: 暫存 qutebrowser 瀏覽網頁時下載的內容，讓再次開啟相同網頁時不必全部重新下載。
+        if_deleted: qutebrowser 會在下次啟動時重新建立這個資料夾；之後第一次開啟網頁可能較慢，並會重新下載內容。
+        advice: 設定、書籤與瀏覽紀錄存放在 AppData\Roaming 底下的 qutebrowser 資料夾。qutebrowser 執行時，部分檔案可能正在使用。
+      en:
+        name: qutebrowser Web Cache
+        purpose: Temporarily keeps content downloaded while browsing in qutebrowser, so that reopening the same pages does not require downloading everything again.
+        if_deleted: qutebrowser recreates this folder at the next start. Pages may load more slowly the first time afterward while content is downloaded again.
+        advice: Settings, bookmarks, and history are kept in the qutebrowser folder under AppData\Roaming. Some files may be in use while qutebrowser is running.
+    sources:
+      - url: "https://github.com/qutebrowser/qutebrowser/blob/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c/qutebrowser/utils/standarddir.py#L156-L169"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qutebrowser/qutebrowser/blob/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c/qutebrowser/utils/standarddir.py#L306-L324"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qutebrowser/qutebrowser/blob/a2a9c9dd88e659107c70f2fa9a9968ea4a9e643c/qutebrowser/browser/webengine/webenginesettings.py#L516-L519"
+        accessed: "2026-12-23"
+
+  - id: thorium.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Thorium"
+        - "{LocalAppData}/Thorium/User Data"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Thorium 瀏覽器資料
+        purpose: 存放以 Chromium 為基礎的瀏覽器 Thorium 的使用者資料（User Data 子資料夾），包含瀏覽紀錄、書籤、Cookie（網站存在電腦上的登入與偏好紀錄）等內容；若只安裝給目前帳號，程式本體也可能位於 Application 子資料夾。
+        if_deleted: 本機的書籤、瀏覽紀錄與網站登入狀態會消失，沒有另外備份的內容可能無法取回。若為僅限目前帳號的安裝，刪除整個 Thorium 資料夾也會移除程式本體。
+        advice: 實際使用的設定檔路徑可在 Thorium 網址列輸入 chrome://version 查看。
+      en:
+        name: Thorium Browser Data
+        purpose: Holds user data for Thorium, a Chromium-based browser (the User Data subfolder), including history, bookmarks, and cookies (sign-in and preference records that websites keep on the computer). For a current-user-only install, the program itself may also be in the Application subfolder.
+        if_deleted: Local bookmarks, history, and website sign-ins are lost, and content without a separate backup may be unrecoverable. For a current-user-only install, deleting the whole Thorium folder also removes the program itself.
+        advice: The profile path actually in use is shown at chrome://version in Thorium's address bar.
+    sources:
+      - url: "https://github.com/Alex313031/thorium/blob/5457143477f261e6f2537d3422e0693fe21fd068/other/thorium-install-static-branding.patch#L11-L16"
+        accessed: "2026-12-23"
+      - url: "https://github.com/chromium/chromium/blob/6efd0308c5ef5870220986f2d070134509da0840/docs/user_data_dir.md?plain=1#L5-L50"
+        accessed: "2026-12-23"
+      - url: "https://github.com/chromium/chromium/blob/6efd0308c5ef5870220986f2d070134509da0840/chrome/installer/util/helper.cc#L98-L106"
+        accessed: "2026-12-23"
+
+  - id: thorium.http-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Thorium/User Data/*/Cache"
+      parent_contains: ["Preferences"]
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Thorium 網頁快取
+        purpose: 暫存 Thorium 瀏覽網頁時下載的圖片與其他網頁資源，讓再次開啟相同網頁時不必全部重新下載。
+        if_deleted: Thorium 會在之後瀏覽時重新建立快取；第一次開啟網頁可能較慢，並會重新下載內容。
+        advice: 書籤與瀏覽紀錄存放在上一層的設定檔資料夾，不在快取內。Thorium 執行時，部分檔案可能正在使用。
+      en:
+        name: Thorium Web Cache
+        purpose: Temporarily keeps images and other web resources downloaded while browsing in Thorium, so that reopening the same pages does not require downloading everything again.
+        if_deleted: Thorium rebuilds the cache during later browsing. Pages may load more slowly the first time while content is downloaded again.
+        advice: Bookmarks and history are kept in the profile folder one level up, not in the cache. Some files may be in use while Thorium is running.
+    sources:
+      - url: "https://github.com/Alex313031/thorium/blob/5457143477f261e6f2537d3422e0693fe21fd068/other/thorium-install-static-branding.patch#L11-L16"
+        accessed: "2026-12-23"
+      - url: "https://github.com/chromium/chromium/blob/762d3333239dcb34a17e447458f4fd9b035495dc/chrome/browser/net/profile_network_context_service.cc#L1518-L1519"
+        accessed: "2026-12-23"
+      - url: "https://github.com/chromium/chromium/blob/1f2119bcdef6eab9d9224394519ffe012280064e/docs/user_data_dir.md?plain=1#L188-L191"
+        accessed: "2026-12-23"
+
+  - id: delta-chat.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/DeltaChat"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Delta Chat 帳號與訊息資料
+        purpose: 存放透過電子郵件系統傳訊的通訊軟體 Delta Chat 桌面版的主要資料，包含 accounts 子資料夾內的帳號資料、應用程式設定、自訂佈景與紀錄檔。
+        if_deleted: 這台電腦上的帳號、對話與設定會消失；若沒有匯出備份，也沒有其他裝置保有相同帳號，可能無法取回。
+        advice: 可攜版（免安裝版本）會把資料放在程式旁的 DeltaChatData 資料夾；從 Microsoft Store 安裝的版本，資料可能位於 AppData\Local\Packages 之下。
+      en:
+        name: Delta Chat Accounts and Messages
+        purpose: Holds the main data for the desktop version of Delta Chat, a messenger that works over email, including account data in the accounts subfolder, app settings, custom themes, and log files.
+        if_deleted: Accounts, chats, and settings on this computer are lost. Without an exported backup or another device that has the same account, they may be unrecoverable.
+        advice: The portable version (which runs without installation) keeps its data in a DeltaChatData folder next to the program. For the Microsoft Store version, data may be under AppData\Local\Packages.
+    sources:
+      - url: "https://github.com/deltachat/deltachat-desktop/blob/5c9c4a9278c63531bdc0b991525fade6cbe356d5/docs/APPX_TESTING.md?plain=1#L29"
+        accessed: "2026-12-23"
+      - url: "https://github.com/deltachat/deltachat-desktop/blob/5c9c4a9278c63531bdc0b991525fade6cbe356d5/packages/target-electron/src/application-config.ts#L12-L30"
+        accessed: "2026-12-23"
+      - url: "https://github.com/deltachat/deltachat-desktop/blob/5c9c4a9278c63531bdc0b991525fade6cbe356d5/packages/target-electron/src/application-constants.ts#L55-L69"
+        accessed: "2026-12-23"
+
+  - id: delta-chat.desktop-state
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/DeltaChat"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Delta Chat 桌面介面狀態資料
+        purpose: Delta Chat 桌面版的介面元件（內嵌的 Chromium 瀏覽器核心）使用的資料夾，存放快取（為了加快載入而暫存的檔案）、本機儲存內容與當機紀錄等，也包含聊天室內小型應用程式（webxdc）的分區資料。
+        if_deleted: 介面暫存與聊天室小型應用程式存在此處的狀態會消失；這些內容是否都能重新產生，目前沒有找到官方說明。
+        advice: 帳號與對話的主要資料位於 AppData\Local 底下的 DeltaChat 資料夾，兩者名稱相同但內容不同。
+      en:
+        name: Delta Chat Desktop Interface State
+        purpose: The folder used by the interface component of the Delta Chat desktop app (an embedded Chromium browser engine). It holds caches (files kept temporarily to speed up loading), local storage, crash records, and partition data for small in-chat apps (webxdc).
+        if_deleted: Temporary interface data and any in-chat app state kept here are lost. No official statement was found on whether all of it can be regenerated.
+        advice: The main account and chat data is in the DeltaChat folder under AppData\Local, which has the same name but different contents.
+    sources:
+      - url: "https://github.com/deltachat/deltachat-desktop/blob/5c9c4a9278c63531bdc0b991525fade6cbe356d5/packages/target-electron/src/application-config.ts#L19-L30"
+        accessed: "2026-12-23"
+      - url: "https://github.com/deltachat/deltachat-desktop/blob/5c9c4a9278c63531bdc0b991525fade6cbe356d5/packages/target-electron/build/gen-electron-builder-config.js#L40-L45"
+        accessed: "2026-12-23"
+      - url: "https://github.com/deltachat/deltachat-desktop/blob/5c9c4a9278c63531bdc0b991525fade6cbe356d5/packages/target-electron/src/deltachat/webxdc.ts#L1234-L1237"
+        accessed: "2026-12-24"
+
+  - id: ferdium.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Ferdium"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Ferdium 使用者資料
+        purpose: Ferdium 是把多個通訊與網頁服務集中在同一個視窗的工具。這裡存放它的應用程式設定、本機服務資料庫、服務範本，以及各服務的登入工作階段（保持登入的紀錄）。
+        if_deleted: 本機的設定與各服務的登入狀態會消失，需要重新登入；只存在本機的服務清單，沒有另外備份時可能無法取回。
+        advice: 可攜版（免安裝版本）會把資料放在程式旁的資料夾，不在這個位置。
+      en:
+        name: Ferdium User Data
+        purpose: Ferdium is a tool that brings several messaging and web services into one window. This folder holds its app settings, local service database, service templates, and the sign-in session (the record that keeps you signed in) for each service.
+        if_deleted: Local settings and the sign-in state of each service are lost, and you need to sign in again. A service list stored only locally may be unrecoverable without a separate backup.
+        advice: The portable version (which runs without installation) keeps its data in a folder next to the program rather than here.
+    sources:
+      - url: "https://github.com/ferdium/ferdium-app/blob/2abc3f06f186930f5b99df9c9e3fbe58208062b7/src/environment-remote.ts#L20-L53"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ferdium/ferdium-app/blob/2abc3f06f186930f5b99df9c9e3fbe58208062b7/package.json#L3"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ferdium/ferdium-app/blob/2abc3f06f186930f5b99df9c9e3fbe58208062b7/src/helpers/service-helpers.ts#L20-L22"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ferdium/ferdium-app/blob/2abc3f06f186930f5b99df9c9e3fbe58208062b7/src/electron/Settings.ts#L67-L72"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ferdium/ferdium-app/blob/2abc3f06f186930f5b99df9c9e3fbe58208062b7/src/internal-server/start.ts#L48-L52"
+        accessed: "2026-12-23"
+
+  - id: fluent-reader.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/fluent-reader"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fluent Reader 訂閱與文章資料
+        purpose: 存放 RSS（網站用來發佈更新的訂閱格式）閱讀器 Fluent Reader 的資料，包含訂閱來源、分組、已下載的文章、已讀與星號標記，以及應用程式設定。
+        if_deleted: 本機的訂閱清單、已下載文章、閱讀標記與設定會消失，沒有匯出或同步到其他服務的內容可能無法取回。
+        advice: 已從原網站下架的舊文章，重新訂閱後不一定能再次下載。
+      en:
+        name: Fluent Reader Subscriptions and Articles
+        purpose: Holds data for Fluent Reader, a reader for RSS (a subscription format websites use to publish updates), including feed sources, groups, downloaded articles, read and star marks, and app settings.
+        if_deleted: The local subscription list, downloaded articles, reading marks, and settings are lost, and content that was not exported or synced to another service may be unrecoverable.
+        advice: Older articles that the original site has removed may not be downloadable again after resubscribing.
+    sources:
+      - url: "https://github.com/yang991178/fluent-reader/blob/5912070309759eff37204a5046caba3c780fa4c0/package.json#L2"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L964-L988"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L1076-L1088"
+        accessed: "2026-12-23"
+      - url: "https://github.com/yang991178/fluent-reader/blob/5912070309759eff37204a5046caba3c780fa4c0/src/scripts/db.ts#L35-L74"
+        accessed: "2026-12-23"
+      - url: "https://github.com/yang991178/fluent-reader/blob/5912070309759eff37204a5046caba3c780fa4c0/src/main/settings.ts#L21-L25"
+        accessed: "2026-12-23"
+
+  - id: hexchat.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/HexChat"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: HexChat 設定與聊天紀錄
+        purpose: 存放 IRC（一種歷史悠久的文字聊天室協定）聊天軟體 HexChat 的個人資料，包含偏好設定、伺服器清單與其中儲存的登入密碼、外掛，以及聊天紀錄。
+        if_deleted: 伺服器清單、已儲存的密碼、自訂設定、自行安裝的外掛與本機聊天紀錄會消失，沒有另外備份時可能無法取回。
+        advice: 可攜模式會改用程式資料夾內的 config 子資料夾；聊天紀錄的位置也可能被使用者改到其他地方。
+      en:
+        name: HexChat Settings and Chat Logs
+        purpose: Holds personal data for HexChat, a client for IRC (a long-standing text chat room protocol), including preferences, the server list with any saved sign-in passwords, add-ons, and chat logs.
+        if_deleted: The server list, saved passwords, custom settings, self-installed add-ons, and local chat logs are lost, and may be unrecoverable without a separate backup.
+        advice: Portable mode uses a config subfolder inside the program folder instead. The chat log location may also have been changed by the user.
+    sources:
+      - url: "https://github.com/hexchat/hexchat/blob/b544ac3350e85d4cc41fe3414cbdb82d75ce5d7a/src/common/cfgfiles.c#L298-L333"
+        accessed: "2026-12-23"
+      - url: "https://github.com/hexchat/hexchat/blob/b544ac3350e85d4cc41fe3414cbdb82d75ce5d7a/src/common/servlist.c#L1120-L1152"
+        accessed: "2026-12-23"
+      - url: "https://github.com/hexchat/hexchat/blob/b544ac3350e85d4cc41fe3414cbdb82d75ce5d7a/src/common/text.c#L543-L550"
+        accessed: "2026-12-23"
+      - url: "https://github.com/hexchat/hexchat/blob/b544ac3350e85d4cc41fe3414cbdb82d75ce5d7a/src/common/text.c#L73-L102"
+        accessed: "2026-12-23"
+      - url: "https://github.com/hexchat/hexchat/blob/b544ac3350e85d4cc41fe3414cbdb82d75ce5d7a/src/common/plugin.c#L484"
+        accessed: "2026-12-23"
+
+  - id: mattermost.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Mattermost"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mattermost 桌面版使用者資料
+        purpose: 存放團隊通訊軟體 Mattermost 桌面版的伺服器清單、偏好設定、權限選擇與下載紀錄，以及登入工作階段（保持登入的紀錄）等瀏覽資料。
+        if_deleted: 這台電腦上的伺服器清單、設定與登入狀態會消失，需要重新加入伺服器並登入；已送達伺服器的訊息由伺服器保存。
+        advice: 若啟動時指定了其他資料位置，實際使用的資料夾會不同。由公司統一管理的電腦，部分伺服器設定可能來自管理原則。
+      en:
+        name: Mattermost Desktop User Data
+        purpose: Holds the server list, preferences, permission choices, and download records for the desktop version of the team messenger Mattermost, along with browsing data such as the sign-in session (the record that keeps you signed in).
+        if_deleted: The server list, settings, and sign-in state on this computer are lost, and you need to add the servers and sign in again. Messages already delivered to a server are kept by that server.
+        advice: If another data location is given at startup, a different folder is used. On company-managed computers, some server settings may come from management policies.
+    sources:
+      - url: "https://github.com/mattermost/desktop/blob/5ee33b8698c53b033afb973a1c8b570edf63848d/package.json#L3"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mattermost/desktop/blob/5ee33b8698c53b033afb973a1c8b570edf63848d/src/main/constants.ts#L26-L40"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mattermost/desktop/blob/5ee33b8698c53b033afb973a1c8b570edf63848d/src/main/app/initialize.ts#L149"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L964-L988"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L1076-L1088"
+        accessed: "2026-12-23"
+
+  - id: mumble.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Mumble"
+        - "{RoamingAppData}/Mumble/Mumble"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mumble 使用者資料庫
+        purpose: 存放語音通話軟體 Mumble 的本機資料庫（mumble.sqlite），內容包含收藏的伺服器、好友、靜音與暱稱等個人紀錄。目前的版本會使用裡面同名的第二層 Mumble 資料夾。
+        if_deleted: 收藏的伺服器、好友與靜音名單等本機紀錄會消失，沒有另外備份時可能無法取回。
+        advice: 應用程式設定與身分憑證（用來向伺服器證明身分的數位檔案）通常在 AppData\Local 底下的 Mumble 資料夾；較舊版本留下的檔案位置可能不同。
+      en:
+        name: Mumble User Database
+        purpose: Holds the local database (mumble.sqlite) of the voice chat app Mumble, with personal records such as favorite servers, friends, mutes, and nicknames. Current versions use the second-level Mumble folder of the same name inside it.
+        if_deleted: Local records such as favorite servers, friends, and mute lists are lost, and may be unrecoverable without a separate backup.
+        advice: App settings and the identity certificate (a digital file that proves who you are to servers) are usually in the Mumble folder under AppData\Local. Files left by older versions may be in different places.
+    sources:
+      - url: "https://github.com/mumble-voip/mumble/blob/d6a6f5e72b7f199d6d8ee5006c8163b58e97eaf6/src/mumble/Global.cpp#L45-L82"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mumble-voip/mumble/blob/d6a6f5e72b7f199d6d8ee5006c8163b58e97eaf6/src/mumble/Global.cpp#L144-L150"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mumble-voip/mumble/blob/d6a6f5e72b7f199d6d8ee5006c8163b58e97eaf6/src/mumble/main.cpp#L408-L409"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mumble-voip/mumble/blob/d6a6f5e72b7f199d6d8ee5006c8163b58e97eaf6/src/mumble/Database.cpp#L45-L91"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mumble-voip/mumble/blob/d6a6f5e72b7f199d6d8ee5006c8163b58e97eaf6/src/mumble/Database.cpp#L161-L231"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qt/qtbase/blob/a68243296498cc8a6deb9ac0bce3b5d1a4ee554c/src/corelib/io/qstandardpaths.cpp#L218-L251"
+        accessed: "2026-12-23"
+
+  - id: mumble.settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Mumble"
+        - "{LocalAppData}/Mumble/Mumble"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mumble 設定與身分憑證
+        purpose: 存放語音通話軟體 Mumble 的設定檔（mumble_settings.json），內容包含音訊等偏好設定，以及使用者的身分憑證（用來向伺服器證明身分的數位檔案）。
+        if_deleted: 偏好設定會回到初始狀態，身分憑證也會消失；若沒有匯出備份，以該憑證註冊過的伺服器可能無法再認出同一位使用者。
+        advice: 目前的版本預設使用裡面同名的第二層 Mumble 資料夾；若程式資料夾等其他位置已有設定檔，Mumble 會沿用該檔案。
+      en:
+        name: Mumble Settings and Identity Certificate
+        purpose: Holds the settings file (mumble_settings.json) of the voice chat app Mumble, with preferences such as audio options and the user's identity certificate (a digital file that proves who you are to servers).
+        if_deleted: Preferences return to their initial state and the identity certificate is lost. Without an exported backup, servers where that certificate was registered may no longer recognize the same user.
+        advice: Current versions use the second-level Mumble folder of the same name by default. If a settings file already exists elsewhere, such as in the program folder, Mumble keeps using that file.
+    sources:
+      - url: "https://github.com/mumble-voip/mumble/blob/d6a6f5e72b7f199d6d8ee5006c8163b58e97eaf6/src/mumble/Settings.cpp#L1259-L1308"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mumble-voip/mumble/blob/d6a6f5e72b7f199d6d8ee5006c8163b58e97eaf6/src/mumble/JSONSerialization.cpp#L142"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mumble-voip/mumble/blob/d6a6f5e72b7f199d6d8ee5006c8163b58e97eaf6/src/mumble/main.cpp#L408-L409"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qt/qtbase/blob/a68243296498cc8a6deb9ac0bce3b5d1a4ee554c/src/corelib/io/qstandardpaths.cpp#L218-L251"
+        accessed: "2026-12-23"
+
+  - id: pidgin.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/.purple"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Pidgin 帳號設定與聊天紀錄
+        purpose: 存放即時通訊軟體 Pidgin 的設定、帳號資料（accounts.xml，可能含有已儲存的密碼）與 logs 子資料夾內的聊天紀錄。資料夾名稱來自它使用的通訊元件 libpurple。
+        if_deleted: 帳號設定、個人化設定與本機聊天紀錄會消失，需要重新設定帳號；沒有另外備份的聊天紀錄可能無法取回。
+        advice: 若設定了 PURPLEHOME 環境變數（系統提供給程式讀取的設定值），資料會放在其他位置。
+      en:
+        name: Pidgin Accounts and Chat Logs
+        purpose: Holds settings for the instant messenger Pidgin, account data (accounts.xml, which may contain saved passwords), and chat logs in the logs subfolder. The folder name comes from libpurple, the messaging component it uses.
+        if_deleted: Account settings, personal preferences, and local chat logs are lost, and accounts need to be set up again. Chat logs without a separate backup may be unrecoverable.
+        advice: If the PURPLEHOME environment variable (a setting the system provides for programs to read) is set, the data is kept somewhere else.
+    sources:
+      - url: "https://developer.pidgin.im/wiki/Using%20Pidgin#Whereismy.purpledirectory"
+        accessed: "2026-12-23"
+
+  - id: rocket-chat.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Rocket.Chat"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Rocket.Chat 桌面版使用者資料
+        purpose: 存放團隊通訊軟體 Rocket.Chat 桌面版的伺服器清單與偏好設定（config.json），以及各伺服器的登入工作階段（保持登入的紀錄）與快取（為了加快載入而暫存的檔案）。
+        if_deleted: 這台電腦上的伺服器清單、設定與登入狀態會消失，需要重新加入伺服器並登入；已送達伺服器的訊息由伺服器保存。
+        advice: 每個伺服器的瀏覽資料分開存放在此資料夾內。Rocket.Chat 執行時，部分檔案可能正在使用。
+      en:
+        name: Rocket.Chat Desktop User Data
+        purpose: Holds the server list and preferences (config.json) for the desktop version of the team messenger Rocket.Chat, along with the sign-in session (the record that keeps you signed in) and cache (files kept temporarily to speed up loading) for each server.
+        if_deleted: The server list, settings, and sign-in state on this computer are lost, and you need to add the servers and sign in again. Messages already delivered to a server are kept by that server.
+        advice: Browsing data for each server is kept separately inside this folder. Some files may be in use while Rocket.Chat is running.
+    sources:
+      - url: "https://github.com/RocketChat/Rocket.Chat.Electron/blob/86a8721d0a71fb64862af414aae7cf0ba74d855e/package.json#L6"
+        accessed: "2026-12-23"
+      - url: "https://github.com/RocketChat/Rocket.Chat.Electron/blob/86a8721d0a71fb64862af414aae7cf0ba74d855e/src/store/readSetting.ts#L8"
+        accessed: "2026-12-23"
+      - url: "https://github.com/RocketChat/Rocket.Chat.Electron/blob/86a8721d0a71fb64862af414aae7cf0ba74d855e/src/app/main/persistence.ts#L96-L110"
+        accessed: "2026-12-23"
+      - url: "https://github.com/RocketChat/Rocket.Chat.Electron/blob/86a8721d0a71fb64862af414aae7cf0ba74d855e/src/ui/components/ServersView/ServerPane.tsx#L358"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L964-L988"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L1076-L1088"
+        accessed: "2026-12-23"
+
+  - id: rss-guard.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/rssguard5"
+        - "{LocalAppData}/RSS Guard 4"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RSS Guard 使用者資料
+        purpose: 存放 RSS（網站用來發佈更新的訂閱格式）閱讀器 RSS Guard 的資料，包含設定檔、訂閱與文章資料庫，以及自訂的圖示與外觀。第 5 版與第 4 版各自使用不同的資料夾。
+        if_deleted: 本機的訂閱清單、已下載文章、設定與自訂外觀會消失，沒有匯出、備份或同步到其他服務的內容可能無法取回。
+        advice: 可攜模式會把資料放在程式旁的 data5 或 data4 資料夾。第 5 版不會直接沿用第 4 版的資料，升級後舊資料夾仍可能是匯入舊訂閱的來源。
+      en:
+        name: RSS Guard User Data
+        purpose: Holds data for RSS Guard, a reader for RSS (a subscription format websites use to publish updates), including settings, the feed and article database, and custom icons and skins. Versions 5 and 4 each use a different folder.
+        if_deleted: The local feed list, downloaded articles, settings, and custom skins are lost, and content that was not exported, backed up, or synced to another service may be unrecoverable.
+        advice: Portable mode keeps the data in a data5 or data4 folder next to the program. Version 5 does not use version 4 data directly, so the old folder may still be the source for importing old feeds after an upgrade.
+    sources:
+      - url: "https://github.com/martinrotter/rssguard/blob/b17c86b88544e3597254b91192b3308fc705f756/src/librssguard/miscellaneous/applicationpaths.cpp#L32-L61"
+        accessed: "2026-12-23"
+      - url: "https://github.com/martinrotter/rssguard/blob/b17c86b88544e3597254b91192b3308fc705f756/CMakeLists.txt#L92"
+        accessed: "2026-12-23"
+      - url: "https://github.com/martinrotter/rssguard/blob/b17c86b88544e3597254b91192b3308fc705f756/CMakeLists.txt#L316"
+        accessed: "2026-12-23"
+      - url: "https://github.com/martinrotter/rssguard/blob/b17c86b88544e3597254b91192b3308fc705f756/src/librssguard/definitions/definitions.h#L214-L232"
+        accessed: "2026-12-23"
+      - url: "https://github.com/martinrotter/rssguard/blob/b17c86b88544e3597254b91192b3308fc705f756/docs/source/features/userdata.md?plain=1#L7-L14"
+        accessed: "2026-12-23"
+      - url: "https://github.com/martinrotter/rssguard/blob/b17c86b88544e3597254b91192b3308fc705f756/docs/source/contrib/migrate.md?plain=1#L5-L9"
+        accessed: "2026-12-23"
+      - url: "https://github.com/martinrotter/rssguard/blob/ff032516b88836b3c0baffd4a490d0b1fd2ebe76/src/librssguard/miscellaneous/application.cpp#L617-L629"
+        accessed: "2026-12-23"
+      - url: "https://github.com/martinrotter/rssguard/blob/ff032516b88836b3c0baffd4a490d0b1fd2ebe76/docs/source/features/userdata.md?plain=1#L7-L10"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qt/qtbase/blob/a68243296498cc8a6deb9ac0bce3b5d1a4ee554c/src/corelib/io/qstandardpaths.cpp#L218-L251"
+        accessed: "2026-12-23"
+
+  - id: session.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Session"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Session 桌面版訊息資料
+        purpose: 存放加密通訊軟體 Session 桌面版的本機資料，包含 sql 子資料夾內的訊息資料庫、attachments.noindex 子資料夾內的附件，以及應用程式設定。
+        if_deleted: 這台電腦上的對話、附件與設定會消失，沒有另外備份的內容可能無法取回。
+        advice: 資料庫與附件經過加密，內容無法直接用一般程式開啟；只留下其中一部分檔案時，資料可能無法讀取。
+      en:
+        name: Session Desktop Message Data
+        purpose: Holds local data for the desktop version of the encrypted messenger Session, including the message database in the sql subfolder, attachments in the attachments.noindex subfolder, and app settings.
+        if_deleted: Chats, attachments, and settings on this computer are lost, and content without a separate backup may be unrecoverable.
+        advice: The database and attachments are encrypted and cannot be opened directly with ordinary programs. If only some of the files remain, the data may be unreadable.
+    sources:
+      - url: "https://github.com/session-foundation/session-desktop/blob/eb26b84238fc7087dfb5035ad2ce00c9a66de4cc/package.json#L5"
+        accessed: "2026-12-23"
+      - url: "https://github.com/session-foundation/session-desktop/blob/eb26b84238fc7087dfb5035ad2ce00c9a66de4cc/ts/node/config/user_config.ts#L17-L36"
+        accessed: "2026-12-23"
+      - url: "https://github.com/session-foundation/session-desktop/blob/eb26b84238fc7087dfb5035ad2ce00c9a66de4cc/ts/node/sql.ts#L253-L258"
+        accessed: "2026-12-23"
+      - url: "https://github.com/session-foundation/session-desktop/blob/eb26b84238fc7087dfb5035ad2ce00c9a66de4cc/ts/shared/attachments/shared_attachments.ts#L35"
+        accessed: "2026-12-23"
+      - url: "https://github.com/session-foundation/session-desktop/blob/eb26b84238fc7087dfb5035ad2ce00c9a66de4cc/ts/node/backup.ts#L18-L31"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L964-L988"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L1076-L1088"
+        accessed: "2026-12-23"
+
+  - id: tuta.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/tutanota-desktop"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tuta 桌面版使用者資料
+        purpose: 存放加密郵件服務 Tuta（舊名 Tutanota）桌面版的設定（conf.json）、已儲存的登入資料、供離線使用的郵件資料庫與紀錄檔。
+        if_deleted: 這台電腦上的設定、登入狀態與離線資料會消失，需要重新登入；保存在 Tuta 伺服器上的郵件可以在登入後再次載入。
+        advice: 離線資料庫依帳號分開存放，檔名以 offline_ 開頭。Tuta 執行時，部分檔案可能正在使用。
+      en:
+        name: Tuta Desktop User Data
+        purpose: Holds settings (conf.json), saved sign-in data, the mail database for offline use, and log files for the desktop version of the encrypted mail service Tuta (formerly Tutanota).
+        if_deleted: Settings, sign-in state, and offline data on this computer are lost, and you need to sign in again. Mail kept on Tuta's servers can be loaded again after signing in.
+        advice: The offline database is separate for each account, with file names starting with offline_. Some files may be in use while Tuta is running.
+    sources:
+      - url: "https://github.com/tutao/tutanota/blob/c1d24b0847976561c74850327ae8de137b091e4d/buildSrc/electron-package-json-template.js#L20-L22"
+        accessed: "2026-12-23"
+      - url: "https://github.com/tutao/tutanota/blob/c1d24b0847976561c74850327ae8de137b091e4d/buildSrc/electron-package-json-template.js#L148-L151"
+        accessed: "2026-12-23"
+      - url: "https://github.com/tutao/tutanota/blob/c1d24b0847976561c74850327ae8de137b091e4d/src/applications/common/desktop/DesktopMain.ts#L216"
+        accessed: "2026-12-23"
+      - url: "https://github.com/tutao/tutanota/blob/c1d24b0847976561c74850327ae8de137b091e4d/src/applications/common/desktop/DesktopMain.ts#L276-L298"
+        accessed: "2026-12-23"
+      - url: "https://github.com/tutao/tutanota/blob/c1d24b0847976561c74850327ae8de137b091e4d/src/applications/common/desktop/DesktopMain.ts#L622-L624"
+        accessed: "2026-12-23"
+      - url: "https://github.com/tutao/tutanota/blob/c1d24b0847976561c74850327ae8de137b091e4d/src/applications/common/desktop/DesktopMonkeyPatch.ts#L14"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L964-L988"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L1076-L1088"
+        accessed: "2026-12-23"
+
+  - id: vesktop.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/vesktop"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vesktop 使用者資料
+        purpose: 存放第三方 Discord 桌面用戶端 Vesktop 的資料，包含登入工作階段（保持登入的紀錄，位於 sessionData 子資料夾）、應用程式設定、外掛設定、自訂樣式與佈景主題。
+        if_deleted: 這台電腦上的登入狀態會消失，需要重新登入；自訂樣式、佈景主題與外掛設定沒有另外備份時可能無法取回。
+        advice: 可攜版（免安裝版本）會把資料放在程式旁的 Data 資料夾。官方 Discord 程式的資料存放在另一個名為 discord 的資料夾。
+      en:
+        name: Vesktop User Data
+        purpose: Holds data for Vesktop, a third-party Discord desktop client, including the sign-in session (the record that keeps you signed in, in the sessionData subfolder), app settings, plugin settings, custom styles, and themes.
+        if_deleted: The sign-in state on this computer is lost, and you need to sign in again. Custom styles, themes, and plugin settings may be unrecoverable without a separate backup.
+        advice: The portable version (which runs without installation) keeps its data in a Data folder next to the program. The official Discord app keeps its data in a different folder named discord.
+    sources:
+      - url: "https://github.com/Vencord/Vesktop/blob/1fa14377b7ad008a27e6358fb940fb03558b5d83/src/main/constants.ts#L15-L47"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Vencord/Vesktop/blob/1fa14377b7ad008a27e6358fb940fb03558b5d83/src/main/settings.ts#L18-L19"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Vencord/Vesktop/blob/1fa14377b7ad008a27e6358fb940fb03558b5d83/package.json#L2"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L964-L988"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L1076-L1088"
+        accessed: "2026-12-23"
+
+  - id: zulip.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Zulip"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Zulip 桌面版使用者資料
+        purpose: 存放團隊通訊軟體 Zulip 桌面版的組織清單與偏好設定（config 子資料夾）、紀錄檔，以及登入工作階段（保持登入的紀錄）等瀏覽資料。
+        if_deleted: 這台電腦上的組織清單、設定與登入狀態會消失，需要重新加入組織並登入；已送達伺服器的訊息由伺服器保存。
+        advice: 重新加入組織時需要該組織的網址，可事先向管理員確認。
+      en:
+        name: Zulip Desktop User Data
+        purpose: Holds the organization list and preferences (config subfolder) and log files for the desktop version of the team messenger Zulip, along with browsing data such as the sign-in session (the record that keeps you signed in).
+        if_deleted: The organization list, settings, and sign-in state on this computer are lost, and you need to add the organizations and sign in again. Messages already delivered to a server are kept by that server.
+        advice: Adding an organization again requires its web address, which can be confirmed with its administrator beforehand.
+    sources:
+      - url: "https://github.com/zulip/zulip-desktop/blob/4a5471e967047fd30325a1f4c865710af7287629/package.json#L76"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zulip/zulip-desktop/blob/4a5471e967047fd30325a1f4c865710af7287629/app/common/config-util.ts#L86-L107"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zulip/zulip-desktop/blob/4a5471e967047fd30325a1f4c865710af7287629/app/renderer/js/utils/domain-util.ts#L175-L199"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zulip/zulip-desktop/blob/4a5471e967047fd30325a1f4c865710af7287629/app/common/logger-util.ts#L16"
+        accessed: "2026-12-23"
+      - url: "https://github.com/zulip/zulip-desktop/blob/4a5471e967047fd30325a1f4c865710af7287629/app/renderer/js/components/webview.ts#L59"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L964-L988"
+        accessed: "2026-12-23"
+      - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L1076-L1088"
+        accessed: "2026-12-23"

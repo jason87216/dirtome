@@ -557,3 +557,872 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/Devolutions/UniGetUI/blob/b4120db84e9db763b2306b2afcc7f7ab5f26c2db/src/UniGetUI.Core.Data/CoreData.cs#L138-L325"
         accessed: "2026-12-23"
+
+  - id: auto-dark-mode.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/AutoDarkMode"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Auto Dark Mode 設定
+        purpose: 存放深淺色自動切換工具 Auto Dark Mode 的個人設定，包括切換時間、位置資料、自訂腳本（切換時一併執行的指令清單），以及設定檔備份與更新紀錄。
+        if_deleted: 切換時間、佈景選擇與自訂腳本清單會遺失，需要重新設定。程式會建立新的預設設定檔，但不會帶回原本的內容；設定檔備份也放在同一個資料夾，會一起消失。
+        advice: 位置資料可能反映這台電腦的大致所在地，分享這個資料夾前可先留意。
+      en:
+        name: Auto Dark Mode Settings
+        purpose: Stores personal settings for Auto Dark Mode, a tool that switches between light and dark themes. This includes switching times, location data, custom scripts (lists of commands run at each switch), a backup of the settings file and update records.
+        if_deleted: Switching times, theme choices and the custom script list are lost and need to be set up again. The program creates a new default settings file, but it does not bring back the earlier content. The settings backup is kept in the same folder and disappears with it.
+        advice: The location data may reflect roughly where this computer is, which is worth keeping in mind before sharing this folder.
+    sources:
+      - url: "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/blob/56466638b1019eb74016b13ba19ee7d810a70ba2/AutoDarkModeLib/AdmConfigBuilder.cs#L41-L46"
+        accessed: "2026-12-23"
+      - url: "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/blob/56466638b1019eb74016b13ba19ee7d810a70ba2/AutoDarkModeLib/AdmConfigBuilder.cs#L121-L129"
+        accessed: "2026-12-23"
+      - url: "https://github.com/AutoDarkMode/Windows-Auto-Night-Mode/blob/56466638b1019eb74016b13ba19ee7d810a70ba2/AutoDarkModeLib/AdmConfigBuilder.cs#L202-L208"
+        accessed: "2026-12-23"
+
+  - id: copyq.clipboard-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/copyq"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: CopyQ 剪貼簿內容
+        purpose: CopyQ 17.0.0 起存放剪貼簿內容的位置，包括各分頁保存的文字、圖片等項目，以及程式的狀態資料。
+        if_deleted: 各分頁保存的剪貼簿內容會消失，沒有備份或匯出檔時不一定能取回。設定與自訂命令存放在另一個位置，不在這裡。
+        advice: 內容可能包含曾經複製的私人文字。免安裝版把資料放在程式資料夾內。官方文件提醒，備份或還原前要先結束 CopyQ，只關閉視窗並不夠。
+      en:
+        name: CopyQ Clipboard Content
+        purpose: Where CopyQ 17.0.0 and later keeps clipboard content, including text, images and other items saved in each tab, along with the program's state data.
+        if_deleted: Clipboard content saved in the tabs disappears and may not be recoverable without a backup or an exported file. Settings and custom commands are kept in a separate location, not here.
+        advice: The content may include private text you once copied. Portable copies keep their data in the program folder. The official documentation notes that CopyQ must be exited before backing up or restoring; closing the window is not enough.
+    sources:
+      - url: "https://github.com/hluk/CopyQ/blob/d2f24b4082aa52955a8ee9cbe9b3ca0ef04d59ae/docs/backup.rst?plain=1#L21-L52"
+        accessed: "2026-12-23"
+      - url: "https://github.com/hluk/CopyQ/blob/d2f24b4082aa52955a8ee9cbe9b3ca0ef04d59ae/docs/sessions.rst?plain=1#L74-L94"
+        accessed: "2026-12-23"
+      - url: "https://github.com/hluk/CopyQ/blob/d2f24b4082aa52955a8ee9cbe9b3ca0ef04d59ae/CHANGES.md?plain=1#L27-L34"
+        accessed: "2026-12-23"
+
+  - id: copyq.settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/copyq"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: CopyQ 設定與舊版剪貼簿紀錄
+        purpose: 存放剪貼簿管理工具 CopyQ 的個人設定與自訂命令。17.0.0 之前的版本也把各分頁保存的剪貼簿內容放在這裡。
+        if_deleted: 個人設定與自訂命令會遺失，需要重新設定。若使用 17.0.0 之前的版本，保存的剪貼簿內容也會一起消失，沒有備份時不一定能取回。
+        advice: 17.0.0 起，剪貼簿內容改存到「本機應用程式資料」下的 copyq 資料夾。免安裝版把資料放在程式資料夾內。剪貼簿內容可能包含曾經複製的私人文字。
+      en:
+        name: CopyQ Settings & Older Clipboard History
+        purpose: Stores personal settings and custom commands for the CopyQ clipboard manager. Versions before 17.0.0 also keep the clipboard content saved in each tab here.
+        if_deleted: Personal settings and custom commands are lost and need to be set up again. With versions before 17.0.0, the saved clipboard content disappears as well and may not be recoverable without a backup.
+        advice: Since 17.0.0, clipboard content is stored in the copyq folder under Local AppData instead. Portable copies keep their data in the program folder. Clipboard content may include private text you once copied.
+    sources:
+      - url: "https://github.com/hluk/CopyQ/blob/d2f24b4082aa52955a8ee9cbe9b3ca0ef04d59ae/docs/backup.rst?plain=1#L21-L78"
+        accessed: "2026-12-23"
+      - url: "https://github.com/hluk/CopyQ/blob/d2f24b4082aa52955a8ee9cbe9b3ca0ef04d59ae/src/common/config.cpp#L19-L64"
+        accessed: "2026-12-23"
+
+  - id: double-commander.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/doublecmd"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Double Commander 設定與歷史紀錄
+        purpose: 存放雙欄檔案管理員 Double Commander 的個人設定，包括快速鍵、工具列、分頁、壓縮工具設定與操作歷史。
+        if_deleted: 個人化設定、快速鍵與歷史紀錄會遺失，沒有備份時可能需要重新設定。
+        advice: 程式可以改用程式資料夾內的設定，也可以在啟動時指定其他設定位置，因此這裡不一定是目前使用中的設定。
+      en:
+        name: Double Commander Settings & History
+        purpose: Stores personal settings for the two-panel file manager Double Commander, including keyboard shortcuts, toolbars, tabs, archiver settings and usage history.
+        if_deleted: Personalization, keyboard shortcuts and history are lost and may need to be set up again without a backup.
+        advice: The program can use settings kept in its own folder instead, or be started with a different settings location, so this may not be the copy currently in use.
+    sources:
+      - url: "https://github.com/doublecmd/doublecmd/blob/ce017fefd93c2a6f3a63b23b92beffa00146eb8d/src/platform/usysfolders.pas#L90-L118"
+        accessed: "2026-12-23"
+      - url: "https://github.com/doublecmd/doublecmd/blob/ce017fefd93c2a6f3a63b23b92beffa00146eb8d/src/uGlobsPaths.pas#L44-L72"
+        accessed: "2026-12-23"
+      - url: "https://github.com/doublecmd/doublecmd/blob/ce017fefd93c2a6f3a63b23b92beffa00146eb8d/src/uglobs.pas#L1003-L1010"
+        accessed: "2026-12-23"
+      - url: "https://github.com/doublecmd/doublecmd/blob/ce017fefd93c2a6f3a63b23b92beffa00146eb8d/src/frames/foptionshotkeys.pas#L966"
+        accessed: "2026-12-23"
+
+  - id: duplicacy-web.service-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/.duplicacy-web"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Duplicacy 網頁版服務設定與紀錄
+        purpose: 備份工具 Duplicacy 網頁版以 Windows 服務（在背景自動執行的程式）方式安裝時，存放設定與執行紀錄的位置。
+        if_deleted: 備份設定與執行紀錄會遺失，在重新設定之前，原本排定的備份可能不會繼續執行。
+        advice: 設定檔中的儲存空間登入資料以主密碼加密保存。沒有安裝成服務時，設定可能存放在其他位置。
+      en:
+        name: Duplicacy Web Edition Service Settings & Logs
+        purpose: Where the backup tool Duplicacy Web Edition keeps settings and logs when it is installed as a Windows service (a program that runs automatically in the background).
+        if_deleted: Backup settings and logs are lost, and scheduled backups may not continue until the program is set up again.
+        advice: Storage sign-in details in the configuration file are encrypted with a master password. When it is not installed as a service, settings may be kept elsewhere.
+    sources:
+      - url: "https://duplicacy.com/guide.html"
+        accessed: "2026-12-23"
+
+  - id: espanso.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/espanso"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Espanso 文字展開規則與設定
+        purpose: 存放文字展開工具 Espanso（輸入縮寫後自動換成完整文字）的個人設定、自訂的縮寫規則，以及安裝的規則套件。
+        if_deleted: 自己撰寫的縮寫規則與設定會遺失，沒有備份時需要重寫；安裝的規則套件也需要重新安裝。
+        advice: 規則內容可能包含地址、簽名等私人文字。部分使用者的設定可能放在使用者資料夾下的其他位置，免安裝版則放在程式旁邊。
+      en:
+        name: Espanso Text Expansion Rules & Settings
+        purpose: Stores personal settings, custom shortcut rules and installed rule packages for Espanso, a text expander that replaces typed abbreviations with full text.
+        if_deleted: Shortcut rules you wrote and your settings are lost and must be rewritten without a backup. Installed rule packages also need to be installed again.
+        advice: Rules may contain private text such as addresses or signatures. Some users' settings may be in another location under the user folder, and portable copies keep them next to the program.
+    sources:
+      - url: "https://espanso.org/docs/configuration/basics/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/espanso/espanso/blob/67c06647ed818779f23c2e68c2a91db2b9acf9a4/espanso/src/path/mod.rs#L118-L195"
+        accessed: "2026-12-23"
+      - url: "https://github.com/espanso/espanso/blob/67c06647ed818779f23c2e68c2a91db2b9acf9a4/espanso/src/path/mod.rs#L313-L315"
+        accessed: "2026-12-23"
+
+  - id: filen-desktop.logs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/@filen/logs"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Filen 桌面版執行紀錄
+        purpose: 存放加密雲端硬碟 Filen 桌面版的執行紀錄，供排查同步或連線問題時參考。
+        if_deleted: 先前的執行紀錄會消失，之後若要回報或排查舊問題，可參考的資訊會變少。程式會在需要時重新建立這個資料夾。
+        advice: 紀錄可能包含與檔案或帳號活動有關的資訊，分享前可先檢查內容。這裡不是同步檔案的存放位置。
+      en:
+        name: Filen Desktop Logs
+        purpose: Stores activity logs for the desktop app of Filen, an encrypted cloud storage service. They serve as a reference when looking into sync or connection problems.
+        if_deleted: Earlier logs disappear, leaving less information for reporting or looking into past problems. The program recreates this folder when needed.
+        advice: Logs may contain information about file or account activity, so it is worth checking them before sharing. Synced files are not kept here.
+    sources:
+      - url: "https://github.com/FilenCloudDienste/filen-desktop/blob/938440d90297a7a40912771f5c9b3a3f24773f2e/src/lib/logger.ts#L7-L40"
+        accessed: "2026-12-23"
+
+  - id: files-app.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Packages/49306atecsolution.FilesUWP_*"
+        - "{LocalAppData}/Packages/49306atecsolution.FilesPreview_*"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Files 檔案管理員設定與標籤
+        purpose: Microsoft Store 版檔案管理員 Files（含預覽版）的應用程式資料，存放個人設定、檔案標籤（替檔案加上的分類標記）資料與執行紀錄。
+        if_deleted: 個人設定與檔案標籤資料會遺失，沒有備份時可能需要重新設定。加過標籤的檔案本身不存放在這裡。
+        advice: 不是從 Microsoft Store 安裝的版本，使用名稱不同的資料夾。程式提供匯入設定備份的功能。
+      en:
+        name: Files File Manager Settings & Tags
+        purpose: App data for the Microsoft Store edition of the Files file manager, including its preview edition. It holds personal settings, file tag data (labels you attach to files) and logs.
+        if_deleted: Personal settings and file tag data are lost and may need to be set up again without a backup. The tagged files themselves are not stored here.
+        advice: Copies not installed from the Microsoft Store use folders with different names. The program can import a settings backup.
+    sources:
+      - url: "https://files.community/docs/getting-started/troubleshooting"
+        accessed: "2026-12-23"
+      - url: "https://github.com/files-community/Files/blob/8042c6e6e5bbe987c1a6829a3938c661635c3fc7/src/Files.App.Server/Settings/SettingsStore.cs#L33-L56"
+        accessed: "2026-12-23"
+      - url: "https://github.com/files-community/Files/blob/8042c6e6e5bbe987c1a6829a3938c661635c3fc7/src/Files.App/Constants.cs#L121-L134"
+        accessed: "2026-12-23"
+      - url: "https://github.com/files-community/Files/blob/8042c6e6e5bbe987c1a6829a3938c661635c3fc7/src/Files.App/ViewModels/Settings/AdvancedViewModel.cs#L187-L200"
+        accessed: "2026-12-23"
+
+  - id: flameshot.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/flameshot"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Flameshot 設定與截圖歷史
+        purpose: 存放截圖工具 Flameshot 的個人設定（例如快速鍵、顏色與存檔位置），以及截圖歷史的預覽圖。
+        if_deleted: 個人設定會遺失，需要重新調整；截圖歷史中的預覽圖也會消失，不一定能取回。
+        advice: 另外存檔的截圖放在使用者選擇的位置，通常不在這裡。歷史預覽圖可能顯示當時畫面上的私人內容。
+      en:
+        name: Flameshot Settings & Screenshot History
+        purpose: Stores personal settings for the Flameshot screenshot tool (such as keyboard shortcuts, colors and the save location), along with preview images for its screenshot history.
+        if_deleted: Personal settings are lost and need to be adjusted again. Preview images in the screenshot history also disappear and may not be recoverable.
+        advice: Screenshots you saved separately are in the location you chose, usually not here. History previews may show private content that was on screen at the time.
+    sources:
+      - url: "https://github.com/flameshot-org/flameshot/blob/fcbf2a5efa6a821d3698a88ddb65c02770bdeaaf/README.md?plain=1#L197-L205"
+        accessed: "2026-12-23"
+      - url: "https://github.com/flameshot-org/flameshot/blob/fcbf2a5efa6a821d3698a88ddb65c02770bdeaaf/src/utils/history.cpp#L9-L74"
+        accessed: "2026-12-23"
+
+  - id: fluent-search.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Blast"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fluent Search 設定與外掛
+        purpose: 搜尋工具 Fluent Search 安裝版的資料夾，存放個人設定、使用者安裝的外掛（擴充功能），以及選用 AI 搜尋時下載的模型檔。
+        if_deleted: 個人設定會遺失，外掛需要重新安裝；若使用 AI 搜尋，模型檔也需要重新下載。
+        advice: 資料夾名稱是 Blast，與軟體名稱不同。Microsoft Store 版與免安裝版使用其他位置；搜尋索引（加快搜尋的檔案清單）也存放在別處。
+      en:
+        name: Fluent Search Settings & Plugins
+        purpose: The data folder for the installer version of the Fluent Search tool. It holds personal settings, plugins you installed (extra features) and model files downloaded if you use AI search.
+        if_deleted: Personal settings are lost and plugins need to be installed again. If you use AI search, its model files must also be downloaded again.
+        advice: The folder is named Blast, which differs from the software's name. The Microsoft Store and portable versions use other locations, and the search index (a file list that speeds up searching) is also stored elsewhere.
+    sources:
+      - url: "https://github.com/adirh3/Fluent-Search/blob/2bb78452a6d1534ceb16203bfe98765a866dfcbf/docs/Privacy.md?plain=1#L32-L52"
+        accessed: "2026-12-23"
+      - url: "https://github.com/adirh3/Fluent-Search/blob/2bb78452a6d1534ceb16203bfe98765a866dfcbf/docs/Plugins/General.md?plain=1#L60-L68"
+        accessed: "2026-12-23"
+      - url: "https://github.com/adirh3/Fluent-Search/blob/2bb78452a6d1534ceb16203bfe98765a866dfcbf/docs/AI%20Search.md?plain=1#L22"
+        accessed: "2026-12-23"
+
+  - id: freecommander-xe.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/FreeCommanderXE"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FreeCommander XE 設定
+        purpose: 檔案管理員 FreeCommander XE 安裝版預設存放個人設定的位置，設定檔放在其中的 Settings 資料夾，每位 Windows 使用者各有一份。
+        if_deleted: 這位使用者的個人設定會遺失，沒有備份時可能需要重新設定。
+        advice: 設定位置可以在程式中更改；例如放在隨身碟使用時，設定可能存放在別處。
+      en:
+        name: FreeCommander XE Settings
+        purpose: The default location where the installed version of the FreeCommander XE file manager keeps personal settings. The files are in its Settings folder, with a separate copy for each Windows user.
+        if_deleted: This user's personal settings are lost and may need to be set up again without a backup.
+        advice: The settings location can be changed in the program. For example, when it is run from a USB drive, the settings may be kept elsewhere.
+    sources:
+      - url: "https://freecommander.com/fchelpxe/en/Configurationfolder.html"
+        accessed: "2026-12-23"
+
+  - id: freefilesync.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/FreeFileSync"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FreeFileSync 全域設定
+        purpose: 檔案同步工具 FreeFileSync 安裝版存放全域設定（套用到所有同步工作的選項）的位置。
+        if_deleted: 全域設定會遺失，曾經手動調整的進階選項需要重新設定。
+        advice: 個別同步工作的設定檔由使用者自行選擇存放位置。免安裝版把全域設定放在程式資料夾內。
+      en:
+        name: FreeFileSync Global Settings
+        purpose: Where the installed version of the FreeFileSync file synchronization tool keeps its global settings (options that apply to all sync jobs).
+        if_deleted: Global settings are lost, and any advanced options you adjusted by hand need to be set again.
+        advice: Configuration files for individual sync jobs are saved wherever you chose to put them. The portable version keeps its global settings in the program folder.
+    sources:
+      - url: "https://freefilesync.org/manual.php?topic=expert-settings"
+        accessed: "2026-12-23"
+      - url: "https://freefilesync.org/manual.php?topic=command-line"
+        accessed: "2026-12-23"
+
+  - id: glazewm.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.glzr/glazewm"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GlazeWM 視窗管理設定
+        purpose: 存放視窗自動排列工具 GlazeWM 的設定檔，包括快速鍵、工作區與視窗規則，以及錯誤紀錄。
+        if_deleted: 自訂的快速鍵、工作區與視窗規則會遺失。程式啟動時會建立預設設定檔，但不會帶回自訂內容。
+        advice: 設定檔可以指定放在其他位置。上層的 .glzr 資料夾也可能存放同一開發者其他工具的資料。
+      en:
+        name: GlazeWM Window Manager Settings
+        purpose: Stores the settings file for GlazeWM, a tool that arranges windows automatically. It covers keyboard shortcuts, workspaces and window rules, along with an error log.
+        if_deleted: Custom keyboard shortcuts, workspaces and window rules are lost. The program creates a default settings file at startup, but it does not bring back your customizations.
+        advice: The settings file can be placed elsewhere. The parent .glzr folder may also hold data from other tools by the same developer.
+    sources:
+      - url: "https://github.com/glzr-io/glazewm/blob/5709ad0a3c7c386bbc3e38166a865ffc12937515/README.md?plain=1#L76-L84"
+        accessed: "2026-12-23"
+      - url: "https://github.com/glzr-io/glazewm/blob/5709ad0a3c7c386bbc3e38166a865ffc12937515/packages/wm/src/user_config.rs#L34-L92"
+        accessed: "2026-12-23"
+      - url: "https://github.com/glzr-io/glazewm/blob/5709ad0a3c7c386bbc3e38166a865ffc12937515/packages/wm/src/main.rs#L301-L310"
+        accessed: "2026-12-23"
+
+  - id: input-leap.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/InputLeap"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Input Leap 連線憑證與信任名單
+        purpose: 存放鍵盤滑鼠共用工具 Input Leap 的加密憑證（讓電腦之間安全連線的識別檔），以及已信任電腦的識別清單；自訂的伺服器設定檔也可能在這裡。
+        if_deleted: 已信任電腦的清單會遺失，電腦之間可能需要重新確認信任關係才能連線。程式可以產生新的憑證，但新憑證與原本的不同；放在這裡的自訂設定檔也會消失。
+        advice: 憑證檔屬於私人資料，適合避免分享給他人。程式首次建立這個資料夾時，可能會從前身軟體 Barrier 複製憑證資料。
+      en:
+        name: Input Leap Certificates & Trusted Computers
+        purpose: Stores the encryption certificate (an identity file for secure connections between computers) for Input Leap, a keyboard and mouse sharing tool, and the list of trusted computers. A custom server configuration file may also be here.
+        if_deleted: The list of trusted computers is lost, and computers may need to confirm trust again before connecting. The program can generate a new certificate, but it differs from the original. Any custom configuration file kept here also disappears.
+        advice: The certificate file is private and is best not shared with others. When first setting up this folder, the program may copy certificate data from its predecessor, Barrier.
+    sources:
+      - url: "https://github.com/input-leap/input-leap/blob/34a34fb20b93113a6b26052cb5a54f9be2327775/src/lib/common/win32/DataDirectories.cpp#L37-L45"
+        accessed: "2026-12-23"
+      - url: "https://github.com/input-leap/input-leap/blob/34a34fb20b93113a6b26052cb5a54f9be2327775/src/lib/common/DataDirectories_static.cpp#L26-L54"
+        accessed: "2026-12-23"
+      - url: "https://github.com/input-leap/input-leap/blob/34a34fb20b93113a6b26052cb5a54f9be2327775/src/gui/src/SslCertificate.cpp#L39-L62"
+        accessed: "2026-12-23"
+      - url: "https://github.com/input-leap/input-leap/blob/34a34fb20b93113a6b26052cb5a54f9be2327775/src/lib/inputleap/ServerApp.cpp#L112-L123"
+        accessed: "2026-12-23"
+
+  - id: keypirinha.local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Keypirinha"
+    facts:
+      required_by: unknown
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Keypirinha 快取與暫存檔
+        purpose: 快速啟動工具 Keypirinha 安裝模式存放快取（為了加快使用而保留的資料）與其他暫存檔的位置，各套件的快取也在這裡。
+        if_deleted: 已保留的快取與暫存檔會消失。官方文件沒有逐項說明哪些內容會自動重建，部分套件可能需要重新整理資料。
+        advice: 個人設定與下載的套件存放在另一個位置。免安裝模式把快取放在程式資料夾內。
+      en:
+        name: Keypirinha Cache & Temporary Files
+        purpose: Where the Keypirinha launcher keeps its cache (data saved to speed things up) and other temporary files in installed mode. Caches for individual packages are also here.
+        if_deleted: The saved cache and temporary files disappear. The official documentation does not say item by item what is rebuilt automatically, so some packages may need to gather their data again.
+        advice: Personal settings and downloaded packages are stored in a separate location. Portable mode keeps the cache in the program folder.
+    sources:
+      - url: "https://keypirinha.com/install.html"
+        accessed: "2026-12-23"
+      - url: "https://keypirinha.com/api/module.html"
+        accessed: "2026-12-23"
+
+  - id: keypirinha.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Keypirinha"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Keypirinha 設定與套件
+        purpose: 快速啟動工具 Keypirinha 安裝模式的個人資料夾，存放使用者的設定檔與另外下載的套件（擴充功能）。
+        if_deleted: 個人設定會遺失，另外下載的套件需要重新安裝。
+        advice: 免安裝模式把這些資料放在程式資料夾內的 portable 資料夾。快取（可再次產生的暫存資料）存放在另一個位置。
+      en:
+        name: Keypirinha Settings & Packages
+        purpose: The personal folder for the Keypirinha launcher in installed mode. It holds your configuration files and extra packages you downloaded (add-on features).
+        if_deleted: Personal settings are lost, and extra packages you downloaded need to be installed again.
+        advice: Portable mode keeps this data in the portable folder inside the program folder. The cache (temporary data that can be produced again) is stored in a separate location.
+    sources:
+      - url: "https://keypirinha.com/install.html"
+        accessed: "2026-12-23"
+      - url: "https://keypirinha.com/configuration.html"
+        accessed: "2026-12-23"
+
+  - id: kopia.local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/kopia"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kopia 本機快取與執行紀錄
+        purpose: 存放備份工具 Kopia 的本機快取（從備份儲存庫取回、用來加快操作的資料），以及執行紀錄。
+        if_deleted: 快取會在之後使用時從備份儲存庫重新取得，期間操作可能變慢並增加傳輸量；先前的執行紀錄則會消失，不會重建。
+        advice: 這裡不是備份資料本身。執行紀錄可能包含使用者名稱與檔名，分享前可先檢查。快取與紀錄的位置都可以更改。
+      en:
+        name: Kopia Local Cache & Logs
+        purpose: Stores the local cache for the Kopia backup tool (data fetched from the backup repository to speed up operations) and its activity logs.
+        if_deleted: The cache is fetched again from the backup repository during later use, which may slow operations and increase data transfer in the meantime. Earlier logs disappear and are not rebuilt.
+        advice: This is not the backup data itself. Logs may contain user names and file names, so it is worth checking them before sharing. The cache and log locations can both be changed.
+    sources:
+      - url: "https://github.com/kopia/kopia/blob/fdd2ac448459865147d1003b139598c606113c52/site/content/docs/Advanced/Caching/_index.md?plain=1#L9-L40"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kopia/kopia/blob/fdd2ac448459865147d1003b139598c606113c52/site/content/docs/Advanced/Caching/_index.md?plain=1#L68-L70"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kopia/kopia/blob/fdd2ac448459865147d1003b139598c606113c52/site/content/docs/Advanced/Logging/_index.md?plain=1#L11-L26"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kopia/kopia/blob/fdd2ac448459865147d1003b139598c606113c52/internal/cache/cache_storage.go#L38-L54"
+        accessed: "2026-12-23"
+
+  - id: kopia.repository-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/kopia"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kopia 備份儲存庫連線設定
+        purpose: 存放備份工具 Kopia 連到備份儲存庫（實際保存備份資料的地方）的設定，可能包含儲存空間的登入金鑰與儲存庫密碼。
+        if_deleted: Kopia 會失去與備份儲存庫的連線設定，需要用原本的位置、登入資料與密碼重新連線。備份資料通常存放在儲存庫，不在這個資料夾。
+        advice: 忘記儲存庫密碼時，備份內容無法還原，因此密碼適合另外妥善保存。這些檔案可能含有登入資料，適合當成私人資料保管。
+      en:
+        name: Kopia Backup Repository Connection Settings
+        purpose: Stores the settings the Kopia backup tool uses to connect to a backup repository (where the backup data is actually kept). They may include storage access keys and the repository password.
+        if_deleted: Kopia loses its connection settings for the repository, so you need to reconnect with the original location, sign-in details and password. The backup data is usually kept in the repository, not in this folder.
+        advice: If the repository password is forgotten, the backups cannot be restored, so it is best kept safely elsewhere as well. These files may contain sign-in details and are best treated as private.
+    sources:
+      - url: "https://github.com/kopia/kopia/blob/fdd2ac448459865147d1003b139598c606113c52/site/content/docs/Reference/Command-Line/_index.md?plain=1#L76-L100"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kopia/kopia/blob/fdd2ac448459865147d1003b139598c606113c52/site/content/docs/FAQs/_index.md?plain=1#L134-L136"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kopia/kopia/blob/fdd2ac448459865147d1003b139598c606113c52/internal/passwordpersist/passwordpersist_file.go#L40-L59"
+        accessed: "2026-12-23"
+      - url: "https://github.com/kopia/kopia/blob/fdd2ac448459865147d1003b139598c606113c52/site/content/docs/Getting%20started/_index.md?plain=1#L30"
+        accessed: "2026-12-23"
+
+  - id: monitorian.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Monitorian"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Monitorian 螢幕亮度設定與紀錄
+        purpose: 存放多螢幕亮度調整工具 Monitorian 的個人設定（例如各螢幕的自訂項目），以及執行與錯誤紀錄。
+        if_deleted: 個人設定會遺失，需要重新調整；先前的紀錄也會消失。
+        advice: 以安裝檔安裝的版本，解除安裝時會一併移除這個資料夾裡的檔案。
+      en:
+        name: Monitorian Brightness Settings & Logs
+        purpose: Stores personal settings for Monitorian, a tool for adjusting the brightness of multiple monitors (such as customizations for each monitor), along with activity and error logs.
+        if_deleted: Personal settings are lost and need to be adjusted again. Earlier logs also disappear.
+        advice: For copies installed with the installer, uninstalling also removes the files in this folder.
+    sources:
+      - url: "https://github.com/emoacht/Monitorian/blob/4d86b086cc7032f9b11ee5791554466e417b8db7/Source/Monitorian.Core/Models/AppDataService.cs#L13-L25"
+        accessed: "2026-12-23"
+      - url: "https://github.com/emoacht/Monitorian/blob/4d86b086cc7032f9b11ee5791554466e417b8db7/Source/Monitorian.Core/Models/Settings.cs#L182-L238"
+        accessed: "2026-12-23"
+      - url: "https://github.com/emoacht/Monitorian/blob/4d86b086cc7032f9b11ee5791554466e417b8db7/Source/Monitorian/Properties/AssemblyInfo.cs#L14"
+        accessed: "2026-12-23"
+      - url: "https://github.com/emoacht/Monitorian/blob/4d86b086cc7032f9b11ee5791554466e417b8db7/Source/Installer/Product.wxs#L239-L246"
+        accessed: "2026-12-23"
+
+  - id: openrgb.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/OpenRGB"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenRGB 燈光設定檔
+        purpose: 存放硬體燈光控制工具 OpenRGB 的個人設定、儲存的燈光設定檔、使用者安裝的外掛（擴充功能）與執行紀錄。
+        if_deleted: 儲存的燈光設定檔與個人設定會遺失，外掛需要重新安裝。程式會重新建立資料夾，但不會帶回原本的內容。
+        advice: 若曾手動加入無法自動偵測的燈光裝置，相關設定也可能需要重新輸入。
+      en:
+        name: OpenRGB Lighting Profiles
+        purpose: Stores personal settings, saved lighting profiles, plugins you installed (extra features) and logs for OpenRGB, a tool that controls hardware lighting.
+        if_deleted: Saved lighting profiles and personal settings are lost, and plugins need to be installed again. The program recreates the folder but does not bring back the earlier content.
+        advice: If you manually added lighting devices that cannot be detected automatically, those settings may also need to be entered again.
+    sources:
+      - url: "https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/a4d6ce27d8c031390cefa133e18d0257e3b898f2/ResourceManager.cpp#L1109-1154"
+        accessed: "2026-12-23"
+      - url: "https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/a4d6ce27d8c031390cefa133e18d0257e3b898f2/ProfileManager.cpp#L1049-1064"
+        accessed: "2026-12-23"
+      - url: "https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/a4d6ce27d8c031390cefa133e18d0257e3b898f2/PluginManager.cpp#L94-103"
+        accessed: "2026-12-23"
+      - url: "https://gitlab.com/CalcProgrammer1/OpenRGB/-/blob/a4d6ce27d8c031390cefa133e18d0257e3b898f2/LogManager.cpp#L194-202"
+        accessed: "2026-12-23"
+
+  - id: owncloud.desktop-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/ownCloud"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ownCloud 桌面版帳號與同步設定
+        purpose: 存放雲端同步軟體 ownCloud 桌面版的設定檔，包括伺服器網址、帳號資訊，以及哪些資料夾要同步。
+        if_deleted: 帳號與同步資料夾的設定會遺失，可能需要重新登入並重新指定同步資料夾。
+        advice: 同步下來的檔案放在使用者選擇的同步資料夾，不在這裡。設定檔含有帳號資訊，適合當成私人資料保管。
+      en:
+        name: ownCloud Desktop Account & Sync Settings
+        purpose: Stores the configuration file for the ownCloud desktop sync app, including the server address, account information and which folders to sync.
+        if_deleted: Account and sync folder settings are lost, so you may need to sign in and choose the sync folders again.
+        advice: Synced files are in the sync folder you chose, not here. The configuration file contains account information and is best treated as private.
+    sources:
+      - url: "https://doc.owncloud.com/desktop/5.3/advanced_usage/configuration_file.html"
+        accessed: "2026-12-23"
+      - url: "https://github.com/owncloud/client/blob/ad202c7044e9c6061285752e501e67a7b1258ae1/src/libsync/configfile.cpp#L96-L123"
+        accessed: "2026-12-23"
+      - url: "https://github.com/owncloud/client/blob/ad202c7044e9c6061285752e501e67a7b1258ae1/src/gui/accountmanager.cpp#L161-L204"
+        accessed: "2026-12-23"
+      - url: "https://github.com/owncloud/client/blob/ad202c7044e9c6061285752e501e67a7b1258ae1/src/gui/folderman.cpp#L168-L183"
+        accessed: "2026-12-23"
+
+  - id: peazip.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/PeaZip"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PeaZip 設定與書籤
+        purpose: 存放壓縮工具 PeaZip 安裝版的個人設定，包括書籤、自訂編輯器、壓縮設定、腳本（預先寫好的操作步驟）、佈景主題，以及內建密碼管理員的資料。
+        if_deleted: 個人設定、書籤與自訂腳本會遺失。若使用過內建的密碼管理員，存在裡面的密碼也會消失，沒有備份時不一定能取回。
+        advice: 加密壓縮檔的密碼若只記在內建密碼管理員，遺失後可能無法再開啟那些檔案。免安裝版把設定放在程式資料夾內。
+      en:
+        name: PeaZip Settings & Bookmarks
+        purpose: Stores personal settings for the installed version of the PeaZip archive tool, including bookmarks, custom editors, compression settings, scripts (prewritten steps), themes and data from its built-in password manager.
+        if_deleted: Personal settings, bookmarks and custom scripts are lost. If you used the built-in password manager, the passwords saved in it also disappear and may not be recoverable without a backup.
+        advice: If the passwords for encrypted archives are kept only in the built-in password manager, losing it may leave those archives impossible to open. Portable copies keep their settings in the program folder.
+    sources:
+      - url: "https://github.com/peazip/PeaZip/blob/f0bc31c2658f1ac50e9e606f5c3a4f44bf0a4d99/peazip-sources/dev/peach.pas#L28894-L28916"
+        accessed: "2026-12-23"
+      - url: "https://github.com/peazip/PeaZip/blob/f0bc31c2658f1ac50e9e606f5c3a4f44bf0a4d99/peazip-sources/dev/peach.pas#L29359-L29370"
+        accessed: "2026-12-23"
+      - url: "https://github.com/peazip/PeaZip/blob/f0bc31c2658f1ac50e9e606f5c3a4f44bf0a4d99/peazip-sources/dev/unitpm.pas#L473"
+        accessed: "2026-12-23"
+
+  - id: proton-drive.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Proton/Proton Drive"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Proton Drive 本機設定與同步狀態
+        purpose: 存放雲端硬碟 Proton Drive 桌面版的本機資料，包括同步資料夾的對應設定、記錄同步進度的資料庫、執行紀錄、下載的更新檔，以及內嵌網頁的瀏覽資料。
+        if_deleted: 本機設定、資料夾對應與同步狀態會遺失，可能需要重新設定同步並重新比對檔案；尚未完成的同步可能受到影響。
+        advice: 這裡與存放同步檔案的 Proton Drive 資料夾不同；後者預設在使用者資料夾下。
+      en:
+        name: Proton Drive Local Settings & Sync State
+        purpose: Stores local data for the Proton Drive desktop app, including the mapping of synced folders, databases that track sync progress, logs, downloaded updates and browsing data for embedded web pages.
+        if_deleted: Local settings, folder mappings and sync state are lost. Sync may need to be set up again and files compared again, and any unfinished sync may be affected.
+        advice: This is separate from the Proton Drive folder that holds synced files, which is under the user folder by default.
+    sources:
+      - url: "https://github.com/ProtonDriveApps/windows-drive/blob/30f7d686c0e4e76cf079386b8195057c6bd38e7d/sync/cs/src/Proton.Drive.Sdk.Sync.Agent/Configuration/AppRuntimeConfigurationSource.cs#L13-L93"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ProtonDriveApps/windows-drive/blob/30f7d686c0e4e76cf079386b8195057c6bd38e7d/sync/cs/src/Proton.Drive.Sdk.Sync.Agent/SyncAgentFactory.cs#L115-L117"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ProtonDriveApps/windows-drive/blob/30f7d686c0e4e76cf079386b8195057c6bd38e7d/sync/cs/src/Proton.Drive.Sdk.Sync.Agent/Configuration/ServiceConfigurator.cs#L104-L110"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ProtonDriveApps/windows-drive/blob/30f7d686c0e4e76cf079386b8195057c6bd38e7d/src/Proton.Drive.App/Reporting/BugReportService.cs#L36"
+        accessed: "2026-12-23"
+
+  - id: restic.local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/restic"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Restic 備份工具本機快取
+        purpose: 備份工具 Restic 自動建立的本機快取（從備份儲存庫取回的部分資料），用來減少重複下載並加快操作，每個用過的儲存庫各有一個子資料夾。
+        if_deleted: 下次使用 Restic 時會重新建立快取，並從備份儲存庫取回需要的資料；第一次操作可能較慢，也需要能連到儲存庫。
+        advice: 備份資料存放在備份儲存庫，不在這個預設快取位置。快取位置可以更改，也可以停用。
+      en:
+        name: Restic Backup Tool Local Cache
+        purpose: A local cache created automatically by the Restic backup tool (some data fetched from the backup repository). It reduces repeated downloads and speeds up operations, with one subfolder for each repository used.
+        if_deleted: Restic recreates the cache the next time it is used and fetches the data it needs from the backup repository. The first operation may be slower and requires access to the repository.
+        advice: Backup data is kept in the backup repository, not in this default cache location. The cache can be moved elsewhere or turned off.
+    sources:
+      - url: "https://github.com/restic/restic/blob/db9af87d5aa57aeb757fff7a55d68dfc6440057d/doc/manual_rest.rst?plain=1#L439-L474"
+        accessed: "2026-12-23"
+      - url: "https://github.com/restic/restic/blob/db9af87d5aa57aeb757fff7a55d68dfc6440057d/internal/backend/cache/dir.go#L14-L28"
+        accessed: "2026-12-23"
+      - url: "https://github.com/restic/restic/blob/db9af87d5aa57aeb757fff7a55d68dfc6440057d/internal/backend/cache/cache.go#L86-L138"
+        accessed: "2026-12-23"
+
+  - id: seafile.client-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/ccnet"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Seafile 用戶端位置設定與紀錄
+        purpose: 雲端同步軟體 Seafile 桌面版的小型設定資料夾，記錄 Seafile 資料夾放在哪裡，也存放執行紀錄。
+        if_deleted: Seafile 下次啟動時會當成第一次使用，要求重新選擇 Seafile 資料夾的位置；先前的執行紀錄會消失。
+        advice: 帳號資料與同步資料庫存放在 Seafile 資料夾內的 seafile-data，不在這裡。重新選擇位置時，若與原本不同，可能會看不到先前的帳號與同步設定。
+      en:
+        name: Seafile Client Location Settings & Logs
+        purpose: A small settings folder for the Seafile desktop sync app. It records where the Seafile folder is located and also holds logs.
+        if_deleted: Seafile treats the next start as first use and asks you to choose the Seafile folder location again. Earlier logs disappear.
+        advice: Account data and sync databases are in seafile-data inside the Seafile folder, not here. If you choose a different location than before, earlier accounts and sync settings may not appear.
+    sources:
+      - url: "https://github.com/haiwen/seafile-client/blob/7b5a95acfbd1f7f1a9519341ba1b095fd974682e/src/utils/utils.cpp#L54-L114"
+        accessed: "2026-12-23"
+      - url: "https://github.com/haiwen/seafile-client/blob/7b5a95acfbd1f7f1a9519341ba1b095fd974682e/src/configurator.cpp#L51-L136"
+        accessed: "2026-12-23"
+      - url: "https://github.com/haiwen/seafile-client/blob/7b5a95acfbd1f7f1a9519341ba1b095fd974682e/src/seafile-applet.cpp#L481"
+        accessed: "2026-12-23"
+
+  - id: seafile.default-folder
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/Seafile"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Seafile 預設同步資料夾
+        purpose: 雲端同步軟體 Seafile 桌面版常見的預設資料夾，下載的資料庫（Seafile 對同步資料夾的稱呼）預設存放在這裡；隱藏的 seafile-data 子資料夾則存放帳號與同步資料。
+        if_deleted: 這裡的檔案、登入資料與同步狀態會一起消失。尚未上傳到伺服器的修改可能無法取回；若同步仍在運作，刪除檔案也可能影響雲端上的內容。
+        advice: 首次設定時可以選擇其他位置，因此實際資料夾可能在別的磁碟。個別資料庫也可能同步到其他資料夾。
+      en:
+        name: Seafile Default Sync Folder
+        purpose: A common default folder for the Seafile desktop sync app. Downloaded libraries (Seafile's term for synced folders) are saved here by default, and the hidden seafile-data subfolder holds account and sync data.
+        if_deleted: Files here, sign-in data and sync state disappear together. Changes not yet uploaded to the server may not be recoverable. If sync is still running, deleting files may also affect the content in the cloud.
+        advice: A different location can be chosen during first setup, so the actual folder may be on another drive. Individual libraries may also be synced to other folders.
+    sources:
+      - url: "https://github.com/haiwen/seafile-client/blob/7b5a95acfbd1f7f1a9519341ba1b095fd974682e/src/ui/init-seafile-dialog.cpp#L109-L192"
+        accessed: "2026-12-23"
+      - url: "https://github.com/haiwen/seafile-client/blob/7b5a95acfbd1f7f1a9519341ba1b095fd974682e/src/configurator.cpp#L138-L148"
+        accessed: "2026-12-23"
+      - url: "https://github.com/haiwen/seafile-client/blob/7b5a95acfbd1f7f1a9519341ba1b095fd974682e/src/account-mgr.cpp#L113-L150"
+        accessed: "2026-12-23"
+
+  - id: teracopy.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/TeraCopy"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TeraCopy 設定
+        purpose: 檔案複製工具 TeraCopy 一般安裝版的資料夾，存放複製與驗證選項，以及貼上選單的設定。
+        if_deleted: 個人設定會遺失，需要重新調整。貼上選單的設定檔會在下次複製或貼上時自動建立，但不會帶回自訂項目。
+        advice: 免安裝版把資料放在程式資料夾內。複製過的檔案本身不存放在這裡。
+      en:
+        name: TeraCopy Settings
+        purpose: The data folder for a normal installation of the TeraCopy file copying tool. It holds copy and verification options and settings for the paste menu.
+        if_deleted: Personal settings are lost and need to be adjusted again. The paste menu settings file is created automatically at the next copy or paste, but it does not bring back custom entries.
+        advice: Portable copies keep their data in the program folder. The files you copied are not stored here.
+    sources:
+      - url: "https://support.codesector.com/en/articles/8789940-configuration-files"
+        accessed: "2026-12-23"
+      - url: "https://support.codesector.com/en/articles/8789953-portable-version-of-teracopy"
+        accessed: "2026-12-23"
+
+  - id: twinkle-tray.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/twinkle-tray"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Twinkle Tray 螢幕亮度設定
+        purpose: 螢幕亮度調整工具 Twinkle Tray 安裝版的資料夾，存放個人設定（例如亮度排程與快速鍵），以及已知螢幕的資料。
+        if_deleted: 個人設定會遺失，需要重新調整。程式會建立新的設定檔，但不會帶回原本的設定值。
+        advice: Microsoft Store 版與免安裝版把設定放在其他位置。
+      en:
+        name: Twinkle Tray Brightness Settings
+        purpose: The data folder for the installer version of Twinkle Tray, a monitor brightness tool. It holds personal settings (such as brightness schedules and keyboard shortcuts) and data about known monitors.
+        if_deleted: Personal settings are lost and need to be adjusted again. The program creates a new settings file, but it does not bring back your previous choices.
+        advice: The Microsoft Store and portable versions keep their settings in other locations.
+    sources:
+      - url: "https://github.com/xanderfrangos/twinkle-tray/wiki/Advanced-settings-parameters"
+        accessed: "2026-12-23"
+      - url: "https://github.com/xanderfrangos/twinkle-tray/blob/4498f927ecc0b67971ea97821b78026544e129a9/src/electron.js#L25-L28"
+        accessed: "2026-12-23"
+      - url: "https://github.com/xanderfrangos/twinkle-tray/blob/4498f927ecc0b67971ea97821b78026544e129a9/src/electron.js#L894-L900"
+        accessed: "2026-12-23"
+      - url: "https://github.com/xanderfrangos/twinkle-tray/blob/4498f927ecc0b67971ea97821b78026544e129a9/src/electron.js#L1041-L1051"
+        accessed: "2026-12-23"
+
+  - id: windhawk.program-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Windhawk"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windhawk 模組與原始碼
+        purpose: Windows 自訂工具 Windhawk 安裝版的共用資料夾，存放已安裝的模組（改變 Windows 或其他程式行為的小型擴充）、模組原始碼、模組自己保存的資料與編輯器工作區。
+        if_deleted: 已安裝的模組會失效，需要重新安裝；自己撰寫或修改的模組原始碼會遺失，沒有備份時不一定能取回。
+        advice: 安裝版的部分設定存放在 Windows 登錄檔（系統集中保存設定的資料庫），不在這個資料夾。免安裝版把資料放在程式資料夾內。
+      en:
+        name: Windhawk Mods & Source Code
+        purpose: The shared data folder for the installed version of Windhawk, a Windows customization tool. It holds installed mods (small add-ons that change how Windows or other programs behave), mod source code, data saved by mods and the editor workspace.
+        if_deleted: Installed mods stop working and need to be installed again. Source code for mods you wrote or modified is lost and may not be recoverable without a backup.
+        advice: Some settings for the installed version are kept in the Windows registry (the system's central settings database), not in this folder. Portable copies keep their data in the program folder.
+    sources:
+      - url: "https://github.com/ramensoftware/windhawk/blob/929b711c063b7b976b3e1727bde30dd34823e68c/src/windhawk-core/core/src/services/storage.rs#L47-L118"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ramensoftware/windhawk/blob/929b711c063b7b976b3e1727bde30dd34823e68c/src/windhawk-core/core/src/services/compiler/orchestrate.rs#L215-L224"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ramensoftware/windhawk/blob/929b711c063b7b976b3e1727bde30dd34823e68c/src/windhawk-core/cli/src/error.rs#L648-L655"
+        accessed: "2026-12-23"
+      - url: "https://github.com/ramensoftware/windhawk/blob/929b711c063b7b976b3e1727bde30dd34823e68c/src/windhawk/app/storage_manager.cpp#L162-L172"
+        accessed: "2026-12-23"

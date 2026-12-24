@@ -497,3 +497,803 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/mpv-player/mpv/blob/af4a2cd74959d5f734f3d772dae7362c661cf740/osdep/path-win.c#L73-L107"
         accessed: "2026-12-23"
+
+  - id: aseprite.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Aseprite"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aseprite 設定、筆刷與復原資料
+        purpose: 像素繪圖軟體 Aseprite 的個人資料夾，存放偏好設定、自訂筆刷與快捷鍵、使用者加入的腳本（自動執行繪圖步驟的小程式）和擴充套件。sessions 子資料夾另外保存編輯中圖檔的復原資料。
+        if_deleted: 自訂的設定、筆刷、快捷鍵，以及只存放在這裡的腳本和擴充套件會遺失。若先前異常關閉，尚未救回的圖檔也會失去復原資料。
+        advice: 另外存檔的圖檔通常位於使用者選擇的其他位置。可攜模式（設定跟著程式走的使用方式），或設定了 ASEPRITE_USER_FOLDER 環境變數（告訴程式資料位置的系統設定）時，資料會存放在別處。
+      en:
+        name: Aseprite Settings, Brushes and Recovery Data
+        purpose: The personal folder of the pixel art software Aseprite. It holds preferences, custom brushes and keyboard shortcuts, and scripts (small programs that automate drawing steps) and extensions added by the user. The sessions subfolder also keeps recovery data for images being edited.
+        if_deleted: Custom settings, brushes, keyboard shortcuts, and scripts and extensions stored only here are lost. If the program previously closed unexpectedly, recovery data for images not yet rescued is lost as well.
+        advice: Images saved separately are usually in another location chosen by the user. Data is kept elsewhere in portable mode (where settings travel with the program), or when the ASEPRITE_USER_FOLDER environment variable (a system setting that tells the program where its data is) has been set.
+    sources:
+      - url: "https://github.com/aseprite/aseprite/blob/8074b695a131faa30300cd81305b1e5c3ef32507/src/app/resource_finder.cpp#L120-L184"
+        accessed: "2026-12-23"
+      - url: "https://github.com/aseprite/aseprite/blob/8074b695a131faa30300cd81305b1e5c3ef32507/src/app/crash/data_recovery.cpp#L47-L78"
+        accessed: "2026-12-23"
+      - url: "https://github.com/aseprite/aseprite/blob/8074b695a131faa30300cd81305b1e5c3ef32507/src/app/app_brushes.cpp#L524"
+        accessed: "2026-12-23"
+      - url: "https://github.com/aseprite/aseprite/blob/8074b695a131faa30300cd81305b1e5c3ef32507/src/app/extensions.cpp#L1054-L1065"
+        accessed: "2026-12-23"
+
+  - id: libresprite.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/LibreSprite"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LibreSprite 設定、筆刷與復原資料
+        purpose: 開源像素繪圖軟體 LibreSprite 的個人資料夾，存放設定檔 libresprite.ini、自訂筆刷與快捷鍵、調色盤，以及使用者加入的腳本（自動執行繪圖步驟的小程式）。sessions 子資料夾另外保存編輯中圖檔的復原資料。
+        if_deleted: 自訂的設定、筆刷、快捷鍵，以及只存放在這裡的調色盤和腳本會遺失。若先前異常關閉，尚未救回的圖檔也會失去復原資料。
+        advice: 另外存檔的圖檔通常位於使用者選擇的其他位置。使用可攜模式（設定跟著程式走的使用方式）時，資料會存放在程式旁邊，而不是這裡。
+      en:
+        name: LibreSprite Settings, Brushes and Recovery Data
+        purpose: The personal folder of the open-source pixel art software LibreSprite. It holds the libresprite.ini settings file, custom brushes and keyboard shortcuts, color palettes, and scripts (small programs that automate drawing steps) added by the user. The sessions subfolder also keeps recovery data for images being edited.
+        if_deleted: Custom settings, brushes, keyboard shortcuts, and palettes and scripts stored only here are lost. If the program previously closed unexpectedly, recovery data for images not yet rescued is lost as well.
+        advice: Images saved separately are usually in another location chosen by the user. In portable mode (where settings travel with the program), data is kept beside the program instead of here.
+    sources:
+      - url: "https://github.com/LibreSprite/LibreSprite/blob/c8009f7046958bd316b6a9432049d9426e235f2b/src/app/resource_finder.cpp#L133-L175"
+        accessed: "2026-12-23"
+      - url: "https://github.com/LibreSprite/LibreSprite/blob/c8009f7046958bd316b6a9432049d9426e235f2b/src/app/ini_file.cpp#L39-L50"
+        accessed: "2026-12-23"
+      - url: "https://github.com/LibreSprite/LibreSprite/blob/c8009f7046958bd316b6a9432049d9426e235f2b/src/app/crash/data_recovery.cpp#L24-L53"
+        accessed: "2026-12-23"
+      - url: "https://github.com/LibreSprite/LibreSprite/blob/c8009f7046958bd316b6a9432049d9426e235f2b/src/app/app_brushes.cpp#L482"
+        accessed: "2026-12-23"
+
+  - id: jellyfin.server-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Jellyfin"
+        - "{ProgramData}/Jellyfin/Server"
+        - "{LocalAppData}/jellyfin"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Jellyfin 伺服器資料庫與設定
+        purpose: 家用影音伺服器 Jellyfin 的資料夾，存放伺服器設定、快取、執行紀錄，以及記錄媒體庫項目、使用者帳號和個人觀看資料的資料庫。內建備份功能產生的備份檔預設也放在這裡。
+        if_deleted: 伺服器設定、使用者帳號、觀看紀錄和媒體庫整理結果會遺失，只存放在這裡的備份檔也會一併消失。
+        advice: 以系統匣程式（螢幕右下角的小圖示）啟動時通常使用 ProgramData 下的位置，直接啟動伺服器時則使用個人的 AppData 位置，也可以改到別處。影片和音樂原檔通常存放在使用者指定的媒體資料夾，不在這裡。
+      en:
+        name: Jellyfin Server Database and Settings
+        purpose: The folder of the home media server Jellyfin. It holds server settings, cached data, logs, and the database that records media library items, user accounts and personal viewing data. Backup files made by the built-in backup feature are also placed here by default.
+        if_deleted: Server settings, user accounts, viewing records and the organized media library are lost, along with any backup files stored only here.
+        advice: The location under ProgramData is normally used when the server is started by its tray program (the small icon at the bottom right of the screen), and the personal AppData location when the server is started directly. Another location can also be chosen. Original video and music files are normally in media folders chosen by the user, not here.
+    sources:
+      - url: "https://github.com/jellyfin/jellyfin.org/blob/8df89c131848fbe4f38171ef6275d97baedc59a3/docs/general/administration/configuration.md?plain=1#L24-L61"
+        accessed: "2026-12-23"
+      - url: "https://github.com/jellyfin/jellyfin.org/blob/8df89c131848fbe4f38171ef6275d97baedc59a3/docs/general/administration/backup-and-restore.md?plain=1#L43-L54"
+        accessed: "2026-12-23"
+      - url: "https://github.com/jellyfin/jellyfin/blob/17c3d43ebed013d8f4463dcc45dd5fa616d9f9ab/Jellyfin.Server/Helpers/StartupHelpers.cs#L78-L154"
+        accessed: "2026-12-23"
+      - url: "https://github.com/jellyfin/jellyfin/blob/17c3d43ebed013d8f4463dcc45dd5fa616d9f9ab/src/Jellyfin.Database/Jellyfin.Database.Implementations/JellyfinDbContext.cs#L84-L114"
+        accessed: "2026-12-23"
+
+  - id: losslesscut.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/LosslessCut"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LosslessCut 設定與快捷鍵
+        purpose: 影片剪輯工具 LosslessCut 的個人資料夾，存放記錄偏好設定與自訂快捷鍵的 config.json、執行紀錄，以及暫時的快取檔案（為了加快速度而保留的資料）。
+        if_deleted: 自訂的偏好設定和快捷鍵會遺失，過去的執行紀錄也會消失。
+        advice: 若在 Windows 版程式旁放置 config.json，設定會改存到那裡。從 Microsoft Store 安裝的版本使用其他資料夾。影片原檔與剪輯輸出通常存放在使用者選擇的其他位置。
+      en:
+        name: LosslessCut Settings and Keyboard Shortcuts
+        purpose: The personal folder of the video cutting tool LosslessCut. It holds config.json with preferences and custom keyboard shortcuts, logs, and temporary cached files (kept to speed things up).
+        if_deleted: Custom preferences and keyboard shortcuts are lost, and past logs disappear.
+        advice: If a config.json file is placed beside the program on Windows, settings are kept there instead. The Microsoft Store version uses a different folder. Original videos and exported clips are normally in other locations chosen by the user.
+    sources:
+      - url: "https://github.com/mifi/lossless-cut/blob/89a3d70d40ef6deaae8b7e72c283917b2289374e/docs/installation.md?plain=1#L14-L30"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mifi/lossless-cut/blob/89a3d70d40ef6deaae8b7e72c283917b2289374e/src/main/configStore.ts#L181-L198"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mifi/lossless-cut/blob/89a3d70d40ef6deaae8b7e72c283917b2289374e/src/main/logger.ts#L32-L37"
+        accessed: "2026-12-23"
+
+  - id: musescore.documents
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{Documents}/MuseScore4"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MuseScore 4 樂譜與個人範本
+        purpose: 樂譜軟體 MuseScore 4 預設的個人檔案資料夾，其中 Scores 用來存放樂譜，Templates 存放樂譜範本，Plugins 存放使用者加入的外掛（擴充軟體功能的小程式）。
+        if_deleted: 只存放在這裡的樂譜、範本和外掛會遺失。
+        advice: 樂譜、範本和外掛的位置都可以在軟體中更改，因此這裡不一定包含所有檔案。
+      en:
+        name: MuseScore 4 Scores and Personal Templates
+        purpose: The default folder for personal files of the music notation software MuseScore 4. Scores is used for sheet music, Templates for score templates, and Plugins for plugins (small programs that extend the software) added by the user.
+        if_deleted: Scores, templates and plugins stored only here are lost.
+        advice: The locations of scores, templates and plugins can all be changed in the software, so this folder does not necessarily contain every file.
+    sources:
+      - url: "https://github.com/musescore/MuseScore/blob/f40e076428f6d549a05bb20cba7ac155c449a057/src/framework/global/internal/globalconfiguration.cpp#L119-L123"
+        accessed: "2026-12-23"
+      - url: "https://github.com/musescore/MuseScore/blob/f40e076428f6d549a05bb20cba7ac155c449a057/src/project/internal/projectconfiguration.cpp#L80-L91"
+        accessed: "2026-12-23"
+      - url: "https://github.com/musescore/MuseScore/blob/f40e076428f6d549a05bb20cba7ac155c449a057/src/framework/extensions/internal/extensionsconfiguration.cpp#L42-L48"
+        accessed: "2026-12-23"
+      - url: "https://github.com/musescore/MuseScore/blob/f40e076428f6d549a05bb20cba7ac155c449a057/src/app/main.cpp#L117-L123"
+        accessed: "2026-12-23"
+
+  - id: musescore.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/MuseScore"
+        - "{LocalAppData}/MuseScore/MuseScore4"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MuseScore 本機資料與未存檔樂譜
+        purpose: 樂譜軟體 MuseScore 的本機資料夾，第 4 版使用其中的 MuseScore4 子資料夾。裡面有雲端樂譜在這台電腦上的檔案、尚未存檔的新樂譜暫存檔、擴充功能，以及最近開啟的檔案清單。
+        if_deleted: 尚未存檔的新樂譜可能無法救回，雲端樂譜在這台電腦上的檔案、另外加入的擴充功能和最近開啟清單會消失。
+        advice: 若雲端樂譜還有未上傳的修改，那些修改可能只存在這裡。一般樂譜預設存放在文件資料夾中的 MuseScore4，不在這裡。
+      en:
+        name: MuseScore Local Data and Unsaved Scores
+        purpose: The local data folder of the music notation software MuseScore. Version 4 uses the MuseScore4 subfolder. It contains this computer's files for cloud scores, a temporary file for a new score that has not been saved yet, extensions, and the list of recently opened files.
+        if_deleted: A new score that has not been saved may not be recoverable. This computer's files for cloud scores, separately added extensions and the recent files list are removed.
+        advice: If a cloud score has changes that have not been uploaded, those changes may exist only here. Ordinary scores are stored in MuseScore4 inside the Documents folder by default, not here.
+    sources:
+      - url: "https://github.com/musescore/MuseScore/blob/f40e076428f6d549a05bb20cba7ac155c449a057/src/framework/global/internal/globalconfiguration.cpp#L103-L112"
+        accessed: "2026-12-23"
+      - url: "https://github.com/musescore/MuseScore/blob/f40e076428f6d549a05bb20cba7ac155c449a057/src/project/internal/projectconfiguration.cpp#L298-L301"
+        accessed: "2026-12-23"
+      - url: "https://github.com/musescore/MuseScore/blob/f40e076428f6d549a05bb20cba7ac155c449a057/src/project/internal/projectconfiguration.cpp#L657-L660"
+        accessed: "2026-12-23"
+      - url: "https://github.com/musescore/MuseScore/blob/f40e076428f6d549a05bb20cba7ac155c449a057/src/app/main.cpp#L117-L123"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qt/qtbase/blob/c07c2d5a527a644d36e7853d55132ae38921682f/src/corelib/io/qstandardpaths_win.cpp#L41-L53"
+        accessed: "2026-12-23"
+      - url: "https://github.com/qt/qtbase/blob/c07c2d5a527a644d36e7853d55132ae38921682f/src/corelib/io/qstandardpaths_win.cpp#L208-L215"
+        accessed: "2026-12-23"
+
+  - id: openshot.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.openshot_qt"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenShot 設定、復原檔與專案素材
+        purpose: 影片剪輯軟體 OpenShot 的個人資料夾，存放偏好設定、專案復原檔、自訂的輸出設定與字幕範本。尚未另存的專案，其標題圖、貼上的素材、動畫和縮圖也會先放在這裡。
+        if_deleted: 自訂設定、範本和專案復原檔會遺失。尚未另存的專案若用到這裡的標題圖、貼上的素材或動畫，這些內容也會消失。
+        advice: 另存專案時，OpenShot 會把相關素材複製到專案旁邊的資料夾。匯入的影片原檔仍在原本的位置。若程式旁有名為 portable 的檔案，資料會改放在程式旁邊。
+      en:
+        name: OpenShot Settings, Recovery Files and Project Assets
+        purpose: The personal folder of the video editor OpenShot. It holds preferences, project recovery files, and custom export presets and title templates. For projects that have not been saved yet, title images, pasted media, animations and thumbnails are also placed here first.
+        if_deleted: Custom settings, templates and project recovery files are lost. If an unsaved project uses title images, pasted media or animations stored here, that content is lost as well.
+        advice: When a project is saved under a name, OpenShot copies the related assets into a folder beside the project. Imported original videos stay in their original locations. If a file named portable exists beside the program, data is kept beside the program instead.
+    sources:
+      - url: "https://github.com/OpenShot/openshot-qt/blob/55937c3b5b3683a6d4a7c5179e937f56e8b53fab/src/classes/user_paths.py#L14-L23"
+        accessed: "2026-12-23"
+      - url: "https://github.com/OpenShot/openshot-qt/blob/55937c3b5b3683a6d4a7c5179e937f56e8b53fab/src/classes/info.py#L60-L103"
+        accessed: "2026-12-23"
+      - url: "https://github.com/OpenShot/openshot-qt/blob/55937c3b5b3683a6d4a7c5179e937f56e8b53fab/doc/files.rst?plain=1#L417-L433"
+        accessed: "2026-12-23"
+      - url: "https://github.com/OpenShot/openshot-qt/blob/55937c3b5b3683a6d4a7c5179e937f56e8b53fab/src/windows/main_window.py#L686-L725"
+        accessed: "2026-12-23"
+
+  - id: prusaslicer.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/PrusaSlicer"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PrusaSlicer 印表機與列印設定
+        purpose: 3D 列印切片軟體（把立體模型轉成印表機動作指令的程式）PrusaSlicer 的個人資料夾，存放印表機、耗材與列印設定檔、自訂形狀、設定快照（某個時間點的設定備份），以及廠商設定和快取。
+        if_deleted: 自行調整的印表機、耗材與列印設定，以及只存放在這裡的設定快照和自訂形狀會遺失。
+        advice: 模型檔和專案檔通常存放在使用者選擇的其他位置。啟動時若另外指定資料位置，設定就不會放在這裡，測試版也可能使用其他名稱的資料夾。
+      en:
+        name: PrusaSlicer Printer and Print Settings
+        purpose: The personal folder of PrusaSlicer, a 3D printing slicer (a program that turns 3D models into instructions for a printer). It holds printer, filament and print profiles, custom shapes, configuration snapshots (backups of the settings at a point in time), and vendor profiles and cached data.
+        if_deleted: Customized printer, filament and print settings are lost, along with configuration snapshots and custom shapes stored only here.
+        advice: Model and project files are normally in other locations chosen by the user. If a different data location is specified at startup, settings are not kept here, and test versions may use a folder with a different name.
+    sources:
+      - url: "https://github.com/prusa3d/PrusaSlicer/blob/9d6d12461f0ac466fa3f923a266a6ba818ef464a/src/libslic3r/Utils/DirectoriesUtils.cpp#L11-L47"
+        accessed: "2026-12-23"
+      - url: "https://github.com/prusa3d/PrusaSlicer/blob/9d6d12461f0ac466fa3f923a266a6ba818ef464a/src/libslic3r/Utils/DirectoriesUtils.cpp#L115-L120"
+        accessed: "2026-12-23"
+      - url: "https://github.com/prusa3d/PrusaSlicer/blob/9d6d12461f0ac466fa3f923a266a6ba818ef464a/src/libslic3r/PresetBundle.cpp#L177-L212"
+        accessed: "2026-12-23"
+      - url: "https://github.com/prusa3d/PrusaSlicer/blob/9d6d12461f0ac466fa3f923a266a6ba818ef464a/src/slic3r/Config/Snapshot.cpp#L548-L556"
+        accessed: "2026-12-23"
+
+  - id: superslicer.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/SuperSlicer"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SuperSlicer 印表機與列印設定
+        purpose: 3D 列印切片軟體（把立體模型轉成印表機動作指令的程式）SuperSlicer 的個人資料夾，存放軟體設定，以及印表機、耗材和列印設定檔。
+        if_deleted: 自行調整的軟體設定，以及只存放在這裡的印表機、耗材和列印設定檔會遺失。
+        advice: 模型檔和專案檔通常存放在使用者選擇的其他位置。若程式資料夾中有名為 configuration 的資料夾，或啟動時另外指定資料位置，設定就不會放在這裡。
+      en:
+        name: SuperSlicer Printer and Print Settings
+        purpose: The personal folder of SuperSlicer, a 3D printing slicer (a program that turns 3D models into instructions for a printer). It holds software settings and printer, filament and print profiles.
+        if_deleted: Customized software settings are lost, along with printer, filament and print profiles stored only here.
+        advice: Model and project files are normally in other locations chosen by the user. If a folder named configuration exists in the program folder, or a different data location is specified at startup, settings are not kept here.
+    sources:
+      - url: "https://github.com/supermerill/SuperSlicer/blob/987051454818a82b92c3fd6d93a68073733442c3/src/slic3r/GUI/GUI_App.cpp#L1215-L1262"
+        accessed: "2026-12-23"
+      - url: "https://github.com/supermerill/SuperSlicer/blob/987051454818a82b92c3fd6d93a68073733442c3/src/libslic3r/AppConfig.cpp#L565-L604"
+        accessed: "2026-12-23"
+      - url: "https://github.com/supermerill/SuperSlicer/blob/987051454818a82b92c3fd6d93a68073733442c3/src/libslic3r/PresetBundle.cpp#L162-L196"
+        accessed: "2026-12-23"
+      - url: "https://github.com/wxWidgets/wxWidgets/blob/5ff25322553c1870cf20a2e1ba6f20ed50d9fe9a/src/msw/stdpaths.cpp#L318-L333"
+        accessed: "2026-12-23"
+      - url: "https://github.com/wxWidgets/wxWidgets/blob/5ff25322553c1870cf20a2e1ba6f20ed50d9fe9a/src/common/stdpbase.cpp#L158-L175"
+        accessed: "2026-12-23"
+
+  - id: shotcut.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Meltytech/Shotcut"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Shotcut 自動儲存、預設組合與快取
+        purpose: 影片剪輯軟體 Shotcut 的本機資料夾，存放專案的自動儲存檔、自訂的濾鏡與輸出預設組合、執行紀錄，以及縮圖和聲音波形的快取（為了加快速度而保留的資料）。
+        if_deleted: 自訂的預設組合會遺失。若先前異常關閉，尚未救回的專案修改也會失去自動儲存檔。
+        advice: 一般偏好設定存放在 Windows 登錄檔（系統集中保存設定的資料庫），不在這裡。專案檔與影片原檔通常位於使用者選擇的其他位置。
+      en:
+        name: Shotcut Autosaves, Presets and Cache
+        purpose: The local data folder of the video editor Shotcut. It holds autosave files for projects, custom filter and export presets, logs, and cached thumbnails and audio waveforms (kept to speed things up).
+        if_deleted: Custom presets are lost. If the program previously closed unexpectedly, the autosave files for project changes not yet rescued are lost as well.
+        advice: General preferences are kept in the Windows registry (a central database of settings), not here. Project files and original videos are normally in other locations chosen by the user.
+    sources:
+      - url: "https://shotcut.org/FAQ/"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mltframework/shotcut/blob/0aa8d786f0e5e5b3f705603b0735385b9494a55a/src/autosavefile.cpp#L76-L95"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mltframework/shotcut/blob/0aa8d786f0e5e5b3f705603b0735385b9494a55a/src/docks/encodedock.cpp#L2049-L2058"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mltframework/shotcut/blob/0aa8d786f0e5e5b3f705603b0735385b9494a55a/src/controllers/filtercontroller.cpp#L472-L481"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mltframework/shotcut/blob/0aa8d786f0e5e5b3f705603b0735385b9494a55a/src/settings.cpp#L1681-L1687"
+        accessed: "2026-12-23"
+
+  - id: subtitle-edit.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Subtitle Edit"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Subtitle Edit 設定、字典與自動備份
+        purpose: 字幕編輯軟體 Subtitle Edit 安裝版的資料夾，存放設定、拼字檢查字典、佈景主題和字幕自動備份，也存放另外下載的元件，例如影片工具、語音辨識與文字辨識程式及其模型（辨識用的資料檔）。
+        if_deleted: 自訂設定、使用者加入的字典內容和只存放在這裡的自動備份會遺失。語音辨識、文字辨識等元件需要重新下載，才能再使用相關功能。
+        advice: 語音辨識等模型檔案可能占用大量空間。可攜版（不需安裝的版本）會把資料放在程式所在資料夾。另外存檔的字幕通常位於使用者選擇的其他位置。
+      en:
+        name: Subtitle Edit Settings, Dictionaries and Automatic Backups
+        purpose: The data folder of the installed version of the subtitle editor Subtitle Edit. It holds settings, spell check dictionaries, themes and automatic subtitle backups, as well as separately downloaded components such as video tools, speech recognition and text recognition programs and their models (data files used for recognition).
+        if_deleted: Custom settings, dictionary entries added by the user and automatic backups stored only here are lost. Components such as speech and text recognition have to be downloaded again before those features can be used.
+        advice: Model files for features such as speech recognition can take up a lot of space. The portable version (which needs no installation) keeps its data in the program folder. Subtitles saved separately are usually in other locations chosen by the user.
+    sources:
+      - url: "https://github.com/SubtitleEdit/subtitleedit/blob/1c4f5164df3b3fd99a29b3841cfdd3a838f553af/docs/third-party-components.md?plain=1#L11-L47"
+        accessed: "2026-12-23"
+      - url: "https://github.com/SubtitleEdit/subtitleedit/blob/1c4f5164df3b3fd99a29b3841cfdd3a838f553af/src/ui/Logic/Config/Se.cs#L183-L233"
+        accessed: "2026-12-23"
+
+  - id: upscayl.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Upscayl"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Upscayl 偏好設定
+        purpose: AI 圖片放大工具 Upscayl 的個人資料夾，存放介面語言、所選模型（放大圖片用的 AI 資料檔）、放大倍率、輸出格式與輸出位置等偏好設定，以及程式介面使用的資料。
+        if_deleted: 自訂的偏好設定會遺失，需要重新選擇語言、模型、輸出位置和其他選項。
+        advice: 設定只記錄自訂模型資料夾的位置，模型檔案存放在使用者選擇的資料夾。圖片原檔與放大後的圖片通常也不在這裡。
+      en:
+        name: Upscayl Preferences
+        purpose: The personal folder of the AI image upscaling tool Upscayl. It holds preferences such as the interface language, selected model (the AI data file used to enlarge images), scale, output format and output location, along with data used by the program's interface.
+        if_deleted: Custom preferences are lost, and the language, model, output location and other options have to be chosen again.
+        advice: The settings record only where a custom model folder is; the model files are in the folder chosen by the user. Original and enlarged images are normally not kept here either.
+    sources:
+      - url: "https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/package.json#L1-L5"
+        accessed: "2026-12-23"
+      - url: "https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/atoms/user-settings-atom.ts#L1-L65"
+        accessed: "2026-12-23"
+      - url: "https://github.com/upscayl/upscayl/blob/a00d55fee90e0f9435d5eaa86e76700df8199af8/renderer/atoms/translations-atom.ts#L73"
+        accessed: "2026-12-23"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-23"
+
+  - id: ardour.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Ardour*"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Ardour 設定與個人範本
+        purpose: 音樂錄製與混音軟體 Ardour 的個人資料夾，名稱後面帶有主要版本數字，例如 Ardour8。裡面存放偏好設定、錄音專案與音軌範本、輸出設定和外掛效果預設值，cache 子資料夾則存放外掛掃描結果。
+        if_deleted: 該版本的自訂設定，以及只存放在這裡的範本、輸出設定和外掛預設值會遺失。
+        advice: 不同主要版本使用各自的資料夾。升級後第一次啟動時，Ardour 可以從前一個主要版本的資料夾複製設定。錄音專案通常存放在使用者選擇的其他位置。
+      en:
+        name: Ardour Settings and Personal Templates
+        purpose: The personal folder of the music recording and mixing software Ardour, with the major version number at the end of its name, such as Ardour8. It holds preferences, session and track templates, export settings and plugin presets, and its cache subfolder holds plugin scan results.
+        if_deleted: Custom settings for that version are lost, along with templates, export settings and plugin presets stored only here.
+        advice: Each major version uses its own folder. On first start after an upgrade, Ardour can copy settings from the folder of the previous major version. Recording sessions are normally in other locations chosen by the user.
+    sources:
+      - url: "https://github.com/Ardour/ardour/blob/1d4d45a0776c448d8c2a1c8b68d79151f5ef7e75/libs/ardour/filesystem_paths.cc#L50-L190"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Ardour/ardour/blob/1d4d45a0776c448d8c2a1c8b68d79151f5ef7e75/libs/ardour/template_utils.cc#L49-L59"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Ardour/ardour/blob/1d4d45a0776c448d8c2a1c8b68d79151f5ef7e75/libs/ardour/globals.cc#L562-L617"
+        accessed: "2026-12-23"
+      - url: "https://docs.gtk.org/glib/func.get_user_config_dir.html"
+        accessed: "2026-12-23"
+
+  - id: blockbench.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Blockbench"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Blockbench 設定、外掛與模型備份
+        purpose: 3D 方塊模型軟體 Blockbench 的個人資料夾，存放偏好設定、快捷鍵、已安裝的外掛（擴充軟體功能的小程式）和近期檔案縮圖。backups 子資料夾存放編輯期間定時產生的模型備份。
+        if_deleted: 自訂設定、快捷鍵和外掛會遺失，只存放在這裡的模型備份也無法再用來救回內容。
+        advice: Blockbench 會依設定的保留天數移除較舊的備份，因此備份不能代替正式存檔。另外存檔的模型通常位於使用者選擇的其他位置。
+      en:
+        name: Blockbench Settings, Plugins and Model Backups
+        purpose: The personal folder of the 3D block modeling software Blockbench. It holds preferences, keyboard shortcuts, installed plugins (small programs that extend the software) and thumbnails of recent files. The backups subfolder holds model backups made at intervals during editing.
+        if_deleted: Custom settings, keyboard shortcuts and plugins are lost, and model backups stored only here can no longer be used to recover work.
+        advice: Blockbench removes older backups according to the configured number of days, so backups do not replace properly saved files. Models saved separately are usually in other locations chosen by the user.
+    sources:
+      - url: "https://github.com/JannisX11/blockbench/blob/a9603c8f144de07ef2fad03102fe0ef648ff014e/package.json#L1-L5"
+        accessed: "2026-12-23"
+      - url: "https://github.com/JannisX11/blockbench/blob/a9603c8f144de07ef2fad03102fe0ef648ff014e/js/desktop.ts#L39-L43"
+        accessed: "2026-12-23"
+      - url: "https://github.com/JannisX11/blockbench/blob/a9603c8f144de07ef2fad03102fe0ef648ff014e/js/desktop.ts#L511-L550"
+        accessed: "2026-12-23"
+      - url: "https://github.com/JannisX11/blockbench/blob/a9603c8f144de07ef2fad03102fe0ef648ff014e/js/plugin_loader.ts#L1114-L1120"
+        accessed: "2026-12-23"
+      - url: "https://github.com/JannisX11/blockbench/blob/a9603c8f144de07ef2fad03102fe0ef648ff014e/js/interface/settings.ts#L491-L492"
+        accessed: "2026-12-23"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-23"
+
+  - id: lmms.working-directory
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{Documents}/lmms"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LMMS 音樂專案與音色素材
+        purpose: 音樂製作軟體 LMMS 預設的工作資料夾，用來存放音樂專案、專案範本、自訂音色預設值，以及取樣素材（可重複使用的聲音片段）、音色庫和外掛效果。
+        if_deleted: 只存放在這裡的音樂專案、範本、音色預設值和聲音素材會遺失。引用這些素材的其他專案也可能無法完整播放。
+        advice: 工作資料夾的位置可以更改，因此這裡不一定包含所有專案。若使用者資料夾中已有舊版留下的 lmms 專案資料夾，LMMS 會繼續使用那個位置。軟體設定檔也存放在別處。
+      en:
+        name: LMMS Music Projects and Sound Material
+        purpose: The default working folder of the music production software LMMS. It is used for music projects, project templates, custom instrument presets, samples (reusable sound clips), sound libraries and plugin effects.
+        if_deleted: Music projects, templates, presets and sound material stored only here are lost. Other projects that refer to this material may no longer play completely.
+        advice: The working folder can be changed, so this folder does not necessarily contain every project. If an lmms project folder left by an older version already exists in the user folder, LMMS keeps using that location. The software's settings file is also stored elsewhere.
+    sources:
+      - url: "https://github.com/LMMS/lmms/blob/1fe6e87832bfc8fd207c6442345515dd048bb7ca/src/core/ConfigManager.cpp#L303-L315"
+        accessed: "2026-12-23"
+      - url: "https://github.com/LMMS/lmms/blob/1fe6e87832bfc8fd207c6442345515dd048bb7ca/src/core/ConfigManager.cpp#L707-L714"
+        accessed: "2026-12-23"
+      - url: "https://github.com/LMMS/lmms/blob/1fe6e87832bfc8fd207c6442345515dd048bb7ca/include/ConfigManager.h#L43-L48"
+        accessed: "2026-12-23"
+
+  - id: mixxx.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Mixxx"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mixxx 音樂庫、播放清單與設定
+        purpose: DJ 混音軟體 Mixxx 的個人資料夾，存放音樂庫資料庫 mixxxdb.sqlite、偏好設定、控制器對應設定（決定 DJ 器材按鍵功能的檔案）、直播設定和執行紀錄。資料庫記錄曲目位置、播放清單、歌曲分類箱、提示點與循環段落。
+        if_deleted: 播放清單、分類箱、提示點、循環段落、個人設定，以及自訂的控制器對應會遺失，音樂庫需要重新建立。
+        advice: 音樂檔案本身不在這裡，資料庫只記錄它們的位置。analysis 子資料夾存放的波形資料（歌曲音量變化的圖形）可以重新產生，其他內容則不一定可以。
+      en:
+        name: Mixxx Music Library, Playlists and Settings
+        purpose: The personal folder of the DJ software Mixxx. It holds the mixxxdb.sqlite music library database, preferences, controller mappings (files that decide what the buttons on DJ equipment do), broadcast settings and logs. The database records track locations, playlists, crates, cue points and loops.
+        if_deleted: Playlists, crates, cue points, loops, personal settings and custom controller mappings are lost, and the music library has to be built again.
+        advice: The music files themselves are not here; the database only records where they are. Waveform data (graphs of how loud a song is over time) in the analysis subfolder can be generated again, but this is not necessarily true of other content.
+    sources:
+      - url: "https://manual.mixxx.org/2.5/en/chapters/appendix/settings_directory"
+        accessed: "2026-12-23"
+      - url: "https://github.com/mixxxdj/mixxx/blob/1a4144019433aff4faf1cf75f41de92ce0b79ee7/src/util/cmdlineargs.cpp#L98-L102"
+        accessed: "2026-12-23"
+
+  - id: mixxx.analysis
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Mixxx/analysis"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Mixxx 歌曲波形資料
+        purpose: DJ 混音軟體 Mixxx 分析歌曲後產生的波形資料（歌曲音量變化的圖形），用來顯示捲動波形和整首歌的概覽。
+        if_deleted: Mixxx 會在歌曲載入播放台時重新產生波形，第一次載入時需要等待分析。
+        advice: 音樂檔案、播放清單和提示點不在這個子資料夾，而是分別位於音樂檔案原本的位置和上層資料夾的資料庫。
+      en:
+        name: Mixxx Track Waveform Data
+        purpose: Waveform data (graphs of how loud a song is over time) created when the DJ software Mixxx analyzes songs. It is used to show the scrolling waveform and the overview of a whole track.
+        if_deleted: Mixxx creates the waveform again when a song is loaded into a deck, and the first load requires waiting for the analysis.
+        advice: Music files, playlists and cue points are not in this subfolder. Music files are in their original locations, while playlists and cue points are in the database in the parent folder.
+    sources:
+      - url: "https://manual.mixxx.org/2.5/en/chapters/appendix/settings_directory"
+        accessed: "2026-12-23"
+
+  - id: mkvtoolnix.gui-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/bunkus.org/mkvtoolnix-gui"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MKVToolNix 圖形介面設定與工作佇列
+        purpose: 影片封裝工具 MKVToolNix（把影像、聲音和字幕合併成 MKV 檔案的軟體）圖形介面的資料夾，存放設定檔 mkvtoolnix-gui.ini 和 jobQueue 子資料夾，後者記錄工作佇列（排隊等待處理的工作清單）。cache 子資料夾則是快取。
+        if_deleted: 自訂的偏好設定和工作佇列中的項目會遺失。
+        advice: 這是安裝版使用的位置，可攜版（不需安裝的版本）會把設定存放在程式旁邊。影片原檔和輸出檔案通常位於使用者選擇的其他位置。
+      en:
+        name: MKVToolNix GUI Settings and Job Queue
+        purpose: The folder of the graphical interface of MKVToolNix, software that combines video, audio and subtitles into MKV files. It holds the mkvtoolnix-gui.ini settings file and the jobQueue subfolder, which records the job queue (the list of jobs waiting to be processed). The cache subfolder holds cached data.
+        if_deleted: Custom preferences and the entries in the job queue are lost.
+        advice: This is the location used by the installed version. The portable version (which needs no installation) keeps its settings beside the program. Original and output video files are normally in other locations chosen by the user.
+    sources:
+      - url: "https://codeberg.org/mbunkus/mkvtoolnix/src/commit/a374ede374e93491c48b064378f681d70b2d824d/NEWS.md?display=source#L6240-L6243"
+        accessed: "2026-12-23"
+      - url: "https://codeberg.org/mbunkus/mkvtoolnix/src/commit/a374ede374e93491c48b064378f681d70b2d824d/src/mkvtoolnix-gui/util/settings.cpp#L400-L453"
+        accessed: "2026-12-23"
+      - url: "https://codeberg.org/mbunkus/mkvtoolnix/src/commit/a374ede374e93491c48b064378f681d70b2d824d/src/mkvtoolnix-gui/mkvtoolnix_gui.cpp#L44-L46"
+        accessed: "2026-12-23"
+      - url: "https://codeberg.org/mbunkus/mkvtoolnix/src/commit/a374ede374e93491c48b064378f681d70b2d824d/src/mkvtoolnix-gui/jobs/job.cpp#L295-L298"
+        accessed: "2026-12-23"
+
+  - id: openscad.documents
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{Documents}/OpenSCAD"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenSCAD 函式庫與自動備份
+        purpose: 以程式碼繪製 3D 模型的軟體 OpenSCAD 的個人資料夾。libraries 子資料夾存放使用者加入的函式庫（可重複使用的模型程式碼），backups 子資料夾存放編輯中模型的備份檔。
+        if_deleted: 只存放在這裡的函式庫會遺失，引用它們的模型可能無法正常產生。若先前異常關閉，尚未存檔的模型也會失去備份。
+        advice: 另外存檔的模型可能存放在其他位置。軟體的其他設定不一定存放在這裡。
+      en:
+        name: OpenSCAD Libraries and Automatic Backups
+        purpose: The personal folder of OpenSCAD, software that creates 3D models from code. The libraries subfolder holds libraries (reusable model code) added by the user, and the backups subfolder holds backup files of models being edited.
+        if_deleted: Libraries stored only here are lost, and models that refer to them may not be generated properly. If the program previously closed unexpectedly, backups of unsaved models are lost as well.
+        advice: Models saved separately may be in other locations. Other settings of the software are not necessarily kept here.
+    sources:
+      - url: "https://github.com/openscad/openscad/blob/e4d035f7d6dd6d7dc5165352b184062c71220f71/src/platform/PlatformUtils-win.cc#L61-L73"
+        accessed: "2026-12-23"
+      - url: "https://github.com/openscad/openscad/blob/e4d035f7d6dd6d7dc5165352b184062c71220f71/src/platform/PlatformUtils.cc#L116-L168"
+        accessed: "2026-12-23"
+      - url: "https://github.com/openscad/openscad/blob/e4d035f7d6dd6d7dc5165352b184062c71220f71/src/gui/MainWindow.cc#L1302-L1339"
+        accessed: "2026-12-23"
+
+  - id: rawtherapee.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/RawTherapee"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RawTherapee 設定與處理設定檔
+        purpose: 相片編修軟體 RawTherapee 的個人資料夾，存放偏好設定，以及使用者自訂的處理設定檔（可套用到其他相片的整組調整）。cache 子資料夾則存放相片縮圖等快取。
+        if_deleted: RawTherapee 會重新建立資料夾並改用預設設定，但自訂的偏好設定和只存放在這裡的處理設定檔會遺失。
+        advice: 相片原檔不在這裡。個別相片的調整預設存放在相片旁邊的附屬檔案，但也可以設定成存放在這裡的 cache 子資料夾。
+      en:
+        name: RawTherapee Settings and Processing Profiles
+        purpose: The personal folder of the photo editing software RawTherapee. It holds preferences and custom processing profiles (sets of adjustments that can be applied to other photos). Its cache subfolder holds cached data such as photo thumbnails.
+        if_deleted: RawTherapee creates the folder again and falls back to its default settings, but custom preferences and processing profiles stored only here are lost.
+        advice: Original photos are not kept here. Adjustments for individual photos are stored in companion files beside the photos by default, but the software can also be set to keep them in the cache subfolder here.
+    sources:
+      - url: "https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtgui/options.cc#L2882-L2972"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtgui/options.cc#L163-L170"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtgui/options.cc#L447-L448"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/CMakeLists.txt#L56-L59"
+        accessed: "2026-12-23"
+
+  - id: rawtherapee.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/RawTherapee/cache"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RawTherapee 縮圖快取與相片調整
+        purpose: 相片編修軟體 RawTherapee 的快取資料夾，存放相片縮圖、色彩描述檔和相片資訊，用來加快瀏覽速度。profiles 子資料夾則可能存放個別相片的調整內容。
+        if_deleted: 縮圖和相片資訊會在瀏覽相片時重新產生，但若曾設定把相片調整存放在快取中，只存放在這裡的調整會遺失。
+        advice: 軟體預設把相片調整存放在相片旁邊的附屬檔案，不存入快取，這項設定可以更改。相片原檔不在這裡。
+      en:
+        name: RawTherapee Thumbnail Cache and Photo Adjustments
+        purpose: The cache folder of the photo editing software RawTherapee. It holds photo thumbnails, color profiles and photo information that speed up browsing. The profiles subfolder may hold adjustments made to individual photos.
+        if_deleted: Thumbnails and photo information are generated again when photos are browsed, but if the software was set to keep photo adjustments in the cache, adjustments stored only here are lost.
+        advice: By default, the software keeps photo adjustments in companion files beside the photos and not in the cache, and this setting can be changed. Original photos are not kept here.
+    sources:
+      - url: "https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtgui/options.cc#L2949-L2952"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtgui/cachemanager.cc#L41-L68"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtgui/thumbnail.cc#L1127-L1160"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtgui/options.cc#L447-L448"
+        accessed: "2026-12-23"
+
+  - id: rawtherapee.thumbnail-images
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/RawTherapee/cache/images"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: RawTherapee 相片縮圖
+        purpose: 相片編修軟體 RawTherapee 為瀏覽過的相片產生的縮圖，用來加快再次瀏覽的速度。
+        if_deleted: RawTherapee 找不到縮圖時會從相片原檔重新產生，再次瀏覽大量相片時可能需要等待。
+        advice: 這裡只有縮圖，不含相片原檔。相片原檔必須仍可讀取，才能重新產生縮圖。
+      en:
+        name: RawTherapee Photo Thumbnails
+        purpose: Thumbnails that the photo editing software RawTherapee creates for photos that have been browsed, so that browsing them again is faster.
+        if_deleted: When a thumbnail is missing, RawTherapee creates it again from the original photo. Browsing a large number of photos again may involve some waiting.
+        advice: Only thumbnails are kept here, not original photos. The original photos must still be readable for thumbnails to be created again.
+    sources:
+      - url: "https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtgui/cachemanager.cc#L41-L68"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtgui/thumbnail.cc#L1127-L1160"
+        accessed: "2026-12-23"
+      - url: "https://github.com/Beep6581/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtgui/thumbnail.cc#L1182-L1199"
+        accessed: "2026-12-23"
+
+  - id: natron.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/INRIA/Natron"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Natron 自動儲存專案與快取
+        purpose: 影像合成軟體（把多層影像與特效組合成畫面的工具）Natron 的本機資料夾。Autosaves 子資料夾存放專案的自動儲存檔，cache 子資料夾存放預覽畫面等快取。
+        if_deleted: 尚未存檔的專案若只剩自動儲存檔，內容會遺失。快取會在需要時重新產生。
+        advice: 正式存檔的專案和影像素材通常位於使用者選擇的其他位置。快取的位置可以在偏好設定中更改。
+      en:
+        name: Natron Project Autosaves and Cache
+        purpose: The local data folder of the compositing software Natron, a tool that combines image layers and effects into a picture. The Autosaves subfolder holds automatically saved projects, and the cache subfolder holds cached data such as preview frames.
+        if_deleted: If an unsaved project exists only as an autosave file, its content is lost. Cached data is generated again when needed.
+        advice: Properly saved projects and source footage are normally in other locations chosen by the user. The cache location can be changed in the preferences.
+    sources:
+      - url: "https://github.com/NatronGitHub/Natron/blob/6956ce3e6284757e5f3f979edf1f5846598dd36b/Engine/Project.cpp#L1941-L1950"
+        accessed: "2026-12-23"
+      - url: "https://github.com/NatronGitHub/Natron/blob/6956ce3e6284757e5f3f979edf1f5846598dd36b/Engine/StandardPaths.cpp#L531-L603"
+        accessed: "2026-12-23"
+      - url: "https://github.com/NatronGitHub/Natron/blob/04a997bfe090acd620bdcbf7777171c89c2efdde/Global/Macros.h#L79-L83"
+        accessed: "2026-12-23"
+      - url: "https://github.com/NatronGitHub/Natron/blob/04a997bfe090acd620bdcbf7777171c89c2efdde/Documentation/source/_prefs.rst?plain=1#L259-L269"
+        accessed: "2026-12-23"
+
+  - id: natron.disk-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/INRIA/Natron/cache"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Natron 預覽畫面快取
+        purpose: 影像合成軟體 Natron 的快取資料夾，存放已經算好的預覽畫面和中間影像，讓重複播放或再次處理時不必全部重算。
+        if_deleted: Natron 啟動時會重新建立快取資料夾，之後再次播放或處理時需要重新計算畫面，可能花較多時間。
+        advice: 快取可能占用大量空間，大小上限和存放位置可以在偏好設定中更改。專案的自動儲存檔存放在旁邊的 Autosaves 資料夾，不在這裡。
+      en:
+        name: Natron Preview Frame Cache
+        purpose: The cache folder of the compositing software Natron. It holds preview frames and intermediate images that have already been calculated, so that they do not all have to be calculated again during repeated playback or processing.
+        if_deleted: Natron creates the cache folders again when it starts. Frames then have to be calculated again during playback or processing, which may take more time.
+        advice: The cache can take up a lot of space, and its size limits and location can be changed in the preferences. Project autosaves are kept in the neighboring Autosaves folder, not here.
+    sources:
+      - url: "https://github.com/NatronGitHub/Natron/blob/04a997bfe090acd620bdcbf7777171c89c2efdde/Documentation/source/_prefs.rst?plain=1#L251-L269"
+        accessed: "2026-12-23"
+      - url: "https://github.com/NatronGitHub/Natron/blob/04a997bfe090acd620bdcbf7777171c89c2efdde/Documentation/source/guide/compositing-projects-caching.rst?plain=1#L51-L57"
+        accessed: "2026-12-23"
+      - url: "https://github.com/NatronGitHub/Natron/blob/04a997bfe090acd620bdcbf7777171c89c2efdde/Documentation/source/guide/compositing-projects-caching.rst?plain=1#L182-L186"
+        accessed: "2026-12-23"
+      - url: "https://github.com/NatronGitHub/Natron/blob/6956ce3e6284757e5f3f979edf1f5846598dd36b/Engine/AppManagerPrivate.cpp#L541-L637"
+        accessed: "2026-12-23"
+
+  - id: synfig.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/Synfig"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Synfig Studio 設定、外掛與復原檔
+        purpose: 2D 動畫軟體 Synfig Studio 在 Windows 上的個人資料夾，存放偏好設定、快捷鍵、最近開啟清單和使用者加入的外掛（擴充軟體功能的小程式）。tmp 子資料夾存放編輯中動畫的暫存與復原檔。
+        if_deleted: 自訂設定、快捷鍵和只存放在這裡的外掛會遺失。若先前異常關閉，尚未救回的動畫也會失去復原檔。
+        advice: 使用者也可能自行把動畫作品存放在同名資料夾。若電腦設定了 HOME 或 SYNFIG_USER_SETTINGS 環境變數（告訴程式資料位置的系統設定），Synfig Studio 可能使用其他位置。
+      en:
+        name: Synfig Studio Settings, Plugins and Recovery Files
+        purpose: The personal folder of the 2D animation software Synfig Studio on Windows. It holds preferences, keyboard shortcuts, the recent files list and plugins (small programs that extend the software) added by the user. The tmp subfolder holds temporary and recovery files for animations being edited.
+        if_deleted: Custom settings, keyboard shortcuts and plugins stored only here are lost. If the program previously closed unexpectedly, recovery files for animations not yet rescued are lost as well.
+        advice: Users may also have saved their own animations in a folder with this name. If the HOME or SYNFIG_USER_SETTINGS environment variable (a system setting that tells programs where data is) has been set on the computer, Synfig Studio may use another location.
+    sources:
+      - url: "https://github.com/synfig/synfig/blob/714deeead952312e56aa57ca4f2020d620d788d0/synfig-studio/src/synfigapp/main.cpp#L57-L65"
+        accessed: "2026-12-23"
+      - url: "https://github.com/synfig/synfig/blob/714deeead952312e56aa57ca4f2020d620d788d0/synfig-studio/src/synfigapp/main.cpp#L415-L423"
+        accessed: "2026-12-23"
+      - url: "https://github.com/synfig/synfig/blob/714deeead952312e56aa57ca4f2020d620d788d0/synfig-studio/src/gui/app.cpp#L1547-L1569"
+        accessed: "2026-12-23"
+      - url: "https://github.com/synfig/synfig/blob/714deeead952312e56aa57ca4f2020d620d788d0/synfig-studio/src/gui/app.cpp#L3622-L3626"
+        accessed: "2026-12-23"
+      - url: "https://github.com/synfig/synfig/blob/714deeead952312e56aa57ca4f2020d620d788d0/synfig-studio/src/gui/autorecover.cpp#L131-L142"
+        accessed: "2026-12-23"
+      - url: "https://github.com/GNOME/glib/blob/8200545eceb6b788ff5f33292f95ec51905562ad/glib/gutils.c#L832-L878"
+        accessed: "2026-12-23"
