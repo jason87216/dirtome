@@ -1178,3 +1178,597 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/hrydgard/ppsspp/blob/facf1f401c5fe1cf56c66463352c80ec1f2f7419/Core/Util/PathUtil.cpp#L108-L130"
         accessed: "2026-12-23"
+
+  - id: godot.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Godot"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Godot 編輯器設定與遊戲存檔
+        purpose: Godot 是製作遊戲的開發軟體（遊戲引擎）。這裡保存編輯器設定、介面版面、程式碼範本和匯出範本（把作品轉成可執行遊戲時使用的檔案）。裡面的 app_userdata 子資料夾依專案名稱分開，存放用 Godot 製作的遊戲所寫入的資料，例如存檔和設定。
+        if_deleted: 編輯器設定、自訂的版面和範本會消失。把資料存在 app_userdata 的遊戲，存檔和設定也會一起消失。匯出範本需要重新取得才能再匯出遊戲。
+        advice: 沒有安裝 Godot 編輯器的電腦也可能出現這個資料夾，因為 Godot 製作的遊戲預設會把資料寫在這裡。製作者可以改用其他資料夾名稱，因此並非每款 Godot 遊戲的資料都在這裡。
+      en:
+        name: Godot Editor Settings and Game Saves
+        purpose: Godot is software for making games (a game engine). This folder keeps editor settings, interface layouts, script templates and export templates (files used to turn a project into a playable game). Its app_userdata subfolder is divided by project name and holds data written by games made with Godot, such as saves and settings.
+        if_deleted: Editor settings and custom layouts and templates are lost. Games that keep their data in app_userdata lose their saves and settings as well. Export templates must be obtained again before games can be exported.
+        advice: This folder can also appear on computers without the Godot editor, because games made with Godot write their data here by default. Developers can choose another folder name, so not every Godot game keeps its data here.
+    sources:
+      - url: "https://github.com/godotengine/godot-docs/blob/a272665d44635ec24da0d73835198b3273c58053/tutorials/io/data_paths.rst#L88-L103"
+        accessed: "2026-12-24"
+      - url: "https://github.com/godotengine/godot-docs/blob/a272665d44635ec24da0d73835198b3273c58053/tutorials/io/data_paths.rst#L139-L168"
+        accessed: "2026-12-24"
+
+  - id: godot.editor-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Godot"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Godot 編輯器快取
+        purpose: Godot 是製作遊戲的開發軟體（遊戲引擎）。這裡存放編輯器的快取（方便下次讀取的副本）和暫存檔，例如素材縮圖、內建說明文件的快取，以及素材庫的圖片和下載暫存檔。
+        if_deleted: 若在 Godot 編輯器已關閉的情況下刪除，之後使用時會重新產生或下載需要的內容，第一次顯示縮圖和說明文件可能較慢。
+        advice: 編輯器正在執行時，裡面的檔案可能仍在使用中。編輯器設定和遊戲存檔不在這裡，而是在 Roaming 底下的 Godot 資料夾。
+      en:
+        name: Godot Editor Cache
+        purpose: Godot is software for making games (a game engine). This folder holds the editor's cache (copies kept for quicker access) and temporary files, such as asset thumbnails, a cache of the built-in documentation, and images and temporary downloads from the asset library.
+        if_deleted: If deleted while the Godot editor is closed, needed content is generated or downloaded again when it is next used. Thumbnails and documentation may be slower to appear the first time.
+        advice: Files here may be in use while the editor is running. Editor settings and game saves are not here but in the Godot folder under Roaming.
+    sources:
+      - url: "https://github.com/godotengine/godot/blob/1d0a6fe97e8e19781f4915dafa6f745f795ce73e/doc/classes/EditorPaths.xml#L15-L26"
+        accessed: "2026-12-24"
+      - url: "https://github.com/godotengine/godot/blob/1d0a6fe97e8e19781f4915dafa6f745f795ce73e/platform/windows/os_windows.cpp#L2467-L2478"
+        accessed: "2026-12-24"
+      - url: "https://github.com/godotengine/godot/blob/1d0a6fe97e8e19781f4915dafa6f745f795ce73e/editor/inspector/editor_resource_preview.cpp#L321"
+        accessed: "2026-12-24"
+
+  - id: itch.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/itch"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: itch 帳號資料、遊戲庫與設定
+        purpose: itch 是獨立遊戲平台 itch.io 的電腦版程式。這裡保存帳號資料、偏好設定、遊戲庫資料庫和紀錄檔（程式運作過程的文字記錄）。裡面的 apps 子資料夾是預設的遊戲安裝位置。
+        if_deleted: 帳號資料、偏好設定和遊戲庫紀錄會消失。安裝在 apps 子資料夾的遊戲也會一起消失，需要重新下載；若遊戲把存檔放在自己的安裝資料夾，存檔也會消失。
+        advice: 遊戲也可能安裝在另外指定的位置。官方解除安裝程式會刻意保留這裡的帳號資料、偏好設定和遊戲庫資料庫，因此移除 itch 後仍可能看到這個資料夾。
+      en:
+        name: itch Account Data, Library and Settings
+        purpose: itch is the desktop program for the indie game platform itch.io. This folder keeps account data, preferences, the game library database and log files (text records of what a program did). Its apps subfolder is the default place where games are installed.
+        if_deleted: Account data, preferences and library records are lost. Games installed in the apps subfolder are lost too and must be downloaded again. If a game keeps its saves in its own install folder, those saves are also lost.
+        advice: Games may also be installed in another location you chose. The official uninstaller deliberately keeps the account data, preferences and library database here, so this folder may remain after itch is removed.
+    sources:
+      - url: "https://github.com/itchio/itch-setup/blob/ae3bdcff64c6a366714b4a4fcd61b99bee90decc/README.md#L264-L277"
+        accessed: "2026-12-24"
+      - url: "https://github.com/itchio/itch/blob/19b3f14a377fdd3b19d90a1e7a70e34a7161071e/src/common/types/index.ts#L340-L341"
+        accessed: "2026-12-24"
+      - url: "https://github.com/itchio/itch/blob/19b3f14a377fdd3b19d90a1e7a70e34a7161071e/src/main/util/paths.ts#L11-L31"
+        accessed: "2026-12-24"
+      - url: "https://github.com/itchio/itch/blob/19b3f14a377fdd3b19d90a1e7a70e34a7161071e/src/main/reactors/setup.ts#L31-L36"
+        accessed: "2026-12-24"
+
+  - id: itch.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/itch"
+    facts:
+      required_by: program
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: itch 程式檔案
+        purpose: itch 是獨立遊戲平台 itch.io 的電腦版程式。這裡存放程式本體，各版本放在 app- 開頭的子資料夾，另有負責安裝和更新的 itch-setup 程式。
+        if_deleted: itch 將無法啟動，桌面和開始功能表的捷徑也會失效，需要重新安裝。
+        advice: 帳號資料、遊戲庫和預設安裝的遊戲不在這裡，而是在 Roaming 底下的 itch 資料夾。
+      en:
+        name: itch Program Files
+        purpose: itch is the desktop program for the indie game platform itch.io. This folder holds the program itself, with each version in a subfolder whose name starts with app-, along with the itch-setup program that handles installation and updates.
+        if_deleted: itch will no longer start, and its desktop and Start menu shortcuts stop working. It must be installed again.
+        advice: Account data, the game library and games installed in the default location are not here but in the itch folder under Roaming.
+    sources:
+      - url: "https://github.com/itchio/itch-setup/blob/ae3bdcff64c6a366714b4a4fcd61b99bee90decc/README.md#L256-L277"
+        accessed: "2026-12-24"
+      - url: "https://github.com/itchio/itch-setup/blob/ae3bdcff64c6a366714b4a4fcd61b99bee90decc/README.md#L316-L320"
+        accessed: "2026-12-24"
+
+  - id: modrinth-app.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/ModrinthApp"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Modrinth App 遊戲世界、模組與設定
+        purpose: Modrinth App 是 Minecraft 的啟動器，可以安裝和管理模組（玩家製作的擴充內容）。這裡保存啟動器設定、Minecraft 帳號登入資料，以及啟動遊戲所需的檔案。預設也包含 profiles 子資料夾，裡面是各個遊戲實例（各自獨立的遊戲環境），含單人世界和模組。
+        if_deleted: 啟動器設定和登入資料會消失。若遊戲實例也放在這裡，其中的單人世界、模組和遊戲設定會一起消失。
+        advice: 遊戲實例可以改放在其他位置，這時世界和模組不在這裡。資料夾含有登入資料，分享或上傳內容可能洩漏帳號資訊。
+      en:
+        name: Modrinth App Game Worlds, Mods and Settings
+        purpose: Modrinth App is a Minecraft launcher that installs and manages mods (extra content made by players). This folder keeps launcher settings, Minecraft account sign-in data and files needed to start the game. By default it also contains a profiles subfolder with the game instances (separate game setups), including single-player worlds and mods.
+        if_deleted: Launcher settings and sign-in data are lost. If the game instances are also kept here, their single-player worlds, mods and game settings are lost with them.
+        advice: Game instances can be moved to another location, in which case worlds and mods are not here. The folder contains sign-in data, so sharing or uploading its contents may expose account information.
+    sources:
+      - url: "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/apps/app/tauri.conf.json#L62"
+        accessed: "2026-12-24"
+      - url: "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/app-lib/src/state/dirs.rs#L36-L65"
+        accessed: "2026-12-24"
+      - url: "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/app-lib/src/state/dirs.rs#L170-L172"
+        accessed: "2026-12-24"
+      - url: "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/app-lib/src/api/worlds.rs#L773"
+        accessed: "2026-12-24"
+      - url: "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/app-lib/src/state/minecraft_auth.rs#L848"
+        accessed: "2026-12-24"
+      - url: "https://docs.rs/dirs/latest/dirs/fn.data_dir.html"
+        accessed: "2026-12-24"
+
+  - id: modrinth-app.legacy-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/com.modrinth.theseus"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Modrinth App 舊版遊戲實例與設定
+        purpose: 這是 Minecraft 啟動器 Modrinth App 舊版使用的資料夾，保存舊版的啟動器設定。預設也包含 profiles 子資料夾，裡面是各個遊戲實例（各自獨立的遊戲環境）。新版改用名為 ModrinthApp 的資料夾，並會從這裡讀取舊資料來轉移。
+        if_deleted: 還沒轉移到新版的設定會消失。若遊戲實例仍留在這裡，其中的遊戲內容也會一起消失。
+        advice: 新版程式存在時，不代表這裡的內容已經全部轉移。遊戲實例也可能放在舊版設定裡指定的其他位置。
+      en:
+        name: Modrinth App Older Version Game Instances and Settings
+        purpose: This folder was used by older versions of Modrinth App, a Minecraft launcher, and keeps the older launcher settings. By default it also contains a profiles subfolder with the game instances (separate game setups). Newer versions use a folder named ModrinthApp and read old data from here in order to transfer it.
+        if_deleted: Settings not yet transferred to the newer version are lost. If game instances are still kept here, their game content is lost with them.
+        advice: Having the newer version installed does not mean everything here has been transferred. Game instances may also be in another location set in the older version.
+    sources:
+      - url: "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/app-lib/src/state/legacy_converter.rs#L29-L88"
+        accessed: "2026-12-24"
+      - url: "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/app-lib/src/state/legacy_converter.rs#L168-L175"
+        accessed: "2026-12-24"
+      - url: "https://github.com/modrinth/code/blob/40db6f53103793ff08b8b725e09094a7091bba91/packages/app-lib/src/state/legacy_converter.rs#L700-L702"
+        accessed: "2026-12-24"
+      - url: "https://docs.rs/dirs/latest/dirs/fn.config_dir.html"
+        accessed: "2026-12-24"
+
+  - id: r2modman.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/r2modmanPlus-local"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: r2modman 模組設定檔與已安裝模組
+        purpose: r2modman 是替多款遊戲安裝和切換模組（玩家製作的擴充內容）的管理程式。這裡預設依遊戲分成子資料夾，裡面的 profiles 是各組模組設定檔（一套模組與其設定的組合），cache 則是下載過的模組副本。
+        if_deleted: 若資料放在預設位置，建立的模組設定檔、安裝在其中的模組和調整過的模組設定會消失，需要重新建立。
+        advice: 模組資料可以在程式裡改放到其他位置，這時大部分內容不在這裡。
+      en:
+        name: r2modman Mod Profiles and Installed Mods
+        purpose: r2modman is a manager that installs and switches mods (extra content made by players) for many games. By default this folder is divided by game. Inside each, profiles holds the mod profiles (a set of mods together with their settings) and cache holds copies of downloaded mods.
+        if_deleted: If data is kept in the default location, the mod profiles you created, the mods installed in them and any mod settings you changed are lost and must be set up again.
+        advice: Mod data can be moved to another location in the program, in which case most of the content is not here.
+    sources:
+      - url: "https://github.com/ebkr/r2modmanPlus/blob/0fea0b8cce303182daa0a3b003e8b0f30c5008e3/src/App.vue#L141-L159"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ebkr/r2modmanPlus/blob/0fea0b8cce303182daa0a3b003e8b0f30c5008e3/src-electron/window-state-persist.ts#L16"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ebkr/r2modmanPlus/blob/0fea0b8cce303182daa0a3b003e8b0f30c5008e3/src/model/game/GameManager.ts#L54-L55"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ebkr/r2modmanPlus/blob/0fea0b8cce303182daa0a3b003e8b0f30c5008e3/src/model/Profile.ts#L71-L92"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ebkr/r2modmanPlus/blob/0fea0b8cce303182daa0a3b003e8b0f30c5008e3/src/r2mm/mods/CacheUtil.ts#L43"
+        accessed: "2026-12-24"
+      - url: "https://www.electronjs.org/docs/latest/api/app#appgetpathname"
+        accessed: "2026-12-24"
+
+  - id: ryujinx.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Ryujinx"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Ryujinx 模擬器存檔與設定
+        purpose: Ryujinx 是在電腦上執行 Nintendo Switch 遊戲的模擬器（模仿遊戲主機運作的程式）。這裡預設保存遊戲存檔、韌體（主機的系統軟體）、模組（玩家製作的擴充內容）、著色器快取（處理過的畫面效果資料）和其他設定。
+        if_deleted: 存在這裡的遊戲進度、模組和模擬器設定會消失，韌體也需要重新安裝。著色器快取不在時，遊戲可能需要重新處理畫面效果。
+        advice: 使用可攜模式（資料跟著程式資料夾走）時，資料不在這裡。
+      en:
+        name: Ryujinx Emulator Saves and Settings
+        purpose: Ryujinx is an emulator (a program that imitates a game console) for running Nintendo Switch games on a computer. By default this folder keeps game saves, firmware (the console's system software), mods (extra content made by players), the shader cache (processed data for visual effects) and other settings.
+        if_deleted: Game progress, mods and emulator settings stored here are lost, and firmware must be installed again. Without the shader cache, games may need to process visual effects again.
+        advice: In portable mode (data stays with the program folder), data is not kept here.
+    sources:
+      - url: "https://git.ryujinx.app/projects/Ryubing/wiki/Setup-&-Configuration-Guide"
+        accessed: "2026-12-24"
+
+  - id: atlauncher.program-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/ATLauncher"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ATLauncher 程式、遊戲實例與設定
+        purpose: ATLauncher 是 Minecraft 的啟動器，可以安裝模組包（整理好的一組玩家自製擴充內容）。Windows 安裝程式預設把程式本體裝在這裡，帳號資料、設定、遊戲實例（各自獨立的遊戲環境）、伺服器和備份也放在同一個資料夾。
+        if_deleted: ATLauncher 將無法啟動，需要重新安裝。放在這裡的遊戲實例、遊戲存檔、伺服器、備份和帳號資料會一起消失。
+        advice: 重新安裝只會裝回程式，不會帶回遊戲存檔。安裝時若選了其他位置，程式和資料會在該位置。
+      en:
+        name: ATLauncher Program, Game Instances and Settings
+        purpose: ATLauncher is a Minecraft launcher that can install modpacks (prepared sets of extra content made by players). The Windows installer puts the program itself here by default, and account data, settings, game instances (separate game setups), servers and backups are kept in the same folder.
+        if_deleted: ATLauncher will no longer start and must be installed again. Game instances, game saves, servers, backups and account data kept here are lost with it.
+        advice: Installing again only restores the program, not game saves. If another location was chosen during installation, the program and its data are there instead.
+    sources:
+      - url: "https://github.com/ATLauncher/ATLauncher/blob/085a0253b9f9a4bfcf0b7c543803d17a3cad1cc2/packaging/windows-setup/installer.iss#L16"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ATLauncher/ATLauncher/blob/085a0253b9f9a4bfcf0b7c543803d17a3cad1cc2/packaging/windows-setup/installer.iss#L40-L43"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ATLauncher/ATLauncher/blob/085a0253b9f9a4bfcf0b7c543803d17a3cad1cc2/packaging/windows-setup/installer.iss#L184-L196"
+        accessed: "2026-12-24"
+      - url: "https://github.com/ATLauncher/ATLauncher/blob/085a0253b9f9a4bfcf0b7c543803d17a3cad1cc2/src/main/java/com/atlauncher/FileSystem.java#L35-L76"
+        accessed: "2026-12-24"
+
+  - id: azahar.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Azahar"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Azahar 模擬器存檔與設定
+        purpose: Azahar 是在電腦上執行 Nintendo 3DS 遊戲的模擬器（模仿遊戲主機運作的程式）。這裡保存虛擬 SD 卡和主機內建儲存空間的內容、即時存檔（遊戲當下狀態的快照）、金手指（修改遊戲的代碼）和模擬器設定，也有快取（方便下次讀取的副本）和紀錄檔（程式運作過程的文字記錄）。
+        if_deleted: 存在這裡的遊戲進度、即時存檔、金手指和模擬器設定會消失，安裝到虛擬儲存空間的內容也會一起消失。
+        advice: 模擬器程式旁有名為 user 的資料夾時，資料會改放在那裡。
+      en:
+        name: Azahar Emulator Saves and Settings
+        purpose: Azahar is an emulator (a program that imitates a game console) for running Nintendo 3DS games on a computer. This folder keeps the contents of the virtual SD card and the console's built-in storage, save states (snapshots of a game at a given moment), cheats (codes that modify a game) and emulator settings, along with a cache (copies kept for quicker access) and log files (text records of what a program did).
+        if_deleted: Game progress, save states, cheats and emulator settings stored here are lost, along with content installed to the virtual storage.
+        advice: If there is a folder named user next to the emulator program, data is kept there instead.
+    sources:
+      - url: "https://github.com/azahar-emu/azahar/blob/47578f8e8a46557774abd4d3b50d8b60d27ba694/src/common/file_util.cpp#L945-L960"
+        accessed: "2026-12-24"
+      - url: "https://github.com/azahar-emu/azahar/blob/47578f8e8a46557774abd4d3b50d8b60d27ba694/src/common/file_util.cpp#L1023-L1034"
+        accessed: "2026-12-24"
+      - url: "https://github.com/azahar-emu/azahar/blob/47578f8e8a46557774abd4d3b50d8b60d27ba694/src/common/common_paths.h#L21-L28"
+        accessed: "2026-12-24"
+
+  - id: dosbox-staging.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/DOSBox"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DOSBox Staging 設定與音效資源
+        purpose: DOSBox Staging 是在現代電腦上執行舊式 DOS 遊戲的模擬器（模仿舊電腦運作的程式）。這裡保存主要設定檔 dosbox-staging.conf，內容是套用到所有遊戲的共用設定；使用者自行加入的音色檔、音源機 ROM（模擬舊音效設備所需的資料檔）和音訊外掛，預設也放在這裡的子資料夾。
+        if_deleted: 調整過的共用設定會消失，DOSBox Staging 下次啟動時會建立一份只有預設值的新設定檔；自行加入的音色檔、ROM 和外掛也會消失，需要重新取得。
+        advice: 個別遊戲的設定檔通常放在各遊戲自己的資料夾，不在這裡。其他 DOSBox 版本也可能使用同名資料夾；官方手冊也提到程式本身可能安裝在這裡。
+      en:
+        name: DOSBox Staging Settings and Sound Resources
+        purpose: DOSBox Staging is an emulator (a program that imitates an older computer) for running old DOS games on modern computers. This folder keeps the main settings file, dosbox-staging.conf, with shared settings that apply to all games. Sound fonts, sound module ROMs (data files needed to imitate older sound hardware) and audio plugins added by the user are also kept in subfolders here by default.
+        if_deleted: Shared settings you changed are lost, and the next time DOSBox Staging starts it creates a new settings file containing only default values. Sound fonts, ROMs and plugins the user added are also lost and must be obtained again.
+        advice: Settings files for individual games are usually kept in each game's own folder, not here. Other versions of DOSBox may also use a folder with the same name. The official manual also mentions that the program itself may be installed here.
+    sources:
+      - url: "https://github.com/dosbox-staging/dosbox-staging/blob/9c55b53116a0437322c0a8328ed6a67ddcb65aaa/website/docs/0.84/manual/using-dosbox-staging/configuration.md#L13-L27"
+        accessed: "2026-12-24"
+      - url: "https://github.com/dosbox-staging/dosbox-staging/blob/9c55b53116a0437322c0a8328ed6a67ddcb65aaa/website/docs/0.84/manual/using-dosbox-staging/starting.md#L84-L90"
+        accessed: "2026-12-24"
+      - url: "https://github.com/dosbox-staging/dosbox-staging/blob/9c55b53116a0437322c0a8328ed6a67ddcb65aaa/website/docs/0.84/manual/sound/sound-devices/roland-mt-32.md#L297"
+        accessed: "2026-12-24"
+      - url: "https://github.com/dosbox-staging/dosbox-staging/blob/9c55b53116a0437322c0a8328ed6a67ddcb65aaa/website/docs/0.84/manual/sound/sound-devices/fluidsynth.md#L57"
+        accessed: "2026-12-24"
+      - url: "https://github.com/dosbox-staging/dosbox-staging/blob/9c55b53116a0437322c0a8328ed6a67ddcb65aaa/website/docs/0.84/manual/sound/sound-devices/clap.md#L48"
+        accessed: "2026-12-24"
+      - url: "https://github.com/dosbox-staging/dosbox-staging/blob/9c55b53116a0437322c0a8328ed6a67ddcb65aaa/src/misc/cross.cpp#L65-L101"
+        accessed: "2026-12-24"
+
+  - id: legendary.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/legendary"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Legendary 登入資料、遊戲清單與設定
+        purpose: Legendary 是用文字指令操作的第三方 Epic Games 啟動器。這裡保存 Epic 帳號登入資料、已安裝遊戲的清單、遊戲資訊和個人設定。
+        if_deleted: 登入資料和個人設定會消失，需要重新登入。Legendary 也會失去已安裝遊戲的紀錄。
+        advice: 這裡含有登入資料，分享或上傳內容可能洩漏帳號資訊。資料位置可以用環境變數（系統提供給程式讀取的設定值）改到其他地方。
+      en:
+        name: Legendary Sign-in Data, Game List and Settings
+        purpose: Legendary is a third-party Epic Games launcher operated with text commands. This folder keeps Epic account sign-in data, the list of installed games, game information and personal settings.
+        if_deleted: Sign-in data and personal settings are lost, and you need to sign in again. Legendary also loses its record of installed games.
+        advice: This folder contains sign-in data, so sharing or uploading its contents may expose account information. The data location can be changed with an environment variable (a setting value that the system provides to programs).
+    sources:
+      - url: "https://github.com/derrod/legendary/blob/170964e75affc0c04be467ec2b12879376738ef5/legendary/lfs/lgndry.py#L26-L31"
+        accessed: "2026-12-24"
+      - url: "https://github.com/derrod/legendary/blob/170964e75affc0c04be467ec2b12879376738ef5/legendary/lfs/lgndry.py#L58-L64"
+        accessed: "2026-12-24"
+      - url: "https://github.com/derrod/legendary/blob/170964e75affc0c04be467ec2b12879376738ef5/legendary/lfs/lgndry.py#L120-L131"
+        accessed: "2026-12-24"
+      - url: "https://github.com/derrod/legendary/blob/170964e75affc0c04be467ec2b12879376738ef5/legendary/lfs/lgndry.py#L151"
+        accessed: "2026-12-24"
+      - url: "https://docs.python.org/3/library/os.path.html#os.path.expanduser"
+        accessed: "2026-12-24"
+
+  - id: mesen.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Mesen2"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mesen 模擬器存檔與設定
+        purpose: Mesen 是可以執行多種舊款主機遊戲的模擬器（模仿遊戲主機運作的程式）。這裡保存模擬器設定、遊戲存檔、即時存檔（遊戲當下狀態的快照）和截圖，也是錄影和錄音的預設位置。
+        if_deleted: 存在這裡的遊戲進度、即時存檔、截圖、錄製內容和模擬器設定會消失。
+        advice: 設定檔 settings.json 放在模擬器程式旁時，資料會改放在程式所在的資料夾。各類檔案的位置也可以在設定裡分別更改。
+      en:
+        name: Mesen Emulator Saves and Settings
+        purpose: Mesen is an emulator (a program that imitates a game console) that runs games from several older consoles. This folder keeps emulator settings, game saves, save states (snapshots of a game at a given moment) and screenshots, and is the default place for video and sound recordings.
+        if_deleted: Game progress, save states, screenshots, recordings and emulator settings stored here are lost.
+        advice: If the settings.json file is next to the emulator program, data is kept in the program's folder instead. The location of each kind of file can also be changed separately in the settings.
+    sources:
+      - url: "https://github.com/SourMesen/Mesen2/blob/b9fa69ddc6d0a331fb103fdb5eef6904305703c2/UI/Config/ConfigManager.cs#L22-L42"
+        accessed: "2026-12-24"
+      - url: "https://github.com/SourMesen/Mesen2/blob/b9fa69ddc6d0a331fb103fdb5eef6904305703c2/UI/Config/ConfigManager.cs#L177-L206"
+        accessed: "2026-12-24"
+
+  - id: mgba.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/mGBA"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: mGBA 模擬器設定與遊戲庫清單
+        purpose: mGBA 是在電腦上執行 Game Boy Advance 遊戲的模擬器（模仿遊戲主機運作的程式）。這裡保存模擬器設定、介面設定，以及遊戲庫清單的資料庫。
+        if_deleted: 調整過的模擬器設定和介面設定會消失，遊戲庫清單也需要重新建立。
+        advice: 遊戲存檔和即時存檔（遊戲當下狀態的快照）預設放在遊戲檔案旁邊，但位置可以更改，也可能被設定到這個資料夾裡。使用可攜模式（資料跟著程式資料夾走）時，設定不在這裡。
+      en:
+        name: mGBA Emulator Settings and Game Library List
+        purpose: mGBA is an emulator (a program that imitates a game console) for running Game Boy Advance games on a computer. This folder keeps emulator settings, interface settings and the database for the game library list.
+        if_deleted: Emulator and interface settings you changed are lost, and the game library list must be built again.
+        advice: Game saves and save states (snapshots of a game at a given moment) are kept next to the game file by default, but the location can be changed and may be set to this folder. In portable mode (data stays with the program folder), settings are not kept here.
+    sources:
+      - url: "https://github.com/mgba-emu/mgba/blob/d77f1f6be967d6b13d4a2798f0a24196194bbc29/src/core/config.c#L234-L257"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mgba-emu/mgba/blob/d77f1f6be967d6b13d4a2798f0a24196194bbc29/src/platform/qt/Window.cpp#L126-L127"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mgba-emu/mgba/blob/d77f1f6be967d6b13d4a2798f0a24196194bbc29/src/core/directories.c#L62-L80"
+        accessed: "2026-12-24"
+
+  - id: scummvm.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/ScummVM"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ScummVM 遊戲存檔與設定
+        purpose: ScummVM 是讓經典冒險遊戲能在現代電腦上執行的程式。這裡保存設定檔 scummvm.ini，其中包含加入過的遊戲清單和各遊戲的設定；預設也有名為 Saved games 的子資料夾，存放遊戲存檔。
+        if_deleted: 遊戲清單和設定會消失。存檔若放在預設位置，遊戲進度也會一起消失。
+        advice: 存檔位置可以在設定裡更改。使用可攜模式（資料跟著程式資料夾走）時，設定和存檔預設在程式旁邊。
+      en:
+        name: ScummVM Game Saves and Settings
+        purpose: ScummVM is a program that lets classic adventure games run on modern computers. This folder keeps the settings file scummvm.ini, which includes the list of games you added and the settings for each game. By default it also has a subfolder named Saved games that holds game saves.
+        if_deleted: The game list and settings are lost. If saves are kept in the default location, game progress is lost as well.
+        advice: The save location can be changed in the settings. In portable mode (data stays with the program folder), settings and saves are next to the program by default.
+    sources:
+      - url: "https://github.com/scummvm/scummvm/blob/b2a3af88fa394bd56495f4a84a6785d2d296fa37/doc/docportal/use_scummvm/save_load_games.rst#L52-L58"
+        accessed: "2026-12-24"
+      - url: "https://github.com/scummvm/scummvm/blob/b2a3af88fa394bd56495f4a84a6785d2d296fa37/doc/docportal/advanced_topics/configuration_file.rst#L16-L19"
+        accessed: "2026-12-24"
+      - url: "https://github.com/scummvm/scummvm/blob/b2a3af88fa394bd56495f4a84a6785d2d296fa37/backends/saves/windows/windows-saves.cpp#L37-L55"
+        accessed: "2026-12-24"
+
+  - id: vita3k.storage
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Vita3K"
+        - "{RoamingAppData}/Vita3K/Vita3K"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vita3K 模擬器遊戲與存檔
+        purpose: Vita3K 是在電腦上執行 PlayStation Vita 遊戲的模擬器（模仿遊戲主機運作的程式）。這裡預設是模擬器的虛擬儲存空間，內容放在內層同名的資料夾，遊戲存檔位於其中的 ux0 子資料夾。
+        if_deleted: 存在這裡的遊戲進度會消失，安裝到虛擬儲存空間的內容也會一起消失。
+        advice: 虛擬儲存空間可以在設定裡改到其他位置。模擬器程式旁有名為 portable 的資料夾時，資料會改放在那裡。模擬器設定檔預設在程式旁邊，不在這裡。
+      en:
+        name: Vita3K Emulator Games and Saves
+        purpose: Vita3K is an emulator (a program that imitates a game console) for running PlayStation Vita games on a computer. By default this folder is the emulator's virtual storage. The contents are in an inner folder with the same name, and game saves are in its ux0 subfolder.
+        if_deleted: Game progress stored here is lost, along with content installed to the virtual storage.
+        advice: The virtual storage can be moved to another location in the settings. If there is a folder named portable next to the emulator program, data is kept there instead. The emulator's settings file is next to the program by default, not here.
+    sources:
+      - url: "https://github.com/Vita3K/Vita3K/blob/9dac1d0d774911a610acb7a18a63921372c565e3/vita3k/app/src/app_init.cpp#L289-L332"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Vita3K/Vita3K/blob/9dac1d0d774911a610acb7a18a63921372c565e3/cmake/version.cmake#L5-L6"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Vita3K/Vita3K/blob/9dac1d0d774911a610acb7a18a63921372c565e3/vita3k/gui-qt/src/save_data_manager_dialog.cpp#L245-L247"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Vita3K/Vita3K/blob/9dac1d0d774911a610acb7a18a63921372c565e3/vita3k/config/include/config/config.h#L182"
+        accessed: "2026-12-24"
+      - url: "https://wiki.libsdl.org/SDL3/SDL_GetPrefPath"
+        accessed: "2026-12-24"
+
+  - id: xemu.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/xemu"
+        - "{RoamingAppData}/xemu/xemu"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: xemu 模擬器設定
+        purpose: xemu 是在電腦上執行初代 Xbox 遊戲的模擬器（模仿遊戲主機運作的程式）。這裡保存設定檔 xemu.toml，預設也有 eeprom.bin，也就是虛擬主機本身的系統設定資料。內容放在內層同名的資料夾。
+        if_deleted: 調整過的模擬器設定會消失，包括指定過的各項系統檔案和虛擬硬碟位置，虛擬主機的系統設定資料也會一起消失。
+        advice: 虛擬硬碟檔案的位置由使用者指定，若剛好放在這裡，其中的遊戲存檔也會受影響。設定檔 xemu.toml 放在模擬器程式旁時，資料會改用程式所在的資料夾。
+      en:
+        name: xemu Emulator Settings
+        purpose: xemu is an emulator (a program that imitates a game console) for running original Xbox games on a computer. This folder keeps the settings file xemu.toml and, by default, eeprom.bin, which holds the virtual console's own system settings. The contents are in an inner folder with the same name.
+        if_deleted: Emulator settings you changed are lost, including the chosen locations of system files and the virtual hard disk. The virtual console's system settings are lost as well.
+        advice: The location of the virtual hard disk file is chosen by the user. If it happens to be here, the game saves inside it are also affected. If the xemu.toml settings file is next to the emulator program, the program's folder is used instead.
+    sources:
+      - url: "https://github.com/xemu-project/xemu/blob/ed6d2262827e7725e4471f71c29119361b3a96c4/ui/xemu-settings.cc#L51-L118"
+        accessed: "2026-12-24"
+      - url: "https://github.com/xemu-project/xemu/blob/ed6d2262827e7725e4471f71c29119361b3a96c4/config_spec.yml#L363-L366"
+        accessed: "2026-12-24"
+      - url: "https://wiki.libsdl.org/SDL3/SDL_GetPrefPath"
+        accessed: "2026-12-24"
+
+  - id: xenia.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Xenia"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Xenia 模擬器存檔與設定
+        purpose: Xenia 是在電腦上執行 Xbox 360 遊戲的模擬器（模仿遊戲主機運作的程式）。這裡預設保存模擬器設定，以及 content 子資料夾裡的遊戲存檔等內容；也可能有 cache 子資料夾，存放加快執行速度用的檔案。
+        if_deleted: 存在這裡的遊戲進度和模擬器設定會消失。
+        advice: 模擬器程式旁有 portable.txt 檔案時，資料會改放在程式所在的資料夾。各項資料的位置也可以在設定裡更改。
+      en:
+        name: Xenia Emulator Saves and Settings
+        purpose: Xenia is an emulator (a program that imitates a game console) for running Xbox 360 games on a computer. By default this folder keeps emulator settings and a content subfolder with game saves and similar content. It may also have a cache subfolder with files used to speed things up.
+        if_deleted: Game progress and emulator settings stored here are lost.
+        advice: If there is a portable.txt file next to the emulator program, data is kept in the program's folder instead. The location of each kind of data can also be changed in the settings.
+    sources:
+      - url: "https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/src/xenia/app/xenia_main.cc#L71-L89"
+        accessed: "2026-12-24"
+      - url: "https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/src/xenia/app/xenia_main.cc#L415-L460"
+        accessed: "2026-12-24"
+      - url: "https://github.com/xenia-project/xenia/blob/95a5c3ee250f80c3b9d139658649d9ffb6db3eec/src/xenia/base/filesystem_win.cc#L52-L61"
+        accessed: "2026-12-24"
+
+  - id: ldtk.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/LDtk"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LDtk 關卡編輯器設定
+        purpose: LDtk 是製作 2D 遊戲關卡的編輯器。這裡的 settings 子資料夾保存個人偏好設定，以及最近開啟的專案和資料夾清單。
+        if_deleted: 調整過的偏好設定和最近開啟的專案清單會消失。
+        advice: 清單只記錄專案的位置。專案檔案由使用者自行選擇存放位置，若曾存進這個資料夾，也會受到影響。
+      en:
+        name: LDtk Level Editor Settings
+        purpose: LDtk is an editor for making 2D game levels. The settings subfolder here keeps personal preferences and the lists of recently opened projects and folders.
+        if_deleted: Preferences you changed and the list of recently opened projects are lost.
+        advice: The list only records where projects are located. Project files are saved wherever the user chooses. Any that were saved in this folder are affected as well.
+    sources:
+      - url: "https://github.com/deepnight/ldtk/blob/2b7b5512f2f88fa281cb6492debbb26ead7838d4/app/nwjs/electron-shim.js#L32-L39"
+        accessed: "2026-12-24"
+      - url: "https://github.com/deepnight/ldtk/blob/2b7b5512f2f88fa281cb6492debbb26ead7838d4/src/electron.common/Settings.hx#L33-L38"
+        accessed: "2026-12-24"
+      - url: "https://github.com/deepnight/ldtk/blob/2b7b5512f2f88fa281cb6492debbb26ead7838d4/src/electron.common/Settings.hx#L331-L338"
+        accessed: "2026-12-24"

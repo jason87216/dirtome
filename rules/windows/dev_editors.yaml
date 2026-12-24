@@ -809,3 +809,739 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/zed-industries/zed/blob/dc2520c2319d83b076bd222a75da1c140290e253/crates/paths/src/paths.rs#L316-L372"
         accessed: "2026-12-23"
+
+  - id: cygwin.installation
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{SystemDrive}/cygwin64"
+        - "{SystemDrive}/cygwin"
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cygwin 安裝資料夾
+        purpose: Cygwin（在 Windows 上提供類 Unix 命令列與工具的環境）的預設安裝位置，存放程式本體和透過它安裝的套件（可另外加裝的軟體）。home 子資料夾通常是在 Cygwin 裡工作時使用的個人資料夾。
+        if_deleted: Cygwin 與安裝在其中的工具都無法使用，需要重新安裝。只存在 home 子資料夾的個人檔案會遺失。
+        advice: 這裡的程式可能已設定成在背景執行的 Windows 服務，其他工具也可能使用這裡的命令。安裝時可以選擇別的位置。
+      en:
+        name: Cygwin Installation Folder
+        purpose: This is the default installation location of Cygwin (an environment that provides a Unix-like command line and tools on Windows). It holds the program itself and packages (additional software) installed through it. The home subfolder is usually the personal folder used while working in Cygwin.
+        if_deleted: Cygwin and the tools installed in it stop working and must be installed again. Personal files stored only in the home subfolder are lost.
+        advice: Programs here may have been set up as Windows services that run in the background, and other tools may use the commands here. A different location can be chosen during installation.
+    sources:
+      - url: "https://cygwin.com/cygwin-ug-net/setup-net.html#setup-dir"
+        accessed: "2026-12-24"
+      - url: "https://sourceware.org/git/?p=cygwin-apps/setup.git;a=blob;f=mount.cc;hb=7acf6381077a05ac6f2b5c33b6d722b274ab0e24#l376"
+        accessed: "2026-12-24"
+      - url: "https://cygwin.com/faq.html#faq.setup.uninstall-all"
+        accessed: "2026-12-24"
+      - url: "https://cygwin.com/cygwin-ug-net/ntsec.html#ntsec-mapping-nsswitch-home"
+        accessed: "2026-12-24"
+
+  - id: oh-my-posh.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/oh-my-posh"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Oh My Posh 狀態、登入憑證與記錄檔
+        purpose: Oh My Posh（美化命令列提示文字的工具）在此保存執行狀態、下載過的網路內容和記錄檔，也保存使用者開啟或關閉的功能選項。若曾用它登入 GitHub Copilot 等服務，登入憑證（用來證明身分的資料）也會存在這裡。
+        if_deleted: 工具下次執行時會重新建立這個資料夾，但已保存的功能選項與登入憑證會消失，需要重新設定或登入。過去的記錄檔也會遺失。
+        advice: 若是以 MSIX（Windows 的應用程式封裝格式）版本安裝，資料會放在 AppData/Local/Packages 底下的對應資料夾。
+      en:
+        name: Oh My Posh State, Sign-in Credentials and Logs
+        purpose: Oh My Posh (a tool that styles the command line prompt) keeps running state, previously downloaded web content and log files here, along with features the user has turned on or off. If it has been used to sign in to services such as GitHub Copilot, the sign-in credentials (data that proves identity) are stored here too.
+        if_deleted: The tool creates this folder again the next time it runs, but saved feature choices and sign-in credentials are gone and must be set up or signed in to again. Past log files are also lost.
+        advice: If the MSIX version (a Windows app package format) is installed, the data is kept in the matching folder under AppData/Local/Packages.
+    sources:
+      - url: "https://github.com/JanDeDobbeleer/oh-my-posh/blob/495a3c0e5d4c6652c1cdf64b7baf5fe4bfa8820c/src/cache/path_windows.go#L13-L28"
+        accessed: "2026-12-24"
+      - url: "https://github.com/JanDeDobbeleer/oh-my-posh/blob/495a3c0e5d4c6652c1cdf64b7baf5fe4bfa8820c/src/cache/path.go#L46-L63"
+        accessed: "2026-12-24"
+      - url: "https://github.com/JanDeDobbeleer/oh-my-posh/blob/495a3c0e5d4c6652c1cdf64b7baf5fe4bfa8820c/src/cli/enable.go#L45-L54"
+        accessed: "2026-12-24"
+      - url: "https://github.com/JanDeDobbeleer/oh-my-posh/blob/495a3c0e5d4c6652c1cdf64b7baf5fe4bfa8820c/src/cli/auth/tui/copilot.go#L84-L94"
+        accessed: "2026-12-24"
+      - url: "https://github.com/JanDeDobbeleer/oh-my-posh/blob/495a3c0e5d4c6652c1cdf64b7baf5fe4bfa8820c/src/runtime/http/download.go#L70-L80"
+        accessed: "2026-12-24"
+      - url: "https://github.com/JanDeDobbeleer/oh-my-posh/blob/495a3c0e5d4c6652c1cdf64b7baf5fe4bfa8820c/src/cli/root.go#L84-L97"
+        accessed: "2026-12-24"
+
+  - id: wezterm.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/wezterm"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WezTerm 個人設定
+        purpose: WezTerm（終端機軟體，用來輸入文字指令的視窗）會從這裡讀取使用者建立的設定檔 wezterm.lua，以及拆分出來的其他 Lua（一種程式語言）設定檔。
+        if_deleted: 只存在這裡的設定會遺失，需要重新建立。找不到其他設定檔時，WezTerm 會改用內建的預設設定。
+        advice: 設定檔也可能直接放在使用者資料夾，名稱為 .wezterm.lua，或由環境變數（系統提供給程式讀取的設定值）指定到別處。
+      en:
+        name: WezTerm Personal Settings
+        purpose: WezTerm (a terminal, meaning a window for typing text commands) reads the user's configuration file wezterm.lua from here, along with any other configuration files written in Lua (a programming language) that were split out of it.
+        if_deleted: Settings stored only here are lost and must be created again. If no other configuration file is found, WezTerm uses its built-in defaults.
+        advice: The configuration file may instead sit directly in the user folder as .wezterm.lua, or be pointed elsewhere by an environment variable (a system-provided value that programs read).
+    sources:
+      - url: "https://github.com/wezterm/wezterm/blob/5bd1a6af071cb65279e1bd0bd2aa2b455adb0050/docs/config/files.md?plain=1#L36-L66"
+        accessed: "2026-12-24"
+      - url: "https://github.com/wezterm/wezterm/blob/5bd1a6af071cb65279e1bd0bd2aa2b455adb0050/docs/config/files.md?plain=1#L169-L182"
+        accessed: "2026-12-24"
+      - url: "https://github.com/wezterm/wezterm/blob/5bd1a6af071cb65279e1bd0bd2aa2b455adb0050/config/src/lib.rs#L385-L402"
+        accessed: "2026-12-24"
+
+  - id: winmerge.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/WinMerge"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WinMerge 自訂篩選器與使用者資料
+        purpose: WinMerge（比對檔案與資料夾差異的軟體）預設在此保存使用者建立的檔案篩選器、自訂配色和外掛（擴充功能）設定。程式當掉時，診斷報告也會放在這裡。
+        if_deleted: 只存在這裡的篩選器、配色與外掛設定會遺失，需要重新建立。過去的當機診斷報告也會消失。
+        advice: WinMerge 可以改用「文件」資料夾保存使用者資料，篩選器的位置也能另外指定。
+      en:
+        name: WinMerge Custom Filters and User Data
+        purpose: WinMerge (software that compares files and folders) by default keeps file filters created by the user, custom color schemes and plugin (add-on) settings here. Diagnostic reports are also placed here when the program crashes.
+        if_deleted: Filters, color schemes and plugin settings stored only here are lost and must be created again. Past crash reports are also gone.
+        advice: WinMerge can be set to keep user data in the Documents folder instead, and the filter location can be chosen separately.
+    sources:
+      - url: "https://github.com/WinMerge/winmerge/blob/f96502e7bb6999f95e363dd77e75f71b53c1a351/Src/Common/Environment.cpp#L139-L150"
+        accessed: "2026-12-24"
+      - url: "https://github.com/WinMerge/winmerge/blob/f96502e7bb6999f95e363dd77e75f71b53c1a351/Src/FileFiltersDlg.cpp#L478-L488"
+        accessed: "2026-12-24"
+      - url: "https://github.com/WinMerge/winmerge/blob/f96502e7bb6999f95e363dd77e75f71b53c1a351/Src/ColorSchemes.cpp#L13-L20"
+        accessed: "2026-12-24"
+      - url: "https://github.com/WinMerge/winmerge/blob/f96502e7bb6999f95e363dd77e75f71b53c1a351/Src/InternalPlugins.cpp#L819-L830"
+        accessed: "2026-12-24"
+      - url: "https://github.com/WinMerge/winmerge/blob/f96502e7bb6999f95e363dd77e75f71b53c1a351/Src/OptionsInit.cpp#L229"
+        accessed: "2026-12-24"
+      - url: "https://github.com/WinMerge/winmerge/blob/f96502e7bb6999f95e363dd77e75f71b53c1a351/Src/CrashLogger/CrashLogger.cpp#L258-L278"
+        accessed: "2026-12-24"
+
+  - id: alacritty.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/alacritty"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Alacritty 個人設定
+        purpose: Alacritty（終端機軟體，用來輸入文字指令的視窗）會從這裡讀取使用者建立的設定檔 alacritty.toml。拆分出來的配色或快速鍵設定檔也可能放在這裡。
+        if_deleted: 只存在這裡的設定會遺失。Alacritty 不會自動產生設定檔，需要由使用者重新建立。
+        advice: 設定檔可以引用其他位置的檔案，因此部分設定可能不在這個資料夾。
+      en:
+        name: Alacritty Personal Settings
+        purpose: Alacritty (a terminal, meaning a window for typing text commands) reads the user's configuration file alacritty.toml from here. Color or keyboard shortcut files split out of it may be kept here too.
+        if_deleted: Settings stored only here are lost. Alacritty does not generate a configuration file on its own, so the user must create it again.
+        advice: The configuration file can refer to files in other locations, so some settings may not be in this folder.
+    sources:
+      - url: "https://github.com/alacritty/alacritty/blob/407c3980a89f5e938d0bc3facfa2222fe0af2a79/README.md?plain=1#L64-L75"
+        accessed: "2026-12-24"
+      - url: "https://github.com/alacritty/alacritty/blob/407c3980a89f5e938d0bc3facfa2222fe0af2a79/extra/man/alacritty.5.scd#L23-L48"
+        accessed: "2026-12-24"
+      - url: "https://github.com/alacritty/alacritty/blob/407c3980a89f5e938d0bc3facfa2222fe0af2a79/alacritty/src/config/mod.rs#L400-L404"
+        accessed: "2026-12-24"
+
+  - id: netbeans.user-directory
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/NetBeans"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NetBeans 個人設定
+        purpose: Apache NetBeans（撰寫程式用的整合開發環境）預設在此依版本分別保存個人設定，讓程式下次開啟時恢復先前的狀態。記錄檔和其他執行時產生的檔案也放在這裡。
+        if_deleted: 只存在這裡的個人設定會遺失，需要重新調整。過去的記錄檔也會消失。
+        advice: 每個版本使用各自的子資料夾。啟動時若指定了其他位置，設定會存放在別處。
+      en:
+        name: NetBeans Personal Settings
+        purpose: Apache NetBeans (an integrated development environment for writing programs) by default keeps personal settings here, separately for each version, so that it can restore its previous state the next time it opens. Log files and other files produced while running are also kept here.
+        if_deleted: Personal settings stored only here are lost and must be adjusted again. Past log files are also gone.
+        advice: Each version uses its own subfolder. If another location is specified at startup, the settings are stored elsewhere.
+    sources:
+      - url: "https://github.com/apache/netbeans/blob/c507528c85b9d26586b6225f76d5d399549f2ec6/nb/ide.launcher/netbeans.conf#L19-L59"
+        accessed: "2026-12-24"
+      - url: "https://github.com/apache/netbeans/blob/c507528c85b9d26586b6225f76d5d399549f2ec6/nb/ide.launcher/windows/nblauncher.cpp#L441-L449"
+        accessed: "2026-12-24"
+      - url: "https://netbeans.apache.org/wiki/main/netbeansdevelopperfaq/DevFaqUserDir/"
+        accessed: "2026-12-24"
+
+  - id: netbeans.local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/NetBeans"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NetBeans 快取資料
+        purpose: Apache NetBeans（撰寫程式用的整合開發環境）預設把快取（為了加快處理而暫存的資料）放在這裡的 Cache 子資料夾，並依版本分開存放。
+        if_deleted: 已暫存的資料會消失。官方資料只說明了快取的位置，因此無法確認是否還有其他內容，以及能否全部重新產生。
+        advice: 個人設定另外放在 AppData/Roaming/NetBeans。啟動時若指定了其他位置，快取會存放在別處。
+      en:
+        name: NetBeans Cached Data
+        purpose: Apache NetBeans (an integrated development environment for writing programs) by default places its cache (data kept temporarily to speed up work) in the Cache subfolder here, separately for each version.
+        if_deleted: The cached data is gone. Official material only describes the cache location, so it is not confirmed whether other content exists or whether everything can be produced again.
+        advice: Personal settings are kept separately in AppData/Roaming/NetBeans. If another location is specified at startup, the cache is stored elsewhere.
+    sources:
+      - url: "https://github.com/apache/netbeans/blob/c507528c85b9d26586b6225f76d5d399549f2ec6/nb/ide.launcher/netbeans.conf#L19-L59"
+        accessed: "2026-12-24"
+      - url: "https://github.com/apache/netbeans/blob/c507528c85b9d26586b6225f76d5d399549f2ec6/nb/ide.launcher/windows/nblauncher.cpp#L451-L459"
+        accessed: "2026-12-24"
+
+  - id: beyond-compare.settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Scooter Software"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Beyond Compare 設定與已儲存的比對
+        purpose: Beyond Compare（比對檔案與資料夾差異的軟體，由 Scooter Software 開發）在此依主要版本分別保存已儲存的比對工作、自訂檔案格式和其他偏好設定。
+        if_deleted: 只存在這裡的比對工作、自訂格式與偏好設定會遺失，需要重新建立。
+        advice: 若採用可攜式安裝（程式與設定放在同一個資料夾），設定會跟程式放在一起，不在這裡。
+      en:
+        name: Beyond Compare Settings and Saved Comparisons
+        purpose: Beyond Compare (software from Scooter Software that compares files and folders) keeps saved comparison sessions, custom file formats and other preferences here, separately for each major version.
+        if_deleted: Sessions, custom formats and preferences stored only here are lost and must be created again.
+        advice: In a portable installation (the program and its settings share one folder), the settings stay with the program instead of here.
+    sources:
+      - url: "https://www.scootersoftware.com/v5help/where_settings_are_stored.html"
+        accessed: "2026-12-24"
+
+  - id: clink.profile
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/clink"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Clink 個人設定與指令紀錄
+        purpose: Clink（為 Windows 命令提示字元增加自動完成等功能的工具）預設在此保存設定、輸入過的指令紀錄和記錄檔。使用者加入的 Lua 指令碼（擴充功能用的小程式）與配色主題也可能放在這裡。
+        if_deleted: 只存在這裡的設定、指令紀錄、指令碼與主題會遺失，需要重新建立或加入。
+        advice: 指令紀錄可能包含曾經輸入的敏感內容。資料位置可以更改，因此不一定都在這裡。
+      en:
+        name: Clink Personal Settings and Command History
+        purpose: Clink (a tool that adds features such as auto-completion to the Windows Command Prompt) by default keeps its settings, the history of typed commands and a log file here. Lua scripts (small programs that add features) and color themes added by the user may be kept here too.
+        if_deleted: Settings, command history, scripts and themes stored only here are lost and must be created or added again.
+        advice: The command history may contain sensitive content that was typed before. The data location can be changed, so the data is not always here.
+    sources:
+      - url: "https://github.com/chrisant996/clink/blob/b2497fbe755e3469a1cbddd85fc457f69af32189/docs/clink.md?plain=1#L896-L952"
+        accessed: "2026-12-24"
+      - url: "https://github.com/chrisant996/clink/blob/b2497fbe755e3469a1cbddd85fc457f69af32189/docs/clink.md?plain=1#L1941-L1947"
+        accessed: "2026-12-24"
+      - url: "https://github.com/chrisant996/clink/blob/b2497fbe755e3469a1cbddd85fc457f69af32189/docs/clink.md?plain=1#L761-L764"
+        accessed: "2026-12-24"
+      - url: "https://github.com/chrisant996/clink/blob/b2497fbe755e3469a1cbddd85fc457f69af32189/clink/app/src/utils/app_context.cpp#L181-L195"
+        accessed: "2026-12-24"
+
+  - id: codeblocks.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/CodeBlocks"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Code::Blocks 個人設定
+        purpose: Code::Blocks（撰寫 C、C++ 等程式的整合開發環境）通常在此保存主要設定檔 default.conf。
+        if_deleted: 只存在這裡的設定會遺失，需要重新調整。若程式所在的資料夾也沒有設定檔，Code::Blocks 會在這裡建立新的設定檔。
+        advice: 若設定成可攜式使用（把設定檔放在程式所在的資料夾），設定不一定在這裡。
+      en:
+        name: Code::Blocks Personal Settings
+        purpose: Code::Blocks (an integrated development environment for writing programs in languages such as C and C++) usually keeps its main settings file, default.conf, here.
+        if_deleted: Settings stored only here are lost and must be adjusted again. If the program's own folder has no settings file either, Code::Blocks creates a new one here.
+        advice: If it is set up for portable use (the settings file is placed in the program's folder), the settings may not be here.
+    sources:
+      - url: "https://wiki.codeblocks.org/index.php/FAQ-Settings"
+        accessed: "2026-12-24"
+
+  - id: gitui.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/gitui"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GitUI 快速鍵與配色設定
+        purpose: GitUI（在終端機，也就是文字指令視窗中操作 Git 版本紀錄的工具）會從這裡讀取使用者自訂的快速鍵設定檔 key_bindings.ron 和配色設定檔 theme.ron。
+        if_deleted: 只存在這裡的快速鍵與配色設定會遺失，需要重新建立。
+        advice: 記錄檔另外放在 AppData/Local/gitui。
+      en:
+        name: GitUI Keyboard Shortcut and Color Settings
+        purpose: GitUI (a tool for working with Git version history in a terminal, meaning a text command window) reads the user's custom keyboard shortcut file key_bindings.ron and color file theme.ron from here.
+        if_deleted: Shortcut and color settings stored only here are lost and must be created again.
+        advice: The log file is kept separately in AppData/Local/gitui.
+    sources:
+      - url: "https://github.com/gitui-org/gitui/blob/d7214eccb3cac52ce3f8d9ca18f218671821eeee/KEY_CONFIG.md?plain=1#L22-L27"
+        accessed: "2026-12-24"
+      - url: "https://github.com/gitui-org/gitui/blob/d7214eccb3cac52ce3f8d9ca18f218671821eeee/THEMES.md?plain=1#L8-L17"
+        accessed: "2026-12-24"
+      - url: "https://github.com/gitui-org/gitui/blob/d7214eccb3cac52ce3f8d9ca18f218671821eeee/src/args.rs#L229-L239"
+        accessed: "2026-12-24"
+
+  - id: gitui.logs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/gitui"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GitUI 記錄檔
+        purpose: GitUI（在終端機，也就是文字指令視窗中操作 Git 版本紀錄的工具）在啟用記錄功能時，預設把記錄檔 gitui.log 放在這裡，供排查問題時參考。
+        if_deleted: 過去的執行記錄會遺失，之後排查問題時可能少了線索。官方只說明這裡有記錄檔，因此無法確認是否還有其他資料。
+        advice: 快速鍵與配色設定另外放在 AppData/Roaming/gitui。
+      en:
+        name: GitUI Log File
+        purpose: When logging is turned on, GitUI (a tool for working with Git version history in a terminal, meaning a text command window) by default places its log file gitui.log here for use in troubleshooting.
+        if_deleted: Past run logs are lost, which may leave fewer clues when troubleshooting later. Official material only mentions the log file here, so it is not confirmed whether other data exists.
+        advice: Keyboard shortcut and color settings are kept separately in AppData/Roaming/gitui.
+    sources:
+      - url: "https://github.com/gitui-org/gitui/blob/d7214eccb3cac52ce3f8d9ca18f218671821eeee/README.md?plain=1#L256-L263"
+        accessed: "2026-12-24"
+      - url: "https://github.com/gitui-org/gitui/blob/d7214eccb3cac52ce3f8d9ca18f218671821eeee/src/args.rs#L195-L227"
+        accessed: "2026-12-24"
+
+  - id: goose.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Block/goose"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Goose 設定與對話紀錄
+        purpose: Goose（在電腦上執行工作的 AI 代理工具）在此保存設定、工具權限、自訂的模型服務與提示詞，以及對話紀錄、指令紀錄和記錄檔。若設定成以檔案保存密鑰，API 金鑰（連線服務用的密碼）也會放在這裡。
+        if_deleted: 只存在這裡的設定、對話與指令紀錄會遺失。以檔案保存的金鑰也會消失，需要重新設定。
+        advice: 對話與記錄檔可能包含敏感內容。部分資料另外放在 AppData/Local/Block/goose，密鑰也可能存在 Windows 認證管理員。
+      en:
+        name: Goose Settings and Conversation History
+        purpose: Goose (an AI agent tool that carries out tasks on the computer) keeps settings, tool permissions, custom model services and prompts here, along with conversation history, command history and log files. If it is set to store secrets in a file, API keys (passwords for connecting to services) are kept here too.
+        if_deleted: Settings, conversations and command history stored only here are lost. Keys stored in a file are also gone and must be set up again.
+        advice: Conversations and logs may contain sensitive content. Some data is kept separately in AppData/Local/Block/goose, and secrets may instead be stored in Windows Credential Manager.
+    sources:
+      - url: "https://github.com/aaif-goose/goose/blob/bdaead165409117679e8b6b9e127a6b66ea3b8ea/documentation/docs/guides/config-files.md?plain=1#L9-L22"
+        accessed: "2026-12-24"
+      - url: "https://github.com/aaif-goose/goose/blob/bdaead165409117679e8b6b9e127a6b66ea3b8ea/documentation/docs/guides/logs.md?plain=1#L10-L35"
+        accessed: "2026-12-24"
+      - url: "https://github.com/aaif-goose/goose/blob/bdaead165409117679e8b6b9e127a6b66ea3b8ea/documentation/docs/getting-started/providers.md?plain=1#L503"
+        accessed: "2026-12-24"
+      - url: "https://github.com/aaif-goose/goose/blob/bdaead165409117679e8b6b9e127a6b66ea3b8ea/documentation/docs/troubleshooting/known-issues.md?plain=1#L195-L198"
+        accessed: "2026-12-24"
+
+  - id: helix.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/helix"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Helix 編輯器個人設定
+        purpose: Helix（在終端機，也就是文字指令視窗中使用的編輯器）在此保存設定檔 config.toml、程式語言設定和自訂佈景主題，也記錄使用者信任哪些專案資料夾。自行編譯安裝時，語法檔案（讓編輯器辨識程式語言的資料）也可能放在這裡。
+        if_deleted: 只存在這裡的設定、佈景主題與信任紀錄會遺失，需要重新建立。若語法檔案也放在這裡，相關的語法顯示功能可能無法使用。
+        advice: 這裡的 runtime 項目可能是指向其他資料夾的連結，內容實際存放在別處。
+      en:
+        name: Helix Editor Personal Settings
+        purpose: Helix (an editor used in a terminal, meaning a text command window) keeps its config.toml settings file, programming language settings and custom themes here, and records which project folders the user trusts. When it is built from source, syntax files (data that lets the editor recognize programming languages) may be kept here too.
+        if_deleted: Settings, themes and trust records stored only here are lost and must be created again. If syntax files are also kept here, related syntax display features may not work.
+        advice: The runtime item here may be a link to another folder, with the content actually stored elsewhere.
+    sources:
+      - url: "https://github.com/helix-editor/helix/blob/ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4/book/src/configuration.md?plain=1#L3-L6"
+        accessed: "2026-12-24"
+      - url: "https://github.com/helix-editor/helix/blob/ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4/book/src/themes.md?plain=1#L18"
+        accessed: "2026-12-24"
+      - url: "https://github.com/helix-editor/helix/blob/ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4/book/src/workspace-trust.md?plain=1#L63-L76"
+        accessed: "2026-12-24"
+      - url: "https://github.com/helix-editor/helix/blob/ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4/book/src/building-from-source.md?plain=1#L94-L99"
+        accessed: "2026-12-24"
+      - url: "https://github.com/helix-editor/helix/blob/ffcec2edeb996a0169ca50e5d3e707cf1a1fb4b4/helix-loader/src/lib.rs#L120-L161"
+        accessed: "2026-12-24"
+
+  - id: kate.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/kate"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kate 編輯器工作階段與個人設定
+        purpose: Kate（KDE 社群開發的文字編輯器）在此保存工作階段（記住開啟了哪些檔案與視窗狀態的紀錄）、錄製的鍵盤巨集（可重複播放的按鍵操作），以及外部工具等擴充功能的設定。
+        if_deleted: 只存在這裡的工作階段、鍵盤巨集與擴充功能設定會遺失，需要重新建立。工作階段中開啟的檔案若存放在別處，檔案本身不在這個資料夾內。
+        advice: 工作階段中尚未存檔的內容可能另外暫存在 AppData/Roaming 底下。
+      en:
+        name: Kate Editor Sessions and Personal Settings
+        purpose: Kate (a text editor developed by the KDE community) keeps sessions (records of which files were open and the window state), recorded keyboard macros (key sequences that can be replayed) and settings for add-ons such as external tools here.
+        if_deleted: Sessions, keyboard macros and add-on settings stored only here are lost and must be created again. Files opened in a session that are stored elsewhere are not themselves in this folder.
+        advice: Unsaved content in a session may be held separately under AppData/Roaming.
+    sources:
+      - url: "https://github.com/KDE/kate/blob/290198ff97a7964f3ddcffd8b2cf463f930558aa/apps/kate/main.cpp#L600-L605"
+        accessed: "2026-12-24"
+      - url: "https://github.com/KDE/kate/blob/290198ff97a7964f3ddcffd8b2cf463f930558aa/apps/lib/session/katesessionmanager.cpp#L646-L657"
+        accessed: "2026-12-24"
+      - url: "https://github.com/KDE/kate/blob/290198ff97a7964f3ddcffd8b2cf463f930558aa/addons/keyboardmacros/keyboardmacrosplugin.cpp#L37-L42"
+        accessed: "2026-12-24"
+      - url: "https://github.com/KDE/kate/blob/290198ff97a7964f3ddcffd8b2cf463f930558aa/addons/externaltools/externaltoolsplugin.cpp#L35-L39"
+        accessed: "2026-12-24"
+      - url: "https://github.com/KDE/kate/blob/290198ff97a7964f3ddcffd8b2cf463f930558aa/apps/lib/katestashmanager.cpp#L18-L23"
+        accessed: "2026-12-24"
+      - url: "https://github.com/qt/qtbase/blob/0db4321f2f13c6870283f3fcc0f1a462fd7cf663/src/corelib/io/qstandardpaths.cpp#L178-L204"
+        accessed: "2026-12-24"
+
+  - id: starship.session-logs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cache/starship"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Starship 記錄檔
+        purpose: Starship（自訂命令列提示文字的工具）預設在此為每個終端機（文字指令視窗）工作階段存放記錄檔，內容是執行時的警告與錯誤。
+        if_deleted: 過去的警告與錯誤紀錄會遺失，之後排查問題時可能少了線索。Starship 下次執行時會重新建立這個資料夾。
+        advice: Starship 會自行移除超過 24 小時未更新的工作階段記錄檔。記錄檔的位置可以更改。
+      en:
+        name: Starship Log Files
+        purpose: By default, Starship (a tool for customizing the command line prompt) keeps a log file here for each terminal (text command window) session, containing warnings and errors from running.
+        if_deleted: Past warning and error records are lost, which may leave fewer clues when troubleshooting later. Starship creates this folder again the next time it runs.
+        advice: Starship removes session log files that have not been updated for more than 24 hours on its own. The log location can be changed.
+    sources:
+      - url: "https://github.com/starship/starship/blob/05a25d180476c15c0491a51e932f442846ce4693/docs/config/README.md?plain=1#L47-L66"
+        accessed: "2026-12-24"
+      - url: "https://github.com/starship/starship/blob/05a25d180476c15c0491a51e932f442846ce4693/src/logger.rs#L22-L82"
+        accessed: "2026-12-24"
+      - url: "https://github.com/starship/starship/blob/05a25d180476c15c0491a51e932f442846ce4693/src/logger.rs#L85-L95"
+        accessed: "2026-12-24"
+
+  - id: sublime-merge.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Sublime Merge"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sublime Merge 個人設定與套件
+        purpose: Sublime Merge（操作 Git 版本紀錄的圖形介面軟體）在此保存使用者加入的套件（提供佈景主題、選單與語法顯示的擴充內容），以及自訂的快速鍵與選單。
+        if_deleted: 只存在這裡的自訂快速鍵、選單與套件會遺失，需要重新建立或安裝。
+        advice: 軟體內建的套件放在程式安裝位置，與這裡不同。
+      en:
+        name: Sublime Merge Personal Settings and Packages
+        purpose: Sublime Merge (a graphical application for working with Git version history) keeps packages added by the user (extra content that provides themes, menus and syntax display) here, along with custom keyboard shortcuts and menus.
+        if_deleted: Custom shortcuts, menus and packages stored only here are lost and must be created or installed again.
+        advice: Packages that come with the software are kept in the program's installation location, which is separate from this folder.
+    sources:
+      - url: "https://www.sublimemerge.com/docs/packages"
+        accessed: "2026-12-24"
+      - url: "https://www.sublimemerge.com/docs/key_bindings"
+        accessed: "2026-12-24"
+      - url: "https://www.sublimemerge.com/docs/menus"
+        accessed: "2026-12-24"
+
+  - id: geany.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/geany"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Geany 個人設定
+        purpose: Geany（輕量的程式碼編輯與開發軟體）在此保存個人設定，以及使用者自訂的程式碼片段、檔案範本、配色和各種檔案類型的設定。使用者安裝的外掛（擴充功能）也可能放在這裡。
+        if_deleted: 只存在這裡的設定與自訂內容會遺失，需要重新建立。Geany 啟動時會補建缺少的子資料夾，但不會找回原本的自訂內容。
+        advice: 啟動時若指定了其他設定資料夾，內容會存放在別處。
+      en:
+        name: Geany Personal Settings
+        purpose: Geany (a lightweight code editor and development tool) keeps personal settings here, along with the user's own code snippets, file templates, color schemes and settings for different file types. Plugins (add-ons) installed by the user may be kept here too.
+        if_deleted: Settings and customizations stored only here are lost and must be created again. Geany creates missing subfolders when it starts, but this does not bring back the original customizations.
+        advice: If another configuration folder is specified at startup, the content is stored elsewhere.
+    sources:
+      - url: "https://github.com/geany/geany/blob/36d963df7c490cce6713f03afd994bf2633cf503/src/win32.c#L285-L291"
+        accessed: "2026-12-24"
+      - url: "https://github.com/geany/geany/blob/36d963df7c490cce6713f03afd994bf2633cf503/doc/geany.txt#L4072-L4110"
+        accessed: "2026-12-24"
+      - url: "https://github.com/geany/geany/blob/36d963df7c490cce6713f03afd994bf2633cf503/doc/geany.txt#L1610-L1612"
+        accessed: "2026-12-24"
+      - url: "https://github.com/geany/geany/blob/36d963df7c490cce6713f03afd994bf2633cf503/doc/geany.txt#L3480-L3481"
+        accessed: "2026-12-24"
+      - url: "https://github.com/geany/geany/blob/36d963df7c490cce6713f03afd994bf2633cf503/doc/geany.txt#L4229-L4234"
+        accessed: "2026-12-24"
+      - url: "https://github.com/geany/geany/blob/36d963df7c490cce6713f03afd994bf2633cf503/doc/geany.txt#L5091-L5093"
+        accessed: "2026-12-24"
+
+  - id: lapce.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/lapce"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Lapce 編輯器個人設定
+        purpose: Lapce（程式碼編輯器）在此保存個人設定檔 settings.toml、快速鍵設定檔 keymaps.toml，以及最近開啟的工作區和視窗狀態等紀錄。
+        if_deleted: 只存在這裡的設定與快速鍵會遺失，需要重新建立。最近開啟的工作區與視窗狀態也會消失。
+        advice: 外掛（擴充功能）與佈景主題另外放在 AppData/Local/lapce。可攜式版本會把資料放在程式旁邊。
+      en:
+        name: Lapce Editor Personal Settings
+        purpose: Lapce (a code editor) keeps its settings.toml settings file and keymaps.toml keyboard shortcut file here, along with records such as recently opened workspaces and window state.
+        if_deleted: Settings and shortcuts stored only here are lost and must be created again. Recently opened workspaces and window state are also gone.
+        advice: Plugins (add-ons) and themes are kept separately in AppData/Local/lapce. The portable version keeps its data next to the program.
+    sources:
+      - url: "https://github.com/lapce/lapce/blob/fb9151b0729002c3ec500fa86bf8b7bdcb2f3d77/lapce-core/src/directory.rs#L54-L69"
+        accessed: "2026-12-24"
+      - url: "https://github.com/lapce/lapce/blob/fb9151b0729002c3ec500fa86bf8b7bdcb2f3d77/lapce-core/src/directory.rs#L161-L167"
+        accessed: "2026-12-24"
+      - url: "https://github.com/lapce/lapce/blob/fb9151b0729002c3ec500fa86bf8b7bdcb2f3d77/lapce-app/src/config.rs#L565-L582"
+        accessed: "2026-12-24"
+      - url: "https://github.com/lapce/lapce/blob/fb9151b0729002c3ec500fa86bf8b7bdcb2f3d77/lapce-app/src/db.rs#L68-L75"
+        accessed: "2026-12-24"
+      - url: "https://docs.rs/directories/4.0.1/directories/struct.ProjectDirs.html"
+        accessed: "2026-12-24"
+
+  - id: lapce.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/lapce"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Lapce 編輯器外掛與佈景主題
+        purpose: Lapce（程式碼編輯器）在此保存已安裝的外掛（擴充功能）、使用者加入的佈景主題、快取（為了加快處理而暫存的資料）、記錄檔，以及更新和遠端連線用的檔案。
+        if_deleted: 只存在這裡的自訂佈景主題會遺失。外掛需要重新安裝，相關功能在此之前無法使用。過去的記錄檔也會消失。
+        advice: 個人設定與快速鍵另外放在 AppData/Roaming/lapce。可攜式版本會把資料放在程式旁邊。
+      en:
+        name: Lapce Editor Plugins and Themes
+        purpose: Lapce (a code editor) keeps installed plugins (add-ons), themes added by the user, a cache (data kept temporarily to speed up work), log files, and files used for updates and remote connections here.
+        if_deleted: Custom themes stored only here are lost. Plugins must be installed again, and related features do not work until then. Past log files are also gone.
+        advice: Personal settings and keyboard shortcuts are kept separately in AppData/Roaming/lapce. The portable version keeps its data next to the program.
+    sources:
+      - url: "https://github.com/lapce/lapce/blob/fb9151b0729002c3ec500fa86bf8b7bdcb2f3d77/lapce-core/src/directory.rs#L54-L159"
+        accessed: "2026-12-24"
+      - url: "https://github.com/lapce/lapce/blob/fb9151b0729002c3ec500fa86bf8b7bdcb2f3d77/lapce-core/src/directory.rs#L173-L185"
+        accessed: "2026-12-24"
+      - url: "https://github.com/lapce/lapce/blob/fb9151b0729002c3ec500fa86bf8b7bdcb2f3d77/lapce-app/src/config.rs#L421-L432"
+        accessed: "2026-12-24"
+      - url: "https://docs.rs/directories/4.0.1/directories/struct.ProjectDirs.html"
+        accessed: "2026-12-24"
+
+  - id: lazarus.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/lazarus"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Lazarus 開發環境個人設定
+        purpose: Lazarus（以 Pascal 語言撰寫程式的整合開發環境）預設在此保存編輯器與環境設定、程式碼範本和已安裝套件的清單，也可能保存專案的工作階段紀錄（上次開啟的檔案與狀態）。
+        if_deleted: 只存在這裡的設定、自訂範本與紀錄會遺失，需要重新調整。Lazarus 會重新建立資料夾並使用預設內容，但不會找回原本的自訂內容。
+        advice: 同時安裝多份 Lazarus 時，可能各自指定不同的設定位置，因此不一定都在這裡。
+      en:
+        name: Lazarus Development Environment Personal Settings
+        purpose: Lazarus (an integrated development environment for writing programs in the Pascal language) by default keeps editor and environment settings, code templates and the list of installed packages here. It may also keep project session records (previously open files and state).
+        if_deleted: Settings, custom templates and records stored only here are lost and must be adjusted again. Lazarus creates the folder again with default content, but this does not bring back the original customizations.
+        advice: When several copies of Lazarus are installed, each may be given a different settings location, so the settings are not always here.
+    sources:
+      - url: "https://wiki.freepascal.org/pcp"
+        accessed: "2026-12-24"
+      - url: "https://gitlab.com/freepascal.org/lazarus/lazarus/-/blob/c9006a30d64ce61399a832b6535a83fad8cdfc53/ide/packages/ideconfig/include/win/lazbaseconf.inc#L125-128"
+        accessed: "2026-12-24"
+      - url: "https://gitlab.com/freepascal.org/lazarus/lazarus/-/blob/c9006a30d64ce61399a832b6535a83fad8cdfc53/ide/packages/ideconfig/lazconf.pp#L64-71"
+        accessed: "2026-12-24"
+      - url: "https://gitlab.com/freepascal.org/lazarus/lazarus/-/blob/c9006a30d64ce61399a832b6535a83fad8cdfc53/ide/packages/ideconfig/lazconf.pp#L339-342"
+        accessed: "2026-12-24"
+
+  - id: micro.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/micro"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Micro 編輯器個人設定與備份
+        purpose: Micro（在終端機，也就是文字指令視窗中使用的編輯器）預設在此保存設定、快速鍵、外掛（擴充功能）、自訂配色和指令紀錄。編輯中的檔案也會在這裡留下備份，供當機後復原。
+        if_deleted: 只存在這裡的設定與自訂內容會遺失。若有因當機而尚未復原的編輯內容，其備份也會消失。
+        advice: 資料位置可以由環境變數（系統提供給程式讀取的設定值）或啟動選項更改，因此不一定都在這裡。
+      en:
+        name: Micro Editor Personal Settings and Backups
+        purpose: Micro (an editor used in a terminal, meaning a text command window) by default keeps settings, keyboard shortcuts, plugins (add-ons), custom color schemes and command history here. Files being edited are also backed up here so they can be recovered after a crash.
+        if_deleted: Settings and customizations stored only here are lost. If edited content from a crash has not been recovered yet, its backup is gone as well.
+        advice: The data location can be changed by an environment variable (a system-provided value that programs read) or a startup option, so the data is not always here.
+    sources:
+      - url: "https://github.com/zyedidia/micro/blob/ffad6451538042ab22e809e317295db89b4d5e04/internal/config/config.go#L15-L52"
+        accessed: "2026-12-24"
+      - url: "https://github.com/zyedidia/micro/blob/ffad6451538042ab22e809e317295db89b4d5e04/runtime/help/options.md?plain=1#L35-L50"
+        accessed: "2026-12-24"
+      - url: "https://github.com/zyedidia/micro/blob/ffad6451538042ab22e809e317295db89b4d5e04/internal/config/settings.go#L242"
+        accessed: "2026-12-24"
+      - url: "https://github.com/zyedidia/micro/blob/ffad6451538042ab22e809e317295db89b4d5e04/internal/config/plugin_installer.go#L439"
+        accessed: "2026-12-24"
+      - url: "https://github.com/zyedidia/micro/blob/ffad6451538042ab22e809e317295db89b4d5e04/runtime/help/keybindings.md?plain=1#L6-L14"
+        accessed: "2026-12-24"
+      - url: "https://github.com/zyedidia/micro/blob/ffad6451538042ab22e809e317295db89b4d5e04/runtime/help/colors.md?plain=1#L103"
+        accessed: "2026-12-24"
+      - url: "https://github.com/zyedidia/micro/blob/ffad6451538042ab22e809e317295db89b4d5e04/internal/info/history.go#L62"
+        accessed: "2026-12-24"
+
+  - id: pulsar.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.pulsar"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Pulsar 編輯器個人設定與套件
+        purpose: Pulsar（由社群延續 Atom 開發的程式碼編輯器）在此保存個人設定、快速鍵、程式碼片段、自訂樣式和已安裝的套件（擴充功能），也存放編輯狀態與檔案復原資料。
+        if_deleted: 只存在這裡的設定與自訂內容會遺失，套件需要重新安裝。Pulsar 會重新建立資料夾並放入預設範本，但不會找回原本的內容。
+        advice: 可攜式使用或另外指定位置時，資料會存放在別處。
+      en:
+        name: Pulsar Editor Personal Settings and Packages
+        purpose: Pulsar (a code editor that continues Atom through community development) keeps personal settings, keyboard shortcuts, code snippets, custom styles and installed packages (add-ons) here, along with editing state and file recovery data.
+        if_deleted: Settings and customizations stored only here are lost, and packages must be installed again. Pulsar creates the folder again with default templates, but this does not bring back the original content.
+        advice: In portable use, or when another location is specified, the data is stored elsewhere.
+    sources:
+      - url: "https://github.com/pulsar-edit/pulsar/blob/79e4f1ec421aff1e50f8bdf26a956b201c41bc43/src/atom-paths.js#L29-L69"
+        accessed: "2026-12-24"
+      - url: "https://github.com/pulsar-edit/pulsar/blob/79e4f1ec421aff1e50f8bdf26a956b201c41bc43/src/atom-environment.js#L302-L306"
+        accessed: "2026-12-24"
+      - url: "https://github.com/pulsar-edit/pulsar/blob/79e4f1ec421aff1e50f8bdf26a956b201c41bc43/src/main-process/atom-application.js#L371-L374"
+        accessed: "2026-12-24"
+      - url: "https://github.com/pulsar-edit/pulsar/blob/79e4f1ec421aff1e50f8bdf26a956b201c41bc43/src/main-process/atom-application.js#L1236-L1241"
+        accessed: "2026-12-24"
+      - url: "https://github.com/pulsar-edit/pulsar/blob/79e4f1ec421aff1e50f8bdf26a956b201c41bc43/src/main-process/atom-protocol-handler.js#L25"
+        accessed: "2026-12-24"
+      - url: "https://github.com/pulsar-edit/pulsar/tree/79e4f1ec421aff1e50f8bdf26a956b201c41bc43/dot-atom"
+        accessed: "2026-12-24"

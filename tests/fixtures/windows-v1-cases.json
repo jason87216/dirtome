@@ -6634,6 +6634,1221 @@
       "path": "D:\\UnrelatedTestRoot\\zulip_desktop-data\\Zulip",
       "expected_light": "white",
       "expected_rule_id": null
+    },
+    {
+      "name": "w4b_alacritty_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\alacritty",
+      "expected_light": "red",
+      "expected_rule_id": "alacritty.config"
+    },
+    {
+      "name": "w4b_alacritty_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\alacritty_config\\alacritty",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_argocd_cli_config_pos_0",
+      "path": "C:\\Users\\TestUser\\.config\\argocd",
+      "expected_light": "red",
+      "expected_rule_id": "argocd.cli-config"
+    },
+    {
+      "name": "w4b_argocd_cli_config_pos_1",
+      "path": "C:\\Users\\TestUser\\.argocd",
+      "expected_light": "red",
+      "expected_rule_id": "argocd.cli-config"
+    },
+    {
+      "name": "w4b_argocd_cli_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\argocd_cli-config\\argocd",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_atlauncher_program_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ATLauncher",
+      "expected_light": "red",
+      "expected_rule_id": "atlauncher.program-data"
+    },
+    {
+      "name": "w4b_atlauncher_program_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\atlauncher_program-data\\ATLauncher",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_aws_cdk_home_pos",
+      "path": "C:\\Users\\TestUser\\.cdk",
+      "expected_light": "red",
+      "expected_rule_id": "aws.cdk-home"
+    },
+    {
+      "name": "w4b_aws_cdk_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\aws_cdk-home\\.cdk",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_azahar_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Azahar",
+      "expected_light": "red",
+      "expected_rule_id": "azahar.user-data"
+    },
+    {
+      "name": "w4b_azahar_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\azahar_user-data\\Azahar",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_azure_azcopy_data_pos",
+      "path": "C:\\Users\\TestUser\\.azcopy",
+      "expected_light": "red",
+      "expected_rule_id": "azure.azcopy-data"
+    },
+    {
+      "name": "w4b_azure_azcopy_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\azure_azcopy-data\\.azcopy",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_azure_developer_cli_pos",
+      "path": "C:\\Users\\TestUser\\.azd",
+      "expected_light": "red",
+      "expected_rule_id": "azure.developer-cli"
+    },
+    {
+      "name": "w4b_azure_developer_cli_neg",
+      "path": "D:\\UnrelatedTestRoot\\azure_developer-cli\\.azd",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_bazel_output_user_root_pos",
+      "path": "C:\\Users\\TestUser\\_bazel_TestUser",
+      "expected_light": "red",
+      "expected_rule_id": "bazel.output-user-root"
+    },
+    {
+      "name": "w4b_bazel_output_user_root_neg",
+      "path": "D:\\UnrelatedTestRoot\\bazel_output-user-root\\_bazel_Test",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_beyond_compare_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Scooter Software",
+      "expected_light": "red",
+      "expected_rule_id": "beyond-compare.settings"
+    },
+    {
+      "name": "w4b_beyond_compare_settings_neg",
+      "path": "D:\\UnrelatedTestRoot\\beyond-compare_settings\\Scooter Software",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_ccache_user_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ccache",
+      "expected_light": "red",
+      "expected_rule_id": "ccache.user-data"
+    },
+    {
+      "name": "w4b_ccache_user_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ccache",
+      "expected_light": "red",
+      "expected_rule_id": "ccache.user-data"
+    },
+    {
+      "name": "w4b_ccache_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\ccache_user-data\\ccache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_clink_profile_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\clink",
+      "expected_light": "red",
+      "expected_rule_id": "clink.profile"
+    },
+    {
+      "name": "w4b_clink_profile_neg",
+      "path": "D:\\UnrelatedTestRoot\\clink_profile\\clink",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_cloudflare_wrangler_config_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\xdg.config\\.wrangler",
+      "expected_light": "red",
+      "expected_rule_id": "cloudflare.wrangler-config"
+    },
+    {
+      "name": "w4b_cloudflare_wrangler_config_pos_1",
+      "path": "C:\\Users\\TestUser\\.wrangler",
+      "expected_light": "red",
+      "expected_rule_id": "cloudflare.wrangler-config"
+    },
+    {
+      "name": "w4b_cloudflare_wrangler_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\cloudflare_wrangler-config\\.wrangler",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_codeblocks_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\CodeBlocks",
+      "expected_light": "red",
+      "expected_rule_id": "codeblocks.config"
+    },
+    {
+      "name": "w4b_codeblocks_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\codeblocks_config\\CodeBlocks",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_coursier_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Coursier",
+      "expected_light": "red",
+      "expected_rule_id": "coursier.local-data"
+    },
+    {
+      "name": "w4b_coursier_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\coursier_local-data\\Coursier",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_cygwin_installation_pos_0",
+      "path": "C:\\cygwin64",
+      "expected_light": "red",
+      "expected_rule_id": "cygwin.installation"
+    },
+    {
+      "name": "w4b_cygwin_installation_pos_1",
+      "path": "C:\\cygwin",
+      "expected_light": "red",
+      "expected_rule_id": "cygwin.installation"
+    },
+    {
+      "name": "w4b_cygwin_installation_subtree",
+      "path": "C:\\cygwin64\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "cygwin.installation"
+    },
+    {
+      "name": "w4b_cygwin_installation_neg",
+      "path": "D:\\UnrelatedTestRoot\\cygwin_installation\\cygwin64",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_dosbox_staging_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\DOSBox",
+      "expected_light": "red",
+      "expected_rule_id": "dosbox-staging.config"
+    },
+    {
+      "name": "w4b_dosbox_staging_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\dosbox-staging_config\\DOSBox",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_elixir_hex_home_pos",
+      "path": "C:\\Users\\TestUser\\.hex",
+      "expected_light": "red",
+      "expected_rule_id": "elixir.hex-home"
+    },
+    {
+      "name": "w4b_elixir_hex_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\elixir_hex-home\\.hex",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_elixir_mix_home_pos",
+      "path": "C:\\Users\\TestUser\\.mix",
+      "expected_light": "red",
+      "expected_rule_id": "elixir.mix-home"
+    },
+    {
+      "name": "w4b_elixir_mix_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\elixir_mix-home\\.mix",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_firebase_cli_cache_pos",
+      "path": "C:\\Users\\TestUser\\.cache\\firebase",
+      "expected_light": "white",
+      "expected_rule_id": "firebase.cli-cache"
+    },
+    {
+      "name": "w4b_firebase_cli_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\firebase_cli-cache\\firebase",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_firebase_emulators_pos",
+      "path": "C:\\Users\\TestUser\\.cache\\firebase\\emulators",
+      "expected_light": "green",
+      "expected_rule_id": "firebase.emulators"
+    },
+    {
+      "name": "w4b_firebase_emulators_neg",
+      "path": "D:\\UnrelatedTestRoot\\firebase_emulators\\emulators",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_flyio_flyctl_pos",
+      "path": "C:\\Users\\TestUser\\.fly",
+      "expected_light": "red",
+      "expected_rule_id": "flyio.flyctl"
+    },
+    {
+      "name": "w4b_flyio_flyctl_neg",
+      "path": "D:\\UnrelatedTestRoot\\flyio_flyctl\\.fly",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_geany_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\geany",
+      "expected_light": "red",
+      "expected_rule_id": "geany.config"
+    },
+    {
+      "name": "w4b_geany_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\geany_config\\geany",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_gitlab_glab_config_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\glab-cli",
+      "expected_light": "red",
+      "expected_rule_id": "gitlab.glab-config"
+    },
+    {
+      "name": "w4b_gitlab_glab_config_pos_1",
+      "path": "C:\\Users\\TestUser\\.config\\glab-cli",
+      "expected_light": "red",
+      "expected_rule_id": "gitlab.glab-config"
+    },
+    {
+      "name": "w4b_gitlab_glab_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\gitlab_glab-config\\glab-cli",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_gitui_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\gitui",
+      "expected_light": "red",
+      "expected_rule_id": "gitui.config"
+    },
+    {
+      "name": "w4b_gitui_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\gitui_config\\gitui",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_gitui_logs_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\gitui",
+      "expected_light": "white",
+      "expected_rule_id": "gitui.logs"
+    },
+    {
+      "name": "w4b_gitui_logs_neg",
+      "path": "D:\\UnrelatedTestRoot\\gitui_logs\\gitui",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_godot_editor_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Godot",
+      "expected_light": "green",
+      "expected_rule_id": "godot.editor-cache"
+    },
+    {
+      "name": "w4b_godot_editor_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\godot_editor-cache\\Godot",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_godot_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Godot",
+      "expected_light": "red",
+      "expected_rule_id": "godot.user-data"
+    },
+    {
+      "name": "w4b_godot_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\godot_user-data\\Godot",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_goose_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Block\\goose",
+      "expected_light": "red",
+      "expected_rule_id": "goose.user-data"
+    },
+    {
+      "name": "w4b_goose_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\goose_user-data\\goose",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_haskell_cabal_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\cabal",
+      "expected_light": "red",
+      "expected_rule_id": "haskell.cabal-config"
+    },
+    {
+      "name": "w4b_haskell_cabal_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\haskell_cabal-config\\cabal",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_haskell_cabal_local_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\cabal",
+      "expected_light": "red",
+      "expected_rule_id": "haskell.cabal-local"
+    },
+    {
+      "name": "w4b_haskell_cabal_local_neg",
+      "path": "D:\\UnrelatedTestRoot\\haskell_cabal-local\\cabal",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_haskell_ghcup_pos",
+      "path": "C:\\ghcup",
+      "expected_light": "red",
+      "expected_rule_id": "haskell.ghcup"
+    },
+    {
+      "name": "w4b_haskell_ghcup_neg",
+      "path": "D:\\UnrelatedTestRoot\\haskell_ghcup\\ghcup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_haskell_stack_programs_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Programs\\stack",
+      "expected_light": "red",
+      "expected_rule_id": "haskell.stack-programs"
+    },
+    {
+      "name": "w4b_haskell_stack_programs_neg",
+      "path": "D:\\UnrelatedTestRoot\\haskell_stack-programs\\stack",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_haskell_stack_root_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\stack",
+      "expected_light": "red",
+      "expected_rule_id": "haskell.stack-root"
+    },
+    {
+      "name": "w4b_haskell_stack_root_neg",
+      "path": "D:\\UnrelatedTestRoot\\haskell_stack-root\\stack",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_helix_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\helix",
+      "expected_light": "red",
+      "expected_rule_id": "helix.config"
+    },
+    {
+      "name": "w4b_helix_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\helix_config\\helix",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_httpie_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\httpie",
+      "expected_light": "red",
+      "expected_rule_id": "httpie.config"
+    },
+    {
+      "name": "w4b_httpie_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\httpie_config\\httpie",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_itch_program_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\itch",
+      "expected_light": "red",
+      "expected_rule_id": "itch.program"
+    },
+    {
+      "name": "w4b_itch_program_neg",
+      "path": "D:\\UnrelatedTestRoot\\itch_program\\itch",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_itch_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\itch",
+      "expected_light": "red",
+      "expected_rule_id": "itch.user-data"
+    },
+    {
+      "name": "w4b_itch_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\itch_user-data\\itch",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_julia_depot_pos",
+      "path": "C:\\Users\\TestUser\\.julia",
+      "expected_light": "red",
+      "expected_rule_id": "julia.depot"
+    },
+    {
+      "name": "w4b_julia_depot_neg",
+      "path": "D:\\UnrelatedTestRoot\\julia_depot\\.julia",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_kaggle_credentials_pos",
+      "path": "C:\\Users\\TestUser\\.kaggle",
+      "expected_light": "red",
+      "expected_rule_id": "kaggle.credentials"
+    },
+    {
+      "name": "w4b_kaggle_credentials_neg",
+      "path": "D:\\UnrelatedTestRoot\\kaggle_credentials\\.kaggle",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_kate_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\kate",
+      "expected_light": "red",
+      "expected_rule_id": "kate.user-data"
+    },
+    {
+      "name": "w4b_kate_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\kate_user-data\\kate",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_lapce_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\lapce",
+      "expected_light": "red",
+      "expected_rule_id": "lapce.config"
+    },
+    {
+      "name": "w4b_lapce_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\lapce_config\\lapce",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_lapce_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\lapce",
+      "expected_light": "red",
+      "expected_rule_id": "lapce.local-data"
+    },
+    {
+      "name": "w4b_lapce_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\lapce_local-data\\lapce",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_lazarus_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\lazarus",
+      "expected_light": "red",
+      "expected_rule_id": "lazarus.config"
+    },
+    {
+      "name": "w4b_lazarus_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\lazarus_config\\lazarus",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_ldtk_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\LDtk",
+      "expected_light": "red",
+      "expected_rule_id": "ldtk.user-data"
+    },
+    {
+      "name": "w4b_ldtk_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\ldtk_user-data\\LDtk",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_legendary_user_data_pos",
+      "path": "C:\\Users\\TestUser\\.config\\legendary",
+      "expected_light": "red",
+      "expected_rule_id": "legendary.user-data"
+    },
+    {
+      "name": "w4b_legendary_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\legendary_user-data\\legendary",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_mesen_user_data_pos",
+      "path": "D:\\OneDrive\\Documents\\Mesen2",
+      "expected_light": "red",
+      "expected_rule_id": "mesen.user-data"
+    },
+    {
+      "name": "w4b_mesen_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\mesen_user-data\\Mesen2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_mgba_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\mGBA",
+      "expected_light": "red",
+      "expected_rule_id": "mgba.user-data"
+    },
+    {
+      "name": "w4b_mgba_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\mgba_user-data\\mGBA",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_micro_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\micro",
+      "expected_light": "red",
+      "expected_rule_id": "micro.config"
+    },
+    {
+      "name": "w4b_micro_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\micro_config\\micro",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_mise_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\mise",
+      "expected_light": "red",
+      "expected_rule_id": "mise.config"
+    },
+    {
+      "name": "w4b_mise_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\mise_config\\mise",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_mise_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\mise",
+      "expected_light": "red",
+      "expected_rule_id": "mise.data"
+    },
+    {
+      "name": "w4b_mise_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\mise_data\\mise",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_mise_state_pos",
+      "path": "C:\\Users\\TestUser\\.local\\state\\mise",
+      "expected_light": "red",
+      "expected_rule_id": "mise.state"
+    },
+    {
+      "name": "w4b_mise_state_neg",
+      "path": "D:\\UnrelatedTestRoot\\mise_state\\mise",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_mitmproxy_config_pos",
+      "path": "C:\\Users\\TestUser\\.mitmproxy",
+      "expected_light": "red",
+      "expected_rule_id": "mitmproxy.config"
+    },
+    {
+      "name": "w4b_mitmproxy_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\mitmproxy_config\\.mitmproxy",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_modelscope_cache_pos",
+      "path": "C:\\Users\\TestUser\\.cache\\modelscope",
+      "expected_light": "white",
+      "expected_rule_id": "modelscope.cache"
+    },
+    {
+      "name": "w4b_modelscope_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\modelscope_cache\\modelscope",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_modrinth_app_legacy_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\com.modrinth.theseus",
+      "expected_light": "red",
+      "expected_rule_id": "modrinth-app.legacy-data"
+    },
+    {
+      "name": "w4b_modrinth_app_legacy_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\modrinth-app_legacy-data\\com.modrinth.theseus",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_modrinth_app_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ModrinthApp",
+      "expected_light": "red",
+      "expected_rule_id": "modrinth-app.user-data"
+    },
+    {
+      "name": "w4b_modrinth_app_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\modrinth-app_user-data\\ModrinthApp",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_multipass_data_pos",
+      "path": "C:\\ProgramData\\Multipass",
+      "expected_light": "red",
+      "expected_rule_id": "multipass.data"
+    },
+    {
+      "name": "w4b_multipass_data_subtree",
+      "path": "C:\\ProgramData\\Multipass\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "multipass.data"
+    },
+    {
+      "name": "w4b_multipass_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\multipass_data\\Multipass",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_netbeans_local_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\NetBeans",
+      "expected_light": "white",
+      "expected_rule_id": "netbeans.local-cache"
+    },
+    {
+      "name": "w4b_netbeans_local_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\netbeans_local-cache\\NetBeans",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_netbeans_user_directory_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\NetBeans",
+      "expected_light": "red",
+      "expected_rule_id": "netbeans.user-directory"
+    },
+    {
+      "name": "w4b_netbeans_user_directory_neg",
+      "path": "D:\\UnrelatedTestRoot\\netbeans_user-directory\\NetBeans",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_netlify_cli_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\netlify",
+      "expected_light": "red",
+      "expected_rule_id": "netlify.cli-config"
+    },
+    {
+      "name": "w4b_netlify_cli_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\netlify_cli-config\\netlify",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_nmap_program_pos",
+      "path": "C:\\Program Files (x86)\\Nmap",
+      "expected_light": "red",
+      "expected_rule_id": "nmap.program"
+    },
+    {
+      "name": "w4b_nmap_program_subtree",
+      "path": "C:\\Program Files (x86)\\Nmap\\SubItem\\Nested",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "nmap.program"
+    },
+    {
+      "name": "w4b_nmap_program_neg",
+      "path": "D:\\UnrelatedTestRoot\\nmap_program\\Nmap",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_nmap_zenmap_config_pos",
+      "path": "C:\\Users\\TestUser\\.zenmap",
+      "expected_light": "red",
+      "expected_rule_id": "nmap.zenmap-config"
+    },
+    {
+      "name": "w4b_nmap_zenmap_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\nmap_zenmap-config\\.zenmap",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_nodejs_corepack_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\node\\corepack",
+      "expected_light": "red",
+      "expected_rule_id": "nodejs.corepack"
+    },
+    {
+      "name": "w4b_nodejs_corepack_neg",
+      "path": "D:\\UnrelatedTestRoot\\nodejs_corepack\\corepack",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_nodejs_fnm_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\fnm",
+      "expected_light": "red",
+      "expected_rule_id": "nodejs.fnm"
+    },
+    {
+      "name": "w4b_nodejs_fnm_neg",
+      "path": "D:\\UnrelatedTestRoot\\nodejs_fnm\\fnm",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_nodejs_fnm_multishells_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\fnm_multishells",
+      "expected_light": "red",
+      "expected_rule_id": "nodejs.fnm-multishells"
+    },
+    {
+      "name": "w4b_nodejs_fnm_multishells_neg",
+      "path": "D:\\UnrelatedTestRoot\\nodejs_fnm-multishells\\fnm_multishells",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_oh_my_posh_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\oh-my-posh",
+      "expected_light": "red",
+      "expected_rule_id": "oh-my-posh.local-data"
+    },
+    {
+      "name": "w4b_oh_my_posh_local_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\oh-my-posh_local-data\\oh-my-posh",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_packer_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\packer.d",
+      "expected_light": "white",
+      "expected_rule_id": "packer.data"
+    },
+    {
+      "name": "w4b_packer_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\packer_data\\packer.d",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_pixi_home_pos",
+      "path": "C:\\Users\\TestUser\\.pixi",
+      "expected_light": "red",
+      "expected_rule_id": "pixi.home"
+    },
+    {
+      "name": "w4b_pixi_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\pixi_home\\.pixi",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_pixi_rattler_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\rattler",
+      "expected_light": "white",
+      "expected_rule_id": "pixi.rattler-cache"
+    },
+    {
+      "name": "w4b_pixi_rattler_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\pixi_rattler-cache\\rattler",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_pre_commit_store_pos",
+      "path": "C:\\Users\\TestUser\\.cache\\pre-commit",
+      "expected_light": "red",
+      "expected_rule_id": "pre-commit.store"
+    },
+    {
+      "name": "w4b_pre_commit_store_neg",
+      "path": "D:\\UnrelatedTestRoot\\pre-commit_store\\pre-commit",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_pulsar_home_pos",
+      "path": "C:\\Users\\TestUser\\.pulsar",
+      "expected_light": "red",
+      "expected_rule_id": "pulsar.home"
+    },
+    {
+      "name": "w4b_pulsar_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\pulsar_home\\.pulsar",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_python_hatch_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\hatch",
+      "expected_light": "red",
+      "expected_rule_id": "python.hatch"
+    },
+    {
+      "name": "w4b_python_hatch_neg",
+      "path": "D:\\UnrelatedTestRoot\\python_hatch\\hatch",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_python_nltk_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\nltk_data",
+      "expected_light": "red",
+      "expected_rule_id": "python.nltk-data"
+    },
+    {
+      "name": "w4b_python_nltk_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\python_nltk-data\\nltk_data",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_python_pdm_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\pdm",
+      "expected_light": "red",
+      "expected_rule_id": "python.pdm"
+    },
+    {
+      "name": "w4b_python_pdm_neg",
+      "path": "D:\\UnrelatedTestRoot\\python_pdm\\pdm",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_r2modman_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\r2modmanPlus-local",
+      "expected_light": "red",
+      "expected_rule_id": "r2modman.user-data"
+    },
+    {
+      "name": "w4b_r2modman_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\r2modman_user-data\\r2modmanPlus-local",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_railway_cli_config_pos",
+      "path": "C:\\Users\\TestUser\\.railway",
+      "expected_light": "red",
+      "expected_rule_id": "railway.cli-config"
+    },
+    {
+      "name": "w4b_railway_cli_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\railway_cli-config\\.railway",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_ruby_bundler_home_pos",
+      "path": "C:\\Users\\TestUser\\.bundle",
+      "expected_light": "red",
+      "expected_rule_id": "ruby.bundler-home"
+    },
+    {
+      "name": "w4b_ruby_bundler_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\ruby_bundler-home\\.bundle",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_ruby_gem_home_pos",
+      "path": "C:\\Users\\TestUser\\.gem",
+      "expected_light": "red",
+      "expected_rule_id": "ruby.gem-home"
+    },
+    {
+      "name": "w4b_ruby_gem_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\ruby_gem-home\\.gem",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_ryujinx_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Ryujinx",
+      "expected_light": "red",
+      "expected_rule_id": "ryujinx.user-data"
+    },
+    {
+      "name": "w4b_ryujinx_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\ryujinx_user-data\\Ryujinx",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_sbt_global_base_pos",
+      "path": "C:\\Users\\TestUser\\.sbt",
+      "expected_light": "red",
+      "expected_rule_id": "sbt.global-base"
+    },
+    {
+      "name": "w4b_sbt_global_base_neg",
+      "path": "D:\\UnrelatedTestRoot\\sbt_global-base\\.sbt",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_sbt_ivy_home_pos",
+      "path": "C:\\Users\\TestUser\\.ivy2",
+      "expected_light": "red",
+      "expected_rule_id": "sbt.ivy-home"
+    },
+    {
+      "name": "w4b_sbt_ivy_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\sbt_ivy-home\\.ivy2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_sccache_local_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Mozilla\\sccache",
+      "expected_light": "green",
+      "expected_rule_id": "sccache.local-cache"
+    },
+    {
+      "name": "w4b_sccache_local_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\sccache_local-cache\\sccache",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_scummvm_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ScummVM",
+      "expected_light": "red",
+      "expected_rule_id": "scummvm.user-data"
+    },
+    {
+      "name": "w4b_scummvm_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\scummvm_user-data\\ScummVM",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_skaffold_home_pos",
+      "path": "C:\\Users\\TestUser\\.skaffold",
+      "expected_light": "red",
+      "expected_rule_id": "skaffold.home"
+    },
+    {
+      "name": "w4b_skaffold_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\skaffold_home\\.skaffold",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_starship_session_logs_pos",
+      "path": "C:\\Users\\TestUser\\.cache\\starship",
+      "expected_light": "white",
+      "expected_rule_id": "starship.session-logs"
+    },
+    {
+      "name": "w4b_starship_session_logs_neg",
+      "path": "D:\\UnrelatedTestRoot\\starship_session-logs\\starship",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_stripe_cli_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\stripe",
+      "expected_light": "red",
+      "expected_rule_id": "stripe.cli-config"
+    },
+    {
+      "name": "w4b_stripe_cli_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\stripe_cli-config\\stripe",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_sublime_merge_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Sublime Merge",
+      "expected_light": "red",
+      "expected_rule_id": "sublime-merge.user-data"
+    },
+    {
+      "name": "w4b_sublime_merge_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\sublime-merge_user-data\\Sublime Merge",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_vercel_cli_config_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\xdg.data\\com.vercel.cli",
+      "expected_light": "red",
+      "expected_rule_id": "vercel.cli-config"
+    },
+    {
+      "name": "w4b_vercel_cli_config_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\com.vercel.cli",
+      "expected_light": "red",
+      "expected_rule_id": "vercel.cli-config"
+    },
+    {
+      "name": "w4b_vercel_cli_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\vercel_cli-config\\com.vercel.cli",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_vita3k_storage_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Vita3K",
+      "expected_light": "red",
+      "expected_rule_id": "vita3k.storage"
+    },
+    {
+      "name": "w4b_vita3k_storage_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Vita3K\\Vita3K",
+      "expected_light": "red",
+      "expected_rule_id": "vita3k.storage"
+    },
+    {
+      "name": "w4b_vita3k_storage_neg",
+      "path": "D:\\UnrelatedTestRoot\\vita3k_storage\\Vita3K",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_wezterm_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\wezterm",
+      "expected_light": "red",
+      "expected_rule_id": "wezterm.config"
+    },
+    {
+      "name": "w4b_wezterm_config_neg",
+      "path": "D:\\UnrelatedTestRoot\\wezterm_config\\wezterm",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_winmerge_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\WinMerge",
+      "expected_light": "red",
+      "expected_rule_id": "winmerge.user-data"
+    },
+    {
+      "name": "w4b_winmerge_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\winmerge_user-data\\WinMerge",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_xemu_user_data_pos_0",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\xemu",
+      "expected_light": "red",
+      "expected_rule_id": "xemu.user-data"
+    },
+    {
+      "name": "w4b_xemu_user_data_pos_1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\xemu\\xemu",
+      "expected_light": "red",
+      "expected_rule_id": "xemu.user-data"
+    },
+    {
+      "name": "w4b_xemu_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\xemu_user-data\\xemu",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_xenia_user_data_pos",
+      "path": "D:\\OneDrive\\Documents\\Xenia",
+      "expected_light": "red",
+      "expected_rule_id": "xenia.user-data"
+    },
+    {
+      "name": "w4b_xenia_user_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\xenia_user-data\\Xenia",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_yaak_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\app.yaak.desktop",
+      "expected_light": "red",
+      "expected_rule_id": "yaak.data"
+    },
+    {
+      "name": "w4b_yaak_data_neg",
+      "path": "D:\\UnrelatedTestRoot\\yaak_data\\app.yaak.desktop",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_zaproxy_home_pos_0",
+      "path": "C:\\Users\\TestUser\\OWASP ZAP",
+      "expected_light": "red",
+      "expected_rule_id": "zaproxy.home"
+    },
+    {
+      "name": "w4b_zaproxy_home_pos_1",
+      "path": "C:\\Users\\TestUser\\ZAP",
+      "expected_light": "red",
+      "expected_rule_id": "zaproxy.home"
+    },
+    {
+      "name": "w4b_zaproxy_home_neg",
+      "path": "D:\\UnrelatedTestRoot\\zaproxy_home\\OWASP ZAP",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w4b_zig_global_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\zig",
+      "expected_light": "white",
+      "expected_rule_id": "zig.global-cache"
+    },
+    {
+      "name": "w4b_zig_global_cache_neg",
+      "path": "D:\\UnrelatedTestRoot\\zig_global-cache\\zig",
+      "expected_light": "white",
+      "expected_rule_id": null
     }
   ],
   "fail_closed_cases": [

@@ -620,3 +620,710 @@ rules:
         accessed: "2026-12-23"
       - url: "https://developer.hashicorp.com/vagrant/docs/other/environmental-variables"
         accessed: "2026-12-23"
+
+  - id: azure.azcopy-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.azcopy"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AzCopy 傳輸紀錄與續傳資料
+        purpose: AzCopy（在電腦與微軟 Azure 雲端儲存空間之間傳輸檔案的命令列工具，也就是用文字指令操作的程式）預設把每次傳輸的紀錄檔與計畫檔放在這裡。計畫檔記錄一次傳輸包含哪些檔案，中斷後可據此繼續。登入 Azure 後取得的權杖（證明身分的一串密碼）預設也存於 plans 子資料夾。
+        if_deleted: 尚未完成的傳輸無法再依原本的計畫續傳，需要重新開始；過去的傳輸紀錄會消失，存放在這裡的登入狀態也會遺失，可能需要重新登入。已經傳到雲端或電腦上的檔案不在此資料夾內。
+        advice: 大量傳輸後，紀錄檔與計畫檔可能占用不少空間。兩者的位置都可以透過環境變數（程式啟動時讀取的系統設定值）變更，因此實際內容不一定都在這裡。
+      en:
+        name: AzCopy Transfer Logs and Resume Data
+        purpose: AzCopy (a command-line tool, meaning a program operated with typed commands, for transferring files between a computer and Microsoft Azure cloud storage) keeps the log and plan files for each transfer here by default. A plan file records which files a transfer includes so that it can continue after an interruption. The token obtained when signing in to Azure (a password-like string that proves identity) is also stored in the plans subfolder by default.
+        if_deleted: Unfinished transfers can no longer resume from their original plans and must be started again. Past transfer logs are lost, as is any sign-in state stored here, so signing in again may be required. Files already transferred to the cloud or the computer are not stored in this folder.
+        advice: Log and plan files can take up considerable space after large transfers. Both locations can be changed with environment variables (system settings a program reads at startup), so the actual content is not necessarily all here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/azure/storage/common/storage-use-azcopy-configure"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Azure/azure-storage-azcopy/blob/1f11e63c5c11de1efbbeeb7d7819f28d59c4f540/common/init_windows.go#L28-L35"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Azure/azure-storage-azcopy/blob/1f11e63c5c11de1efbbeeb7d7819f28d59c4f540/common/init.go#L14-L40"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Azure/azure-storage-azcopy/blob/1f11e63c5c11de1efbbeeb7d7819f28d59c4f540/common/credCache_windows.go#L199-L205"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Azure/azure-storage-azcopy/blob/1f11e63c5c11de1efbbeeb7d7819f28d59c4f540/azcopy/client.go#L100-L101"
+        accessed: "2026-12-24"
+
+  - id: cloudflare.wrangler-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/xdg.config/.wrangler"
+        - "{UserProfile}/.wrangler"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Wrangler 登入資料與紀錄
+        purpose: Wrangler（開發與部署 Cloudflare Workers 雲端程式的命令列工具，也就是用文字指令操作的程式）存放使用者共用資料的位置。config 子資料夾預設保存登入 Cloudflare 的資料，另外還可能有除錯紀錄，以及 Wrangler 下載的 cloudflared 連線工具。
+        if_deleted: 存放在這裡的登入資料會遺失，需要重新登入；過去的除錯紀錄也會消失，下載的工具需要重新取得。已部署到 Cloudflare 的程式不在此資料夾內。
+        advice: 登入資料預設以未加密的文字保存，備份或分享時需注意保密。使用者資料夾下若已有舊版留下的 .wrangler，Wrangler 會繼續使用該處；專案資料夾內的同名 .wrangler 則是另一個用途不同的資料夾。
+      en:
+        name: Wrangler Sign-In Data and Logs
+        purpose: This is where Wrangler (a command-line tool, meaning a program operated with typed commands, for developing and deploying Cloudflare Workers cloud programs) keeps data shared across a user's projects. The config subfolder holds Cloudflare sign-in data by default. Debug logs and the cloudflared connection tool downloaded by Wrangler may also be here.
+        if_deleted: Sign-in data stored here is lost and signing in again is required. Past debug logs are also lost, and downloaded tools must be obtained again. Programs already deployed to Cloudflare are not stored in this folder.
+        advice: Sign-in data is stored as unencrypted text by default, so keep backups and shared copies confidential. If an older .wrangler folder already exists in the user folder, Wrangler continues to use it. A folder also named .wrangler inside a project is separate and serves a different purpose.
+    sources:
+      - url: "https://github.com/cloudflare/workers-sdk/blob/f6b0459f8873115869248c14c3f6e3ddee627322/packages/workers-utils/src/global-wrangler-config-path.ts#L32-L51"
+        accessed: "2026-12-24"
+      - url: "https://github.com/cloudflare/workers-sdk/blob/f6b0459f8873115869248c14c3f6e3ddee627322/packages/workers-utils/src/xdg-app-paths.ts#L143-L167"
+        accessed: "2026-12-24"
+      - url: "https://github.com/cloudflare/workers-sdk/blob/f6b0459f8873115869248c14c3f6e3ddee627322/packages/workers-auth/src/credential-store/file-store.ts#L50-L84"
+        accessed: "2026-12-24"
+      - url: "https://github.com/cloudflare/workers-sdk/blob/f6b0459f8873115869248c14c3f6e3ddee627322/packages/wrangler/src/utils/log-file.ts#L15-L22"
+        accessed: "2026-12-24"
+      - url: "https://github.com/cloudflare/workers-sdk/blob/f6b0459f8873115869248c14c3f6e3ddee627322/packages/workers-utils/src/cloudflared.ts#L246-L252"
+        accessed: "2026-12-24"
+
+  - id: firebase.cli-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cache/firebase"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Firebase CLI 下載元件與除錯紀錄
+        purpose: Firebase CLI（管理 Google Firebase 雲端服務的命令列工具，也就是用文字指令操作的程式）在這裡存放執行部分功能時下載的元件，例如本機模擬器（在自己電腦上模擬雲端服務的程式）、擴充功能的原始碼與建置工具。提供給 AI 工具連接的功能也可能把除錯紀錄寫在這裡；使用獨立安裝版（不需另裝其他執行環境的單一程式檔）時，Firebase CLI 的主要程式檔也會放在 tools 子資料夾。
+        if_deleted: 用到相關功能時，Firebase CLI 會重新下載缺少的元件，因此需要網路連線與等待時間。既有的除錯紀錄會消失；獨立安裝版下次執行時也需要重新設定這些程式檔。
+        advice: 部分元件的存放位置可以透過環境變數（程式啟動時讀取的系統設定值）變更，因此不一定都在這裡。
+      en:
+        name: Firebase CLI Downloaded Components and Debug Logs
+        purpose: Firebase CLI (a command-line tool, meaning a program operated with typed commands, for managing Google Firebase cloud services) keeps components downloaded for certain features here, such as local emulators (programs that imitate cloud services on the user's own computer), extension source code and build tools. The feature that lets AI tools connect to it may also write debug logs here. With the standalone version (a single program file that needs no separate runtime), the main Firebase CLI program files are also placed in the tools subfolder.
+        if_deleted: Firebase CLI downloads missing components again when the related features are used, which requires an internet connection and some waiting time. Existing debug logs are lost, and the standalone version must set up these program files again the next time it runs.
+        advice: The location of some components can be changed with environment variables (system settings a program reads at startup), so they are not necessarily all here.
+    sources:
+      - url: "https://github.com/firebase/firebase-tools/blob/5ec8c693bb236abd77891a30ef0197343b74c400/src/emulator/downloadableEmulators.ts#L35-L36"
+        accessed: "2026-12-24"
+      - url: "https://github.com/firebase/firebase-tools/blob/5ec8c693bb236abd77891a30ef0197343b74c400/src/emulator/extensionsEmulator.ts#L106-L119"
+        accessed: "2026-12-24"
+      - url: "https://github.com/firebase/firebase-tools/blob/5ec8c693bb236abd77891a30ef0197343b74c400/src/crashlytics/buildToolsJarHelper.ts#L11-L40"
+        accessed: "2026-12-24"
+      - url: "https://github.com/firebase/firebase-tools/blob/5ec8c693bb236abd77891a30ef0197343b74c400/src/apphosting/universalMakerDownload.ts#L60-L84"
+        accessed: "2026-12-24"
+      - url: "https://github.com/firebase/firebase-tools/blob/5ec8c693bb236abd77891a30ef0197343b74c400/src/bin/mcp.ts#L98-L105"
+        accessed: "2026-12-24"
+      - url: "https://github.com/firebase/firebase-tools/blob/5ec8c693bb236abd77891a30ef0197343b74c400/standalone/firepit.js#L156-L161"
+        accessed: "2026-12-24"
+
+  - id: firebase.emulators
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cache/firebase/emulators"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Firebase 本機模擬器程式檔
+        purpose: Firebase CLI（管理 Google Firebase 雲端服務的命令列工具，也就是用文字指令操作的程式）下載的本機模擬器程式檔預設放在這裡。模擬器會在自己的電腦上模擬 Firestore 資料庫等雲端服務，供開發時測試。
+        if_deleted: 下次啟動模擬器時，Firebase CLI 會自動重新下載需要的程式檔。下載完成前無法使用該模擬器，沒有網路時也無法重新取得。
+        advice: 這裡放的是下載來的程式檔，專案的程式碼與設定不在此資料夾內。存放位置可以透過環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: Firebase Local Emulator Program Files
+        purpose: Program files for local emulators downloaded by Firebase CLI (a command-line tool, meaning a program operated with typed commands, for managing Google Firebase cloud services) are kept here by default. Emulators imitate cloud services such as the Firestore database on the user's own computer for testing during development.
+        if_deleted: Firebase CLI automatically downloads the needed program files again the next time an emulator is started. That emulator cannot be used until the download finishes, and the files cannot be obtained again without an internet connection.
+        advice: This folder holds downloaded program files. Project code and settings are not stored here. The location can be changed with an environment variable (a system setting a program reads at startup).
+    sources:
+      - url: "https://github.com/firebase/firebase-tools/blob/5ec8c693bb236abd77891a30ef0197343b74c400/src/emulator/downloadableEmulators.ts#L35-L36"
+        accessed: "2026-12-24"
+      - url: "https://github.com/firebase/firebase-tools/blob/5ec8c693bb236abd77891a30ef0197343b74c400/src/emulator/downloadableEmulators.ts#L661-L706"
+        accessed: "2026-12-24"
+      - url: "https://github.com/firebase/firebase-tools/blob/5ec8c693bb236abd77891a30ef0197343b74c400/src/emulator/controller.ts#L693"
+        accessed: "2026-12-24"
+
+  - id: mitmproxy.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.mitmproxy"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: mitmproxy 憑證與設定
+        purpose: mitmproxy（檢視與修改網路連線內容的開發測試工具）的預設設定資料夾。第一次執行時會在這裡產生一組這台電腦專用的根憑證（讓裝置信任其所簽發憑證的數位證明）與私鑰（簽發憑證用的機密資料），使用者的設定檔也預設放在這裡。
+        if_deleted: 原本的憑證與私鑰會遺失，下次執行時會產生一組新的；曾安裝舊憑證的電腦、手機或瀏覽器需要改裝新憑證。只存在這裡的自訂設定也會消失。
+        advice: 私鑰檔案外流時，他人可能用它攔截曾信任這組憑證的裝置連線，備份或分享時需注意保密。刪除此資料夾不會移除已安裝到系統或瀏覽器中的憑證。
+      en:
+        name: mitmproxy Certificates and Settings
+        purpose: This is the default settings folder for mitmproxy (a development and testing tool for viewing and modifying network traffic). On first run, it creates a root certificate (a digital credential that makes devices trust the certificates it issues) and a private key (secret data used to issue certificates) unique to this computer. The user's settings file is also kept here by default.
+        if_deleted: The original certificate and private key are lost, and new ones are created on the next run. Computers, phones or browsers where the old certificate was installed need the new one instead. Custom settings stored only here are also lost.
+        advice: If the private key file is exposed, others may be able to use it to intercept connections from devices that trust this certificate, so keep backups and shared copies confidential. Deleting this folder does not remove certificates already installed in the system or a browser.
+    sources:
+      - url: "https://docs.mitmproxy.org/stable/concepts/certificates/"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mitmproxy/mitmproxy/blob/484d8a5b4f1354834435fcb6cb57e81d542a9e98/docs/src/content/concepts/certificates.md?plain=1#L27-L46"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mitmproxy/mitmproxy/blob/484d8a5b4f1354834435fcb6cb57e81d542a9e98/mitmproxy/options.py#L6-L7"
+        accessed: "2026-12-24"
+      - url: "https://docs.mitmproxy.org/stable/concepts/options/"
+        accessed: "2026-12-24"
+
+  - id: nmap.program
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    stop_descend: true
+    match:
+      paths:
+        - "{ProgramFilesX86}/Nmap"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Nmap 安裝資料夾
+        purpose: Nmap（查看網路上有哪些裝置與服務的掃描工具）在 64 位元 Windows 上的預設安裝位置，包含主程式、掃描用的資料檔與指令碼（可擴充掃描功能的小程式）。安裝時若選擇圖形介面 Zenmap，也會放在這裡。
+        if_deleted: Nmap 與一併安裝的 Zenmap 會無法使用，需要重新安裝。自行放入這裡的指令碼或修改過的資料檔若沒有備份，也會遺失。
+        advice: 不再需要時，一般是透過 Windows 的應用程式清單解除安裝。Zenmap 的個人設定與掃描清單放在使用者資料夾，不在這裡。安裝時可以選擇其他位置。
+      en:
+        name: Nmap Installation Folder
+        purpose: This is the default installation location on 64-bit Windows for Nmap (a scanning tool that shows which devices and services are on a network). It contains the main program, data files used for scanning and scripts (small programs that extend scanning features). The Zenmap graphical interface is also placed here if selected during installation.
+        if_deleted: Nmap and any Zenmap installed with it stop working and must be installed again. Scripts the user added here or data files the user modified are also lost if there is no backup.
+        advice: When no longer needed, it is normally uninstalled through the Windows list of apps. Zenmap's personal settings and scan lists are kept in the user folder, not here. Another location can be chosen during installation.
+    sources:
+      - url: "https://nmap.org/book/inst-windows.html"
+        accessed: "2026-12-24"
+      - url: "https://github.com/nmap/nmap/blob/690fc637e4e232837432caa43e2b92abdd1786ee/mswin32/nsis/Nmap.nsi#L570-L592"
+        accessed: "2026-12-24"
+      - url: "https://github.com/nmap/nmap/blob/690fc637e4e232837432caa43e2b92abdd1786ee/mswin32/nsis/Nmap.nsi#L204-L211"
+        accessed: "2026-12-24"
+
+  - id: nmap.zenmap-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.zenmap"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Zenmap 個人設定與掃描清單
+        purpose: Zenmap（網路掃描工具 Nmap 的圖形介面）在這裡存放目前使用者的設定、自訂的掃描範本、最近掃描過的目標、最近儲存的掃描結果清單，以及保存近期掃描完整結果的資料庫 zenmap.db。
+        if_deleted: 下次啟動 Zenmap 時會重新建立資料夾並放入預設設定，但自訂的掃描範本、調整過的設定、最近使用的清單，以及只存在資料庫中的近期掃描結果會遺失。
+        advice: 另外儲存的掃描結果檔放在使用者當時選擇的位置。目標清單與資料庫可能透露曾檢查過哪些網路或裝置，分享時需留意。
+      en:
+        name: Zenmap Personal Settings and Scan Lists
+        purpose: Zenmap (the graphical interface for the Nmap network scanning tool) keeps the current user's settings, custom scan profiles, recently scanned targets, a list of recently saved scan results, and zenmap.db, a database holding the full results of recent scans, here.
+        if_deleted: Zenmap creates the folder again with default settings the next time it starts, but custom scan profiles, changed settings, recent lists and recent scan results stored only in the database are lost.
+        advice: Scan result files saved separately are in the location the user chose at the time. The target list and database may reveal which networks or devices were examined, so take care when sharing them.
+    sources:
+      - url: "https://nmap.org/book/zenmap-files.html"
+        accessed: "2026-12-24"
+      - url: "https://github.com/nmap/nmap/blob/690fc637e4e232837432caa43e2b92abdd1786ee/zenmap/zenmapCore/BasePaths.py#L66-L79"
+        accessed: "2026-12-24"
+      - url: "https://github.com/nmap/nmap/blob/690fc637e4e232837432caa43e2b92abdd1786ee/zenmap/zenmapCore/Paths.py#L171-L190"
+        accessed: "2026-12-24"
+      - url: "https://github.com/nmap/nmap/blob/690fc637e4e232837432caa43e2b92abdd1786ee/zenmap/zenmapCore/UmitDB.py#L77-L78"
+        accessed: "2026-12-24"
+      - url: "https://github.com/nmap/nmap/blob/690fc637e4e232837432caa43e2b92abdd1786ee/zenmap/zenmapCore/UmitDB.py#L170-L173"
+        accessed: "2026-12-24"
+
+  - id: zaproxy.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/OWASP ZAP"
+        - "{UserProfile}/ZAP"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ZAP 設定、附加元件與自訂資料
+        purpose: ZAP（原名 OWASP ZAP，檢查網站安全問題的測試工具）在 Windows 上的預設使用者資料夾，存放設定、下載的附加元件與紀錄檔，也是指令碼（使用者撰寫的小程式）、掃描規則設定與匯出的測試範圍的預設儲存位置。較新的版本會把舊的 OWASP ZAP 資料夾改名為 ZAP。
+        if_deleted: ZAP 會回到預設設定，後來加入的附加元件需要重新安裝。只存在這裡的指令碼、掃描規則設定與其他自訂資料會遺失；存放在這裡的工作階段（一次測試過程的完整紀錄）也會消失。
+        advice: 選擇自動以時間命名保存的工作階段會放在這裡的 sessions 子資料夾；手動另存的工作階段與報告，一開始預設存到使用者自己的資料夾。使用 ZAP 時也可以指定不同的資料夾。
+      en:
+        name: ZAP Settings, Add-ons and Custom Data
+        purpose: This is the default user folder on Windows for ZAP (formerly OWASP ZAP, a testing tool that checks websites for security problems). It holds settings, downloaded add-ons and log files, and is the default save location for scripts (small programs written by the user), scan policy settings and exported test scopes. Newer versions rename the old OWASP ZAP folder to ZAP.
+        if_deleted: ZAP returns to its default settings, and add-ons added later must be installed again. Scripts, scan policy settings and other custom data stored only here are lost, and sessions (complete records of a test) stored here are also lost.
+        advice: Sessions saved with an automatic time-based name are kept in the sessions subfolder here. Sessions saved manually and reports initially go to the user's own folder by default. A different folder can also be specified when using ZAP.
+    sources:
+      - url: "https://www.zaproxy.org/faq/what-is-the-default-directory-that-zap-uses/"
+        accessed: "2026-12-24"
+      - url: "https://github.com/zaproxy/zaproxy/blob/4e3ddc14f423d433dccc6ebd81c474beb3f8078c/zap/src/main/java/org/parosproxy/paros/Constant.java#L440-L469"
+        accessed: "2026-12-24"
+      - url: "https://github.com/zaproxy/zaproxy/blob/4e3ddc14f423d433dccc6ebd81c474beb3f8078c/zap/src/main/java/org/parosproxy/paros/Constant.java#L815-L850"
+        accessed: "2026-12-24"
+      - url: "https://github.com/zaproxy/zaproxy/blob/4e3ddc14f423d433dccc6ebd81c474beb3f8078c/zap/src/main/java/org/parosproxy/paros/control/MenuFileControl.java#L215-L226"
+        accessed: "2026-12-24"
+
+  - id: vercel.cli-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/xdg.data/com.vercel.cli"
+        - "{RoamingAppData}/com.vercel.cli"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vercel CLI 登入資料與設定
+        purpose: Vercel CLI（把網站部署到 Vercel 雲端平台的命令列工具，也就是用文字指令操作的程式）在這裡存放所有專案共用的設定檔 config.json，以及保存登入資料的 auth.json。不同版本使用的資料夾位置略有差異。
+        if_deleted: 存放在這裡的登入資料會遺失，需要重新登入；調整過的整體設定也會消失。已部署的網站與雲端上的專案不在此資料夾內。
+        advice: 登入資料可用來操作 Vercel 帳號，備份或分享時需注意保密。個別專案的設定檔放在專案自己的資料夾，不在這裡。
+      en:
+        name: Vercel CLI Sign-In Data and Settings
+        purpose: Vercel CLI (a command-line tool, meaning a program operated with typed commands, for deploying websites to the Vercel cloud platform) keeps config.json, the settings file shared by all projects, and auth.json, which holds sign-in data, here. The folder location differs slightly between versions.
+        if_deleted: Sign-in data stored here is lost and signing in again is required. Changed global settings are also lost. Deployed websites and projects in the cloud are not stored in this folder.
+        advice: Sign-in data can be used to operate the Vercel account, so keep backups and shared copies confidential. Settings files for individual projects are in each project's own folder, not here.
+    sources:
+      - url: "https://vercel.com/docs/project-configuration/global-configuration"
+        accessed: "2026-12-24"
+      - url: "https://github.com/vercel/vercel/blob/1171826449869b98c484b5932583f70cace3f924/packages/cli-config/src/paths.ts#L44-L83"
+        accessed: "2026-12-24"
+
+  - id: argocd.cli-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/argocd"
+        - "{UserProfile}/.argocd"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Argo CD CLI 連線與登入資料
+        purpose: Argo CD CLI（管理 Argo CD 自動部署服務的命令列工具，也就是用文字指令操作的程式）在這裡存放使用者連線過的伺服器清單、目前選用的連線，以及登入後取得的權杖（證明身分的一串密碼）。
+        if_deleted: 伺服器連線設定與登入狀態會遺失，需要重新連線並登入。伺服器上的應用程式與部署設定不在此資料夾內。
+        advice: 權杖可用來操作對應的伺服器，備份或分享時需注意保密。使用者資料夾下若已有舊版留下的 .argocd，工具會優先使用該處；位置也可以透過環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: Argo CD CLI Connection and Sign-In Data
+        purpose: Argo CD CLI (a command-line tool, meaning a program operated with typed commands, for managing the Argo CD automated deployment service) keeps the list of servers the user has connected to, the currently selected connection and the tokens obtained at sign-in (password-like strings that prove identity) here.
+        if_deleted: Server connection settings and sign-in state are lost, and connecting and signing in again is required. Applications and deployment settings on the server are not stored in this folder.
+        advice: Tokens can be used to operate the corresponding servers, so keep backups and shared copies confidential. If an older .argocd folder already exists in the user folder, the tool uses it first. The location can also be changed with an environment variable (a system setting a program reads at startup).
+    sources:
+      - url: "https://github.com/argoproj/argo-cd/blob/d79cc7ed3b6f823db6c3b50c47bbc66a20c3d017/util/localconfig/localconfig.go#L307-L344"
+        accessed: "2026-12-24"
+      - url: "https://github.com/argoproj/argo-cd/blob/d79cc7ed3b6f823db6c3b50c47bbc66a20c3d017/util/localconfig/localconfig.go#L17-L104"
+        accessed: "2026-12-24"
+
+  - id: aws.cdk-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cdk"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AWS CDK 快取與容器登入設定
+        purpose: AWS CDK（用程式碼定義與部署亞馬遜 AWS 雲端資源的開發工具）在這裡存放共用資料。cache 子資料夾保存官方公告、帳號對應與使用統計狀態等暫存資料；使用者也可以在這裡放置 cdk-docker-creds.json，指定下載容器映像（打包好的程式執行環境）時要用哪個雲端登入來源。
+        if_deleted: 若曾自行建立容器登入設定檔且沒有備份，該檔案會遺失，需要重新撰寫，相關的建置在此之前可能失敗。cache 子資料夾中的暫存資料也會消失。
+        advice: 使用者的整體偏好設定檔 .cdk.json 位於上一層的使用者資料夾，不在這裡；各專案的程式碼與設定也放在專案自己的資料夾。位置可以透過環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: AWS CDK Cache and Container Sign-In Settings
+        purpose: AWS CDK (a development tool for defining and deploying Amazon AWS cloud resources with code) keeps shared data here. The cache subfolder holds temporary data such as official notices, account mappings and usage statistics status. Users can also place cdk-docker-creds.json here to specify which cloud sign-in source to use when downloading container images (packaged environments for running programs).
+        if_deleted: If the user created a container sign-in settings file and has no backup, that file is lost and must be written again, and related builds may fail until then. Temporary data in the cache subfolder is also lost.
+        advice: The user's overall preferences file, .cdk.json, is in the user folder one level above, not here. Code and settings for each project are also in the project's own folder. The location can be changed with an environment variable (a system setting a program reads at startup).
+    sources:
+      - url: "https://github.com/aws/aws-cdk-cli/blob/88e234aa3a75b58b1ceba14ae7b7b264a02696f3/packages/%40aws-cdk/toolkit-lib/lib/util/directories.ts#L7-L39"
+        accessed: "2026-12-24"
+      - url: "https://github.com/aws/aws-cdk-cli/blob/88e234aa3a75b58b1ceba14ae7b7b264a02696f3/packages/%40aws-cdk/toolkit-lib/lib/api/aws-auth/account-cache.ts#L6-L24"
+        accessed: "2026-12-24"
+      - url: "https://github.com/aws/aws-cdk-cli/blob/88e234aa3a75b58b1ceba14ae7b7b264a02696f3/packages/%40aws-cdk/toolkit-lib/lib/api/notices/notices.ts#L14"
+        accessed: "2026-12-24"
+      - url: "https://github.com/aws/aws-cdk-cli/blob/88e234aa3a75b58b1ceba14ae7b7b264a02696f3/packages/aws-cdk/lib/cli/telemetry/telemetry-state.ts#L53"
+        accessed: "2026-12-24"
+      - url: "https://github.com/aws/aws-cdk-cli/blob/88e234aa3a75b58b1ceba14ae7b7b264a02696f3/packages/cdk-assets/README.md?plain=1#L149-L169"
+        accessed: "2026-12-24"
+
+  - id: azure.developer-cli
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.azd"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Azure Developer CLI 設定與登入資料
+        purpose: Azure Developer CLI（簡稱 azd，把應用程式建置並部署到微軟 Azure 雲端的命令列工具，也就是用文字指令操作的程式）在這裡存放使用者的整體設定、登入 Azure 的資料，以及安裝的擴充功能。
+        if_deleted: 登入狀態與整體設定會遺失，需要重新登入並設定；擴充功能也需要重新安裝。已部署到 Azure 的資源不在此資料夾內。
+        advice: 登入資料可能包含服務帳號（給程式使用的帳號）的密碼或憑證，備份或分享時需注意保密。這與 Azure CLI 使用的 .azure 資料夾不同。位置可以透過環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: Azure Developer CLI Settings and Sign-In Data
+        purpose: Azure Developer CLI (azd, a command-line tool, meaning a program operated with typed commands, for building applications and deploying them to the Microsoft Azure cloud) keeps the user's overall settings, Azure sign-in data and installed extensions here.
+        if_deleted: Sign-in state and overall settings are lost, so signing in and configuring again is required. Extensions must also be installed again. Resources already deployed to Azure are not stored in this folder.
+        advice: Sign-in data may include passwords or certificates for service accounts (accounts used by programs), so keep backups and shared copies confidential. This is different from the .azure folder used by Azure CLI. The location can be changed with an environment variable (a system setting a program reads at startup).
+    sources:
+      - url: "https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/azd-config"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Azure/azure-dev/blob/693229206c5a6f4dd0cd190e8b520b7bb9b23f39/cli/azd/pkg/config/manager.go#L67-L107"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Azure/azure-dev/blob/693229206c5a6f4dd0cd190e8b520b7bb9b23f39/cli/azd/docs/auth-and-networking/authentication.md?plain=1#L182-L192"
+        accessed: "2026-12-24"
+      - url: "https://github.com/Azure/azure-dev/blob/693229206c5a6f4dd0cd190e8b520b7bb9b23f39/cli/azd/pkg/extensions/manager.go#L925-L933"
+        accessed: "2026-12-24"
+
+  - id: multipass.data
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    stop_descend: true
+    match:
+      paths:
+        - "{ProgramData}/Multipass"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Multipass 虛擬機與映像
+        purpose: Multipass（在電腦上快速建立 Ubuntu 虛擬機的工具，虛擬機是模擬出來的電腦）在 Windows 上的預設資料位置。data 子資料夾存放各虛擬機的虛擬硬碟與設定紀錄，cache 子資料夾則是下載的系統映像（建立虛擬機用的範本）等暫存資料。
+        if_deleted: 存放在這裡的虛擬機會無法使用，虛擬機內的檔案、安裝的軟體與設定會一併遺失，沒有另外備份就無法找回。系統映像需要重新下載。
+        advice: 從電腦掛載（分享給虛擬機使用）的資料夾仍在原本的位置，不在這裡。解除安裝 Multipass 時會詢問是否一併移除資料。存放位置可以變更，因此虛擬機不一定在這裡。
+      en:
+        name: Multipass Virtual Machines and Images
+        purpose: This is the default data location on Windows for Multipass (a tool for quickly creating Ubuntu virtual machines, or simulated computers, on a computer). The data subfolder holds each virtual machine's virtual disk and settings records, while the cache subfolder holds temporary data such as downloaded system images (templates used to create virtual machines).
+        if_deleted: Virtual machines stored here stop working, and the files, installed software and settings inside them are lost and cannot be recovered without a separate backup. System images must be downloaded again.
+        advice: Folders mounted from the computer (shared with a virtual machine) remain in their original location, not here. Uninstalling Multipass prompts whether to remove the data as well. The storage location can be changed, so virtual machines are not necessarily here.
+    sources:
+      - url: "https://github.com/canonical/multipass/blob/e6a92256e83ec60630c16733c6114e73dc693fe3/docs/how-to-guides/customise-multipass/configure-where-multipass-stores-external-data.md?plain=1#L9-L13"
+        accessed: "2026-12-24"
+      - url: "https://github.com/canonical/multipass/blob/e6a92256e83ec60630c16733c6114e73dc693fe3/docs/how-to-guides/customise-multipass/configure-where-multipass-stores-external-data.md?plain=1#L146-L179"
+        accessed: "2026-12-24"
+      - url: "https://github.com/canonical/multipass/blob/e6a92256e83ec60630c16733c6114e73dc693fe3/docs/how-to-guides/troubleshoot/troubleshoot-launch-start-issues.md?plain=1#L303-L310"
+        accessed: "2026-12-24"
+      - url: "https://github.com/canonical/multipass/blob/e6a92256e83ec60630c16733c6114e73dc693fe3/docs/explanation/security/operating-securely.md?plain=1#L28-L38"
+        accessed: "2026-12-24"
+
+  - id: flyio.flyctl
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.fly"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fly.io CLI 程式、登入資料與設定
+        purpose: flyctl（管理 Fly.io 雲端平台的命令列工具，也就是用文字指令操作的程式）的使用者資料夾。config.yml 保存登入權杖（證明身分的一串密碼）、連線與其他設定；使用官方安裝指令碼安裝時，程式本身也預設放在 bin 子資料夾。
+        if_deleted: 登入狀態與設定會遺失，需要重新登入。若程式安裝在這裡，flyctl 也會無法使用，需要重新安裝。已部署到 Fly.io 的應用程式不在此資料夾內。
+        advice: 權杖可用來操作 Fly.io 帳號，備份或分享時需注意保密。以其他方式安裝時，程式可能在別的位置；設定的位置也可以透過環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: Fly.io CLI Program, Sign-In Data and Settings
+        purpose: This is the user folder for flyctl (a command-line tool, meaning a program operated with typed commands, for managing the Fly.io cloud platform). The config.yml file holds the sign-in token (a password-like string that proves identity), connection settings and other settings. When installed with the official installation script, the program itself is also placed in the bin subfolder by default.
+        if_deleted: Sign-in state and settings are lost and signing in again is required. If the program is installed here, flyctl also stops working and must be installed again. Applications already deployed to Fly.io are not stored in this folder.
+        advice: The token can be used to operate the Fly.io account, so keep backups and shared copies confidential. If installed another way, the program may be elsewhere. The settings location can also be changed with an environment variable (a system setting a program reads at startup).
+    sources:
+      - url: "https://fly.io/install.ps1"
+        accessed: "2026-12-24"
+      - url: "https://github.com/superfly/flyctl/blob/60aa79acfbea5c1715a5dad8f3c720e354d7efe8/helpers/config.go#L8-L21"
+        accessed: "2026-12-24"
+      - url: "https://github.com/superfly/flyctl/blob/60aa79acfbea5c1715a5dad8f3c720e354d7efe8/flyctl/flyctl.go#L20-L62"
+        accessed: "2026-12-24"
+      - url: "https://github.com/superfly/flyctl/blob/60aa79acfbea5c1715a5dad8f3c720e354d7efe8/internal/config/config.go#L28-L44"
+        accessed: "2026-12-24"
+
+  - id: gitlab.glab-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/glab-cli"
+        - "{UserProfile}/.config/glab-cli"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GitLab CLI 設定與連線資料
+        purpose: GitLab CLI（glab，操作 GitLab 程式碼代管服務的命令列工具，也就是用文字指令操作的程式）在這裡存放設定檔 config.yml，內容包含連線的 GitLab 伺服器與個人偏好，有時也包含登入權杖（證明身分的一串密碼）。
+        if_deleted: 伺服器連線設定與個人偏好會遺失，需要重新設定，也可能需要重新登入。GitLab 上的專案與電腦中的程式碼不在此資料夾內。
+        advice: 權杖通常優先存入 Windows 認證管理員（系統保管密碼的功能），該功能無法使用或使用者另有選擇時則寫入設定檔，因此備份或分享此資料夾時仍需注意保密。使用者資料夾下若已有舊版的設定檔，glab 會繼續使用該處。
+      en:
+        name: GitLab CLI Settings and Connection Data
+        purpose: GitLab CLI (glab, a command-line tool, meaning a program operated with typed commands, for working with the GitLab code hosting service) keeps its config.yml settings file here. It contains the GitLab servers connected to and personal preferences, and sometimes sign-in tokens (password-like strings that prove identity).
+        if_deleted: Server connection settings and personal preferences are lost and must be set up again, and signing in again may be required. Projects on GitLab and code on the computer are not stored in this folder.
+        advice: Tokens are normally stored in Windows Credential Manager (the system feature that keeps passwords) first, and are written to the settings file when that is unavailable or the user chooses otherwise, so still keep backups and shared copies of this folder confidential. If an older settings file already exists in the user folder, glab continues to use it.
+    sources:
+      - url: "https://gitlab.com/gitlab-org/cli/-/blob/857d429008ebce0d4c1f36d1aeb8988ceab967a6/internal/config/config_file.go#L24-L63"
+        accessed: "2026-12-24"
+      - url: "https://gitlab.com/gitlab-org/cli/-/blob/857d429008ebce0d4c1f36d1aeb8988ceab967a6/docs/source/auth/login.md?plain=1#L18-L34"
+        accessed: "2026-12-24"
+      - url: "https://github.com/adrg/xdg/blob/aa865a51a1b35fd06925fd6b8604991e79e3167e/paths_windows.go#L21"
+        accessed: "2026-12-24"
+
+  - id: packer.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/packer.d"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Packer 外掛與執行資料
+        purpose: Packer（用設定檔自動製作虛擬機或雲端主機映像的工具，映像是可重複使用的系統範本）在 Windows 上的預設資料夾。plugins 子資料夾存放安裝的外掛（讓 Packer 支援特定平台的元件），另外也有檢查新版本時使用的識別檔。
+        if_deleted: 需要這些外掛的工作會無法執行，直到重新安裝外掛為止。手動放入的自製外掛若沒有其他來源，也需要重新製作。
+        advice: 個別專案的範本檔通常放在專案自己的資料夾，不在這裡；使用者設定檔 packer.config 則位於上一層資料夾。位置可以透過環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: Packer Plugins and Runtime Data
+        purpose: This is the default folder on Windows for Packer (a tool that automatically builds virtual machine or cloud server images, or reusable system templates, from configuration files). The plugins subfolder holds installed plugins (components that let Packer support particular platforms). There is also an identifier file used when checking for new versions.
+        if_deleted: Work that needs these plugins cannot run until they are installed again. Custom plugins added manually must also be made again if there is no other source.
+        advice: Template files for individual projects are usually in each project's own folder, not here, and the user settings file packer.config is in the folder one level above. The location can be changed with an environment variable (a system setting a program reads at startup).
+    sources:
+      - url: "https://developer.hashicorp.com/packer/docs/configure"
+        accessed: "2026-12-24"
+      - url: "https://github.com/hashicorp/packer/blob/a6b45ea98389ea2b8affcc35d0544d5656ed7dfb/packer/plugin_folders.go#L18-L37"
+        accessed: "2026-12-24"
+      - url: "https://github.com/hashicorp/packer/blob/a6b45ea98389ea2b8affcc35d0544d5656ed7dfb/checkpoint.go#L33-L45"
+        accessed: "2026-12-24"
+      - url: "https://github.com/hashicorp/packer-plugin-sdk/blob/a1cb59ad3547a653a57d9d740533d2acd0f61de2/pathing/config_file_windows.go#L14-L32"
+        accessed: "2026-12-24"
+
+  - id: httpie.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/httpie"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: HTTPie 設定與連線工作階段
+        purpose: HTTPie（用文字指令測試網站與 API 的工具，API 是程式之間交換資料的介面）在 Windows 上的預設設定資料夾。除了設定檔 config.json，sessions 子資料夾還保存使用者命名的工作階段，也就是可重複使用的連線資料，可能包含登入帳號密碼、Cookie（網站用來記住使用者的資料）與自訂標頭。
+        if_deleted: 自訂的預設選項會遺失，已保存的工作階段也會消失，需要重新登入或重新輸入連線資料。
+        advice: 工作階段檔案可能含有可直接登入服務的資料，備份或分享時需注意保密。使用者也可以把工作階段存到其他位置，因此不一定都在這裡。
+      en:
+        name: HTTPie Settings and Connection Sessions
+        purpose: This is the default settings folder on Windows for HTTPie (a tool for testing websites and APIs, the interfaces programs use to exchange data, with typed commands). Besides the config.json settings file, the sessions subfolder holds sessions named by the user. These are reusable connection details that may include sign-in names and passwords, cookies (data websites use to remember a user) and custom headers.
+        if_deleted: Custom default options are lost, and saved sessions also disappear, so signing in or entering connection details again is required.
+        advice: Session files may contain data that gives direct access to a service, so keep backups and shared copies confidential. Users can also save sessions elsewhere, so they are not necessarily all here.
+    sources:
+      - url: "https://github.com/httpie/cli/blob/5b604c37c6c67e18e7c3e9aee6c88a8c22b98345/docs/README.md?plain=1#L2324-L2340"
+        accessed: "2026-12-24"
+      - url: "https://github.com/httpie/cli/blob/5b604c37c6c67e18e7c3e9aee6c88a8c22b98345/docs/README.md?plain=1#L2110-L2150"
+        accessed: "2026-12-24"
+      - url: "https://github.com/httpie/cli/blob/5b604c37c6c67e18e7c3e9aee6c88a8c22b98345/httpie/config.py#L14-L55"
+        accessed: "2026-12-24"
+
+  - id: netlify.cli-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/netlify"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Netlify CLI 登入資料與設定
+        purpose: Netlify CLI（把網站部署到 Netlify 雲端平台的命令列工具，也就是用文字指令操作的程式）在這裡的 Config 子資料夾存放整體設定檔 config.json，內含登入後取得的存取權杖（證明身分的一串密碼）。部分功能下載的輔助程式也可能放在這裡。
+        if_deleted: 登入狀態與整體設定會遺失，需要重新登入；輔助程式需要重新下載。已部署的網站不在此資料夾內。
+        advice: 權杖可用來操作 Netlify 帳號，備份或分享時需注意保密。個別專案的連結資料放在專案內的 .netlify 資料夾，不在這裡。
+      en:
+        name: Netlify CLI Sign-In Data and Settings
+        purpose: Netlify CLI (a command-line tool, meaning a program operated with typed commands, for deploying websites to the Netlify cloud platform) keeps its overall settings file, config.json, in the Config subfolder here. It contains the access token obtained at sign-in (a password-like string that proves identity). Helper programs downloaded for some features may also be here.
+        if_deleted: Sign-in state and overall settings are lost and signing in again is required. Helper programs must be downloaded again. Deployed websites are not stored in this folder.
+        advice: The token can be used to operate the Netlify account, so keep backups and shared copies confidential. Link data for individual projects is in the .netlify folder inside each project, not here.
+    sources:
+      - url: "https://docs.netlify.com/api-and-cli-guides/cli-guides/get-started-with-cli/"
+        accessed: "2026-12-24"
+      - url: "https://github.com/netlify/cli/blob/34fe1e88e763ebfd2e7b879b029e3af53014db45/src/lib/settings.ts#L6-L28"
+        accessed: "2026-12-24"
+      - url: "https://github.com/netlify/cli/blob/34fe1e88e763ebfd2e7b879b029e3af53014db45/src/utils/live-tunnel.ts#L72-L86"
+        accessed: "2026-12-24"
+      - url: "https://github.com/sindresorhus/env-paths/blob/c3c0dd464c268a99a28feeaec54c54d0a12c4291/index.js"
+        accessed: "2026-12-24"
+
+  - id: railway.cli-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.railway"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Railway CLI 登入資料與專案連結
+        purpose: Railway CLI（管理 Railway 雲端部署平台的命令列工具，也就是用文字指令操作的程式）在這裡的 config.json 存放登入權杖（證明身分的一串密碼），以及電腦上各個資料夾對應到哪個雲端專案。偏好設定等其他使用者資料也會放在這裡。
+        if_deleted: 登入狀態會遺失，需要重新登入，各專案資料夾也需要重新連結到對應的雲端專案。只存在這裡的其他設定也會消失。已部署到 Railway 的服務不在此資料夾內。
+        advice: 權杖可用來操作 Railway 帳號，備份或分享時需注意保密。專案的程式碼仍在各自的資料夾，這裡只記錄對應關係。
+      en:
+        name: Railway CLI Sign-In Data and Project Links
+        purpose: Railway CLI (a command-line tool, meaning a program operated with typed commands, for managing the Railway cloud deployment platform) keeps sign-in tokens (password-like strings that prove identity) and a record of which cloud project each folder on the computer belongs to in config.json here. Other user data, such as preferences, is also kept here.
+        if_deleted: Sign-in state is lost and signing in again is required. Each project folder must also be linked to its cloud project again, and other settings stored only here are lost. Services already deployed to Railway are not stored in this folder.
+        advice: Tokens can be used to operate the Railway account, so keep backups and shared copies confidential. Project code remains in its own folders, and only the links are recorded here.
+    sources:
+      - url: "https://github.com/railwayapp/cli/blob/3124fb465b30efec42e96aaf9e0b66a0aba9bb93/src/config.rs#L190-L200"
+        accessed: "2026-12-24"
+      - url: "https://github.com/railwayapp/cli/blob/3124fb465b30efec42e96aaf9e0b66a0aba9bb93/src/config.rs#L20-L51"
+        accessed: "2026-12-24"
+      - url: "https://github.com/railwayapp/cli/blob/3124fb465b30efec42e96aaf9e0b66a0aba9bb93/src/config.rs#L92-L111"
+        accessed: "2026-12-24"
+      - url: "https://github.com/railwayapp/cli/blob/3124fb465b30efec42e96aaf9e0b66a0aba9bb93/src/telemetry.rs#L2403"
+        accessed: "2026-12-24"
+
+  - id: skaffold.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.skaffold"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Skaffold 整體設定與建置快取
+        purpose: Skaffold（協助開發者把程式建置並部署到 Kubernetes 的工具，Kubernetes 是管理大量容器化程式的系統）在這裡存放使用者的整體設定檔、判斷哪些內容已建置過的快取紀錄、從遠端下載的相依專案內容，以及最近一次執行的紀錄。
+        if_deleted: 使用者自訂的整體設定會遺失，需要重新設定。建置紀錄與下載內容消失後，下次執行可能需要重新檢查、建置或下載，花費較多時間。
+        advice: 各專案的 skaffold.yaml 設定檔放在專案自己的資料夾，不在這裡。快取與遠端內容的位置可以變更，因此不一定都在這裡。
+      en:
+        name: Skaffold Global Settings and Build Cache
+        purpose: Skaffold (a tool that helps developers build programs and deploy them to Kubernetes, a system for managing large numbers of containerized programs) keeps the user's global settings file, cache records used to tell what has already been built, content of dependent projects downloaded from remote sources and the log of the most recent run here.
+        if_deleted: Global settings customized by the user are lost and must be set again. Once build records and downloaded content are gone, the next run may need to check, build or download again and take longer.
+        advice: Each project's skaffold.yaml settings file is in the project's own folder, not here. The locations of the cache and remote content can be changed, so they are not necessarily all here.
+    sources:
+      - url: "https://skaffold.dev/docs/design/global-config/"
+        accessed: "2026-12-24"
+      - url: "https://github.com/GoogleContainerTools/skaffold/blob/49887556a799369da5721cb7e2149de6a7f1cfb3/pkg/skaffold/build/cache/cache.go#L135-L146"
+        accessed: "2026-12-24"
+      - url: "https://github.com/GoogleContainerTools/skaffold/blob/49887556a799369da5721cb7e2149de6a7f1cfb3/pkg/skaffold/config/remote_cache.go#L85-L97"
+        accessed: "2026-12-24"
+      - url: "https://github.com/GoogleContainerTools/skaffold/blob/49887556a799369da5721cb7e2149de6a7f1cfb3/pkg/skaffold/event/v2/event.go#L388"
+        accessed: "2026-12-24"
+
+  - id: stripe.cli-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/stripe"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Stripe CLI 設定與外掛
+        purpose: Stripe CLI（開發與測試 Stripe 線上收款功能的命令列工具，也就是用文字指令操作的程式）在這裡的 config.toml 存放各個帳號的設定，plugins 子資料夾則是安裝的外掛。系統的密碼保管功能無法使用時，登入金鑰（證明身分的機密字串）也可能以未加密的檔案存在這裡。
+        if_deleted: 帳號設定與存放在這裡的登入資料會遺失，可能需要重新登入；外掛需要重新安裝。Stripe 帳號中的交易與客戶資料不在此資料夾內。
+        advice: 金鑰可用來存取 Stripe 帳號，備份或分享時需注意保密。位置可以透過環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: Stripe CLI Settings and Plugins
+        purpose: Stripe CLI (a command-line tool, meaning a program operated with typed commands, for developing and testing Stripe online payment features) keeps settings for each account in config.toml here, and installed plugins in the plugins subfolder. When the system's password storage feature is unavailable, sign-in keys (secret strings that prove identity) may also be kept here in an unencrypted file.
+        if_deleted: Account settings and any sign-in data stored here are lost, so signing in again may be required. Plugins must be installed again. Transactions and customer data in the Stripe account are not stored in this folder.
+        advice: Keys can be used to access the Stripe account, so keep backups and shared copies confidential. The location can be changed with an environment variable (a system setting a program reads at startup).
+    sources:
+      - url: "https://docs.stripe.com/cli/login"
+        accessed: "2026-12-24"
+      - url: "https://github.com/stripe/stripe-cli/blob/9d968107d5076530d2c7d50587b96f657323e29a/pkg/config/config.go#L101-L132"
+        accessed: "2026-12-24"
+      - url: "https://github.com/stripe/stripe-cli/blob/9d968107d5076530d2c7d50587b96f657323e29a/pkg/plugins/utilities.go#L170-L179"
+        accessed: "2026-12-24"
+
+  - id: yaak.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/app.yaak.desktop"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Yaak 工作區與請求資料
+        purpose: Yaak（測試 API 的桌面程式，API 是程式之間交換資料的介面）在 Windows 上的資料夾。db.sqlite 與 blobs.sqlite 是保存工作區、請求等內容的資料庫檔案，responses 子資料夾則存放收到的回應內容。
+        if_deleted: 只存在這台電腦上的工作區、請求與相關設定會遺失，過去的回應內容也會消失。先前匯出或另外保存的副本不受影響。
+        advice: 請求中可能含有登入金鑰或密碼，備份或分享時需注意保密。Yaak 開啟時資料庫可能正在寫入，此時複製的檔案不一定完整。
+      en:
+        name: Yaak Workspaces and Request Data
+        purpose: This is the data folder on Windows for Yaak (a desktop program for testing APIs, the interfaces programs use to exchange data). The db.sqlite and blobs.sqlite files are databases that hold content such as workspaces and requests, while the responses subfolder holds the content of responses received.
+        if_deleted: Workspaces, requests and related settings stored only on this computer are lost, and past response content also disappears. Copies previously exported or saved elsewhere are not affected.
+        advice: Requests may contain sign-in keys or passwords, so keep backups and shared copies confidential. The databases may be in use while Yaak is open, so files copied at that time are not necessarily complete.
+    sources:
+      - url: "https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/crates-tauri/yaak-app-client/tauri.conf.json#L4"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/crates-tauri/yaak-app-client/src/models_ext.rs#L134-L143"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/crates/yaak-common/src/data_dir.rs#L3-L26"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/crates-tauri/yaak-app-client/src/http_request.rs#L173"
+        accessed: "2026-12-24"
+      - url: "https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/crates/yaak-models/src/models.rs#L550"
+        accessed: "2026-12-24"
