@@ -49,6 +49,17 @@ jobs:
           uv run --frozen --no-sync python -X utf8 -m validator build --revision $rev
           Get-ChildItem dist | Select-Object Name, Length
 
+      - name: Sign manifest.json (Ed25519)
+        if: startsWith(github.ref, 'refs/tags/v1-rev')
+        shell: pwsh
+        env:
+          DIRTOME_RULES_ED25519_PRIVATE_KEY: ${{ secrets.DIRTOME_RULES_ED25519_PRIVATE_KEY }}
+        run: |
+          uv run --frozen --no-sync python -X utf8 -m validator sign-manifest `
+            --manifest dist/manifest.json `
+            --out dist/manifest.json.sig `
+            --expected-public-key 6232a9747ba814b8a15b8e4d55b2f222c1b712a679164da39860a086f57acb07
+
       - name: Upload compiled dist bundle
         uses: actions/upload-artifact@v4
         with:
@@ -63,6 +74,7 @@ jobs:
         run: |
           gh release create "${{ github.ref_name }}" `
             dist/manifest.json `
+            dist/manifest.json.sig `
             dist/rules.windows.zh-TW.v1.json.gz `
             dist/rules.windows.en.v1.json.gz `
             --title "DirTome ${{ github.ref_name }}" `

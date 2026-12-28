@@ -11,6 +11,7 @@ from validator.derive import LIGHT_EMOJI, derive_light
 from validator.matcher import RuleMatcher
 from validator.scanner import run_readonly_scan, write_reports
 from validator.schema import load_rules_from_dir
+from validator.signing import sign_manifest_file
 from validator.win_paths import resolve_known_folders
 
 
@@ -94,6 +95,16 @@ def cmd_build(rules_dir: Path, out_dir: Path, revision: int) -> int:
     return 0
 
 
+def cmd_sign_manifest(manifest: Path, out_path: Path, expected_public_key: str | None) -> int:
+    try:
+        pub = sign_manifest_file(manifest, out_path, expected_public_key=expected_public_key)
+    except Exception as exc:
+        print(f"FAILED: {exc}")
+        return 1
+    print(f"Signed {manifest} -> {out_path} (public key: {pub.hex()})")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure") and sys.stdout.encoding != "utf-8":
         sys.stdout.reconfigure(errors="replace")
@@ -112,6 +123,11 @@ def main(argv: list[str] | None = None) -> int:
     p_scan.add_argument("--rules-dir", type=Path, default=Path("rules/windows"))
     p_scan.add_argument("--out-dir", type=Path, default=Path("reports"))
 
+    p_sign = sub.add_parser("sign-manifest", help="Sign manifest.json with Ed25519 key from env")
+    p_sign.add_argument("--manifest", type=Path, default=Path("dist/manifest.json"))
+    p_sign.add_argument("--out", type=Path, default=Path("dist/manifest.json.sig"))
+    p_sign.add_argument("--expected-public-key", type=str, default=None)
+
     args = parser.parse_args(argv)
     if args.command == "validate-rules":
         return cmd_validate_rules(args.rules_dir)
@@ -119,6 +135,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_build(args.rules_dir, args.out_dir, args.revision)
     if args.command == "scan":
         return cmd_scan(args.rules_dir, args.out_dir)
+    if args.command == "sign-manifest":
+        return cmd_sign_manifest(args.manifest, args.out, args.expected_public_key)
     return 2
 
 
