@@ -1322,3 +1322,446 @@ rules:
         accessed: "2026-12-23"
       - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
         accessed: "2026-12-23"
+
+  - id: windows.wer-system-reports
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Microsoft/Windows/WER"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Windows 錯誤報告資料夾（WER）
+        purpose: Windows 錯誤報告（WER，程式或系統元件出錯時負責記錄與回報的功能）存放整台電腦報告的位置。ReportQueue 子資料夾是等待上傳給微軟的報告，ReportArchive 則是已封存的報告。
+        if_deleted: 會失去過去的錯誤報告，日後較難追查當時的問題；尚未上傳的報告也無法再送出。之後產生的新報告記錄的是另一次事件。
+        advice: 報告可能附帶出錯當下的診斷資料。正在排查當機或硬體問題時，這些報告可能是重要線索。
+      en:
+        name: Windows Error Reporting Folder (WER)
+        purpose: Where Windows Error Reporting (WER, the feature that records and reports failures in programs and system components) stores reports for the whole PC. The ReportQueue subfolder holds reports waiting to be uploaded to Microsoft, and ReportArchive holds archived ones.
+        if_deleted: Past error reports are lost, which makes those problems harder to investigate later, and reports not yet uploaded can no longer be sent. New reports created afterwards describe different events.
+        advice: Reports may include diagnostic data captured at the time of the failure. They can be important clues while a crash or hardware problem is being investigated.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows-server/failover-clustering/troubleshooting-using-wer-reports"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/wdf/accessing-umdf-metadata-in-wer-reports"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remote-desktop-services-vdi-optimize-configuration"
+        accessed: "2026-12-28"
+
+  - id: windows.live-kernel-reports
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/LiveKernelReports"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Windows 即時核心傾印資料夾（LiveKernelReports）
+        purpose: 存放即時核心傾印（系統核心發生異常但還能繼續運作時，把當下的記憶體內容存成檔案），供日後分析驅動程式或硬體相關問題。
+        if_deleted: 會失去分析該次異常的線索。日後即使再產生傾印檔，記錄的也是另一次事件。
+        advice: 部分傾印檔除了核心記憶體，也可能包含當時執行中程式的記憶體內容，因此可能帶有私人資訊。存放位置可由系統設定改到別處。
+      en:
+        name: Windows Live Kernel Dumps (LiveKernelReports)
+        purpose: Holds live kernel dumps (files that capture memory contents when the core of the system hits an abnormal condition but can keep running), used for later analysis of problems such as driver or hardware faults.
+        if_deleted: Evidence for analyzing that event is lost. Any future dump records a different event.
+        advice: Besides kernel memory, some dumps may also include memory from programs running at the time, so they may contain private information. System settings can redirect the storage location elsewhere.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/wer/wer-settings"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/kernel-live-dump-code-reference"
+        accessed: "2026-12-28"
+
+  - id: windows.webcache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/Windows/WebCache"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 網頁快取資料庫（WebCache）
+        purpose: 存放目前帳號的快取資料庫，採用 ESENT（Windows 內建的資料庫引擎）格式。Windows 桌面環境與使用它的應用程式會共用這個資料庫，每個帳號在首次登入電腦時各自產生一份。
+        if_deleted: 資料庫中的既有紀錄會遺失，不一定能找回；刪除後是否自動重建，官方文件沒有明確說明。
+        advice: 登入期間資料庫通常處於使用中的鎖定狀態。這份資料庫專屬於單一帳號與電腦，微軟不支援把它放進新帳號的範本；若新帳號的範本帶入了別人的資料庫，桌面圖示與瀏覽可能變慢。
+      en:
+        name: Windows Web Cache Database (WebCache)
+        purpose: Holds a cache database for the current account, stored in the format of ESENT (the database engine built into Windows). The Windows desktop and applications that use it share this database, and each account gets its own copy at its first sign-in to the PC.
+        if_deleted: Existing records in the database are lost and may not be recoverable. Official documentation does not clearly say whether it is rebuilt automatically after deletion.
+        advice: The database is usually locked while the account is signed in. It belongs to one account on one PC, and Microsoft does not support including it in a template for new accounts. If a template for new accounts includes another account's database, desktop icons and browsing may be slow.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/performance/performance-issues-custom-default-user-profile"
+        accessed: "2026-12-28"
+
+  - id: windows.cryptnet-url-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppDataLow}/Microsoft/CryptnetUrlCache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Windows 憑證檢查下載快取（CryptnetUrlCache）
+        purpose: Windows 檢查數位憑證（證明網站或軟體身分的電子文件）是否有效時，會把從網路下載的憑證撤銷清單、憑證狀態回應與信任清單暫存在這裡，供之後的檢查重複使用。
+        if_deleted: 下次需要檢查憑證時，Windows 會重新從網路下載並再次存入。首次檢查可能變慢；沒有網路或下載受阻時，撤銷狀態的檢查可能無法完成。
+        advice: Content 與 MetaData 子資料夾是同一份快取的組成部分。快取中若留有過期或損壞的清單，系統事件紀錄可能出現憑證相關錯誤。
+      en:
+        name: Windows Certificate Check Download Cache (CryptnetUrlCache)
+        purpose: When Windows checks whether a digital certificate (an electronic document proving the identity of a website or software) is valid, it keeps certificate revocation lists, certificate status responses, and trust lists downloaded from the network here for reuse in later checks.
+        if_deleted: Windows downloads the data again and stores it here the next time a certificate needs checking. The first check may be slower, and without a network connection or when downloads are blocked, the revocation check may not complete.
+        advice: The Content and MetaData subfolders are parts of the same cache. An expired or damaged list left in the cache can cause certificate-related errors in the system event log.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/certificates-and-public-key-infrastructure-pki/event-id-4107-or-event-id-11-is-logged"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/seccrypto/certificate-revocation-list-semantics"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/nf-wincrypt-cryptretrieveobjectbyurlw"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/api/wincrypt/ns-wincrypt-cryptnet_url_cache_pre_fetch_info"
+        accessed: "2026-12-28"
+
+  - id: windows.search-index
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Microsoft/Search"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 搜尋索引資料夾（Search）
+        purpose: 存放 Windows 搜尋功能的索引資料庫（事先整理好的檔案與內容目錄，讓搜尋更快）。索引檔 Windows.edb 或 Windows.db 預設位於底下的 Data\Applications\Windows。
+        if_deleted: 既有索引會遺失，搜尋可能變慢、結果不完整或暫時無法使用。索引重建可能需要長達 24 小時；它不是原始檔案，遺失索引不會刪除被索引的文件。
+        advice: 索引檔的大小會隨被索引的項目增加。檔案總管顯示的檔案大小可能與實際占用的磁碟空間不同。重建索引通常透過系統設定中的進階索引選項進行。
+      en:
+        name: Windows Search Index Folder (Search)
+        purpose: Holds the index database for Windows Search (a prepared catalog of files and their contents that makes searching faster). By default the index file, Windows.edb or Windows.db, is in the Data\Applications\Windows subfolder.
+        if_deleted: The existing index is lost, and searches may be slower, incomplete, or temporarily unavailable. Rebuilding the index can take up to 24 hours. The index is separate from the original files, so losing it does not delete the documents it covers.
+        advice: The index file grows with the number of indexed items. The size shown in File Explorer may differ from the disk space actually used. The index is normally rebuilt through the advanced indexing options in Windows settings.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/shell-experience/windows-search-performance-issues"
+        accessed: "2026-12-28"
+
+  - id: windows.machine-crypto-keys
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{ProgramData}/Microsoft/Crypto"
+    stop_descend: true
+    facts:
+      required_by: system
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 電腦共用加密金鑰（Crypto）
+        purpose: 存放這台電腦與系統服務使用的私密金鑰（解密資料或證明身分所需的秘密檔案）。其中 RSA\MachineKeys 存放電腦與使用者憑證所對應的金鑰。
+        if_deleted: 依賴這些金鑰的憑證與服務可能失效，例如遠端桌面連線或這台電腦架設的 HTTPS 網站。沒有備份時，可能得重新取得包含私密金鑰的憑證。
+        advice: 金鑰檔的檔名通常看不出屬於哪個程式或憑證。資料夾權限設定錯誤也會讓服務無法讀取金鑰。
+      en:
+        name: Windows Machine-Wide Cryptographic Keys (Crypto)
+        purpose: Holds private keys (secret files needed to decrypt data or prove identity) used by this PC and its system services. The RSA\MachineKeys subfolder holds the keys that belong to computer and user certificates.
+        if_deleted: Certificates and services that depend on these keys may stop working, such as Remote Desktop connections or HTTPS websites hosted on this PC. Without a backup, a certificate that includes its private key may have to be obtained again.
+        advice: Key file names usually do not show which program or certificate they belong to. Incorrect folder permissions can also prevent services from reading the keys.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/seccng/key-storage-and-retrieval"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/default-permissions-machinekeys-folders"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/event-id-troubleshoot-vm-rdp-connecton"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/developer/webapps/iis/www-authentication-authorization/troubleshooting-ssl-related-issues-server-certificate"
+        accessed: "2026-12-28"
+
+  - id: windows.user-crypto-keys
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/Crypto"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 個人加密金鑰（Crypto）
+        purpose: 存放目前帳號的私密金鑰（解密資料或證明身分所需的秘密檔案），由 Windows 內建的加密功能替應用程式保存，例如個人憑證所對應的金鑰。
+        if_deleted: 依賴這些金鑰的個人憑證可能無法再用來登入、簽章或解密資料；沒有備份時，不一定能取回原本的金鑰。
+        advice: 金鑰檔屬於敏感資料，檔名通常看不出屬於哪個程式或憑證。單獨複製到另一台電腦或帳號，不一定能使用。
+      en:
+        name: Windows Personal Cryptographic Keys (Crypto)
+        purpose: Holds private keys (secret files needed to decrypt data or prove identity) for the current account, kept by the encryption features built into Windows on behalf of applications, such as the keys that belong to personal certificates.
+        if_deleted: Personal certificates that depend on these keys may no longer work for signing in, signing, or decrypting data. Without a backup, the original keys may not be recoverable.
+        advice: Key files are sensitive data, and their names usually do not show which program or certificate they belong to. Copying them alone to another PC or account may not make them usable there.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/seccng/key-storage-and-retrieval"
+        accessed: "2026-12-28"
+
+  - id: windows.common-start-menu
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Microsoft/Windows/Start Menu"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 所有使用者共用的開始功能表項目
+        purpose: 存放這台電腦所有帳號都會看到的開始功能表項目（通常是程式捷徑）。Programs 子資料夾對應程式清單，其中的 StartUp 存放所有帳號的「啟動」項目。
+        if_deleted: 所有帳號的部分開始功能表項目可能消失，放在 StartUp 中的項目也可能不再隨登入啟動；這些捷徑不一定能自動還原。
+        advice: 這裡放的通常是指向程式的捷徑，刪除捷徑並不等於解除安裝程式。只屬於目前帳號的項目存放在另一個資料夾。
+      en:
+        name: All Users' Shared Start Menu Items
+        purpose: Holds Start menu items (usually program shortcuts) shown to every account on this PC. The Programs subfolder corresponds to the program list, and its StartUp subfolder holds the Startup items for all accounts.
+        if_deleted: Some Start menu items may disappear for every account, and items in StartUp may no longer start at sign-in. These shortcuts may not come back automatically.
+        advice: Entries here are usually shortcuts pointing to programs; deleting a shortcut does not uninstall the program. Items that belong only to the current account are kept in a separate folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/deployment/usmt/usmt-recognized-environment-variables"
+        accessed: "2026-12-28"
+
+  - id: windows.dpapi-master-keys
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/Protect"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 資料保護主金鑰（Protect）
+        purpose: 存放目前帳號的 DPAPI 主金鑰。DPAPI 是 Windows 內建的資料保護功能，程式用它加密儲存的密碼等私密資料；主金鑰則是日後解開這些資料所需的關鍵檔案。
+        if_deleted: 先前以這些主金鑰保護的資料可能再也無法解開，例如程式儲存的密碼或登入資訊。之後產生的新主金鑰無法解開舊資料。
+        advice: 舊的主金鑰即使過期仍會保留，因為較早加密的資料仍需要它們。主金鑰本身受帳號密碼保護；加入公司網域的電腦，其備份副本也與主金鑰一起存放在這台電腦上。
+      en:
+        name: Windows Data Protection Master Keys (Protect)
+        purpose: Holds the DPAPI master keys for the current account. DPAPI is the data protection feature built into Windows that programs use to encrypt private data such as saved passwords, and the master keys are the key files needed to unlock that data later.
+        if_deleted: Data previously protected with these master keys, such as passwords or sign-in information saved by programs, may become permanently unreadable. New master keys created afterwards cannot unlock the old data.
+        advice: Old master keys are kept even after they expire, because data encrypted earlier still needs them. Master keys are themselves protected by the account password, and on PCs joined to a company domain, a backup copy is stored alongside the master key on the PC.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/fslogix/concepts-container-types"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-ada2/77fca701-7733-4a8e-89b7-8d87d6aa9478"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/previous-versions/ms995355(v=msdn.10)"
+        accessed: "2026-12-28"
+
+  - id: windows.credential-manager
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/Credentials"
+        - "{RoamingAppData}/Microsoft/Credentials"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 已儲存的登入認證（Credentials）
+        purpose: 以加密形式存放目前帳號儲存的登入認證，例如連線到其他電腦或應用程式時選擇記住的帳號與密碼。這些項目由控制台的「認證管理員」管理。
+        if_deleted: 已記住的帳號與密碼可能遺失，相關程式或網路連線會再次要求登入；忘記的密碼不一定能從別處找回。
+        advice: 這裡的檔案屬於敏感資料且經過加密，無法直接閱讀。檢視或移除個別認證通常透過「認證管理員」進行。
+      en:
+        name: Windows Saved Sign-in Credentials (Credentials)
+        purpose: Holds, in encrypted form, sign-in credentials saved for the current account, such as user names and passwords remembered for other computers or applications. These entries are managed by Credential Manager in Control Panel.
+        if_deleted: Remembered user names and passwords may be lost, and the related programs or network connections will ask you to sign in again. Forgotten passwords may not be recoverable from anywhere else.
+        advice: These files are sensitive and encrypted, so they cannot be read directly. Individual credentials are normally viewed or removed through Credential Manager.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/fslogix/concepts-container-types"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows-server/security/windows-authentication/credentials-processes-in-windows-authentication"
+        accessed: "2026-12-28"
+
+  - id: windows.token-broker
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/TokenBroker"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 帳號登入代理資料（TokenBroker）
+        purpose: 存放目前帳號的登入身分資料，與 Windows 的網路帳戶管理員有關。這個元件會代替應用程式處理 Microsoft 帳號或公司、學校帳號的登入，並保管登入權杖（證明已登入的電子憑據）。
+        if_deleted: 使用這些帳號的應用程式可能需要重新登入，部分登入狀態可能異常；原有資料不一定能自動恢復。
+        advice: 這裡的資料只適用於目前這台電腦，微軟不支援把它搬移或同步到其他電腦。
+      en:
+        name: Windows Account Sign-in Broker Data (TokenBroker)
+        purpose: Holds sign-in identity data for the current account, associated with Web Account Manager in Windows. This component handles sign-in to Microsoft, work, or school accounts on behalf of applications and looks after the sign-in tokens (electronic proof that you have signed in).
+        if_deleted: Applications that use these accounts may require you to sign in again, and some sign-in states may behave abnormally. The original data may not be restored automatically.
+        advice: This data is meant only for the current PC; Microsoft does not support moving or syncing it to other computers.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/entra/identity/devices/howto-device-identity-virtual-desktop-infrastructure"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/fslogix/concepts-container-types"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/entra/msal/dotnet/acquiring-tokens/desktop-mobile/wam"
+        accessed: "2026-12-28"
+
+  - id: windows.microsoft-identity-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/OneAuth"
+        - "{LocalAppData}/Microsoft/IdentityCache"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft 帳號身分資料（OneAuth、IdentityCache）
+        purpose: 存放目前帳號在這台電腦上的 Microsoft 登入身分資料。微軟文件把這兩個資料夾列為不可隨使用者設定檔移到其他電腦的身分資料，但沒有逐項說明其中的檔案。
+        if_deleted: 使用 Microsoft 帳號或公司、學校帳號的應用程式可能需要重新登入；其他影響與能否自動恢復，官方文件沒有明確說明。
+        advice: 這裡的資料只適用於目前這台電腦，微軟不支援把它搬移或同步到其他電腦。
+      en:
+        name: Microsoft Account Identity Data (OneAuth, IdentityCache)
+        purpose: Holds Microsoft sign-in identity data for the current account on this PC. Microsoft documentation lists both folders as identity data that must not move to other computers with a user profile, but does not describe the individual files inside.
+        if_deleted: Applications that use Microsoft, work, or school accounts may require you to sign in again. Official documentation does not clearly describe other effects or whether the data is restored automatically.
+        advice: This data is meant only for the current PC; Microsoft does not support moving or syncing it to other computers.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/entra/identity/devices/howto-device-identity-virtual-desktop-infrastructure"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/fslogix/concepts-container-types"
+        accessed: "2026-12-28"
+
+  - id: windows.internet-history
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/Windows/History"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 網際網路歷程記錄（History）
+        purpose: Windows 為目前帳號預設的網際網路歷程記錄共用位置，供使用這個系統位置的程式存放瀏覽過的項目。
+        if_deleted: 存放在這裡的瀏覽紀錄可能遺失，不一定能找回。
+        advice: 這些紀錄會透露瀏覽過的內容。瀏覽器也可能把歷程記錄存放在自己的資料夾，因此這裡不一定包含所有瀏覽紀錄。
+      en:
+        name: Windows Internet History (History)
+        purpose: The default shared location in Windows for the current account's internet history, where programs that use this system location store visited items.
+        if_deleted: Browsing records stored here may be lost and may not be recoverable.
+        advice: These records reveal what has been viewed. Browsers may also keep history in their own folders, so this location does not necessarily contain all browsing records.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-28"
+
+  - id: windows.disc-burning-staging
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/Windows/Burn/Burn"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 光碟燒錄暫存區（Burn）
+        purpose: 使用 Windows 內建功能燒錄光碟時，等待寫入光碟的檔案預設會先暫存在這個 Burn 子資料夾中。
+        if_deleted: 尚未燒錄的檔案會從待燒錄清單中消失。如果某個檔案只存在於這裡，沒有另存到別處，就可能無法找回。
+        advice: 這裡的檔案代表尚未寫入光碟的項目；燒錄進行期間，系統會從這裡讀取檔案。
+      en:
+        name: Windows Disc Burning Staging Area (Burn)
+        purpose: When discs are burned with the feature built into Windows, files waiting to be written to the disc are staged in this Burn subfolder by default.
+        if_deleted: Files not yet burned disappear from the list waiting to be written. A file that exists only here and was not saved elsewhere may not be recoverable.
+        advice: Files here represent items not yet written to a disc, and the system reads from this location while burning.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/api/shobjidl/nn-shobjidl-icdburn"
+        accessed: "2026-12-28"
+
+  - id: windows.quick-launch
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/Internet Explorer/Quick Launch"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 快速啟動與釘選項目（Quick Launch）
+        purpose: 存放目前帳號的快速啟動捷徑。底下的 User Pinned 子資料夾是 Windows 為使用者釘選項目預設的位置。
+        if_deleted: 快速啟動捷徑或部分釘選項目可能消失或失效；自行加入的項目不一定能自動還原。
+        advice: 路徑雖然包含 Internet Explorer，這裡卻是 Windows 的系統預設位置，內容不限於瀏覽器。刪除捷徑並不等於解除安裝程式。
+      en:
+        name: Quick Launch and Pinned Items (Quick Launch)
+        purpose: Holds Quick Launch shortcuts for the current account. The User Pinned subfolder is the default Windows location for items pinned by the user.
+        if_deleted: Quick Launch shortcuts or some pinned items may disappear or stop working. Items you added yourself may not come back automatically.
+        advice: Although the path includes Internet Explorer, this is a default Windows system location and is not limited to the browser. Deleting a shortcut does not uninstall the program.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-28"

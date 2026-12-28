@@ -1545,3 +1545,326 @@ rules:
         accessed: "2026-12-24"
       - url: "https://github.com/pulsar-edit/pulsar/tree/79e4f1ec421aff1e50f8bdf26a956b201c41bc43/dot-atom"
         accessed: "2026-12-24"
+
+  - id: waveterm.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/waveterm"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Wave Terminal 個人設定
+        purpose: Wave Terminal（圖形化的終端機，也就是輸入文字指令的視窗）在此保存 settings.json 設定檔、自訂終端機配色、背景與小工具設定、網頁書籤、遠端連線設定，以及加密保存的機密資料（例如使用者存入的密碼或金鑰）。
+        if_deleted: 只存在這裡的設定、配色、書籤與連線設定會遺失，需要重新建立。存入 Wave Terminal 的機密資料也會消失。
+        advice: 工作區與終端機內容等資料另外放在 AppData/Local/waveterm。設定位置可以由環境變數（系統提供給程式讀取的設定值）更改；較早版本留下的 .waveterm 資料夾若仍在使用，設定會放在那裡。
+      en:
+        name: Wave Terminal Personal Settings
+        purpose: Wave Terminal (a graphical terminal, meaning a window for typing text commands) keeps its settings.json settings file, custom terminal color themes, background and widget settings, web bookmarks, remote connection settings, and encrypted secrets (such as passwords or keys the user has stored) here.
+        if_deleted: Settings, color themes, bookmarks and connection settings stored only here are lost and must be created again. Secrets stored in Wave Terminal are also gone.
+        advice: Workspaces, terminal content and similar data are kept separately in AppData/Local/waveterm. The settings location can be changed by an environment variable (a system-provided value that programs read). If a .waveterm folder left by an earlier version is still in use, the settings are kept there.
+    sources:
+      - url: "https://github.com/wavetermdev/waveterm/blob/2c128dd47baf4cf2a38153da4d2504c3720832bd/docs/docs/config.mdx?plain=1#L16-L18"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wavetermdev/waveterm/blob/2c128dd47baf4cf2a38153da4d2504c3720832bd/docs/docs/config.mdx?plain=1#L153-L238"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wavetermdev/waveterm/blob/2c128dd47baf4cf2a38153da4d2504c3720832bd/emain/emain-platform.ts#L69-L124"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wavetermdev/waveterm/blob/2c128dd47baf4cf2a38153da4d2504c3720832bd/pkg/wconfig/settingsconfig.go#L26-L27"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wavetermdev/waveterm/blob/2c128dd47baf4cf2a38153da4d2504c3720832bd/pkg/secretstore/secretstore.go#L79-L80"
+        accessed: "2026-12-28"
+
+  - id: waveterm.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/waveterm"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Wave Terminal 工作區與終端機資料
+        purpose: Wave Terminal（圖形化的終端機，也就是輸入文字指令的視窗）在 Data 子資料夾保存資料庫與記錄檔，資料庫內有工作區、分頁、版面配置和終端機的輸出內容。Cache 子資料夾存放暫存檔案，也包含 AI 功能改寫使用者檔案之前留下的備份。
+        if_deleted: 只存在這裡的工作區、分頁配置與過去的終端機內容會遺失，記錄檔也會消失。AI 功能改寫檔案前的備份若還在這裡，也會一併失去。
+        advice: 個人設定另外放在使用者資料夾的 .config/waveterm。Cache 子資料夾雖然名為快取（暫存資料），其中的檔案備份仍可能是使用者檔案的舊版內容，並且只會保留一段時間。
+      en:
+        name: Wave Terminal Workspaces and Terminal Data
+        purpose: Wave Terminal (a graphical terminal, meaning a window for typing text commands) keeps databases and log files in the Data subfolder here. The databases hold workspaces, tabs, layouts and terminal output. The Cache subfolder holds temporary files, including backups made before the AI feature rewrites a user's file.
+        if_deleted: Workspaces, tab layouts and past terminal content stored only here are lost, and log files are gone. Any backups made before the AI feature rewrote a file are lost as well if they are still here.
+        advice: Personal settings are kept separately in .config/waveterm in the user folder. Although the Cache subfolder is named as a cache (temporary data), the file backups in it may still be earlier versions of a user's files, and they are kept only for a limited time.
+    sources:
+      - url: "https://github.com/wavetermdev/waveterm/blob/2c128dd47baf4cf2a38153da4d2504c3720832bd/emain/emain-platform.ts#L126-L149"
+        accessed: "2026-12-28"
+      - url: "https://github.com/sindresorhus/env-paths/blob/f1729272888f45f6584e74dc4d0af3aecba9e7e8/index.js#L21-L33"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wavetermdev/waveterm/blob/2c128dd47baf4cf2a38153da4d2504c3720832bd/pkg/wavebase/wavebase.go#L208-L240"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wavetermdev/waveterm/blob/2c128dd47baf4cf2a38153da4d2504c3720832bd/pkg/wavebase/wavebase.go#L44-L45"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wavetermdev/waveterm/blob/2c128dd47baf4cf2a38153da4d2504c3720832bd/pkg/wstore/wstore_dbsetup.go#L44-L46"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wavetermdev/waveterm/blob/2c128dd47baf4cf2a38153da4d2504c3720832bd/db/migrations-wstore/000001_init.up.sql"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wavetermdev/waveterm/blob/2c128dd47baf4cf2a38153da4d2504c3720832bd/pkg/filestore/blockstore_dbsetup.go#L52-L54"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wavetermdev/waveterm/blob/2c128dd47baf4cf2a38153da4d2504c3720832bd/pkg/filebackup/filebackup.go#L20-L54"
+        accessed: "2026-12-28"
+
+  - id: yazi.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/yazi"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Yazi 檔案管理器個人設定與外掛
+        purpose: Yazi（在終端機，也就是文字指令視窗中使用的檔案管理器）在 config 子資料夾保存一般設定、快速鍵、佈景主題，以及已安裝的外掛（擴充功能）與配色套件。state 子資料夾則存放執行狀態與記錄檔。
+        if_deleted: 只存在這裡的設定、快速鍵與自製外掛會遺失，需要重新建立。從網路安裝的外掛需要重新安裝，保存的執行狀態與記錄檔也會消失。
+        advice: 設定位置可以由環境變數（系統提供給程式讀取的設定值）更改，因此不一定都在這裡。
+      en:
+        name: Yazi File Manager Personal Settings and Plugins
+        purpose: Yazi (a file manager used in a terminal, meaning a text command window) keeps general settings, keyboard shortcuts, themes, and installed plugins (add-ons) and color packages in the config subfolder here. The state subfolder holds running state and log files.
+        if_deleted: Settings, shortcuts and self-made plugins stored only here are lost and must be created again. Plugins installed from the internet must be installed again, and saved running state and log files are also gone.
+        advice: The settings location can be changed by an environment variable (a system-provided value that programs read), so the settings are not always here.
+    sources:
+      - url: "https://yazi-rs.github.io/docs/configuration/overview/"
+        accessed: "2026-12-28"
+      - url: "https://github.com/sxyazi/yazi/blob/e6de69750c878d626c079f191f30904db95efff2/yazi-fs/src/xdg.rs#L21-L73"
+        accessed: "2026-12-28"
+      - url: "https://github.com/sxyazi/yazi/blob/e6de69750c878d626c079f191f30904db95efff2/yazi-cli/src/package/dependency.rs#L35-L41"
+        accessed: "2026-12-28"
+      - url: "https://github.com/sxyazi/yazi/blob/e6de69750c878d626c079f191f30904db95efff2/yazi-dds/src/state.rs#L55-L73"
+        accessed: "2026-12-28"
+      - url: "https://github.com/sxyazi/yazi/blob/e6de69750c878d626c079f191f30904db95efff2/yazi-fm/src/logs.rs#L18-L30"
+        accessed: "2026-12-28"
+
+  - id: sublime-text.local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Sublime Text"
+        - "{LocalAppData}/Sublime Text 3"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sublime Text 快取資料
+        purpose: Sublime Text（文字與程式碼編輯器）在 Windows 上把快取檔案（為了加快處理而暫存的資料）放在這裡，與個人設定分開存放。名稱帶有 3 的資料夾是官方文件記載的另一個快取位置。
+        if_deleted: 已暫存的資料會消失。官方資料只說明了快取的位置，因此無法確認是否還有其他內容，以及能否全部重新產生。
+        advice: 個人設定、套件（擴充功能）與上次開啟的分頁等資料另外放在 AppData/Roaming。
+      en:
+        name: Sublime Text Cached Data
+        purpose: Sublime Text (a text and code editor) places its cache files (data kept temporarily to speed up work) here on Windows, separate from personal settings. The folder with 3 in its name is another cache location given in the official documentation.
+        if_deleted: The cached data is gone. Official material only describes the cache location, so it is not confirmed whether other content exists or whether everything can be produced again.
+        advice: Personal settings, packages (add-ons), previously open tabs and similar data are kept separately in AppData/Roaming.
+    sources:
+      - url: "https://www.sublimetext.com/docs/revert.html"
+        accessed: "2026-12-28"
+
+  - id: bat.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/bat"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: bat 檢視工具個人設定與自訂語法
+        purpose: bat（在文字指令視窗中顯示檔案內容，並替程式碼加上顏色的工具）預設在此讀取個人設定檔，以及使用者自行加入的語法定義（判斷程式碼如何上色的規則）與配色主題。
+        if_deleted: 只存在這裡的設定、自訂語法定義與配色主題會遺失，需要重新建立或重新取得。
+        advice: 由自訂語法與主題轉換而成的快取（為了加快處理而暫存的資料）另外放在 AppData/Local/bat。設定位置可以由環境變數（系統提供給程式讀取的設定值）更改，因此不一定都在這裡。
+      en:
+        name: bat Viewer Personal Settings and Custom Syntaxes
+        purpose: bat (a tool that shows file contents in a text command window and adds color to program code) by default reads its personal settings file from here, along with syntax definitions (rules that decide how code is colored) and color themes added by the user.
+        if_deleted: Settings, custom syntax definitions and color themes stored only here are lost and must be created or obtained again.
+        advice: The cache (data kept temporarily to speed up work) converted from custom syntaxes and themes is kept separately in AppData/Local/bat. The settings location can be changed by an environment variable (a system-provided value that programs read), so the settings are not always here.
+    sources:
+      - url: "https://github.com/sharkdp/bat/blob/902b7eb37fd4b14d9820d7aa46dceb53f447d419/src/bin/bat/directories.rs#L15-L39"
+        accessed: "2026-12-28"
+      - url: "https://github.com/lunacookies/etcetera/blob/07b3f54999e4f3ff0f027de0144c9349d820ce80/src/base_strategy/windows.rs#L190-L201"
+        accessed: "2026-12-28"
+      - url: "https://github.com/sharkdp/bat/blob/902b7eb37fd4b14d9820d7aa46dceb53f447d419/src/bin/bat/config.rs#L25-L30"
+        accessed: "2026-12-28"
+      - url: "https://github.com/sharkdp/bat/blob/902b7eb37fd4b14d9820d7aa46dceb53f447d419/README.md?plain=1#L555-L615"
+        accessed: "2026-12-28"
+      - url: "https://github.com/sharkdp/bat/blob/902b7eb37fd4b14d9820d7aa46dceb53f447d419/README.md?plain=1#L755-L773"
+        accessed: "2026-12-28"
+
+  - id: bat.syntax-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/bat"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: bat 檢視工具語法快取
+        purpose: bat（在文字指令視窗中顯示檔案內容，並替程式碼加上顏色的工具）把使用者自訂的語法定義（判斷程式碼如何上色的規則）與配色主題轉換成方便讀取的快取檔案，存放在這裡。
+        if_deleted: bat 會改用程式內建的語法與配色。自訂的語法與主題需要從原始檔案重新產生快取後才能再使用；較新的版本若在預設位置找到這些原始檔案，會嘗試自動重建。
+        advice: 重新產生快取需要原始的語法與主題檔案，預設放在 AppData/Roaming/bat。快取位置可以由環境變數（系統提供給程式讀取的設定值）更改。
+      en:
+        name: bat Viewer Syntax Cache
+        purpose: bat (a tool that shows file contents in a text command window and adds color to program code) converts the user's custom syntax definitions (rules that decide how code is colored) and color themes into cache files that are quicker to read, and stores them here.
+        if_deleted: bat uses its built-in syntaxes and colors instead. Custom syntaxes and themes can be used again only after the cache is produced again from the original files. Newer versions try to rebuild it automatically if they find those original files in the default location.
+        advice: Producing the cache again requires the original syntax and theme files, which are kept in AppData/Roaming/bat by default. The cache location can be changed by an environment variable (a system-provided value that programs read).
+    sources:
+      - url: "https://github.com/sharkdp/bat/blob/902b7eb37fd4b14d9820d7aa46dceb53f447d419/src/bin/bat/directories.rs#L15-L39"
+        accessed: "2026-12-28"
+      - url: "https://github.com/lunacookies/etcetera/blob/07b3f54999e4f3ff0f027de0144c9349d820ce80/src/base_strategy/windows.rs#L190-L201"
+        accessed: "2026-12-28"
+      - url: "https://github.com/sharkdp/bat/blob/902b7eb37fd4b14d9820d7aa46dceb53f447d419/src/bin/bat/assets.rs#L20-L112"
+        accessed: "2026-12-28"
+      - url: "https://github.com/sharkdp/bat/blob/902b7eb37fd4b14d9820d7aa46dceb53f447d419/README.md?plain=1#L555-L615"
+        accessed: "2026-12-28"
+      - url: "https://github.com/sharkdp/bat/blob/902b7eb37fd4b14d9820d7aa46dceb53f447d419/CHANGELOG.md?plain=1#L76-L82"
+        accessed: "2026-12-28"
+
+  - id: superfile.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/superfile"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: superfile 檔案管理器個人設定與資料
+        purpose: superfile（在終端機，也就是文字指令視窗中使用的檔案管理器）在 Windows 上把一般設定、快速鍵、佈景主題、使用者釘選的資料夾清單、少量使用狀態和記錄檔都放在這裡。
+        if_deleted: 只存在這裡的設定、快速鍵、自訂佈景主題與釘選清單會遺失。superfile 下次啟動時會重新建立資料夾並寫入預設設定，但不會找回原本的內容。
+        advice: 釘選清單只記錄資料夾的位置，不包含那些資料夾裡的檔案。資料位置可以由環境變數（系統提供給程式讀取的設定值）更改，設定檔也可以在啟動時另外指定，因此不一定都在這裡。
+      en:
+        name: superfile File Manager Personal Settings and Data
+        purpose: On Windows, superfile (a file manager used in a terminal, meaning a text command window) keeps general settings, keyboard shortcuts, themes, the list of folders pinned by the user, a small amount of usage state, and log files all in this folder.
+        if_deleted: Settings, shortcuts, custom themes and the pinned list stored only here are lost. superfile creates the folder again with default settings the next time it starts, but this does not bring back the original content.
+        advice: The pinned list records only the locations of folders, not the files inside them. The data location can be changed by an environment variable (a system-provided value that programs read), and settings files can also be specified at startup, so the data is not always here.
+    sources:
+      - url: "https://github.com/yorukot/superfile/blob/8c80d8a85f8954701991de84d733358edc6c5c2d/website/src/content/docs/configure/config-file-path.mdx?plain=1#L15-L85"
+        accessed: "2026-12-28"
+      - url: "https://github.com/yorukot/superfile/blob/8c80d8a85f8954701991de84d733358edc6c5c2d/src/config/fixed_variable.go#L32-L67"
+        accessed: "2026-12-28"
+      - url: "https://github.com/yorukot/superfile/blob/8c80d8a85f8954701991de84d733358edc6c5c2d/src/cmd/main.go#L184-L213"
+        accessed: "2026-12-28"
+      - url: "https://github.com/adrg/xdg/blob/aa865a51a1b35fd06925fd6b8604991e79e3167e/paths_windows.go#L19-L24"
+        accessed: "2026-12-28"
+
+  - id: lf.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/lf"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: lf 檔案管理器個人設定
+        purpose: lf（在終端機，也就是文字指令視窗中使用的檔案管理器）從 r37 版起，預設在此讀取使用者的 lfrc 設定檔，以及自訂的檔案顏色與圖示設定。
+        if_deleted: 只存在這裡的設定、快速鍵、自訂指令，以及顏色與圖示設定會遺失，需要重新建立。
+        advice: 書籤、標記與指令紀錄另外放在 AppData/Local/lf，較早版本的設定檔也可能在那裡。設定位置可以由環境變數（系統提供給程式讀取的設定值）更改。
+      en:
+        name: lf File Manager Personal Settings
+        purpose: Starting with version r37, lf (a file manager used in a terminal, meaning a text command window) by default reads the user's lfrc settings file from here, along with custom file color and icon settings.
+        if_deleted: Settings, keyboard shortcuts, custom commands, and color and icon settings stored only here are lost and must be created again.
+        advice: Bookmarks, tags and command history are kept separately in AppData/Local/lf, and settings files from earlier versions may be there as well. The settings location can be changed by an environment variable (a system-provided value that programs read).
+    sources:
+      - url: "https://github.com/gokcehan/lf/blob/8b8780299a834a589c4bcfdc54e59164bef89c8b/doc.md?plain=1#L438-L495"
+        accessed: "2026-12-28"
+      - url: "https://github.com/gokcehan/lf/blob/8b8780299a834a589c4bcfdc54e59164bef89c8b/os_windows.go#L75-L94"
+        accessed: "2026-12-28"
+      - url: "https://github.com/gokcehan/lf/blob/8b8780299a834a589c4bcfdc54e59164bef89c8b/CHANGELOG.md?plain=1#L187-L193"
+        accessed: "2026-12-28"
+
+  - id: lf.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/lf"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: lf 檔案管理器書籤與使用紀錄
+        purpose: lf（在終端機，也就是文字指令視窗中使用的檔案管理器）預設在此保存使用者建立的資料夾書籤、檔案標記、指令紀錄，以及目前選取來複製或搬移的檔案清單。r37 版之前，個人設定檔也放在這裡。
+        if_deleted: 只存在這裡的書籤、檔案標記與指令紀錄會遺失，需要重新建立。若資料夾內仍有較早版本使用的設定檔，也會一併消失。
+        advice: 書籤與標記只記錄檔案或資料夾的位置，不包含檔案本身。較新版本的個人設定另外放在 AppData/Roaming/lf。資料位置可以由環境變數（系統提供給程式讀取的設定值）更改。
+      en:
+        name: lf File Manager Bookmarks and Usage Records
+        purpose: lf (a file manager used in a terminal, meaning a text command window) by default keeps folder bookmarks created by the user, file tags, command history, and the list of files currently selected for copying or moving here. Before version r37, personal settings files were also kept here.
+        if_deleted: Bookmarks, file tags and command history stored only here are lost and must be created again. If the folder still holds settings files used by an earlier version, those are gone as well.
+        advice: Bookmarks and tags record only the locations of files or folders, not the files themselves. Newer versions keep personal settings separately in AppData/Roaming/lf. The data location can be changed by an environment variable (a system-provided value that programs read).
+    sources:
+      - url: "https://github.com/gokcehan/lf/blob/8b8780299a834a589c4bcfdc54e59164bef89c8b/doc.md?plain=1#L457-L495"
+        accessed: "2026-12-28"
+      - url: "https://github.com/gokcehan/lf/blob/8b8780299a834a589c4bcfdc54e59164bef89c8b/os_windows.go#L96-L105"
+        accessed: "2026-12-28"
+      - url: "https://github.com/gokcehan/lf/blob/8b8780299a834a589c4bcfdc54e59164bef89c8b/CHANGELOG.md?plain=1#L187-L193"
+        accessed: "2026-12-28"
+
+  - id: bottom.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/bottom"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: bottom 系統監控工具個人設定
+        purpose: bottom（在終端機，也就是文字指令視窗中顯示處理器、記憶體等使用情形的工具，指令名稱為 btm）預設在此保存 bottom.toml 設定檔，內容是使用者對畫面配置、顏色與顯示方式的調整。
+        if_deleted: 只存在這裡的自訂設定會遺失，需要重新調整。bottom 找不到設定檔時會嘗試建立一份預設內容的新檔案，但不會找回原本的調整。
+        advice: 啟動時可以另外指定設定檔的位置，因此設定不一定都在這裡。若使用者資料夾的 .config/bottom 中已有較早版本留下的設定檔，bottom 會優先使用那一份。
+      en:
+        name: bottom System Monitor Personal Settings
+        purpose: bottom (a tool that shows processor, memory and other usage in a terminal, meaning a text command window; its command name is btm) by default keeps its bottom.toml settings file here, which holds the user's adjustments to layout, colors and display.
+        if_deleted: Custom settings stored only here are lost and must be adjusted again. When bottom finds no settings file, it tries to create a new one with default content, but this does not bring back the original adjustments.
+        advice: Another settings file location can be specified at startup, so the settings are not always here. If a settings file from an earlier version already exists in .config/bottom in the user folder, bottom uses that one first.
+    sources:
+      - url: "https://github.com/ClementTsang/bottom/blob/3b04192ea45ed053595990a7e614f3709dadc7a3/docs/content/configuration/config-file/index.md?plain=1#L5-L16"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ClementTsang/bottom/blob/3b04192ea45ed053595990a7e614f3709dadc7a3/src/options.rs#L148-L219"
+        accessed: "2026-12-28"

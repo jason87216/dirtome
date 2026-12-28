@@ -1,0 +1,471 @@
+schema: 1
+rules:
+  - id: vst3.plugins
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{ProgramFiles}/Common Files/VST3"
+        - "{ProgramFilesX86}/Common Files/VST3"
+        - "{LocalAppData}/Programs/Common/VST3"
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VST3 音樂外掛程式
+        purpose: 存放 VST3 外掛的共用資料夾。VST3 是一種音樂外掛格式，可為 DAW（錄音、編曲和混音用的軟體）加上樂器或音效。支援 VST3 的軟體會到這裡及其子資料夾尋找外掛，因此不同廠商的外掛可能放在一起。
+        if_deleted: 音樂軟體會找不到原本放在這裡的外掛，用到這些外掛的音樂專案可能無法照原樣播放。外掛通常需要重新安裝，能否取得原本的安裝程式要看各家廠商。
+        advice: Program Files 中的資料夾供電腦上所有使用者共用，AppData 中的資料夾只供目前使用者使用。64 位元 Windows 的 Program Files (x86) 中存放的是 32 位元外掛。個別外掛是否也在這裡存放個人資料，沒有統一說明。
+      en:
+        name: VST3 Music Plug-ins
+        purpose: A shared folder for VST3 plug-ins. VST3 is a music plug-in format that adds instruments or effects to a DAW (software for recording, arranging and mixing music). Programs that support VST3 look for plug-ins here and in its subfolders, so plug-ins from different vendors may sit side by side.
+        if_deleted: Music programs can no longer find the plug-ins that were here, and music projects that use them may not play back as before. The plug-ins usually have to be installed again, and whether the original installers are still available depends on each vendor.
+        advice: The folders in Program Files are shared by all users of the computer, while the one in AppData is only for the current user. On 64-bit Windows, the one in Program Files (x86) holds 32-bit plug-ins. There is no general statement on whether individual plug-ins also keep personal data here.
+    sources:
+      - url: "https://steinbergmedia.github.io/vst3_dev_portal/pages/Technical+Documentation/Locations+Format/Plugin+Locations.html"
+        accessed: "2026-12-28"
+
+  - id: clap.plugins
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{ProgramFiles}/Common Files/CLAP"
+        - "{LocalAppData}/Programs/Common/CLAP"
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: CLAP 音樂外掛程式
+        purpose: 存放 CLAP 外掛的共用資料夾。CLAP 是一種開放的音樂外掛格式，可為 DAW（錄音、編曲和混音用的軟體）加上樂器或音效。支援 CLAP 的軟體會到這裡及其子資料夾尋找副檔名為 .clap 的外掛。
+        if_deleted: 音樂軟體會找不到原本放在這裡的外掛，用到這些外掛的音樂專案可能無法照原樣播放。外掛通常需要重新安裝，能否取得原本的安裝程式要看各家廠商。
+        advice: 除了這裡，音樂軟體也可能從電腦上另外指定的位置載入 CLAP 外掛。個別外掛是否也在這裡存放個人資料，沒有統一說明。
+      en:
+        name: CLAP Music Plug-ins
+        purpose: A shared folder for CLAP plug-ins. CLAP is an open music plug-in format that adds instruments or effects to a DAW (software for recording, arranging and mixing music). Programs that support CLAP look here and in its subfolders for plug-ins with the .clap file extension.
+        if_deleted: Music programs can no longer find the plug-ins that were here, and music projects that use them may not play back as before. The plug-ins usually have to be installed again, and whether the original installers are still available depends on each vendor.
+        advice: Besides this folder, music programs may also load CLAP plug-ins from other locations specified on the computer. There is no general statement on whether individual plug-ins also keep personal data here.
+    sources:
+      - url: "https://github.com/free-audio/clap/blob/e0657772aac32bb40ab383d9bc2e342ee77aab6a/include/clap/entry.h#L12-L32"
+        accessed: "2026-12-28"
+
+  - id: ableton.live-preferences
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Ableton"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Ableton Live 偏好設定與當機報告
+        purpose: 編曲與現場演出軟體 Ableton Live 按版本在這裡建立子資料夾，其中的 Preferences 存放偏好設定檔 Preferences.cfg、紀錄檔，有時還有復原紀錄。Live Reports 子資料夾存放當機報告。
+        if_deleted: Live 會回到預設設定，音訊與 MIDI（電子樂器的連線訊號）裝置、外掛資料夾和其他自訂選項需要重新設定，復原紀錄和過去的當機報告也會消失。Live 10 以前的版本，自訂的預設範本也可能在這裡，會一起消失。
+        advice: 電腦裝過多個版本的 Live 時，這裡可能同時有多個版本的子資料夾。回報當機問題時，會用到 Live Reports 中的檔案。Live 9 的瀏覽器資料庫也放在這裡，較新的版本則改放 AppData\Local\Ableton。
+      en:
+        name: Ableton Live Preferences and Crash Reports
+        purpose: The music production and live performance software Ableton Live creates a subfolder here for each version. The Preferences folder inside it holds the preferences file Preferences.cfg, a log file and sometimes the undo history. The Live Reports subfolder holds crash reports.
+        if_deleted: Live returns to its default settings. Audio and MIDI devices (MIDI is the signal used to connect electronic instruments), plug-in folders and other customized options have to be set up again, and the undo history and past crash reports are lost too. In Live 10 and earlier, a customized default template may also be here and would be lost.
+        advice: If several versions of Live have been installed, subfolders for several versions may exist side by side. The files in Live Reports are used when reporting a crash. Live 9 also kept its browser database here, while newer versions keep it in AppData\Local\Ableton.
+    sources:
+      - url: "https://help.ableton.com/hc/en-us/articles/209067129-Error-message-Error-reading-File-Path-Preferences-cfg"
+        accessed: "2026-12-28"
+      - url: "https://help.ableton.com/hc/en-us/articles/209070609-How-to-reset-Live"
+        accessed: "2026-12-28"
+      - url: "https://help.ableton.com/hc/en-us/articles/209071629-Where-to-find-Crash-Reports"
+        accessed: "2026-12-28"
+      - url: "https://help.ableton.com/hc/en-us/articles/360000794970-Resetting-Live-s-Database"
+        accessed: "2026-12-28"
+
+  - id: ableton.live-local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Ableton"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Ableton Live 資料庫與下載檔
+        purpose: 編曲與現場演出軟體 Ableton Live 的本機資料夾。Live Database 子資料夾存放瀏覽器（Live 裡用來找聲音和外掛的面板）的索引，Cache 子資料夾中的 PackDownloads 是音色包（Pack，可另外安裝的聲音素材）的下載位置。
+        if_deleted: Live 會重新整理瀏覽器的索引，內容會陸續重新出現。下載到一半或尚未安裝的音色包可能需要重新下載。其他內容刪除後的情況，尚未查得官方說明。
+        advice: 偏好設定存放在另一個 AppData\Roaming\Ableton 資料夾。
+      en:
+        name: Ableton Live Database and Downloads
+        purpose: The local data folder of the music production and live performance software Ableton Live. The Live Database subfolder holds the index for the browser (the panel in Live for finding sounds and plug-ins), and PackDownloads inside the Cache subfolder is the download location for Packs (sound content that can be installed separately).
+        if_deleted: Live indexes the browser content again, and the content reappears gradually. Packs that were partly downloaded or not yet installed may need to be downloaded again. No official statement has been found on what happens when the other contents are deleted.
+        advice: Preferences are kept in a separate AppData\Roaming\Ableton folder.
+    sources:
+      - url: "https://help.ableton.com/hc/en-us/articles/360000794970-Resetting-Live-s-Database"
+        accessed: "2026-12-28"
+      - url: "https://help.ableton.com/hc/en-us/articles/209774665-The-Live-Browser"
+        accessed: "2026-12-28"
+
+  - id: ableton.live-database
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Ableton/Live Database"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Ableton Live 瀏覽器索引
+        purpose: 編曲與現場演出軟體 Ableton Live 10 以後的版本用來存放瀏覽器（Live 裡用來找聲音和外掛的面板）索引的資料夾。Live 12.1 起，外掛的掃描結果另外記錄在其中的 Live-plugins-1.db。
+        if_deleted: 依官方說明，清空這裡的內容後，Live 下次啟動會重新建立索引，瀏覽器中的內容會陸續重新出現，包括收藏在 Collections（以顏色分類的收藏）中的項目。重建期間，瀏覽器會暫時不完整。
+        advice: 官方在處理資料庫錯誤時，會說明如何重設這裡的內容，並提到應保留資料夾本身，且 Live 必須先關閉。索引以外是否還記錄其他個人資料，尚未查得官方說明。
+      en:
+        name: Ableton Live Browser Index
+        purpose: The folder where version 10 and later of the music production and live performance software Ableton Live keeps the index for its browser (the panel in Live for finding sounds and plug-ins). Starting with Live 12.1, plug-in scan results are recorded separately in Live-plugins-1.db inside it.
+        if_deleted: According to the official guide, after the contents are cleared, Live builds the index again at its next start, and the browser content reappears gradually, including items saved to Collections (favorites grouped by color). The browser is temporarily incomplete while this happens.
+        advice: The official guide to fixing database errors describes resetting the contents of this folder, and notes that the folder itself should be kept and that Live has to be closed first. No official statement has been found on whether any personal data is recorded here besides the index.
+    sources:
+      - url: "https://help.ableton.com/hc/en-us/articles/360000794970-Resetting-Live-s-Database"
+        accessed: "2026-12-28"
+
+  - id: vcv-rack.user-folder
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Rack2"
+        - "{Documents}/Rack2"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VCV Rack 2 模組、音色接線檔與設定
+        purpose: 模組化合成器軟體（在畫面上把發聲和效果模組接線來製作聲音）VCV Rack 2 的使用者資料夾，存放另外安裝的模組、設定、自動儲存的進度和預設範本。儲存接線檔（Patch，記錄模組與接線的作品檔）時，也會先帶到這裡的 patches 子資料夾。
+        if_deleted: Rack 啟動時會重新建立資料夾，但設定、自動儲存的進度、自訂範本，以及只存放在這裡的接線檔會遺失，另外安裝的模組也需要重新安裝。
+        advice: 2.5.0 以後的版本使用 AppData\Local\Rack2，較舊的版本使用「文件」中的 Rack2 資料夾。升級後 Rack 會嘗試把舊資料夾移到新位置；若移動失敗，會繼續使用「文件」中的資料夾。
+      en:
+        name: VCV Rack 2 Modules, Patches and Settings
+        purpose: The user folder of VCV Rack 2, a modular synthesizer program (sounds are made by wiring sound and effect modules together on screen). It holds separately installed modules, settings, autosaved progress and the default template. When saving a patch (a work file that records modules and their wiring), Rack also starts in the patches subfolder here.
+        if_deleted: Rack creates the folder again when it starts, but settings, autosaved progress, a customized template and patches stored only here are lost, and separately installed modules have to be installed again.
+        advice: Version 2.5.0 and later use AppData\Local\Rack2, while older versions use the Rack2 folder in Documents. After an upgrade, Rack tries to move the old folder to the new location. If the move fails, it keeps using the folder in Documents.
+    sources:
+      - url: "https://vcvrack.com/manual/FAQ"
+        accessed: "2026-12-28"
+      - url: "https://github.com/VCVRack/Rack/blob/061ccf63c1758599396ac1bb10d47345d9d34076/src/asset.cpp#L110-L195"
+        accessed: "2026-12-28"
+      - url: "https://github.com/VCVRack/Rack/blob/061ccf63c1758599396ac1bb10d47345d9d34076/src/patch.cpp#L33-L41"
+        accessed: "2026-12-28"
+      - url: "https://github.com/VCVRack/Rack/blob/061ccf63c1758599396ac1bb10d47345d9d34076/src/patch.cpp#L176"
+        accessed: "2026-12-28"
+      - url: "https://github.com/VCVRack/Rack/blob/061ccf63c1758599396ac1bb10d47345d9d34076/src/plugin.cpp#L272-L287"
+        accessed: "2026-12-28"
+
+  - id: supercollider.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/SuperCollider"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SuperCollider 擴充功能、聲音定義與設定
+        purpose: 以寫程式的方式製作聲音的軟體 SuperCollider 的使用者資料夾，存放設定檔、擴充功能、Quarks（由社群提供的擴充套件）、外掛、說明文件，以及 synthdefs（描述聲音如何產生的定義檔）。
+        if_deleted: 個人設定，以及只存放在這裡的聲音定義和自行加入的擴充功能會遺失，Quarks 和外掛需要重新安裝。
+        advice: 解除安裝 SuperCollider 時，這個資料夾會保留下來，更新版本後也會繼續使用。官方提到，更新後舊的外掛可能與新版不相容，造成啟動時出現錯誤。
+      en:
+        name: SuperCollider Extensions, Sound Definitions and Settings
+        purpose: The user data folder of SuperCollider, software for making sound by writing code. It holds configuration files, extensions, Quarks (extension packages provided by the community), plug-ins, help files and synthdefs (definition files that describe how a sound is produced).
+        if_deleted: Personal settings are lost, along with sound definitions and self-added extensions stored only here. Quarks and plug-ins have to be installed again.
+        advice: This folder stays in place when SuperCollider is uninstalled and is used again after an update. The official documentation mentions that older plug-ins may not work with a newer version and can cause errors at startup.
+    sources:
+      - url: "https://github.com/supercollider/supercollider/blob/9311a66ebeb36a9db20ac22c2a973710e89eb0ca/README_WINDOWS.md?plain=1#L128-L168"
+        accessed: "2026-12-28"
+
+  - id: hydrogen.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.hydrogen"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Hydrogen 鼓組、歌曲與設定
+        purpose: 鼓機軟體（用來編排鼓聲節奏）Hydrogen 的使用者資料夾，存放設定檔 hydrogen.conf 和紀錄檔。data 子資料夾分類存放使用者的鼓組、節奏樣式、歌曲、播放清單、佈景主題和腳本，也包含快取（暫存副本）。
+        if_deleted: 個人設定，以及只存放在這裡的歌曲、節奏樣式、播放清單和自訂鼓組會遺失。另外下載的鼓組需要重新取得。
+        advice: Hydrogen 內建的鼓組和示範歌曲存放在程式的安裝位置，不在這個資料夾裡。
+      en:
+        name: Hydrogen Drumkits, Songs and Settings
+        purpose: The user folder of the drum machine software Hydrogen (used to arrange drum rhythms). It holds the settings file hydrogen.conf and a log file. The data subfolder has separate places for the user's drumkits, patterns, songs, playlists, themes and scripts, and also contains cached data (temporary copies).
+        if_deleted: Personal settings are lost, along with songs, patterns, playlists and customized drumkits stored only here. Drumkits that were downloaded separately have to be obtained again.
+        advice: The drumkits and demo songs that come with Hydrogen are kept where the program is installed, not in this folder.
+    sources:
+      - url: "https://github.com/hydrogen-music/hydrogen/blob/37f04a83c27ea17f66bb5fbede012acb3dc74ba1/src/core/Helpers/Filesystem.cpp#L338-L342"
+        accessed: "2026-12-28"
+      - url: "https://github.com/hydrogen-music/hydrogen/blob/37f04a83c27ea17f66bb5fbede012acb3dc74ba1/src/core/Helpers/Filesystem.cpp#L892-L948"
+        accessed: "2026-12-28"
+
+  - id: aegisub.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Aegisub"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aegisub 字幕備份、樣式與設定
+        purpose: 字幕製作軟體 Aegisub 的使用者資料夾，存放設定檔 config.json、字幕的自動備份與自動儲存檔、樣式庫（存好的字型與外觀組合），以及使用者加入的自動化腳本（自動處理字幕的小程式）。
+        if_deleted: 個人設定、樣式庫和自行加入的腳本會遺失。尚未存成檔案的字幕，若只剩這裡的自動備份，也會無法找回。
+        advice: 自動備份和自動儲存的位置可在 Aegisub 中更改。以可攜模式執行時，設定會放在程式所在的資料夾，不使用這裡。影片索引等快取（暫存副本）存放在另一個 AppData\Local\Aegisub 資料夾。
+      en:
+        name: Aegisub Subtitle Backups, Styles and Settings
+        purpose: The user folder of the subtitle editor Aegisub. It holds the settings file config.json, automatic backups and autosaved copies of subtitles, the style library (saved combinations of fonts and appearance), and automation scripts added by the user (small programs that process subtitles automatically).
+        if_deleted: Personal settings, the style library and scripts added by the user are lost. Subtitles that were never saved to a file cannot be brought back if the automatic backup here was the only copy.
+        advice: The locations for automatic backups and autosaved copies can be changed in Aegisub. In portable mode, settings are kept in the program's own folder instead of here. Cached data (temporary copies) such as video indexes is kept in a separate AppData\Local\Aegisub folder.
+    sources:
+      - url: "https://aegisub.org/docs/latest/aegisub_path_specifiers/"
+        accessed: "2026-12-28"
+      - url: "https://github.com/TypesettingTools/Aegisub/blob/7f4254bf801547726506384db8481705b13f1fb8/libaegisub/windows/path_win.cpp#L44-L55"
+        accessed: "2026-12-28"
+      - url: "https://github.com/TypesettingTools/Aegisub/blob/7f4254bf801547726506384db8481705b13f1fb8/src/libresrc/default_config.json#L297-L308"
+        accessed: "2026-12-28"
+      - url: "https://github.com/TypesettingTools/Aegisub/blob/7f4254bf801547726506384db8481705b13f1fb8/src/ass_style_storage.cpp#L80-L111"
+        accessed: "2026-12-28"
+
+  - id: avidemux.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/avidemux"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Avidemux 設定、工作佇列與當機備份
+        purpose: 影片剪輯與轉檔軟體 Avidemux 的使用者資料夾，存放偏好設定和工作佇列（排定等候處理的轉檔工作）。程式當掉時，也會嘗試把當時的剪輯專案存到這裡。
+        if_deleted: 偏好設定會回到預設值，排定的工作會消失。當機時存下的剪輯專案若只在這裡，也會遺失。
+        advice: 官方說明頁寫明紀錄檔 admlog.txt 也在這裡，但目前的原始碼把紀錄檔的位置設在另一個 AppData\Local\avidemux 資料夾，因此實際位置可能因版本而異。可攜版使用程式所在位置的 settings 資料夾。
+      en:
+        name: Avidemux Settings, Job Queue and Crash Backup
+        purpose: The user folder of the video cutting and conversion program Avidemux. It holds preferences and the job queue (conversion jobs waiting to be processed). If the program crashes, it also tries to save the current editing project here.
+        if_deleted: Preferences return to their defaults and queued jobs disappear. An editing project saved during a crash is lost too if this was its only copy.
+        advice: The official FAQ says the log file admlog.txt is also kept here, but the current source code sets the log location to a separate AppData\Local\avidemux folder, so the actual place may differ by version. The portable version uses a settings folder beside the program.
+    sources:
+      - url: "https://www.avidemux.org/admWiki/doku.php?id=general:faq"
+        accessed: "2026-12-28"
+      - url: "https://github.com/mean00/avidemux2/blob/f0e2a3970e5c6d235b84de7e19325b0196b25cd3/avidemux_core/ADM_core/src/ADM_folder_win32.cpp#L118-L215"
+        accessed: "2026-12-28"
+      - url: "https://github.com/mean00/avidemux2/blob/f0e2a3970e5c6d235b84de7e19325b0196b25cd3/avidemux_core/ADM_coreJobs/src/ADM_coreJobs.cpp#L124-L140"
+        accessed: "2026-12-28"
+      - url: "https://github.com/mean00/avidemux2/blob/f0e2a3970e5c6d235b84de7e19325b0196b25cd3/avidemux/common/ADM_osSupport/ADM_crashHook.cpp#L34-L51"
+        accessed: "2026-12-28"
+
+  - id: pixelorama.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Pixelorama"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Pixelorama 調色盤、備份與設定
+        purpose: 像素畫（以一格格色點作畫）軟體 Pixelorama 的使用者資料夾，存放設定檔 config.ini、調色盤、介面版面、紀錄檔，以及作畫時自動產生的專案備份。使用者加入的筆刷和圖樣也可以放在這裡。
+        if_deleted: 個人設定、自訂調色盤和介面版面會遺失，只存放在這裡的筆刷和圖樣也會消失。尚未存檔的作品，若只剩這裡的備份，也會無法找回。
+        advice: 回報問題時，開發者會請使用者查看 logs 子資料夾中的紀錄檔。
+      en:
+        name: Pixelorama Palettes, Backups and Settings
+        purpose: The user folder of the pixel art program Pixelorama (for drawing with individual colored dots). It holds the settings file config.ini, palettes, interface layouts, log files and project backups made automatically while drawing. Brushes and patterns added by the user can be placed here too.
+        if_deleted: Personal settings, customized palettes and interface layouts are lost, along with brushes and patterns stored only here. Artwork that was never saved cannot be brought back if the backup here was the only copy.
+        advice: When a problem is reported, the developers ask users to look at the log files in the logs subfolder.
+    sources:
+      - url: "https://github.com/Orama-Interactive/Pixelorama/issues/465"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Orama-Interactive/Pixelorama/blob/f335ce33ea7c1cf322b796b5f6282408cff25399/src/Autoload/Global.gd#L147-L170"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Orama-Interactive/Pixelorama/blob/f335ce33ea7c1cf322b796b5f6282408cff25399/src/Autoload/OpenSave.gd#L8"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Orama-Interactive/Pixelorama/blob/f335ce33ea7c1cf322b796b5f6282408cff25399/src/Autoload/Palettes.gd#L18"
+        accessed: "2026-12-28"
+      - url: "https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html"
+        accessed: "2026-12-28"
+
+  - id: paint-net.app-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Paint.NET App Files"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Paint.NET 外掛與自訂形狀
+        purpose: 使用者為影像編輯軟體 Paint.NET 加入外掛和自訂形狀的資料夾。Effects 子資料夾存放特效外掛，FileTypes 存放支援更多檔案格式的外掛，Shapes 存放自訂形狀。
+        if_deleted: 放在這裡的外掛和自訂形狀不會再出現在 Paint.NET 中，需要重新取得並放回。自己製作的形狀若沒有其他副本，會遺失。
+        advice: 這個資料夾通常由使用者自行建立，主要供 Microsoft Store 版使用。傳統安裝版預設使用安裝位置中的同名子資料夾，但也能使用這裡。外掛由第三方開發者製作，並非 Paint.NET 官方提供。
+      en:
+        name: Paint.NET Plugins and Custom Shapes
+        purpose: The folder where users add plugins and custom shapes for the image editor Paint.NET. The Effects subfolder holds effect plugins, FileTypes holds plugins that support more file formats, and Shapes holds custom shapes.
+        if_deleted: Plugins and custom shapes placed here no longer appear in Paint.NET, and have to be obtained and put back again. Self-made shapes without another copy are lost.
+        advice: This folder is usually created by the user and is mainly for the Microsoft Store version. The classic version uses subfolders with the same names where the program is installed by default, but can use this folder too. The plugins are made by third-party developers, not by the Paint.NET team.
+    sources:
+      - url: "https://paint.net/doc/latest/InstallPlugins.html"
+        accessed: "2026-12-28"
+      - url: "https://paint.net/doc/latest/ShapeTools.html"
+        accessed: "2026-12-28"
+
+  - id: digikam.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/digikam"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: digiKam 快取與內建資料庫
+        purpose: 相片管理軟體 digiKam 存放快取（暫存檔案）的資料夾。若 digiKam 設定為使用內建的資料庫伺服器，又沒有另外指定位置，相片資料庫也會放在這裡，通常在 .mysql.digikam 子資料夾中。
+        if_deleted: 快取會消失。若相片資料庫放在這裡，沒有備份時資料庫的內容會遺失。
+        advice: 官方手冊只把這裡列為暫存檔案的位置，內建資料庫伺服器的預設位置則記載於原始碼。實際使用的資料庫類型和位置可在 digiKam 的資料庫設定中查看。設定檔 digikamrc 在這個資料夾之外，直接放在 AppData\Local。
+      en:
+        name: digiKam Cache and Built-in Database
+        purpose: The folder where the photo management software digiKam keeps its cache (temporary files). If digiKam is set to use its built-in database server and no other location was specified, the photo database is also kept here, usually in the .mysql.digikam subfolder.
+        if_deleted: The cache is lost. If the photo database is kept here, its contents are lost unless there is a backup.
+        advice: The official manual lists this folder only as the place for temporary files, while the default location of the built-in database server is recorded in the source code. The database type and location in use can be seen in digiKam's database settings. The settings file digikamrc is outside this folder, directly in AppData\Local.
+    sources:
+      - url: "https://docs.digikam.org/en/getting_started/installation.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/KDE/digikam/blob/33d0457e20adda97c003f3dee652a1749406ff9f/core/libs/database/engine/dbengineparameters.cpp#L78-L82"
+        accessed: "2026-12-28"
+      - url: "https://github.com/KDE/digikam/blob/33d0457e20adda97c003f3dee652a1749406ff9f/core/libs/database/server/databaseserver.cpp#L88-L110"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qt/qtbase/blob/2608f5b8c22fee4565a73b90c89930ff1855a352/src/corelib/io/qstandardpaths_win.cpp#L90-L108"
+        accessed: "2026-12-28"
+
+  - id: digikam.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/digikam"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: digiKam 內部設定與深度學習模型
+        purpose: 相片管理軟體 digiKam 存放內部設定檔，以及另外下載的深度學習模型（用來分析相片內容的資料檔，例如人臉辨識）的資料夾。
+        if_deleted: 存放在這裡的內部設定會遺失，深度學習模型需要重新下載。
+        advice: 一般設定存放在 AppData\Local 中的 digikamrc 檔案，不在這個資料夾裡。
+      en:
+        name: digiKam Internal Settings and Deep-Learning Models
+        purpose: The folder where the photo management software digiKam keeps internal configuration files and separately downloaded deep-learning models (data files used to analyze photo content, such as for face recognition).
+        if_deleted: The internal settings kept here are lost, and the deep-learning models have to be downloaded again.
+        advice: General settings are kept in the digikamrc file in AppData\Local, not in this folder.
+    sources:
+      - url: "https://docs.digikam.org/en/getting_started/installation.html"
+        accessed: "2026-12-28"
+
+  - id: pureref.settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/PureRef"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PureRef 偏好設定
+        purpose: 參考圖片整理軟體 PureRef 存放設定的資料夾，偏好設定記錄在其中的 PureRef.ini。
+        if_deleted: 自訂的偏好設定會遺失，需要重新調整。
+        advice: 若 PureRef 程式旁邊另有一份 PureRef.ini，程式會先使用那一份。1.x 版的設定檔直接放在 AppData\Roaming，不在這個資料夾裡。資料夾中是否還有設定以外的個人內容，尚未查得官方說明。
+      en:
+        name: PureRef Preferences
+        purpose: The settings folder of PureRef, software for arranging reference images. Preferences are recorded in the PureRef.ini file inside it.
+        if_deleted: Customized preferences are lost and have to be set again.
+        advice: If there is another PureRef.ini beside the PureRef program, that one is used first. Version 1.x kept its settings file directly in AppData\Roaming, not in this folder. No official statement has been found on whether this folder holds personal content other than settings.
+    sources:
+      - url: "https://www.pureref.com/handbook/2.0/settings/"
+        accessed: "2026-12-28"
+
+  - id: mp3tag.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Mp3tag"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mp3tag 動作、匯出範本與設定
+        purpose: 音樂標籤編輯軟體（修改歌名、演出者等資訊）Mp3tag 標準安裝版的設定資料夾，存放設定、動作（存好的批次修改步驟）、匯出範本、從網路查詢歌曲資訊的腳本，以及自訂的音樂類型和欄位。啟用音樂庫功能時，音樂庫的資料檔也在這裡。
+        if_deleted: 個人設定，以及只存放在這裡的自訂動作、匯出範本和腳本會遺失。
+        advice: Mp3tag 可以把設定另存成備份檔。可攜版的設定放在程式所在的資料夾，Microsoft Store 版則放在 AppData\Local\Packages 中，兩者都不使用這裡。
+      en:
+        name: Mp3tag Actions, Export Templates and Settings
+        purpose: The configuration folder for the standard installation of Mp3tag, a music tag editor (for changing details such as song titles and artists). It holds settings, actions (saved steps for batch changes), export templates, scripts that look up song information online, and customized genres and columns. When the library feature is enabled, its data file is kept here too.
+        if_deleted: Personal settings are lost, along with customized actions, export templates and scripts stored only here.
+        advice: Mp3tag can save its configuration as a backup file. The portable version keeps its configuration in the program's own folder, and the Microsoft Store version keeps it in AppData\Local\Packages, so neither uses this folder.
+    sources:
+      - url: "https://docs.mp3tag.de/getting-started/installation/"
+        accessed: "2026-12-28"
+      - url: "https://community.mp3tag.de/t/freedb-and-web-sources/2748"
+        accessed: "2026-12-28"

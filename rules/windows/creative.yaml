@@ -1297,3 +1297,394 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/GNOME/glib/blob/8200545eceb6b788ff5f33292f95ec51905562ad/glib/gutils.c#L832-L878"
         accessed: "2026-12-23"
+
+  - id: blender.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Blender Foundation"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Blender 本機資料夾
+        purpose: 3D 建模與動畫軟體 Blender 的本機資料夾。官方手冊說明，其中的 Blender\Cache 子資料夾是 Blender 的本機快取（為了加快使用而保留的資料）。
+        if_deleted: 其中的快取會一併移除，之後需要重新建立或下載。這一層若還有其他內容，刪除後的影響目前沒有明確資料。
+        advice: 個人偏好設定和附加元件預設存放在另一個位置，也就是漫遊資料夾（AppData\Roaming）中的 Blender Foundation，不在這裡。
+      en:
+        name: Blender Local Folder
+        purpose: The local folder of the 3D modeling and animation software Blender. According to the official manual, its Blender\Cache subfolder is Blender's local cache (data kept to make later use faster).
+        if_deleted: The cache inside is removed as well and has to be created or downloaded again later. If this level holds anything else, the effect of deleting it is not clearly documented.
+        advice: Personal preferences and add-ons are stored in a different place by default, the Blender Foundation folder in the roaming folder (AppData\Roaming), not here.
+    sources:
+      - url: "https://docs.blender.org/manual/en/latest/advanced/blender_directory_layout.html"
+        accessed: "2026-12-28"
+
+  - id: blender.local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Blender Foundation/Blender/Cache"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Blender 素材索引與下載快取
+        purpose: 3D 建模與動畫軟體 Blender 的本機快取，存放素材庫的索引（用來加快列出素材的清單）和顯示畫面用的快取。支援線上素材庫的版本也把下載的素材檔存放在這裡。
+        if_deleted: 索引會在 Blender 再次讀取素材庫時重新建立。已下載的線上素材需要連上網路重新下載，若素材庫已停止提供該素材，就無法再取得。
+        advice: 線上素材匯入作品時會附加或打包進作品檔，不會以連結方式引用這裡的檔案。若曾直接修改這裡的素材檔，修改內容不會隨重新下載恢復。
+      en:
+        name: Blender Asset Index and Download Cache
+        purpose: The local cache of the 3D modeling and animation software Blender. It holds indexes of asset libraries (lists that make browsing assets faster) and caches used for drawing the display. Versions that support online asset libraries also keep downloaded asset files here.
+        if_deleted: Indexes are created again when Blender next reads the asset libraries. Online assets that were downloaded have to be downloaded again over the internet, and an asset can no longer be obtained if its library has stopped offering it.
+        advice: When online assets are brought into a project, they are appended or packed into the project file rather than linked to the files here. If asset files here were edited directly, those edits do not come back with a new download.
+    sources:
+      - url: "https://docs.blender.org/manual/en/latest/advanced/blender_directory_layout.html"
+        accessed: "2026-12-28"
+      - url: "https://docs.blender.org/manual/en/latest/files/asset_libraries/introduction.html"
+        accessed: "2026-12-28"
+      - url: "https://docs.blender.org/manual/en/latest/files/asset_libraries/remote_asset_libraries.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/blender/blender/blob/322b32c6356a3eb85a78b3a3d7151f6478610f55/source/blender/editors/asset/intern/asset_indexer.cc#L707-L719"
+        accessed: "2026-12-28"
+      - url: "https://github.com/blender/blender/blob/322b32c6356a3eb85a78b3a3d7151f6478610f55/source/blender/asset_system/intern/library_types/remote_library.cc#L1033-L1042"
+        accessed: "2026-12-28"
+      - url: "https://github.com/blender/blender/blob/322b32c6356a3eb85a78b3a3d7151f6478610f55/source/blender/gpu/vulkan/vk_pipeline_pool.cc#L684-L690"
+        accessed: "2026-12-28"
+
+  - id: opentoonz.stuff
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SystemDrive}/OpenToonz stuff"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenToonz 專案、設定與素材
+        purpose: 2D 動畫軟體 OpenToonz 的工作資料夾。projects 子資料夾是預設的專案位置，sandbox 是未指定專案時使用的預設專案，其他子資料夾存放介面設定、筆刷、材質和調色盤等內容。
+        if_deleted: OpenToonz 找不到這個資料夾時會顯示錯誤而無法啟動。只存放在這裡的動畫專案、掃描圖稿和自訂調色盤也會遺失。
+        advice: 安裝時可以選擇其他位置，專案也可能另外存放在使用者指定的資料夾。重新安裝軟體可以補回隨附的檔案，但補不回自己的作品。
+      en:
+        name: OpenToonz Projects, Settings and Materials
+        purpose: The working folder of the 2D animation software OpenToonz. The projects subfolder is the default project location, sandbox is the default project used when none has been chosen, and other subfolders hold interface settings, brushes, textures, palettes and similar content.
+        if_deleted: OpenToonz shows an error and cannot start when it cannot find this folder. Animation projects, scanned drawings and custom palettes stored only here are lost as well.
+        advice: Another location can be chosen during installation, and projects may also be kept in other folders chosen by the user. Reinstalling the software can bring back the files that come with it, but not a person's own work.
+    sources:
+      - url: "https://github.com/opentoonz/opentoonz_docs/blob/d0cb6a49f3b489c455bc6cf7674ff98f5682dccf/source/managing_projects.rst?plain=1#L15-L29"
+        accessed: "2026-12-28"
+      - url: "https://github.com/opentoonz/opentoonz_docs/blob/d0cb6a49f3b489c455bc6cf7674ff98f5682dccf/source/managing_projects.rst?plain=1#L159"
+        accessed: "2026-12-28"
+      - url: "https://github.com/opentoonz/opentoonz_docs/blob/d0cb6a49f3b489c455bc6cf7674ff98f5682dccf/source/installing_opentoonz.rst?plain=1#L45"
+        accessed: "2026-12-28"
+      - url: "https://github.com/opentoonz/opentoonz/blob/376c65e9994f3dcc5792e60306c773d391ffe76a/toonz/sources/toonz/main.cpp#L179-L187"
+        accessed: "2026-12-28"
+      - url: "https://github.com/opentoonz/opentoonz/blob/376c65e9994f3dcc5792e60306c773d391ffe76a/toonz/sources/toonz/main.cpp#L111-L118"
+        accessed: "2026-12-28"
+      - url: "https://github.com/opentoonz/opentoonz/tree/376c65e9994f3dcc5792e60306c773d391ffe76a/stuff"
+        accessed: "2026-12-28"
+
+  - id: houdini.user-preferences
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/houdini1*.*"
+        - "{Documents}/houdini2*.*"
+        - "{UserProfile}/houdini1*.*"
+        - "{UserProfile}/houdini2*.*"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Houdini 個人設定與自訂檔案
+        purpose: 3D 特效軟體 Houdini 的個人資料夾，資料夾名稱結尾是版本號，例如 houdini21.5。裡面存放偏好設定、介面版面、環境設定檔 houdini.env，以及使用者加入的擴充套件設定和自訂檔案。
+        if_deleted: 該版本的個人設定、自訂版面，以及只存放在這裡的擴充套件設定和自訂檔案會遺失。Houdini 會重新建立 houdini.env 的空白範本，但不含原本填寫的內容。
+        advice: 每個版本各有自己的資料夾。從 Houdini 的命令列工具啟動時，資料夾可能直接位於使用者資料夾下，因此兩處可能同時存在。若電腦設定了 HOME 或 HOUDINI_USER_PREF_DIR 環境變數（告訴程式資料位置的系統設定），Houdini 可能使用其他位置。
+      en:
+        name: Houdini Personal Settings and Custom Files
+        purpose: The personal folder of the 3D effects software Houdini. The folder name ends with a version number, for example houdini21.5. It holds preferences, interface layouts, the environment settings file houdini.env, and package settings (for extensions) and custom files added by the user.
+        if_deleted: Personal settings and custom layouts for that version are lost, together with package settings and custom files stored only here. Houdini creates a blank template of houdini.env again, but without anything that had been entered in it.
+        advice: Each version has its own folder. When started from Houdini's command-line tools, the folder may be directly under the user folder, so both locations may exist at once. If the HOME or HOUDINI_USER_PREF_DIR environment variable (a system setting that tells programs where data is) has been set on the computer, Houdini may use another location.
+    sources:
+      - url: "https://www.sidefx.com/docs/houdini/ref/plugins.html"
+        accessed: "2026-12-28"
+      - url: "https://www.sidefx.com/docs/houdini/ref/env.html"
+        accessed: "2026-12-28"
+      - url: "https://www.sidefx.com/docs/houdini/basics/config_env.html"
+        accessed: "2026-12-28"
+      - url: "https://www.sidefx.com/docs/houdini/basics/config.html"
+        accessed: "2026-12-28"
+
+  - id: maxon.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Maxon"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Maxon 軟體（Cinema 4D、ZBrush）個人資料
+        purpose: Maxon 公司軟體的個人資料夾。3D 軟體 Cinema 4D 按版本在這裡存放偏好設定、自訂版面、快捷鍵、外掛（擴充軟體功能的小程式）和自訂素材，雕刻軟體 ZBrush 從 2026.1 版起也在這裡存放自訂筆刷、介面設定和快速儲存檔。_assetcache 子資料夾存放下載的素材。
+        if_deleted: 多個 Maxon 軟體和版本會同時失去個人設定。只存放在這裡的自訂素材、外掛、筆刷和 ZBrush 快速儲存檔會遺失，下載的素材則需要重新取得。
+        advice: 在 Cinema 4D 中另外建立的使用者素材庫位於使用者選擇的資料夾，不在這裡。ZBrush 的資料位置也可以透過環境變數（告訴程式資料位置的系統設定）更改。
+      en:
+        name: Maxon Software (Cinema 4D, ZBrush) Personal Data
+        purpose: The personal data folder for software from Maxon. The 3D software Cinema 4D keeps preferences, custom layouts, keyboard shortcuts, plugins (small programs that extend the software) and custom assets here by version. Starting with version 2026.1, the sculpting software ZBrush also keeps custom brushes, interface settings and quick save files here. The _assetcache subfolder holds downloaded assets.
+        if_deleted: Several Maxon programs and versions lose their personal settings at the same time. Custom assets, plugins, brushes and ZBrush quick save files stored only here are lost, and downloaded assets have to be obtained again.
+        advice: A user asset database created separately in Cinema 4D is in the folder chosen by the user, not here. The ZBrush data location can also be changed through an environment variable (a system setting that tells programs where data is).
+    sources:
+      - url: "https://support.maxon.net/hc/en-us/articles/5052087051804-Where-are-my-custom-layouts-assets-plugins-shortcuts-etc-stored-in-the-Cinema-4D-preferences"
+        accessed: "2026-12-28"
+      - url: "https://support.maxon.net/hc/en-us/articles/26933381397404-Important-Changes-to-ZBrush-File-Directory-and-User-Asset-Structure-2026-1-and-Newer"
+        accessed: "2026-12-28"
+
+  - id: zbrush.public-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SystemDrive}/Users/Public/Documents/ZBrushData20*"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ZBrush 快速儲存檔與介面設定（舊版位置）
+        purpose: 3D 雕刻軟體 ZBrush 在 2026.0.1 及更早版本使用的公用資料夾，名稱結尾通常是版本號。裡面存放快速儲存檔（QuickSave，軟體保存的作品備份）、自訂介面設定和部分工具的預設值。
+        if_deleted: 只存放在這裡的快速儲存檔會遺失，尚未另存的作品可能因此無法找回。自訂介面設定和預設值也會遺失。
+        advice: 從 2026.1 版起，ZBrush 改用個人的漫遊資料夾（AppData\Roaming）存放這些資料，舊資料夾可能仍留有尚未移過去的檔案。這裡是公用位置，可能包含同一台電腦其他使用者的作品。
+      en:
+        name: ZBrush Quick Save Files and Interface Settings (Older Location)
+        purpose: A public folder used by the 3D sculpting software ZBrush in version 2026.0.1 and earlier. Its name usually ends with the version number. It holds quick save files (QuickSave, backup copies of work kept by the software), custom interface settings and presets for some tools.
+        if_deleted: Quick save files stored only here are lost, so work that was not saved elsewhere may not be recoverable. Custom interface settings and presets are lost as well.
+        advice: Starting with version 2026.1, ZBrush keeps this data in the personal roaming folder (AppData\Roaming) instead, and the older folder may still contain files that have not been moved. This is a public location, so it may include work by other users of the same computer.
+    sources:
+      - url: "https://support.maxon.net/hc/en-us/articles/26933381397404-Important-Changes-to-ZBrush-File-Directory-and-User-Asset-Structure-2026-1-and-Newer"
+        accessed: "2026-12-28"
+
+  - id: sketchup.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/SketchUp"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SketchUp 擴充功能與個人自訂內容
+        purpose: 3D 建模軟體 SketchUp 的個人資料夾，按版本分開存放。各版本的 Plugins 子資料夾存放使用者加裝的擴充功能（增加軟體功能的小程式）。
+        if_deleted: 加裝的擴充功能會從 SketchUp 中消失，需要重新安裝，只存放在這裡的自製擴充功能會遺失。官方說明，把這裡連同 SketchUp 的其他資料夾一起移除時，自訂的範本、材質、樣式和元件也會失去。
+        advice: 新舊版本的資料夾可以並存。在 SketchUp 官方擴充功能商店以外購買的擴充功能，移到新版本後可能需要再次授權。
+      en:
+        name: SketchUp Extensions and Personal Customizations
+        purpose: The personal data folder of the 3D modeling software SketchUp, with separate folders for each version. The Plugins subfolder of each version holds extensions (small programs that add features) installed by the user.
+        if_deleted: Installed extensions disappear from SketchUp and have to be installed again, and self-made extensions stored only here are lost. According to the official documentation, removing this folder together with the other SketchUp folders also removes custom templates, materials, styles and components.
+        advice: Folders for older and newer versions can exist side by side. Extensions bought outside SketchUp's official extension store may need to be authorized again after they are moved to a newer version.
+    sources:
+      - url: "https://developer.sketchup.com/article-basic-development-article"
+        accessed: "2026-12-28"
+      - url: "https://help.sketchup.com/en/troubleshooting/performing-clean-install"
+        accessed: "2026-12-28"
+      - url: "https://help.sketchup.com/en/migrating-to-new-version"
+        accessed: "2026-12-28"
+
+  - id: rhino.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/McNeel/Rhinoceros"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Rhino 個人設定、範本與工具列
+        purpose: 3D 建模軟體 Rhino（Rhinoceros）的個人資料夾，按版本分開存放。裡面有軟體和指令的設定、範本檔、彩現用的材質與貼圖（產生擬真畫面的素材）、外掛資訊，以及部分版本的工具列檔案。
+        if_deleted: 各版本的個人設定和自訂工具列會遺失，只存放在這裡的自訂範本與材質也會遺失。外掛可能需要重新安裝。
+        advice: 建模作品（.3dm 檔）通常存放在使用者選擇的位置，但範本也是 .3dm 檔，可能就在這裡。Rhino 5 及更早版本的大部分設定存放在 Windows 登錄（系統的設定資料庫），不在這裡。
+      en:
+        name: Rhino Personal Settings, Templates and Toolbars
+        purpose: The personal data folder of the 3D modeling software Rhino (Rhinoceros), with separate folders for each version. It holds application and command settings, template files, materials and textures for rendering (content used to produce realistic images), plug-in information and, in some versions, toolbar files.
+        if_deleted: Personal settings and custom toolbars for each version are lost, and so are custom templates and materials stored only here. Plug-ins may need to be installed again.
+        advice: Models (.3dm files) are normally in a location chosen by the user, but templates are also .3dm files and may be here. Rhino 5 and earlier keep most settings in the Windows registry (the system's settings database), not here.
+    sources:
+      - url: "https://docs.mcneel.com/rhino/9/help/zh-tw/popup_moreinformation/supportfilelocation.htm"
+        accessed: "2026-12-28"
+      - url: "https://www.rhino3d.com/tw/kb/rhino-settingstransfer/"
+        accessed: "2026-12-28"
+
+  - id: sweet-home-3d.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/eTeks/Sweet Home 3D"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sweet Home 3D 匯入的家具、材質與設定
+        purpose: 室內設計軟體 Sweet Home 3D 的個人資料夾，存放使用者匯入的家具模型、材質圖案、外掛（擴充軟體功能的小程式）和偏好設定。
+        if_deleted: 匯入的家具、材質和外掛會從軟體中消失，需要用原始檔案重新匯入，沒有保留原始檔案時就會遺失。偏好設定也會遺失。
+        advice: 這些資料與程式分開存放，讓軟體更新時得以保留。2.6 及更早版本的偏好設定存放在 Windows 登錄（系統的設定資料庫），不在這裡。
+      en:
+        name: Sweet Home 3D Imported Furniture, Textures and Settings
+        purpose: The personal data folder of the interior design software Sweet Home 3D. It holds furniture models, textures and plug-ins (small programs that extend the software) imported by the user, as well as preferences.
+        if_deleted: Imported furniture, textures and plug-ins disappear from the software and have to be imported again from the original files. They are lost if the original files were not kept. Preferences are lost as well.
+        advice: This data is kept apart from the program so that it is preserved when the software is updated. Version 2.6 and earlier keep preferences in the Windows registry (the system's settings database), not here.
+    sources:
+      - url: "https://www.sweethome3d.com/faq/"
+        accessed: "2026-12-28"
+
+  - id: tiled.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Tiled"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tiled 地圖編輯器擴充腳本
+        purpose: 2D 遊戲地圖編輯器 Tiled 的本機資料夾。extensions 子資料夾存放使用者加入的擴充腳本（增加編輯器功能的小程式）和相關圖示，Tiled 啟動時會載入。
+        if_deleted: 加入的擴充腳本會失效，相關的自訂功能會從 Tiled 中消失。只存放在這裡的自製腳本會遺失。
+        advice: 個別專案也可以有自己的擴充腳本，預設放在專案檔旁邊的 extensions 資料夾，不在這裡。
+      en:
+        name: Tiled Map Editor Extension Scripts
+        purpose: The local folder of the 2D game map editor Tiled. The extensions subfolder holds extension scripts (small programs that add features to the editor) added by the user and related icons, which Tiled loads when it starts.
+        if_deleted: Added extension scripts stop working, and the custom features they provide disappear from Tiled. Self-made scripts stored only here are lost.
+        advice: Individual projects can also have their own extension scripts. By default these are in an extensions folder beside the project file, not here.
+    sources:
+      - url: "https://doc.mapeditor.org/en/stable/manual/scripting/"
+        accessed: "2026-12-28"
+      - url: "https://github.com/mapeditor/tiled/blob/16425af0e532cfdc64b067a6e05ffbcbe035cd45/src/tiled/scriptmanager.cpp#L142-L144"
+        accessed: "2026-12-28"
+
+  - id: qcad.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/QCAD"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: QCAD 個人設定
+        purpose: 2D 製圖軟體 QCAD 的個人設定資料夾。設定檔 QCAD3.ini 記錄工具列與面板的排列、介面語言和新圖面的預設值等，另有圖庫瀏覽器使用的資料檔。
+        if_deleted: QCAD 會回到剛安裝時的預設設定，自訂的介面排列、語言和新圖面預設值會遺失，圖庫瀏覽器也會重設。
+        advice: 檔案總管可能不顯示副檔名，設定檔看起來會是 QCAD3。圖面檔案通常存放在使用者選擇的其他位置。
+      en:
+        name: QCAD Personal Settings
+        purpose: The personal settings folder of the 2D drafting software QCAD. The settings file QCAD3.ini records the arrangement of toolbars and panels, the interface language, defaults for new drawings and more. There is also a data file used by the library browser.
+        if_deleted: QCAD returns to the default settings it had when first installed. The custom interface arrangement, language and defaults for new drawings are lost, and the library browser is reset as well.
+        advice: File Explorer may hide file extensions, so the settings file may appear as QCAD3. Drawing files are normally in other locations chosen by the user.
+    sources:
+      - url: "https://www.qcad.org/en/tutorials/preferences/resetting_the_qcad_configuration/"
+        accessed: "2026-12-28"
+
+  - id: love2d.save-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/LOVE"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LÖVE 遊戲存檔與資料
+        purpose: 以 LÖVE（Love2D，製作 2D 遊戲的工具）執行的遊戲在這裡存放資料。每款遊戲各有一個子資料夾，名稱由遊戲作者決定，內容可能包括遊戲進度和設定。
+        if_deleted: 多款遊戲可能同時失去存檔和設定，沒有其他副本的遊戲進度會遺失。
+        advice: 包裝成獨立執行檔的 LÖVE 遊戲通常直接在漫遊資料夾（AppData\Roaming）中以遊戲名稱建立資料夾，不在這裡。
+      en:
+        name: LÖVE Game Saves and Data
+        purpose: Games run with LÖVE (Love2D, a tool for making 2D games) keep their data here. Each game has its own subfolder with a name chosen by the game's author, and the contents may include game progress and settings.
+        if_deleted: Several games may lose their saves and settings at the same time. Game progress with no other copy is lost.
+        advice: LÖVE games packaged as standalone programs normally create a folder with the game's name directly in the roaming folder (AppData\Roaming), not here.
+    sources:
+      - url: "https://github.com/love2d/love/blob/cd273035e9b06cc3d5e2e73a3df0deaada25443d/src/modules/filesystem/physfs/Filesystem.cpp#L587-L618"
+        accessed: "2026-12-28"
+      - url: "https://github.com/love2d/love/blob/cd273035e9b06cc3d5e2e73a3df0deaada25443d/src/modules/filesystem/physfs/Filesystem.cpp#L659-L661"
+        accessed: "2026-12-28"
+      - url: "https://github.com/love2d/love/blob/cd273035e9b06cc3d5e2e73a3df0deaada25443d/src/modules/filesystem/Filesystem.h#L39-L42"
+        accessed: "2026-12-28"
+
+  - id: freecad.local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/cache/FreeCAD"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FreeCAD 編輯暫存與復原檔
+        purpose: 3D 建模軟體 FreeCAD 的本機快取資料夾，可能再按版本分成子資料夾。裡面存放開啟中文件的暫存資料，以及異常關閉後用來救回文件的復原檔。
+        if_deleted: 若 FreeCAD 先前異常關閉，尚未救回的文件會失去復原檔，未存檔的內容可能無法找回。FreeCAD 正在開啟文件時，刪除這裡的內容可能造成資料遺失。
+        advice: 雖然名稱是快取，內容不一定都能重新產生。正式存檔的模型通常位於使用者選擇的其他位置，個人設定則存放在漫遊資料夾（AppData\Roaming）中的 FreeCAD。
+      en:
+        name: FreeCAD Working Files and Recovery Files
+        purpose: The local cache folder of the 3D modeling software FreeCAD, which may be divided further into subfolders by version. It holds temporary data for open documents and recovery files used to rescue documents after the program closes unexpectedly.
+        if_deleted: If FreeCAD previously closed unexpectedly, documents not yet rescued lose their recovery files, and unsaved content may not be recoverable. Deleting the contents while FreeCAD has documents open may cause data loss.
+        advice: Although it is called a cache, not everything in it can necessarily be created again. Properly saved models are normally in other locations chosen by the user, and personal settings are in the FreeCAD folder in the roaming folder (AppData\Roaming).
+    sources:
+      - url: "https://github.com/FreeCAD/FreeCAD/blob/1b709401ec49c24beb05afe68b859e318f811332/src/App/ApplicationDirectories.cpp#L259-L266"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FreeCAD/FreeCAD/blob/1b709401ec49c24beb05afe68b859e318f811332/src/App/ApplicationDirectories.cpp#L472-L498"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qt/qtbase/blob/b839e9b36db3a4e50dfb34521d8ef8de1fd01969/src/corelib/io/qstandardpaths_win.cpp#L174-L180"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FreeCAD/FreeCAD/blob/1b709401ec49c24beb05afe68b859e318f811332/src/App/Document.cpp#L1091-L1106"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FreeCAD/FreeCAD/blob/1b709401ec49c24beb05afe68b859e318f811332/src/Gui/DocumentRecovery.cpp#L793-L828"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FreeCAD/FreeCAD/blob/1b709401ec49c24beb05afe68b859e318f811332/src/Gui/PreferencePages/DlgSettingsCacheDirectory.cpp#L232-L269"
+        accessed: "2026-12-28"

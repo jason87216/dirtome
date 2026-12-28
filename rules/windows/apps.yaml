@@ -1356,3 +1356,388 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/tailscale/tailscale/blob/71dd0c84df5ff1b85cbe07bf5bdcef1a51b48238/paths/paths.go#L104-L115"
         accessed: "2026-12-23"
+
+  - id: microsoft-office.document-cache
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/Office/16.0/OfficeFileCache"
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Microsoft Office 文件快取
+        purpose: Office 桌面版開啟 OneDrive 或 SharePoint 上的雲端文件時，用來存放本機副本與同步資訊的快取（暫存資料），也包含尚未上傳完成的變更。
+        if_deleted: Office 可能在開啟雲端文件時當掉，或出現找不到檔案、找不到路徑的錯誤；還沒上傳的變更可能遺失且無法取回。已上傳的文件之後開啟時會重新下載。
+        advice: Microsoft 不建議手動或用程式刪除這個資料夾。大小會隨最近開啟的檔案而變動；公司電腦的管理員可能把它設定在其他位置。
+      en:
+        name: Microsoft Office Document Cache
+        purpose: A cache (temporarily stored data) that Office desktop apps use for local copies and sync information when opening cloud documents from OneDrive or SharePoint. It also holds changes that have not finished uploading.
+        if_deleted: Office may crash when opening cloud documents, or report file-not-found and path-not-found errors. Changes not yet uploaded may be lost for good. Documents already uploaded are downloaded again the next time they are opened.
+        advice: Microsoft does not recommend deleting this folder manually or with a program. Its size varies with recently opened files, and administrators of work computers may have set a different location.
+    sources:
+      - url: "https://support.microsoft.com/en-us/office/collab-files/managing-office-document-cache-size"
+        accessed: "2026-12-28"
+      - url: "https://support.microsoft.com/en-us/office/collab-files/office-document-cache-settings"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/fslogix/concepts-container-types"
+        accessed: "2026-12-28"
+
+  - id: microsoft-onenote.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/OneNote"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft OneNote 本機資料與筆記備份
+        purpose: 存放 OneNote 桌面版在這台電腦上的資料。依版本分成子資料夾，其中的 Backup 是 OneNote 自動建立的筆記本備份的預設位置。
+        if_deleted: 存放在這裡的筆記本備份會一併消失，之後筆記若被誤改、損壞或誤刪，就少了可用來還原的副本；其他內容能否重新產生，官方沒有逐項說明。
+        advice: 備份資料夾可在 OneNote 的選項裡改到其他位置，因此備份不一定都在這裡。
+      en:
+        name: Microsoft OneNote Local Data & Note Backups
+        purpose: Holds data the OneNote desktop app keeps on this computer. It is divided into subfolders by version, and the Backup folder inside is the default location for the notebook backups OneNote creates automatically.
+        if_deleted: Notebook backups kept here are lost as well, leaving no copy here to restore from if notes are later changed by mistake, corrupted or deleted. Official documentation does not itemize whether the other contents can be regenerated.
+        advice: The backup folder can be moved in OneNote's options, so backups are not necessarily all stored here.
+    sources:
+      - url: "https://support.microsoft.com/en-us/onenote/change-the-default-storage-location-for-backup-files"
+        accessed: "2026-12-28"
+      - url: "https://support.microsoft.com/en-us/onenote/back-up-notes"
+        accessed: "2026-12-28"
+
+  - id: microsoft-teams.classic-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/Teams"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft Teams（傳統版）快取與資料
+        purpose: 存放傳統版 Microsoft Teams 桌面程式的快取（為了加快速度而暫存的資料）與其他應用程式資料。
+        if_deleted: Teams 下次啟動會重新建立快取檔案，啟動時間可能比平常久。個人化設定或自行加入的項目是否保留，官方文件沒有逐項說明。
+        advice: 新版 Teams 的資料放在另一個位置（LocalAppData 底下的 Packages 資料夾）。
+      en:
+        name: Microsoft Teams (Classic) Cache & Data
+        purpose: Stores the cache (data kept temporarily to speed things up) and other application data of the classic Microsoft Teams desktop app.
+        if_deleted: Teams rebuilds its cache files at the next start, which may take longer than usual. Official documentation does not itemize whether personalization settings or user-added items are kept.
+        advice: The new Teams keeps its data in a different location, in the Packages folder under LocalAppData.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/clear-teams-cache"
+        accessed: "2026-12-28"
+
+  - id: microsoft-power-bi.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/Power BI Desktop"
+        - "{UserProfile}/Microsoft/Power BI Desktop Store App"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Power BI Desktop 本機資料
+        purpose: 存放 Power BI Desktop（製作資料報表與圖表的程式）在這台電腦上的資料，包括追蹤紀錄（Traces，供查問題用的詳細執行紀錄），以及報表轉換成新格式前自動建立的備份（TempSaves\Backups，保留 30 天）。
+        if_deleted: 報表轉換前的備份會一併消失，之後若想回到舊格式的版本，可能無法取回；既有的追蹤紀錄也會消失。其他內容能否重新產生，官方沒有逐項說明。
+        advice: 從 Microsoft Store 安裝的版本使用另一個位置，即使用者資料夾底下的 Microsoft\Power BI Desktop Store App。追蹤紀錄含裝置資訊，分享給他人前宜先留意內容。
+      en:
+        name: Power BI Desktop Local Data
+        purpose: Holds data that Power BI Desktop, a program for building data reports and charts, keeps on this computer, including trace logs (Traces, detailed activity records used for troubleshooting) and the backups it makes automatically before converting a report to the newer format (TempSaves\Backups, kept for 30 days).
+        if_deleted: Backups made before report conversion are lost as well, so the older-format version may be unrecoverable. Existing trace logs are also lost. Official documentation does not itemize whether the other contents can be regenerated.
+        advice: The Microsoft Store version uses a different location, Microsoft\Power BI Desktop Store App under the user folder. Trace logs contain device information, so review them before sharing.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-diagnostics"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report"
+        accessed: "2026-12-28"
+
+  - id: tableau-desktop.repository
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/My Tableau Repository"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tableau Desktop 個人儲存庫
+        purpose: Tableau Desktop（把資料做成圖表的程式）在「文件」裡自動建立的工作資料夾，預設存放自己製作的活頁簿（圖表檔案），也可存放書籤、自訂圖形、自訂調色盤與執行紀錄。
+        if_deleted: 存在這裡的活頁簿、當機後產生的復原檔與自訂內容會一併消失，沒有備份時可能無法取回。
+        advice: 儲存庫位置可以在 Tableau 裡更改，活頁簿也能另存到別處，因此作品不一定都在這裡；更改位置時，原資料夾裡的檔案不會自動搬過去。
+      en:
+        name: Tableau Desktop Repository
+        purpose: A working folder that Tableau Desktop, a program for turning data into charts, creates automatically in Documents. It is the default place for workbooks (chart files) you make, and can also hold bookmarks, custom shapes, custom color palettes and logs.
+        if_deleted: Workbooks saved here, recovery files created after a crash and custom content are lost as well, and may be unrecoverable without a backup.
+        advice: The repository location can be changed in Tableau and workbooks can be saved elsewhere, so your work is not necessarily all here. Changing the location does not move the files in the original folder.
+    sources:
+      - url: "https://help.tableau.com/current/pro/desktop/en-us/environ_filesandfolders.htm"
+        accessed: "2026-12-28"
+      - url: "https://help.tableau.com/current/pro/desktop/en-us/save_savework.htm"
+        accessed: "2026-12-28"
+      - url: "https://help.tableau.com/current/pro/desktop/en-us/formatting_create_custom_colors.htm"
+        accessed: "2026-12-28"
+      - url: "https://help.tableau.com/current/pro/desktop/en-us/viewparts_marks_markproperties.htm"
+        accessed: "2026-12-28"
+      - url: "https://help.tableau.com/current/desktopdeploy/en-us/desktop_deploy_setting_changes.htm"
+        accessed: "2026-12-28"
+
+  - id: imageglass.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/ImageGlass"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ImageGlass 使用者設定
+        purpose: 存放 ImageGlass（看圖程式）的個人設定檔 igconfig.json 與相關資料。
+        if_deleted: 自訂的偏好設定會遺失，需要重新調整；其他自行加入的內容不一定能取回。
+        advice: 可攜模式（設定跟著程式資料夾走的使用方式）會把設定存在程式所在的資料夾，不在這裡。
+      en:
+        name: ImageGlass User Settings
+        purpose: Stores igconfig.json, the personal settings file of the ImageGlass image viewer, and related data.
+        if_deleted: Custom preferences are lost and must be set again. Other content you added may not be recoverable.
+        advice: In portable mode, where settings travel with the program folder, settings are stored in the program's own folder instead of here.
+    sources:
+      - url: "https://imageglass.org/docs/app-configs"
+        accessed: "2026-12-28"
+      - url: "https://github.com/d2phap/ImageGlass/blob/a16ab3cff1344c87c183ea4437375071706bb91d/source/ImageGlass.Lib/Common/BHelper/Path.cs#L54-L56"
+        accessed: "2026-12-28"
+
+  - id: irfanview.user-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/IrfanView"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: IrfanView 使用者設定
+        purpose: 存放 IrfanView（看圖與轉檔程式）的個人設定檔 i_view32.ini 或 i_view64.ini（分別對應 32 位元與 64 位元版本），程式的所有設定都寫在裡面。
+        if_deleted: 自訂的偏好設定會遺失，需要重新調整；沒有備份時可能無法取回。
+        advice: 設定檔的位置可以在安裝時或之後指定，不一定在這裡；目前使用的路徑可在 IrfanView 屬性設定的 Start/Exit 分頁查看。
+      en:
+        name: IrfanView User Settings
+        purpose: Stores i_view32.ini or i_view64.ini (for the 32-bit and 64-bit versions respectively), the personal settings file of the IrfanView image viewer and converter. All of the program's settings are written there.
+        if_deleted: Custom preferences are lost and must be set again. They may be unrecoverable without a backup.
+        advice: The location of the settings file can be chosen during or after installation, so it is not always here. The path in use is shown on the Start/Exit tab of IrfanView's properties.
+    sources:
+      - url: "https://www.irfanview.com/faq.htm"
+        accessed: "2026-12-28"
+
+  - id: nomacs.user-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/nomacs"
+        - "{RoamingAppData}/nomacs/Image Lounge"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: nomacs 使用者設定
+        purpose: 存放 nomacs（看圖程式）的個人設定檔 settings.ini，內含偏好設定，也可能記錄最近開啟的檔案、資料夾與搜尋紀錄。設定檔位於 AppData\Roaming\nomacs\Image Lounge。
+        if_deleted: 自訂的偏好設定與最近開啟紀錄會遺失，需要重新調整；沒有備份時可能無法取回。
+        advice: 如果 nomacs 的程式資料夾裡已有 settings.ini（可攜版的使用方式），程式會改用那一份，不使用這裡的設定。
+      en:
+        name: nomacs User Settings
+        purpose: Stores settings.ini, the personal settings file of the nomacs image viewer. It contains preferences and may record recently opened files, folders and searches. The file is kept in AppData\Roaming\nomacs\Image Lounge.
+        if_deleted: Custom preferences and the recently opened history are lost and preferences must be set again. They may be unrecoverable without a backup.
+        advice: If the nomacs program folder already contains a settings.ini, as in the portable version, the program uses that file instead of the settings here.
+    sources:
+      - url: "https://github.com/nomacs/nomacs/blob/20c3717e25eeb6a6dab39094e5a621ba8045629c/ImageLounge/src/main.cpp#L78-L80"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nomacs/nomacs/blob/20c3717e25eeb6a6dab39094e5a621ba8045629c/ImageLounge/src/DkCore/DkUtils.cpp#L476-L487"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nomacs/nomacs/blob/20c3717e25eeb6a6dab39094e5a621ba8045629c/ImageLounge/src/DkCore/DkSettings.cpp#L1234-L1257"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nomacs/nomacs/blob/20c3717e25eeb6a6dab39094e5a621ba8045629c/ImageLounge/src/DkCore/DkSettings.cpp#L480-L484"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qt/qtbase/blob/a68243296498cc8a6deb9ac0bce3b5d1a4ee554c/src/corelib/io/qstandardpaths_win.cpp#L42-L106"
+        accessed: "2026-12-28"
+
+  - id: kodi.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Kodi"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kodi 使用者資料
+        purpose: 存放 Kodi（家庭劇院影音播放程式）的使用者資料，包括自行安裝的附加元件（擴充功能）、個人設定、媒體庫資料庫、縮圖、播放清單、執行紀錄與快取（暫存資料）。
+        if_deleted: 個人設定、附加元件及其設定、自訂的播放清單與媒體庫資料會遺失，需要重新設定並重建媒體庫；快取以外的內容沒有備份時可能無法取回。
+        advice: 可攜模式會把資料放在程式資料夾底下的 portable_data，Microsoft Store 版也使用不同位置。
+      en:
+        name: Kodi User Data
+        purpose: Stores user data for Kodi, a home theater media player, including add-ons (extensions) you installed, personal settings, the media library database, thumbnails, playlists, logs and a cache (temporary data).
+        if_deleted: Personal settings, add-ons and their settings, custom playlists and media library data are lost, so Kodi must be set up again and the library rebuilt. Content other than the cache may be unrecoverable without a backup.
+        advice: Portable mode keeps this data in portable_data under the program folder, and the Microsoft Store version also uses a different location.
+    sources:
+      - url: "https://github.com/xbmc/xbmc/blob/7193df571ea4bbbb9f18c2f0274077a860620ed0/xbmc/platform/win32/WIN32Util.cpp#L357-L408"
+        accessed: "2026-12-28"
+      - url: "https://github.com/xbmc/xbmc/blob/7193df571ea4bbbb9f18c2f0274077a860620ed0/version.txt"
+        accessed: "2026-12-28"
+      - url: "https://github.com/xbmc/xbmc/blob/7193df571ea4bbbb9f18c2f0274077a860620ed0/xbmc/settings/SettingsComponent.cpp#L281-L300"
+        accessed: "2026-12-28"
+      - url: "https://github.com/xbmc/xbmc/blob/7193df571ea4bbbb9f18c2f0274077a860620ed0/xbmc/settings/SettingsComponent.cpp#L42-L44"
+        accessed: "2026-12-28"
+      - url: "https://github.com/xbmc/xbmc/blob/7193df571ea4bbbb9f18c2f0274077a860620ed0/xbmc/profiles/ProfileManager.cpp#L550-L566"
+        accessed: "2026-12-28"
+      - url: "https://github.com/xbmc/xbmc/blob/7193df571ea4bbbb9f18c2f0274077a860620ed0/xbmc/profiles/ProfileManager.cpp#L108-L114"
+        accessed: "2026-12-28"
+
+  - id: qgis.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/QGIS"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: QGIS 使用者設定檔
+        purpose: 存放 QGIS（製作與分析地圖的程式）的使用者設定檔，每個設定檔各有一個資料夾，內含個人設定、安裝的外掛（擴充功能）及其設定、專案範本，以及自訂的處理腳本與模型，也可能有連線用的驗證設定。
+        if_deleted: QGIS 會建立新的預設設定檔，但原本的設定、外掛與自訂的範本、腳本、模型會遺失，沒有備份時可能無法取回。
+        advice: 可在 QGIS 內開啟目前使用中的設定檔資料夾，確認實際位置；啟動時也可指定把設定檔放在其他路徑。
+      en:
+        name: QGIS User Profiles
+        purpose: Stores user profiles for QGIS, a program for making and analyzing maps. Each profile has its own folder with personal settings, installed plugins (extensions) and their settings, project templates, and custom processing scripts and models. It may also contain authentication settings used for connections.
+        if_deleted: QGIS creates a new default profile, but the previous settings, plugins and custom templates, scripts and models are lost and may be unrecoverable without a backup.
+        advice: The active profile folder can be opened from within QGIS to confirm its location. QGIS can also be started with profiles stored at a different path.
+    sources:
+      - url: "https://docs.qgis.org/3.44/en/docs/user_manual/introduction/qgis_configuration.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qgis/QGIS/blob/5efa25dd9fc906ddb28d8ea76c55f960f1c8505b/src/core/qgsapplication.cpp#L1300-L1313"
+        accessed: "2026-12-28"
+
+  - id: stellarium.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Stellarium"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Stellarium 使用者資料
+        purpose: 存放 Stellarium（在電腦上模擬星空的程式）的個人設定檔、錄製的腳本（自動播放的操作步驟），以及自行加入或修改過的星雲圖片、地景等資料。
+        if_deleted: 個人設定會遺失；自行錄製的腳本與加入的資料沒有備份時可能無法取回。程式會改用安裝資料夾裡的原始資料檔。
+        advice: 同名檔案以這裡的版本優先。自行修改的資料檔造成顯示異常時，問題可能出在這裡的檔案，而不是程式本身。
+      en:
+        name: Stellarium User Data
+        purpose: Stores the personal configuration file for Stellarium, a program that simulates the night sky, along with recorded scripts (automated playback steps) and data you added or modified, such as nebula images and landscapes.
+        if_deleted: Personal settings are lost. Scripts you recorded and data you added may be unrecoverable without a backup. The program falls back to the original data files in its installation folder.
+        advice: When files have the same name, the version here takes priority. If a data file you modified causes display problems, the cause may be the file here rather than the program itself.
+    sources:
+      - url: "https://stellarium.org/doc/head/fileStructure.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Stellarium/stellarium/blob/483a0c79af96573e8880b40ecf8dc8625989ffa9/src/core/StelFileMgr.cpp#L50-L58"
+        accessed: "2026-12-28"
+
+  - id: gnucash.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/GnuCash"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GnuCash 自訂報表與使用者資料
+        purpose: 存放 GnuCash（記帳程式）的個人資料，包括儲存的自訂報表、報表樣式、支票格式、匯入對應設定，以及每本帳簿的視窗位置與排序等顯示狀態。
+        if_deleted: 儲存的自訂報表、報表樣式、支票格式與匯入對應設定會遺失，沒有備份時可能無法取回；帳簿的顯示狀態也會回到初始樣子。
+        advice: 多數偏好設定另存在 Windows 登錄檔（系統集中存放設定的資料庫），不在這裡。帳簿檔案本身沒有固定位置，存放在使用者當初選擇的地方；如果當初選在這裡，刪除時會一併消失。
+      en:
+        name: GnuCash Custom Reports & User Data
+        purpose: Stores personal data for the GnuCash accounting program, including saved custom reports, report styles, check formats, import mappings, and display state for each book, such as window positions and sort orders.
+        if_deleted: Saved custom reports, report styles, check formats and import mappings are lost and may be unrecoverable without a backup. The display state of each book also returns to its initial appearance.
+        advice: Most preferences are stored separately in the Windows registry (the system's central settings database), not here. Book files themselves have no fixed location and are kept wherever you chose to save them. If you chose this folder, they are lost along with it.
+    sources:
+      - url: "https://wiki.gnucash.org/wiki/Configuration_Locations"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Gnucash/gnucash/blob/78dc26fddc4884c99cc494075584a668f49b5332/libgnucash/core-utils/gnc-filepath-utils.cpp#L479-L501"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Gnucash/gnucash/blob/78dc26fddc4884c99cc494075584a668f49b5332/libgnucash/core-utils/gnc-filepath-utils.cpp#L574-L581"
+        accessed: "2026-12-28"
+
+  - id: synctrayzor.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/SyncTrayzor"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SyncTrayzor 設定與同步程式
+        purpose: 存放 SyncTrayzor（在 Windows 上管理 Syncthing 檔案同步的程式）的設定檔 config.xml，以及實際執行同步的 syncthing.exe。
+        if_deleted: SyncTrayzor 的自訂設定會遺失，沒有備份時可能無法取回；缺少的 syncthing.exe 會由安裝資料夾裡的備用副本補回，但版本可能較舊。
+        advice: Syncthing 本身的設定與資料庫預設放在 LocalAppData 底下的 Syncthing 資料夾，與這裡是不同位置；官方建議兩處都備份。可攜版的設定則放在程式資料夾底下的 data。
+      en:
+        name: SyncTrayzor Settings & Sync Program
+        purpose: Stores config.xml, the settings file of SyncTrayzor, which manages Syncthing file syncing on Windows, along with the syncthing.exe that performs the syncing.
+        if_deleted: Custom SyncTrayzor settings are lost and may be unrecoverable without a backup. A missing syncthing.exe is restored from the spare copy in the installation folder, though it may be an older version.
+        advice: Syncthing's own configuration and database are stored by default in the Syncthing folder under LocalAppData, which is a separate location. The official documentation recommends backing up both. The portable version keeps its settings in data under the program folder.
+    sources:
+      - url: "https://github.com/canton7/SyncTrayzor/blob/234ff60a160f87e574869dd6d761643f40125dfa/README.md#L132-L200"
+        accessed: "2026-12-28"

@@ -1772,3 +1772,454 @@ rules:
         accessed: "2026-12-24"
       - url: "https://github.com/deepnight/ldtk/blob/2b7b5512f2f88fa281cb6492debbb26ead7838d4/src/electron.common/Settings.hx#L331-L338"
         accessed: "2026-12-24"
+
+  - id: loot.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/LOOT"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LOOT 模組排序工具設定與自訂規則
+        purpose: LOOT 是替《Skyrim》等遊戲安排模組（玩家製作的擴充內容）載入順序的工具。這裡保存程式設定、介面佈景主題，以及 games 子資料夾裡各款遊戲的資料，包括下載的排序規則清單、使用者自訂的規則 userlist.yaml 和載入順序備份。
+        if_deleted: LOOT 的設定、自訂的排序規則和存在這裡的載入順序備份會消失。
+        advice: 下載的規則清單可以重新取得，自訂規則則是使用者自己加入的內容。啟動 LOOT 時可以指定其他資料位置，這種情況下資料不在這裡。
+      en:
+        name: LOOT Mod Sorting Tool Settings and Custom Rules
+        purpose: LOOT is a tool that arranges the load order of mods (add-on content made by players) for games such as Skyrim. This folder keeps program settings, interface themes and, in the games subfolder, data for each game. That includes downloaded sorting rule lists, the user's own rules in userlist.yaml and load order backups.
+        if_deleted: LOOT settings, custom sorting rules and load order backups stored here are lost.
+        advice: Downloaded rule lists can be obtained again, while custom rules are content the user added. A different data location can be given when LOOT is started, in which case the data is not here.
+    sources:
+      - url: "https://loot.readthedocs.io/en/stable/app/usage/initialisation.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/loot/loot/blob/9c1a2b44e36141111370b63542291a210fdde7d2/crates/loot-rs/src/state.rs#L50-L107"
+        accessed: "2026-12-28"
+      - url: "https://github.com/loot/loot/blob/9c1a2b44e36141111370b63542291a210fdde7d2/crates/loot-rs/src/game/mod.rs#L262-L270"
+        accessed: "2026-12-28"
+      - url: "https://github.com/loot/loot/blob/9c1a2b44e36141111370b63542291a210fdde7d2/docs/app/usage/main.rst#L55-L60"
+        accessed: "2026-12-28"
+
+  - id: wabbajack.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Wabbajack"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: manual
+    text:
+      zh-TW:
+        name: Wabbajack 模組清單安裝工具設定與快取
+        purpose: Wabbajack 是依照現成清單自動安裝整套遊戲模組（玩家製作的擴充內容）的工具。這裡保存程式設定、加密過的登入資料，以及加快檔案比對的快取（可重新計算的暫存資料）和圖片快取。製作模組清單的作者，也可能自行在這裡放了 author-api-key.txt，內容是上傳檔案用的權杖（代替密碼的一串代碼）。
+        if_deleted: Wabbajack 會回到初始設定，需要重新登入並重新調整設定；作者自行放入的權杖檔也會消失，沒有另外保存時原權杖內容無法取回，需要重新產生新的權杖。快取會在之後使用時重新計算，過程可能較久。官方說明指出，已安裝的模組清單和已下載的檔案不受影響。
+        advice: 模組清單的安裝位置和下載位置由使用者選擇，通常不在這裡；若曾把檔案另外存進這個資料夾，也會受到影響。
+      en:
+        name: Wabbajack Modlist Installer Settings and Cache
+        purpose: Wabbajack is a tool that installs a whole set of game mods (add-on content made by players) from a ready-made list. This folder keeps program settings, encrypted sign-in data, caches (temporary data that can be calculated again) that speed up file comparison, and an image cache. Modlist authors may also have placed author-api-key.txt here, which holds a token (a code used in place of a password) for uploading files.
+        if_deleted: Wabbajack returns to its initial settings, so signing in and adjusting settings must be done again. A token file added by a modlist author is lost as well, and if it was not saved elsewhere, the previous token value cannot be recovered and a new token must be generated. Caches are calculated again during later use, which may take longer. The official guide states that installed modlists and downloaded files are not affected.
+        advice: The user chooses where modlists are installed and downloaded, and this is usually not here. Any files separately saved in this folder are affected as well.
+    sources:
+      - url: "https://github.com/wabbajack-tools/wiki/blob/a896b24a4c0c52849e229ffda995d7122df5a5fa/src/user_documentation/Troubleshooting%20FAQ.md#L9-L18"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wabbajack-tools/wabbajack/blob/b0bbea9172d7b53a417a0455340ac53ce9e56b01/Wabbajack.Services.OSIntegrated/ServiceExtensions.cs#L63-L120"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wabbajack-tools/wabbajack/blob/b0bbea9172d7b53a417a0455340ac53ce9e56b01/Wabbajack.CLI/Verbs/Reset.cs#L29-L52"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wabbajack-tools/wiki/blob/a896b24a4c0c52849e229ffda995d7122df5a5fa/src/wabbajack_cdn_and_gallery_access/Getting%20CDN%20Access.md#L33-L45"
+        accessed: "2026-12-28"
+      - url: "https://github.com/wabbajack-tools/wabbajack/blob/b0bbea9172d7b53a417a0455340ac53ce9e56b01/Wabbajack.Services.OSIntegrated/TokenProviders/WabbajackApiTokenProvider.cs#L26-L45"
+        accessed: "2026-12-28"
+
+  - id: nexus-mods-app.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/NexusMods.App"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nexus Mods App 模組庫與設定
+        purpose: Nexus Mods App 是下載並管理遊戲模組（玩家製作的擴充內容）的程式。這裡保存設定、紀錄檔，以及 DataModel 子資料夾裡的模組配置資料庫；下載的模組和程式替遊戲備份的檔案，預設也放在其中的 Archives 子資料夾。
+        if_deleted: 存在這裡的已下載模組、模組配置、遊戲檔案備份和程式設定會消失。已經套用到遊戲資料夾的模組檔案會留在原處，需要自行移除。
+        advice: 模組和備份的存放位置可以在設定裡更改，改過後這部分不在這裡。使用程式的正常解除安裝流程時，遊戲資料夾會先還原成受管理前的狀態。
+      en:
+        name: Nexus Mods App Mod Library and Settings
+        purpose: Nexus Mods App is a program that downloads and manages game mods (add-on content made by players). This folder keeps settings, log files and, in the DataModel subfolder, the database of mod setups. Downloaded mods and the game files the program backed up are also in its Archives subfolder by default.
+        if_deleted: Downloaded mods, mod setups, game file backups and program settings stored here are lost. Mod files already applied to game folders stay in place and must be removed by the user.
+        advice: The storage location for mods and backups can be changed in the settings, in which case that part is not here. The program's normal uninstall process first returns game folders to how they were before being managed.
+    sources:
+      - url: "https://github.com/Nexus-Mods/NexusMods.App/blob/48284f38c2d91e53904b41093090fbaa8b5113ed/src/NexusMods.DataModel/DataModelSettings.cs#L38-L71"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Nexus-Mods/NexusMods.App/blob/48284f38c2d91e53904b41093090fbaa8b5113ed/src/NexusMods.Backend/Settings/JsonStorageBackend.cs#L35-L47"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Nexus-Mods/NexusMods.App/blob/48284f38c2d91e53904b41093090fbaa8b5113ed/docs/users/faq/MoveLibraryLocation.md#L1-L26"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Nexus-Mods/NexusMods.App/blob/48284f38c2d91e53904b41093090fbaa8b5113ed/docs/users/Uninstall.md#L5-L50"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Nexus-Mods/NexusMods.App/blob/48284f38c2d91e53904b41093090fbaa8b5113ed/src/NexusMods.Sdk/LoggingSettings.cs#L135-L142"
+        accessed: "2026-12-28"
+
+  - id: 86box.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/86Box"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 86Box 舊電腦模擬器設定與 ROM
+        purpose: 86Box 是在現代電腦上模擬舊式個人電腦的程式。這裡保存套用到整個程式的設定檔 86box_global.cfg；使用者也可以把 ROM（從舊硬體讀出的系統程式檔）放在 roms 子資料夾，供模擬器讀取。
+        if_deleted: 調整過的整體設定會消失。ROM 若只放在這裡，也會一起消失，找不到可用的 ROM 時模擬的電腦無法啟動，需要重新取得。
+        advice: 模擬電腦本身預設放在使用者資料夾的 86Box VMs，不在這裡，但位置可以在設定裡更改。使用可攜模式（資料跟著程式資料夾走）時，設定檔會放在程式旁邊。
+      en:
+        name: 86Box Vintage PC Emulator Settings and ROMs
+        purpose: 86Box is a program that imitates old personal computers on a modern one. This folder keeps 86box_global.cfg, the settings file that applies to the whole program. Users can also place ROMs (system program files read from old hardware) in a roms subfolder for the emulator to use.
+        if_deleted: Program-wide settings you changed are lost. ROMs kept only here are lost as well. Emulated machines cannot start when no usable ROMs are found, and the ROMs must be obtained again.
+        advice: The emulated machines themselves are in 86Box VMs in the user folder by default, not here, but the location can be changed in the settings. In portable mode (data stays with the program folder), the settings file is next to the program.
+    sources:
+      - url: "https://github.com/86Box/docs/blob/59a18133700e126dc46af1a622a737cb85f5d153/usage/manager.rst#L9-L11"
+        accessed: "2026-12-28"
+      - url: "https://github.com/86Box/docs/blob/59a18133700e126dc46af1a622a737cb85f5d153/usage/roms.rst#L1-L37"
+        accessed: "2026-12-28"
+      - url: "https://github.com/86Box/86Box/blob/19e87040901289c88dd032ee7ddaac65276f3206/src/qt/qt_platform.cpp#L1241-L1326"
+        accessed: "2026-12-28"
+      - url: "https://github.com/86Box/86Box/blob/19e87040901289c88dd032ee7ddaac65276f3206/src/include/86box/86box.h#L47-L48"
+        accessed: "2026-12-28"
+      - url: "https://github.com/86Box/86Box/blob/19e87040901289c88dd032ee7ddaac65276f3206/src/qt/qt_main.cpp#L578-L592"
+        accessed: "2026-12-28"
+
+  - id: dosbox-x.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/DOSBox-X"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DOSBox-X 模擬器設定
+        purpose: DOSBox-X 是在現代電腦上執行舊式 DOS 程式和遊戲的模擬器（模仿舊電腦運作的程式）。這裡保存檔名帶有版本號的使用者設定檔；程式也會在這裡尋找使用者放入的按鍵對應檔、音源機 ROM（模擬舊音效設備所需的資料檔）和畫面效果檔。
+        if_deleted: 調整過的使用者設定會消失，DOSBox-X 下次啟動時會建立一份只有預設值的新設定檔；自行放入的檔案也會消失，需要重新取得。
+        advice: 設定檔也可能放在程式旁或個別遊戲的資料夾，不一定在這裡。從安裝程式的內容來看，過去也可能有人把 DOSBox-X 程式本身安裝在這個資料夾。
+      en:
+        name: DOSBox-X Emulator Settings
+        purpose: DOSBox-X is an emulator (a program that imitates an older computer) for running old DOS programs and games on modern computers. This folder keeps the user settings file, which has the version number in its name. The program also looks here for key mapping files, sound module ROMs (data files needed to imitate older sound hardware) and display effect files added by the user.
+        if_deleted: User settings you changed are lost, and the next time DOSBox-X starts it creates a new settings file containing only default values. Files the user added are also lost and must be obtained again.
+        advice: Settings files may also be next to the program or in the folder of an individual game, not necessarily here. The installer's contents indicate that DOSBox-X itself may have been installed in this folder in the past.
+    sources:
+      - url: "https://github.com/joncampbell123/dosbox-x/blob/9f9a12ae5188516c31f9f65635e7f23ba1615798/src/misc/cross.cpp#L101-L258"
+        accessed: "2026-12-28"
+      - url: "https://github.com/joncampbell123/dosbox-x/blob/9f9a12ae5188516c31f9f65635e7f23ba1615798/src/gui/sdlmain.cpp#L8728-L8751"
+        accessed: "2026-12-28"
+      - url: "https://github.com/joncampbell123/dosbox-x/blob/9f9a12ae5188516c31f9f65635e7f23ba1615798/src/gui/sdl_mapper.cpp#L5755-L5782"
+        accessed: "2026-12-28"
+      - url: "https://github.com/joncampbell123/dosbox-x/blob/9f9a12ae5188516c31f9f65635e7f23ba1615798/src/gui/midi_mt32.h#L259-L269"
+        accessed: "2026-12-28"
+      - url: "https://github.com/joncampbell123/dosbox-x/blob/9f9a12ae5188516c31f9f65635e7f23ba1615798/src/gui/render.cpp#L1556-L1562"
+        accessed: "2026-12-28"
+      - url: "https://github.com/joncampbell123/dosbox-x/blob/9f9a12ae5188516c31f9f65635e7f23ba1615798/contrib/windows/installer/DOSBox-X-installer.iss#L597-L609"
+        accessed: "2026-12-28"
+
+  - id: openmw.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/My Games/OpenMW"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenMW 遊戲存檔與設定
+        purpose: OpenMW 是重新製作的遊戲引擎（負責執行遊戲的核心程式），用來遊玩《Morrowind》。這裡預設保存設定檔和紀錄檔、saves 子資料夾裡的遊戲存檔、screenshots 裡的截圖，以及 data 裡由編輯工具產生的遊戲內容。
+        if_deleted: 存在這裡的遊戲進度、截圖和設定會消失，用編輯工具製作並存在這裡的內容也會一起消失。
+        advice: OpenMW 可以設定其他資料位置，也支援可攜安裝（資料跟著程式資料夾走），這些情況下存檔可能不在這裡。
+      en:
+        name: OpenMW Game Saves and Settings
+        purpose: OpenMW is a remade game engine (the core program that runs a game) for playing Morrowind. By default this folder keeps settings and log files, game saves in the saves subfolder, screenshots in screenshots, and game content made with the editing tool in data.
+        if_deleted: Game progress, screenshots and settings stored here are lost, along with content made with the editing tool and saved here.
+        advice: OpenMW can be set to use other data locations and supports portable installs (data stays with the program folder). In those cases, saves may not be here.
+    sources:
+      - url: "https://openmw.readthedocs.io/en/latest/reference/modding/paths.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/OpenMW/openmw/blob/f8cb1562e737fb91fb3480a9fd48f4e4de7eaadd/docs/source/reference/modding/paths.rst#L13-L103"
+        accessed: "2026-12-28"
+      - url: "https://github.com/OpenMW/openmw/blob/f8cb1562e737fb91fb3480a9fd48f4e4de7eaadd/components/files/windowspath.cpp#L83-L103"
+        accessed: "2026-12-28"
+
+  - id: openrct2.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/OpenRCT2"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenRCT2 遊戲存檔與設定
+        purpose: OpenRCT2 是重新製作的《模擬樂園 2》（RollerCoaster Tycoon 2）遊戲程式。這裡保存設定和快捷鍵、save 子資料夾裡的遊戲存檔、劇本、雲霄飛車設計、截圖、外掛（擴充功能的小程式）、自訂物件和最高分紀錄，也有可重新產生的索引檔。
+        if_deleted: 存在這裡的樂園進度、設計、截圖、外掛和設定會消失。
+        advice: 啟動遊戲時可以指定其他資料位置，這種情況下資料不在這裡。原版遊戲的檔案另外存放，不屬於這個資料夾。
+      en:
+        name: OpenRCT2 Game Saves and Settings
+        purpose: OpenRCT2 is a remade version of the RollerCoaster Tycoon 2 game program. This folder keeps settings and shortcut keys, game saves in the save subfolder, scenarios, ride designs, screenshots, plugins (small programs that add features), custom objects and high scores. It also has index files that can be created again.
+        if_deleted: Park progress, designs, screenshots, plugins and settings stored here are lost.
+        advice: A different data location can be given when the game is started, in which case the data is not here. The original game's files are stored separately and are not part of this folder.
+    sources:
+      - url: "https://github.com/OpenRCT2/OpenRCT2/blob/814010da6d65b083138bd5fdf92f358a757e9d00/distribution/scripting/scripting.md#L5-L11"
+        accessed: "2026-12-28"
+      - url: "https://github.com/OpenRCT2/OpenRCT2/blob/814010da6d65b083138bd5fdf92f358a757e9d00/src/openrct2/PlatformEnvironment.cpp#L47-L87"
+        accessed: "2026-12-28"
+      - url: "https://github.com/OpenRCT2/OpenRCT2/blob/814010da6d65b083138bd5fdf92f358a757e9d00/src/openrct2/PlatformEnvironment.cpp#L390-L420"
+        accessed: "2026-12-28"
+      - url: "https://github.com/OpenRCT2/OpenRCT2/blob/814010da6d65b083138bd5fdf92f358a757e9d00/src/openrct2/platform/Platform.Win32.cpp#L93-L108"
+        accessed: "2026-12-28"
+
+  - id: openttd.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/OpenTTD"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenTTD 遊戲存檔與設定
+        purpose: OpenTTD 是經營運輸公司的開源模擬遊戲。這裡保存設定檔 openttd.cfg、save 子資料夾裡的遊戲存檔和自動存檔、劇本與截圖，也可能有下載或自行加入的圖形、音效、車輛等擴充內容。
+        if_deleted: 存在這裡的遊戲進度、劇本、截圖和設定會消失，擴充內容需要重新取得。沒有設定檔時，遊戲會在關閉時建立一份新的。
+        advice: 設定檔放在其他位置（例如程式所在的資料夾）時，存檔也可能不在這裡。
+      en:
+        name: OpenTTD Game Saves and Settings
+        purpose: OpenTTD is an open-source simulation game about running a transport company. This folder keeps the settings file openttd.cfg, game saves and automatic saves in the save subfolder, scenarios and screenshots. It may also have add-on content such as graphics, sounds and vehicles that was downloaded or added by the user.
+        if_deleted: Game progress, scenarios, screenshots and settings stored here are lost, and add-on content must be obtained again. If there is no settings file, the game creates a new one when it closes.
+        advice: If the settings file is in another location, such as the program's folder, saves may not be here either.
+    sources:
+      - url: "https://github.com/OpenTTD/OpenTTD/blob/37bd2743beee259eee9b4f74b8a2f9c44cef1c2f/docs/directory_structure.md#L18-L95"
+        accessed: "2026-12-28"
+      - url: "https://github.com/OpenTTD/OpenTTD/blob/37bd2743beee259eee9b4f74b8a2f9c44cef1c2f/docs/directory_structure.md#L132-L140"
+        accessed: "2026-12-28"
+      - url: "https://github.com/OpenTTD/OpenTTD/blob/37bd2743beee259eee9b4f74b8a2f9c44cef1c2f/src/os/windows/win32.cpp#L260-L270"
+        accessed: "2026-12-28"
+
+  - id: supertuxkart.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/supertuxkart"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SuperTuxKart 玩家紀錄與設定
+        purpose: SuperTuxKart 是開源的卡丁車競速遊戲。這裡的 config-0.10 子資料夾保存遊戲設定、玩家資料（包括成就和故事模式進度）、截圖和比賽重播；addons 子資料夾存放下載的賽道和車手等附加內容。
+        if_deleted: 存在這裡的玩家進度、設定、截圖和重播會消失，附加內容需要重新下載。
+        advice: 資料位置可以用系統的環境變數（提供給程式讀取的設定值）改到別處，這種情況下資料不在這裡。
+      en:
+        name: SuperTuxKart Player Records and Settings
+        purpose: SuperTuxKart is an open-source kart racing game. The config-0.10 subfolder here keeps game settings, player data (including achievements and story mode progress), screenshots and race replays. The addons subfolder holds downloaded extras such as tracks and karts.
+        if_deleted: Player progress, settings, screenshots and replays stored here are lost, and extras must be downloaded again.
+        advice: The data location can be changed with a system environment variable (a setting that programs read), in which case the data is not here.
+    sources:
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/src/io/file_manager.cpp#L992-L1115"
+        accessed: "2026-12-28"
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/src/io/file_manager.cpp#L1118-L1192"
+        accessed: "2026-12-28"
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/src/config/player_manager.cpp#L174-L270"
+        accessed: "2026-12-28"
+
+  - id: 0ad.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/0ad/cache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 0 A.D. 遊戲快取與暫存存檔
+        purpose: 0 A.D. 是以古代文明為題材的開源即時戰略遊戲。這裡是遊戲的快取（可重新產生的暫存資料），存放處理過的遊戲檔案，讓之後讀取更快；遊戲存檔時也會先把完整存檔寫入這裡的 temp.0adsave。
+        if_deleted: 遊戲之後執行時會重新產生快取檔案，初期載入可能較久。最近一次存檔時留在這裡的暫存檔也會消失；若當時正式存檔寫入失敗，這裡可能是最新進度的唯一副本，刪掉後無法找回。
+        advice: 遊戲存檔時會先在這裡寫入一份暫存檔 temp.0adsave，再複製到「文件」My Games 裡的正式存檔。截圖和設定存放在其他資料夾。
+      en:
+        name: 0 A.D. Game Cache and Temporary Save
+        purpose: 0 A.D. is an open-source real-time strategy game about ancient civilizations. This folder is the game's cache (temporary data that can be created again), holding processed game files so later reads are faster. When saving a game, 0 A.D. also writes the full save into temp.0adsave here first.
+        if_deleted: The game creates the cache files again when it runs later, though loading may take longer at first. The temporary save left here from the most recent save is lost as well; if writing the actual save failed, this file may be the only copy of the latest progress and cannot be recovered.
+        advice: When a game is saved, a temporary save named temp.0adsave is first written here before being copied to the actual save under My Games in Documents. Screenshots and settings are stored in other folders.
+    sources:
+      - url: "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/source/ps/GameSetup/Paths.cpp#L67-L92"
+        accessed: "2026-12-28"
+      - url: "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/source/ps/GameSetup/GameSetup.cpp#L180-L186"
+        accessed: "2026-12-28"
+      - url: "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/source/ps/SavedGame.cpp#L56-L145"
+        accessed: "2026-12-28"
+      - url: "https://sources.debian.org/src/0ad/0.28.0-3/source/ps/SavedGame.cpp/"
+        accessed: "2026-12-28"
+      - url: "https://sources.debian.org/src/0ad/0.28.0-3/source/ps/GameSetup/Paths.cpp/"
+        accessed: "2026-12-28"
+
+  - id: 0ad.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/0ad"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 0 A.D. 本機快取與紀錄檔
+        purpose: 0 A.D. 是以古代文明為題材的開源即時戰略遊戲。這裡有 cache 子資料夾，存放可重新產生的暫存資料與存檔時的暫存檔；logs 子資料夾則存放遊戲執行紀錄和電腦規格資訊，舊版遊戲也會把對戰重播存在 logs 裡。
+        if_deleted: 暫存資料會在之後執行遊戲時重新產生，過去的執行紀錄會消失。最近一次存檔留在 cache 裡的暫存檔也會消失。若曾使用 2015 年前後的舊版遊戲，存在 logs 裡的對戰重播會一起消失且無法由遊戲恢復。
+        advice: 較新版本的存檔、截圖和重播存放在「文件」的 My Games 裡，設定則在另一個資料夾。
+      en:
+        name: 0 A.D. Local Cache and Logs
+        purpose: 0 A.D. is an open-source real-time strategy game about ancient civilizations. This folder has a cache subfolder with temporary data that can be created again and a temporary save file, and a logs subfolder with records of game runs and computer specifications; older versions also kept match replays in logs.
+        if_deleted: Temporary data is created again when the game runs later, while past run records are lost. The temporary save left in cache from the most recent save is lost as well. If an old version from around 2015 was used, its match replays in logs are lost too and cannot be restored by the game.
+        advice: Newer versions keep saves, screenshots and replays under My Games in Documents, and settings are in another folder.
+    sources:
+      - url: "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/source/ps/GameSetup/Paths.cpp#L67-L92"
+        accessed: "2026-12-28"
+      - url: "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/source/ps/Pyrogenesis.cpp#L63-L68"
+        accessed: "2026-12-28"
+      - url: "https://github.com/0ad/0ad/blob/49833432f490316680de0d36642cd936cbb53bdb/source/ps/VisualReplay.cpp#L42-L45"
+        accessed: "2026-12-28"
+      - url: "https://github.com/0ad/0ad/blob/49833432f490316680de0d36642cd936cbb53bdb/source/ps/GameSetup/Paths.cpp#L83-L92"
+        accessed: "2026-12-28"
+      - url: "https://github.com/0ad/0ad/blob/49833432f490316680de0d36642cd936cbb53bdb/source/ps/GameSetup/GameSetup.cpp#L467-L475"
+        accessed: "2026-12-28"
+      - url: "https://github.com/0ad/0ad/blob/49833432f490316680de0d36642cd936cbb53bdb/source/ps/Replay.cpp#L85-L88"
+        accessed: "2026-12-28"
+
+  - id: 0ad.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/0ad"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 0 A.D. 遊戲設定
+        purpose: 0 A.D. 是以古代文明為題材的開源即時戰略遊戲。這裡的 config 子資料夾保存使用者的遊戲設定；另外也規劃了 data 子資料夾，供遊戲存放自行管理的資料。
+        if_deleted: 調整過的遊戲設定會消失。
+        advice: 遊戲存檔、截圖和重播在「文件」的 My Games 裡，不在這裡。
+      en:
+        name: 0 A.D. Game Settings
+        purpose: 0 A.D. is an open-source real-time strategy game about ancient civilizations. The config subfolder here keeps the user's game settings. A data subfolder is also set aside for data the game manages itself.
+        if_deleted: Game settings you changed are lost.
+        advice: Game saves, screenshots and replays are under My Games in Documents, not here.
+    sources:
+      - url: "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/source/ps/GameSetup/Paths.cpp#L67-L92"
+        accessed: "2026-12-28"
+      - url: "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/source/ps/GameSetup/GameSetup.cpp#L180-L186"
+        accessed: "2026-12-28"
+
+  - id: 0ad.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/My Games/0ad"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 0 A.D. 遊戲存檔、重播與模組
+        purpose: 0 A.D. 是以古代文明為題材的開源即時戰略遊戲。這裡保存 saves 子資料夾裡的遊戲存檔、replays 裡的對戰重播、screenshots 裡的截圖，以及 mods 裡由使用者安裝的模組（玩家製作的擴充內容）。
+        if_deleted: 存在這裡的遊戲進度、重播和截圖會消失，模組需要重新安裝；自己製作並只存在這裡的模組也會消失。
+        advice: 遊戲設定存放在另一個資料夾，不在這裡。
+      en:
+        name: 0 A.D. Game Saves, Replays and Mods
+        purpose: 0 A.D. is an open-source real-time strategy game about ancient civilizations. This folder keeps game saves in the saves subfolder, match replays in replays, screenshots in screenshots, and mods (add-on content made by players) installed by the user in mods.
+        if_deleted: Game progress, replays and screenshots stored here are lost, and mods must be installed again. Mods the user made and kept only here are lost as well.
+        advice: Game settings are stored in another folder, not here.
+    sources:
+      - url: "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/source/ps/GameSetup/Paths.cpp#L67-L92"
+        accessed: "2026-12-28"
+      - url: "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/source/ps/GameSetup/GameSetup.cpp#L137-L186"
+        accessed: "2026-12-28"
+      - url: "https://github.com/0ad/0ad/blob/61a3b9507d974084e6badb88a0826bd89a6d5b8b/source/ps/VisualReplay.cpp#L47-L50"
+        accessed: "2026-12-28"
+
+  - id: osu-lazer.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/osu"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: osu!(lazer) 譜面、外觀與重播
+        purpose: osu!(lazer) 是音樂節奏遊戲 osu! 的新版程式。這裡預設保存譜面（歌曲關卡）、遊戲外觀和成績重播。檔案放在 files 子資料夾，檔名是一串由內容算出的代碼，實際對應的項目記錄在遊戲的資料庫裡。
+        if_deleted: 存在這裡的譜面、外觀、重播和遊戲資料庫會消失。資料庫不見時，即使 files 裡的檔案還在，也無法從檔名看出原本是什麼。
+        advice: 資料可以在遊戲設定裡搬到其他位置，搬移後這裡仍留有記錄新位置的設定檔。從舊版 osu! 匯入的檔案可能與舊版共用同一份磁碟空間，檔案總管顯示的占用大小不一定等於實際多用的空間。
+      en:
+        name: osu!(lazer) Beatmaps, Skins and Replays
+        purpose: osu!(lazer) is the newer version of the rhythm game osu!. By default this folder keeps beatmaps (song levels), skins that change the game's look, and score replays. Files are in the files subfolder under names made of codes calculated from their contents, and the game's database records what each one is.
+        if_deleted: Beatmaps, skins, replays and the game database stored here are lost. Without the database, the original items cannot be recognized from their file names even if the files in the files subfolder remain.
+        advice: Data can be moved to another location in the game settings. After that, a settings file recording the new location still remains here. Files imported from the older version of osu! may share the same disk space with it, so the size shown in File Explorer may not equal the extra space actually used.
+    sources:
+      - url: "https://github.com/ppy/osu-wiki/blob/c392ba364493667a11fccacc90b04b08c6d0d047/wiki/Client/Release_stream/Lazer/File_storage/en.md#L3-L42"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ppy/osu/blob/fbbb469a0f91864804a1bd2b1f39a03b020a8add/osu.Game/IO/OsuStorage.cs#L33-L93"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ppy/osu-framework/blob/5b63f685ccf45aaecb2bbd89d49f702ac2ffe022/osu.Framework/Platform/Windows/WindowsGameHost.cs#L31-L33"
+        accessed: "2026-12-28"

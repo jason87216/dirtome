@@ -9155,6 +9155,1891 @@
       "path": "C:\\Users\\TestUser\\AppData\\Roaming\\lyxBackup",
       "expected_light": "white",
       "expected_rule_id": null
+    },
+    {
+      "name": "w6_0ad_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\0ad\\cache",
+      "expected_light": "red",
+      "expected_rule_id": "0ad.cache"
+    },
+    {
+      "name": "w6_0ad_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\0ad\\cacheBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_0ad_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\0ad",
+      "expected_light": "red",
+      "expected_rule_id": "0ad.config"
+    },
+    {
+      "name": "w6_0ad_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\0adBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_0ad_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\0ad",
+      "expected_light": "red",
+      "expected_rule_id": "0ad.local-data"
+    },
+    {
+      "name": "w6_0ad_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\0adBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_0ad_user_data_pos",
+      "path": "D:\\OneDrive\\Documents\\My Games\\0ad",
+      "expected_light": "red",
+      "expected_rule_id": "0ad.user-data"
+    },
+    {
+      "name": "w6_0ad_user_data_neg",
+      "path": "D:\\OneDrive\\Documents\\My Games\\0adBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_1password_cli_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\op",
+      "expected_light": "red",
+      "expected_rule_id": "1password.cli-config"
+    },
+    {
+      "name": "w6_1password_cli_config_pos_2",
+      "path": "C:\\Users\\TestUser\\.op",
+      "expected_light": "red",
+      "expected_rule_id": "1password.cli-config"
+    },
+    {
+      "name": "w6_1password_cli_config_pos_3",
+      "path": "C:\\Users\\TestUser\\.config\\.op",
+      "expected_light": "red",
+      "expected_rule_id": "1password.cli-config"
+    },
+    {
+      "name": "w6_1password_cli_config_neg",
+      "path": "C:\\Users\\TestUser\\.config\\opBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_86box_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\86Box",
+      "expected_light": "red",
+      "expected_rule_id": "86box.data"
+    },
+    {
+      "name": "w6_86box_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\86BoxBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_ableton_live_database_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Ableton\\Live Database",
+      "expected_light": "white",
+      "expected_rule_id": "ableton.live-database"
+    },
+    {
+      "name": "w6_ableton_live_database_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Ableton\\Live DatabaseBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_ableton_live_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Ableton",
+      "expected_light": "white",
+      "expected_rule_id": "ableton.live-local-data"
+    },
+    {
+      "name": "w6_ableton_live_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\AbletonBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_ableton_live_preferences_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Ableton",
+      "expected_light": "red",
+      "expected_rule_id": "ableton.live-preferences"
+    },
+    {
+      "name": "w6_ableton_live_preferences_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\AbletonBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_aegisub_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Aegisub",
+      "expected_light": "red",
+      "expected_rule_id": "aegisub.user-data"
+    },
+    {
+      "name": "w6_aegisub_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\AegisubBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_aria2_user_config_pos",
+      "path": "C:\\Users\\TestUser\\.aria2",
+      "expected_light": "red",
+      "expected_rule_id": "aria2.user-config"
+    },
+    {
+      "name": "w6_aria2_user_config_pos_2",
+      "path": "C:\\Users\\TestUser\\.config\\aria2",
+      "expected_light": "red",
+      "expected_rule_id": "aria2.user-config"
+    },
+    {
+      "name": "w6_aria2_user_config_neg",
+      "path": "C:\\Users\\TestUser\\.aria2Backup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_arm_cmsis_packs_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Arm\\Packs",
+      "expected_light": "red",
+      "expected_rule_id": "arm.cmsis-packs"
+    },
+    {
+      "name": "w6_arm_cmsis_packs_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Arm\\PacksBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_avidemux_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\avidemux",
+      "expected_light": "red",
+      "expected_rule_id": "avidemux.user-data"
+    },
+    {
+      "name": "w6_avidemux_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\avidemuxBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_bat_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\bat",
+      "expected_light": "red",
+      "expected_rule_id": "bat.config"
+    },
+    {
+      "name": "w6_bat_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\batBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_bat_syntax_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\bat",
+      "expected_light": "yellow",
+      "expected_rule_id": "bat.syntax-cache"
+    },
+    {
+      "name": "w6_bat_syntax_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\batBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_bazelisk_download_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\bazelisk",
+      "expected_light": "green",
+      "expected_rule_id": "bazelisk.download-cache"
+    },
+    {
+      "name": "w6_bazelisk_download_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\bazeliskBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_binary_ninja_user_folder_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Binary Ninja",
+      "expected_light": "red",
+      "expected_rule_id": "binary-ninja.user-folder"
+    },
+    {
+      "name": "w6_binary_ninja_user_folder_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Binary NinjaBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_bitwarden_cli_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Bitwarden CLI",
+      "expected_light": "red",
+      "expected_rule_id": "bitwarden.cli-data"
+    },
+    {
+      "name": "w6_bitwarden_cli_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Bitwarden CLIBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_blender_local_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Blender Foundation\\Blender\\Cache",
+      "expected_light": "yellow",
+      "expected_rule_id": "blender.local-cache"
+    },
+    {
+      "name": "w6_blender_local_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Blender Foundation\\Blender\\CacheBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_blender_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Blender Foundation",
+      "expected_light": "white",
+      "expected_rule_id": "blender.local-data"
+    },
+    {
+      "name": "w6_blender_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Blender FoundationBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_bottom_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\bottom",
+      "expected_light": "red",
+      "expected_rule_id": "bottom.config"
+    },
+    {
+      "name": "w6_bottom_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\bottomBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_clangd_index_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\clangd\\index",
+      "expected_light": "green",
+      "expected_rule_id": "clangd.index-cache"
+    },
+    {
+      "name": "w6_clangd_index_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\clangd\\indexBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_clangd_user_directory_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\clangd",
+      "expected_light": "red",
+      "expected_rule_id": "clangd.user-directory"
+    },
+    {
+      "name": "w6_clangd_user_directory_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\clangdBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_clap_plugins_pos",
+      "path": "C:\\Program Files\\Common Files\\CLAP",
+      "expected_light": "red",
+      "expected_rule_id": "clap.plugins"
+    },
+    {
+      "name": "w6_clap_plugins_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Programs\\Common\\CLAP",
+      "expected_light": "red",
+      "expected_rule_id": "clap.plugins"
+    },
+    {
+      "name": "w6_clap_plugins_subtree_child",
+      "path": "C:\\Program Files\\Common Files\\CLAP\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "clap.plugins",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "clap.plugins"
+    },
+    {
+      "name": "w6_clap_plugins_neg",
+      "path": "C:\\Program Files\\Common Files\\CLAPBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_corsair_icue_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Corsair",
+      "expected_light": "white",
+      "expected_rule_id": "corsair.icue-data"
+    },
+    {
+      "name": "w6_corsair_icue_data_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Corsair",
+      "expected_light": "white",
+      "expected_rule_id": "corsair.icue-data"
+    },
+    {
+      "name": "w6_corsair_icue_data_pos_3",
+      "path": "C:\\ProgramData\\Corsair",
+      "expected_light": "white",
+      "expected_rule_id": "corsair.icue-data"
+    },
+    {
+      "name": "w6_corsair_icue_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\CorsairBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_deluge_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\deluge",
+      "expected_light": "red",
+      "expected_rule_id": "deluge.config"
+    },
+    {
+      "name": "w6_deluge_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\delugeBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_digikam_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\digikam",
+      "expected_light": "red",
+      "expected_rule_id": "digikam.local-data"
+    },
+    {
+      "name": "w6_digikam_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\digikamBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_digikam_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\digikam",
+      "expected_light": "red",
+      "expected_rule_id": "digikam.user-data"
+    },
+    {
+      "name": "w6_digikam_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\digikamBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_displaycal_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\DisplayCAL",
+      "expected_light": "red",
+      "expected_rule_id": "displaycal.user-data"
+    },
+    {
+      "name": "w6_displaycal_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\DisplayCALBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_dosbox_x_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\DOSBox-X",
+      "expected_light": "red",
+      "expected_rule_id": "dosbox-x.config"
+    },
+    {
+      "name": "w6_dosbox_x_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\DOSBox-XBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_ds4windows_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\DS4Windows",
+      "expected_light": "red",
+      "expected_rule_id": "ds4windows.user-data"
+    },
+    {
+      "name": "w6_ds4windows_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\DS4WindowsBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_eartrumpet_package_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\40459File-New-Project.EarTrumpet_1sdd7yawvg6ne",
+      "expected_light": "red",
+      "expected_rule_id": "eartrumpet.package-data"
+    },
+    {
+      "name": "w6_eartrumpet_package_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\40459File-New-Project.EarTrumpet",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_eset_shared_data_pos",
+      "path": "C:\\ProgramData\\ESET",
+      "expected_light": "red",
+      "expected_rule_id": "eset.shared-data"
+    },
+    {
+      "name": "w6_eset_shared_data_neg",
+      "path": "C:\\ProgramData\\ESETBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_espressif_idf_tools_pos",
+      "path": "C:\\Users\\TestUser\\.espressif",
+      "expected_light": "red",
+      "expected_rule_id": "espressif.idf-tools"
+    },
+    {
+      "name": "w6_espressif_idf_tools_neg",
+      "path": "C:\\Users\\TestUser\\.espressifBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_explorerpatcher_working_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ExplorerPatcher",
+      "expected_light": "white",
+      "expected_rule_id": "explorerpatcher.working-data"
+    },
+    {
+      "name": "w6_explorerpatcher_working_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ExplorerPatcherBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_freecad_local_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\cache\\FreeCAD",
+      "expected_light": "red",
+      "expected_rule_id": "freecad.local-cache"
+    },
+    {
+      "name": "w6_freecad_local_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\cache\\FreeCADBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_ghidra_local_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ghidra",
+      "expected_light": "green",
+      "expected_rule_id": "ghidra.local-cache"
+    },
+    {
+      "name": "w6_ghidra_local_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ghidraBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_ghidra_user_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ghidra",
+      "expected_light": "red",
+      "expected_rule_id": "ghidra.user-settings"
+    },
+    {
+      "name": "w6_ghidra_user_settings_pos_2",
+      "path": "C:\\Users\\TestUser\\.ghidra",
+      "expected_light": "red",
+      "expected_rule_id": "ghidra.user-settings"
+    },
+    {
+      "name": "w6_ghidra_user_settings_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ghidraBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_glasswire_app_data_pos",
+      "path": "C:\\ProgramData\\GlassWire",
+      "expected_light": "red",
+      "expected_rule_id": "glasswire.app-data"
+    },
+    {
+      "name": "w6_glasswire_app_data_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\GlassWire",
+      "expected_light": "red",
+      "expected_rule_id": "glasswire.app-data"
+    },
+    {
+      "name": "w6_glasswire_app_data_neg",
+      "path": "C:\\ProgramData\\GlassWireBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_gnucash_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\GnuCash",
+      "expected_light": "red",
+      "expected_rule_id": "gnucash.user-data"
+    },
+    {
+      "name": "w6_gnucash_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\GnuCashBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_gopass_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\gopass",
+      "expected_light": "red",
+      "expected_rule_id": "gopass.config"
+    },
+    {
+      "name": "w6_gopass_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\gopassBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_gopass_password_stores_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\gopass",
+      "expected_light": "red",
+      "expected_rule_id": "gopass.password-stores"
+    },
+    {
+      "name": "w6_gopass_password_stores_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\gopassBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_houdini_user_preferences_pos",
+      "path": "D:\\OneDrive\\Documents\\houdini21.5",
+      "expected_light": "red",
+      "expected_rule_id": "houdini.user-preferences"
+    },
+    {
+      "name": "w6_houdini_user_preferences_pos_2",
+      "path": "C:\\Users\\TestUser\\houdini21.5",
+      "expected_light": "red",
+      "expected_rule_id": "houdini.user-preferences"
+    },
+    {
+      "name": "w6_houdini_user_preferences_neg",
+      "path": "D:\\OneDrive\\Documents\\houdini_projects",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_hydrogen_user_data_pos",
+      "path": "C:\\Users\\TestUser\\.hydrogen",
+      "expected_light": "red",
+      "expected_rule_id": "hydrogen.user-data"
+    },
+    {
+      "name": "w6_hydrogen_user_data_neg",
+      "path": "C:\\Users\\TestUser\\.hydrogenBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_ida_user_directory_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Hex-Rays",
+      "expected_light": "red",
+      "expected_rule_id": "ida.user-directory"
+    },
+    {
+      "name": "w6_ida_user_directory_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Hex-Rays\\IDA Pro",
+      "expected_light": "red",
+      "expected_rule_id": "ida.user-directory"
+    },
+    {
+      "name": "w6_ida_user_directory_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Hex-RaysBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_imageglass_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ImageGlass",
+      "expected_light": "red",
+      "expected_rule_id": "imageglass.user-data"
+    },
+    {
+      "name": "w6_imageglass_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ImageGlassBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_imhex_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\imhex",
+      "expected_light": "red",
+      "expected_rule_id": "imhex.user-data"
+    },
+    {
+      "name": "w6_imhex_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\imhexBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_irfanview_user_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\IrfanView",
+      "expected_light": "red",
+      "expected_rule_id": "irfanview.user-settings"
+    },
+    {
+      "name": "w6_irfanview_user_settings_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\IrfanViewBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_kodi_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Kodi",
+      "expected_light": "red",
+      "expected_rule_id": "kodi.user-data"
+    },
+    {
+      "name": "w6_kodi_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\KodiBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_komorebi_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\komorebi",
+      "expected_light": "red",
+      "expected_rule_id": "komorebi.local-data"
+    },
+    {
+      "name": "w6_komorebi_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\komorebiBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_lf_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\lf",
+      "expected_light": "red",
+      "expected_rule_id": "lf.config"
+    },
+    {
+      "name": "w6_lf_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\lfBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_lf_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\lf",
+      "expected_light": "red",
+      "expected_rule_id": "lf.local-data"
+    },
+    {
+      "name": "w6_lf_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\lfBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_loot_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\LOOT",
+      "expected_light": "red",
+      "expected_rule_id": "loot.user-data"
+    },
+    {
+      "name": "w6_loot_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\LOOTBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_love2d_save_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\LOVE",
+      "expected_light": "red",
+      "expected_rule_id": "love2d.save-data"
+    },
+    {
+      "name": "w6_love2d_save_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\LOVEBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_malwarebytes_shared_data_pos",
+      "path": "C:\\ProgramData\\Malwarebytes",
+      "expected_light": "red",
+      "expected_rule_id": "malwarebytes.shared-data"
+    },
+    {
+      "name": "w6_malwarebytes_shared_data_neg",
+      "path": "C:\\ProgramData\\MalwarebytesBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_maxon_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Maxon",
+      "expected_light": "red",
+      "expected_rule_id": "maxon.user-data"
+    },
+    {
+      "name": "w6_maxon_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MaxonBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_microsoft_office_document_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Office\\16.0\\OfficeFileCache",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-office.document-cache"
+    },
+    {
+      "name": "w6_microsoft_office_document_cache_subtree_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Office\\16.0\\OfficeFileCache\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-office.document-cache",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "microsoft-office.document-cache"
+    },
+    {
+      "name": "w6_microsoft_office_document_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Office\\16.0\\OfficeFileCacheBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_microsoft_onenote_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\OneNote",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-onenote.local-data"
+    },
+    {
+      "name": "w6_microsoft_onenote_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\OneNoteBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_microsoft_power_bi_desktop_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Power BI Desktop",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-power-bi.desktop-data"
+    },
+    {
+      "name": "w6_microsoft_power_bi_desktop_data_pos_2",
+      "path": "C:\\Users\\TestUser\\Microsoft\\Power BI Desktop Store App",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-power-bi.desktop-data"
+    },
+    {
+      "name": "w6_microsoft_power_bi_desktop_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Power BI DesktopBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_microsoft_teams_classic_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Teams",
+      "expected_light": "white",
+      "expected_rule_id": "microsoft-teams.classic-data"
+    },
+    {
+      "name": "w6_microsoft_teams_classic_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\TeamsBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_moonrepo_proto_home_pos",
+      "path": "C:\\Users\\TestUser\\.proto",
+      "expected_light": "red",
+      "expected_rule_id": "moonrepo.proto-home"
+    },
+    {
+      "name": "w6_moonrepo_proto_home_neg",
+      "path": "C:\\Users\\TestUser\\.protoBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_mp3tag_user_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Mp3tag",
+      "expected_light": "red",
+      "expected_rule_id": "mp3tag.user-config"
+    },
+    {
+      "name": "w6_mp3tag_user_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Mp3tagBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_nexus_mods_app_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\NexusMods.App",
+      "expected_light": "red",
+      "expected_rule_id": "nexus-mods-app.data"
+    },
+    {
+      "name": "w6_nexus_mods_app_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\NexusMods.AppBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_nicotine_plus_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\nicotine",
+      "expected_light": "red",
+      "expected_rule_id": "nicotine-plus.user-data"
+    },
+    {
+      "name": "w6_nicotine_plus_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\nicotineBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_nomacs_user_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\nomacs",
+      "expected_light": "red",
+      "expected_rule_id": "nomacs.user-settings"
+    },
+    {
+      "name": "w6_nomacs_user_settings_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\nomacs\\Image Lounge",
+      "expected_light": "red",
+      "expected_rule_id": "nomacs.user-settings"
+    },
+    {
+      "name": "w6_nomacs_user_settings_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\nomacsBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_nuclei_templates_pos",
+      "path": "C:\\Users\\TestUser\\nuclei-templates",
+      "expected_light": "white",
+      "expected_rule_id": "nuclei.templates"
+    },
+    {
+      "name": "w6_nuclei_templates_neg",
+      "path": "C:\\Users\\TestUser\\nuclei-templatesBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_nzxt_cam_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\NZXT CAM",
+      "expected_light": "red",
+      "expected_rule_id": "nzxt.cam-user-data"
+    },
+    {
+      "name": "w6_nzxt_cam_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\NZXT CAMBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_openmw_user_data_pos",
+      "path": "D:\\OneDrive\\Documents\\My Games\\OpenMW",
+      "expected_light": "red",
+      "expected_rule_id": "openmw.user-data"
+    },
+    {
+      "name": "w6_openmw_user_data_neg",
+      "path": "D:\\OneDrive\\Documents\\My Games\\OpenMWBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_openrct2_user_data_pos",
+      "path": "D:\\OneDrive\\Documents\\OpenRCT2",
+      "expected_light": "red",
+      "expected_rule_id": "openrct2.user-data"
+    },
+    {
+      "name": "w6_openrct2_user_data_neg",
+      "path": "D:\\OneDrive\\Documents\\OpenRCT2Backup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_opentabletdriver_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\OpenTabletDriver",
+      "expected_light": "red",
+      "expected_rule_id": "opentabletdriver.user-data"
+    },
+    {
+      "name": "w6_opentabletdriver_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\OpenTabletDriverBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_opentoonz_stuff_pos",
+      "path": "C:\\OpenToonz stuff",
+      "expected_light": "red",
+      "expected_rule_id": "opentoonz.stuff"
+    },
+    {
+      "name": "w6_opentoonz_stuff_neg",
+      "path": "C:\\OpenToonz stuffBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_openttd_user_data_pos",
+      "path": "D:\\OneDrive\\Documents\\OpenTTD",
+      "expected_light": "red",
+      "expected_rule_id": "openttd.user-data"
+    },
+    {
+      "name": "w6_openttd_user_data_neg",
+      "path": "D:\\OneDrive\\Documents\\OpenTTDBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_openvpn_connect_app_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\OpenVPN Connect",
+      "expected_light": "white",
+      "expected_rule_id": "openvpn-connect.app-data"
+    },
+    {
+      "name": "w6_openvpn_connect_app_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\OpenVPN ConnectBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_osu_lazer_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\osu",
+      "expected_light": "red",
+      "expected_rule_id": "osu-lazer.user-data"
+    },
+    {
+      "name": "w6_osu_lazer_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\osuBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_paint_net_app_files_pos",
+      "path": "D:\\OneDrive\\Documents\\Paint.NET App Files",
+      "expected_light": "red",
+      "expected_rule_id": "paint-net.app-files"
+    },
+    {
+      "name": "w6_paint_net_app_files_neg",
+      "path": "D:\\OneDrive\\Documents\\Paint.NET App FilesBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_parsec_shared_data_pos",
+      "path": "C:\\ProgramData\\Parsec",
+      "expected_light": "red",
+      "expected_rule_id": "parsec.shared-data"
+    },
+    {
+      "name": "w6_parsec_shared_data_neg",
+      "path": "C:\\ProgramData\\ParsecBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_parsec_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Parsec",
+      "expected_light": "red",
+      "expected_rule_id": "parsec.user-data"
+    },
+    {
+      "name": "w6_parsec_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ParsecBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_pixelorama_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Pixelorama",
+      "expected_light": "red",
+      "expected_rule_id": "pixelorama.user-data"
+    },
+    {
+      "name": "w6_pixelorama_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\PixeloramaBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_pureref_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\PureRef",
+      "expected_light": "red",
+      "expected_rule_id": "pureref.settings"
+    },
+    {
+      "name": "w6_pureref_settings_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\PureRefBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_qcad_config_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\QCAD",
+      "expected_light": "red",
+      "expected_rule_id": "qcad.config"
+    },
+    {
+      "name": "w6_qcad_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\QCADBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_qgis_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\QGIS",
+      "expected_light": "red",
+      "expected_rule_id": "qgis.user-data"
+    },
+    {
+      "name": "w6_qgis_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\QGISBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_resilio_sync_storage_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Resilio Sync",
+      "expected_light": "red",
+      "expected_rule_id": "resilio-sync.storage"
+    },
+    {
+      "name": "w6_resilio_sync_storage_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Resilio Sync Service",
+      "expected_light": "red",
+      "expected_rule_id": "resilio-sync.storage"
+    },
+    {
+      "name": "w6_resilio_sync_storage_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Resilio SyncBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_rhino_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\McNeel\\Rhinoceros",
+      "expected_light": "red",
+      "expected_rule_id": "rhino.user-data"
+    },
+    {
+      "name": "w6_rhino_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\McNeel\\RhinocerosBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_sketchup_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\SketchUp",
+      "expected_light": "red",
+      "expected_rule_id": "sketchup.user-data"
+    },
+    {
+      "name": "w6_sketchup_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\SketchUpBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_soundswitch_user_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\SoundSwitch",
+      "expected_light": "red",
+      "expected_rule_id": "soundswitch.user-settings"
+    },
+    {
+      "name": "w6_soundswitch_user_settings_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\SoundSwitchBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_steelseries_gg_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\SteelSeries",
+      "expected_light": "red",
+      "expected_rule_id": "steelseries.gg-user-data"
+    },
+    {
+      "name": "w6_steelseries_gg_user_data_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\SteelSeries\\GG",
+      "expected_light": "red",
+      "expected_rule_id": "steelseries.gg-user-data"
+    },
+    {
+      "name": "w6_steelseries_gg_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\SteelSeriesBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_steelseries_program_data_pos",
+      "path": "C:\\ProgramData\\SteelSeries",
+      "expected_light": "white",
+      "expected_rule_id": "steelseries.program-data"
+    },
+    {
+      "name": "w6_steelseries_program_data_neg",
+      "path": "C:\\ProgramData\\SteelSeriesBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_stellarium_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Stellarium",
+      "expected_light": "red",
+      "expected_rule_id": "stellarium.user-data"
+    },
+    {
+      "name": "w6_stellarium_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\StellariumBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_stm32cube_firmware_repository_pos",
+      "path": "C:\\Users\\TestUser\\STM32Cube\\Repository",
+      "expected_light": "red",
+      "expected_rule_id": "stm32cube.firmware-repository"
+    },
+    {
+      "name": "w6_stm32cube_firmware_repository_neg",
+      "path": "C:\\Users\\TestUser\\STM32Cube\\RepositoryBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_sublime_text_local_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Sublime Text",
+      "expected_light": "white",
+      "expected_rule_id": "sublime-text.local-cache"
+    },
+    {
+      "name": "w6_sublime_text_local_cache_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Sublime Text 3",
+      "expected_light": "white",
+      "expected_rule_id": "sublime-text.local-cache"
+    },
+    {
+      "name": "w6_sublime_text_local_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Sublime TextBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_sunshine_host_config_pos",
+      "path": "C:\\Program Files\\Sunshine\\config",
+      "expected_light": "red",
+      "expected_rule_id": "sunshine.host-config"
+    },
+    {
+      "name": "w6_sunshine_host_config_neg",
+      "path": "C:\\Program Files\\Sunshine\\configBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_supercollider_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\SuperCollider",
+      "expected_light": "red",
+      "expected_rule_id": "supercollider.user-data"
+    },
+    {
+      "name": "w6_supercollider_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\SuperColliderBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_superfile_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\superfile",
+      "expected_light": "red",
+      "expected_rule_id": "superfile.user-data"
+    },
+    {
+      "name": "w6_superfile_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\superfileBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_supertuxkart_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\supertuxkart",
+      "expected_light": "red",
+      "expected_rule_id": "supertuxkart.user-data"
+    },
+    {
+      "name": "w6_supertuxkart_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\supertuxkartBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_sweet_home_3d_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\eTeks\\Sweet Home 3D",
+      "expected_light": "red",
+      "expected_rule_id": "sweet-home-3d.user-data"
+    },
+    {
+      "name": "w6_sweet_home_3d_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\eTeks\\Sweet Home 3DBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_synctrayzor_app_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\SyncTrayzor",
+      "expected_light": "red",
+      "expected_rule_id": "synctrayzor.app-data"
+    },
+    {
+      "name": "w6_synctrayzor_app_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\SyncTrayzorBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_system_informer_crash_dumps_pos",
+      "path": "C:\\ProgramData\\SystemInformer",
+      "expected_light": "white",
+      "expected_rule_id": "system-informer.crash-dumps"
+    },
+    {
+      "name": "w6_system_informer_crash_dumps_pos_2",
+      "path": "C:\\ProgramData\\SystemInformer\\CrashDumps",
+      "expected_light": "white",
+      "expected_rule_id": "system-informer.crash-dumps"
+    },
+    {
+      "name": "w6_system_informer_crash_dumps_neg",
+      "path": "C:\\ProgramData\\SystemInformerBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_system_informer_user_settings_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\SystemInformer",
+      "expected_light": "red",
+      "expected_rule_id": "system-informer.user-settings"
+    },
+    {
+      "name": "w6_system_informer_user_settings_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\SystemInformerBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_tableau_desktop_repository_pos",
+      "path": "D:\\OneDrive\\Documents\\My Tableau Repository",
+      "expected_light": "red",
+      "expected_rule_id": "tableau-desktop.repository"
+    },
+    {
+      "name": "w6_tableau_desktop_repository_neg",
+      "path": "D:\\OneDrive\\Documents\\My Tableau RepositoryBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_tiled_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Tiled",
+      "expected_light": "red",
+      "expected_rule_id": "tiled.local-data"
+    },
+    {
+      "name": "w6_tiled_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\TiledBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_vcv_rack_user_folder_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Rack2",
+      "expected_light": "red",
+      "expected_rule_id": "vcv-rack.user-folder"
+    },
+    {
+      "name": "w6_vcv_rack_user_folder_pos_2",
+      "path": "D:\\OneDrive\\Documents\\Rack2",
+      "expected_light": "red",
+      "expected_rule_id": "vcv-rack.user-folder"
+    },
+    {
+      "name": "w6_vcv_rack_user_folder_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Rack2Backup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_vst3_plugins_pos",
+      "path": "C:\\Program Files\\Common Files\\VST3",
+      "expected_light": "red",
+      "expected_rule_id": "vst3.plugins"
+    },
+    {
+      "name": "w6_vst3_plugins_pos_2",
+      "path": "C:\\Program Files (x86)\\Common Files\\VST3",
+      "expected_light": "red",
+      "expected_rule_id": "vst3.plugins"
+    },
+    {
+      "name": "w6_vst3_plugins_pos_3",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Programs\\Common\\VST3",
+      "expected_light": "red",
+      "expected_rule_id": "vst3.plugins"
+    },
+    {
+      "name": "w6_vst3_plugins_subtree_child",
+      "path": "C:\\Program Files\\Common Files\\VST3\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "vst3.plugins",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "vst3.plugins"
+    },
+    {
+      "name": "w6_vst3_plugins_neg",
+      "path": "C:\\Program Files\\Common Files\\VST3Backup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_wabbajack_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Wabbajack",
+      "expected_light": "yellow",
+      "expected_rule_id": "wabbajack.local-data"
+    },
+    {
+      "name": "w6_wabbajack_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\WabbajackBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_wacom_tablet_preferences_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\WTablet",
+      "expected_light": "red",
+      "expected_rule_id": "wacom.tablet-preferences"
+    },
+    {
+      "name": "w6_wacom_tablet_preferences_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\WTabletBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_waveterm_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\waveterm",
+      "expected_light": "red",
+      "expected_rule_id": "waveterm.config"
+    },
+    {
+      "name": "w6_waveterm_config_neg",
+      "path": "C:\\Users\\TestUser\\.config\\wavetermBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_waveterm_local_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\waveterm",
+      "expected_light": "red",
+      "expected_rule_id": "waveterm.local-data"
+    },
+    {
+      "name": "w6_waveterm_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\wavetermBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_common_start_menu_pos",
+      "path": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu",
+      "expected_light": "white",
+      "expected_rule_id": "windows.common-start-menu"
+    },
+    {
+      "name": "w6_windows_common_start_menu_neg",
+      "path": "C:\\ProgramData\\Microsoft\\Windows\\Start MenuBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_credential_manager_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Credentials",
+      "expected_light": "red",
+      "expected_rule_id": "windows.credential-manager"
+    },
+    {
+      "name": "w6_windows_credential_manager_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Credentials",
+      "expected_light": "red",
+      "expected_rule_id": "windows.credential-manager"
+    },
+    {
+      "name": "w6_windows_credential_manager_subtree_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Credentials\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "windows.credential-manager",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.credential-manager"
+    },
+    {
+      "name": "w6_windows_credential_manager_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\CredentialsBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_cryptnet_url_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\LocalLow\\Microsoft\\CryptnetUrlCache",
+      "expected_light": "white",
+      "expected_rule_id": "windows.cryptnet-url-cache"
+    },
+    {
+      "name": "w6_windows_cryptnet_url_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\LocalLow\\Microsoft\\CryptnetUrlCacheBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_disc_burning_staging_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\Burn\\Burn",
+      "expected_light": "red",
+      "expected_rule_id": "windows.disc-burning-staging",
+      "expected_inherited_from": null
+    },
+    {
+      "name": "w6_windows_disc_burning_staging_subtree_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\Burn\\Burn\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "windows.disc-burning-staging",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.disc-burning-staging"
+    },
+    {
+      "name": "w6_windows_disc_burning_staging_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\BurnBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_dpapi_master_keys_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Protect",
+      "expected_light": "red",
+      "expected_rule_id": "windows.dpapi-master-keys"
+    },
+    {
+      "name": "w6_windows_dpapi_master_keys_subtree_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Protect\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "windows.dpapi-master-keys",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.dpapi-master-keys"
+    },
+    {
+      "name": "w6_windows_dpapi_master_keys_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\ProtectBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_internet_history_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\History",
+      "expected_light": "red",
+      "expected_rule_id": "windows.internet-history"
+    },
+    {
+      "name": "w6_windows_internet_history_subtree_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\History\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "windows.internet-history",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.internet-history"
+    },
+    {
+      "name": "w6_windows_internet_history_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\HistoryBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_live_kernel_reports_pos",
+      "path": "C:\\Windows\\LiveKernelReports",
+      "expected_light": "white",
+      "expected_rule_id": "windows.live-kernel-reports"
+    },
+    {
+      "name": "w6_windows_live_kernel_reports_neg",
+      "path": "C:\\Windows\\LiveKernelReportsBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_machine_crypto_keys_pos",
+      "path": "C:\\ProgramData\\Microsoft\\Crypto",
+      "expected_light": "red",
+      "expected_rule_id": "windows.machine-crypto-keys"
+    },
+    {
+      "name": "w6_windows_machine_crypto_keys_subtree_child",
+      "path": "C:\\ProgramData\\Microsoft\\Crypto\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "windows.machine-crypto-keys",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.machine-crypto-keys"
+    },
+    {
+      "name": "w6_windows_machine_crypto_keys_neg",
+      "path": "C:\\ProgramData\\Microsoft\\CryptoBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_microsoft_identity_cache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\OneAuth",
+      "expected_light": "white",
+      "expected_rule_id": "windows.microsoft-identity-cache"
+    },
+    {
+      "name": "w6_windows_microsoft_identity_cache_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\IdentityCache",
+      "expected_light": "white",
+      "expected_rule_id": "windows.microsoft-identity-cache"
+    },
+    {
+      "name": "w6_windows_microsoft_identity_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\OneAuthBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_quick_launch_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Internet Explorer\\Quick Launch",
+      "expected_light": "white",
+      "expected_rule_id": "windows.quick-launch"
+    },
+    {
+      "name": "w6_windows_quick_launch_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Internet Explorer\\Quick LaunchBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_search_index_pos",
+      "path": "C:\\ProgramData\\Microsoft\\Search",
+      "expected_light": "white",
+      "expected_rule_id": "windows.search-index"
+    },
+    {
+      "name": "w6_windows_search_index_neg",
+      "path": "C:\\ProgramData\\Microsoft\\SearchBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_token_broker_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\TokenBroker",
+      "expected_light": "white",
+      "expected_rule_id": "windows.token-broker"
+    },
+    {
+      "name": "w6_windows_token_broker_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\TokenBrokerBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_user_crypto_keys_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Crypto",
+      "expected_light": "red",
+      "expected_rule_id": "windows.user-crypto-keys"
+    },
+    {
+      "name": "w6_windows_user_crypto_keys_subtree_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Crypto\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "windows.user-crypto-keys",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.user-crypto-keys"
+    },
+    {
+      "name": "w6_windows_user_crypto_keys_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\CryptoBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_webcache_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\WebCache",
+      "expected_light": "white",
+      "expected_rule_id": "windows.webcache"
+    },
+    {
+      "name": "w6_windows_webcache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\WebCacheBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_windows_wer_system_reports_pos",
+      "path": "C:\\ProgramData\\Microsoft\\Windows\\WER",
+      "expected_light": "white",
+      "expected_rule_id": "windows.wer-system-reports"
+    },
+    {
+      "name": "w6_windows_wer_system_reports_neg",
+      "path": "C:\\ProgramData\\Microsoft\\Windows\\WERBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_wolfram_user_base_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Wolfram",
+      "expected_light": "red",
+      "expected_rule_id": "wolfram.user-base"
+    },
+    {
+      "name": "w6_wolfram_user_base_pos_2",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Mathematica",
+      "expected_light": "red",
+      "expected_rule_id": "wolfram.user-base"
+    },
+    {
+      "name": "w6_wolfram_user_base_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\WolframBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_xmake_global_directory_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\.xmake",
+      "expected_light": "red",
+      "expected_rule_id": "xmake.global-directory"
+    },
+    {
+      "name": "w6_xmake_global_directory_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\.xmakeBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_xmake_legacy_global_directory_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\.xmake",
+      "expected_light": "red",
+      "expected_rule_id": "xmake.legacy-global-directory"
+    },
+    {
+      "name": "w6_xmake_legacy_global_directory_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\.xmakeBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_yasb_config_pos",
+      "path": "C:\\Users\\TestUser\\.config\\yasb",
+      "expected_light": "red",
+      "expected_rule_id": "yasb.config"
+    },
+    {
+      "name": "w6_yasb_config_neg",
+      "path": "C:\\Users\\TestUser\\.config\\yasbBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_yazi_user_data_pos",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\yazi",
+      "expected_light": "red",
+      "expected_rule_id": "yazi.user-data"
+    },
+    {
+      "name": "w6_yazi_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\yaziBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_zbrush_public_data_pos",
+      "path": "C:\\Users\\Public\\Documents\\ZBrushData2025",
+      "expected_light": "red",
+      "expected_rule_id": "zbrush.public-data"
+    },
+    {
+      "name": "w6_zbrush_public_data_neg",
+      "path": "C:\\Users\\Public\\Documents\\ZBrushOther",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_houdini_no_dot",
+      "path": "D:\\OneDrive\\Documents\\houdini",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_houdini_userprofile_no_dot",
+      "path": "C:\\Users\\TestUser\\houdini",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_ghidra_cache_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\ghidra\\sub",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_clangd_index_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\clangd\\index\\sub",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_bazelisk_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\bazelisk\\sub",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_bat_cache_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\bat\\sub",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_blender_cache_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Blender Foundation\\Blender\\Cache\\sub",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_wabbajack_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Wabbajack\\sub",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_0ad_cache_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\0ad\\cache\\sub",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_cryptnet_child",
+      "path": "C:\\Users\\TestUser\\AppData\\LocalLow\\Microsoft\\CryptnetUrlCache\\Content",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_houdini_projects_dot",
+      "path": "D:\\OneDrive\\Documents\\houdini_projects.v2",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_houdini_env_backup",
+      "path": "D:\\OneDrive\\Documents\\houdini.env.backup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_houdini_19_5_pos",
+      "path": "D:\\OneDrive\\Documents\\houdini19.5",
+      "expected_light": "red",
+      "expected_rule_id": "houdini.user-preferences"
+    },
+    {
+      "name": "w6_boundary_zbrush_database",
+      "path": "C:\\Users\\Public\\Documents\\ZBrushDatabase",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_eartrumpet_empty_suffix",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\40459File-New-Project.EarTrumpet_",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_eartrumpet_backup_suffix",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\40459File-New-Project.EarTrumpet_backup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_burn_outer_sibling",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\Burn\\BurnBackup",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_boundary_steelseries_programdata_gg",
+      "path": "C:\\ProgramData\\SteelSeries\\GG",
+      "expected_light": "white",
+      "expected_rule_id": null
+    },
+    {
+      "name": "w6_vst3_plugins_x86_subtree_child",
+      "path": "C:\\Program Files (x86)\\Common Files\\VST3\\Vendor\\Sub",
+      "expected_light": "red",
+      "expected_rule_id": "vst3.plugins",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "vst3.plugins"
+    },
+    {
+      "name": "w6_vst3_plugins_local_subtree_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Programs\\Common\\VST3\\Vendor\\Sub",
+      "expected_light": "red",
+      "expected_rule_id": "vst3.plugins",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "vst3.plugins"
+    },
+    {
+      "name": "w6_clap_plugins_local_subtree_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Programs\\Common\\CLAP\\Vendor\\Sub",
+      "expected_light": "red",
+      "expected_rule_id": "clap.plugins",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "clap.plugins"
+    },
+    {
+      "name": "w6_windows_credential_manager_roaming_subtree_child",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Credentials\\SubFolder\\Item",
+      "expected_light": "red",
+      "expected_rule_id": "windows.credential-manager",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.credential-manager"
+    },
+    {
+      "name": "w6_subtree_overrides_pycache_vst3",
+      "path": "C:\\Program Files\\Common Files\\VST3\\MySynth\\__pycache__",
+      "expected_light": "red",
+      "expected_rule_id": "vst3.plugins",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "vst3.plugins"
+    },
+    {
+      "name": "w6_subtree_overrides_pycache_office_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Office\\16.0\\OfficeFileCache\\Sub\\__pycache__",
+      "expected_light": "red",
+      "expected_rule_id": "microsoft-office.document-cache",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "microsoft-office.document-cache"
     }
   ],
   "fail_closed_cases": [

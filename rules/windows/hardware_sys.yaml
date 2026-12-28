@@ -1,0 +1,495 @@
+schema: 1
+rules:
+  - id: opentabletdriver.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/OpenTabletDriver"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenTabletDriver 繪圖板設定與外掛
+        purpose: 開源繪圖板驅動程式 OpenTabletDriver 的預設資料位置，存放驅動設定、儲存的預設組合、已安裝的外掛（擴充功能的附加元件），也可能有自訂的繪圖板規格檔、舊版備份與執行紀錄。
+        if_deleted: 程式下次啟動時會重新建立資料夾並套用預設設定。原本的繪圖板設定、預設組合與自訂規格檔會遺失，外掛需要重新安裝；放在同一處的備份也會一起消失。
+        advice: 免安裝形式會把資料改放在程式旁的 userdata 資料夾，因此這裡不一定是目前使用中的資料。
+      en:
+        name: OpenTabletDriver Settings & Plugins
+        purpose: The default data location of OpenTabletDriver, an open-source graphics tablet driver. It holds driver settings, saved presets and installed plugins (add-ons that extend the program), and may also contain custom tablet definition files, backups of older versions and activity logs.
+        if_deleted: The program recreates the folder and applies default settings the next time it starts. Your previous tablet settings, presets and custom definition files are lost, and plugins must be installed again. Backups kept in the same place disappear too.
+        advice: Portable setups keep their data in a userdata folder next to the program instead, so this may not be the data currently in use.
+    sources:
+      - url: "https://opentabletdriver.net/Wiki/FAQ/General"
+        accessed: "2026-12-28"
+      - url: "https://github.com/OpenTabletDriver/OpenTabletDriver/blob/3b3c521252996ec7a11c9f69d603b70c85efba21/OpenTabletDriver.Desktop/AppInfo.cs#L47-L50"
+        accessed: "2026-12-28"
+      - url: "https://github.com/OpenTabletDriver/OpenTabletDriver/blob/3b3c521252996ec7a11c9f69d603b70c85efba21/OpenTabletDriver.Daemon/DriverDaemon.cs#L331-L375"
+        accessed: "2026-12-28"
+
+  - id: ds4windows.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/DS4Windows"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DS4Windows 控制器設定檔
+        purpose: 遊戲控制器對應工具 DS4Windows 的使用者資料，包含各組按鍵對應設定檔、依程式自動切換的規則、控制器個別設定與執行紀錄。
+        if_deleted: 自訂的按鍵對應與切換規則會遺失。若程式資料夾裡也沒有設定，DS4Windows 下次啟動時會視為第一次使用，重新詢問設定要存在哪裡。
+        advice: DS4Windows 也可以把設定存在程式自己的資料夾，因此這裡不一定是目前使用中的資料。控制器相關的輔助驅動程式另外安裝，不在這裡。
+      en:
+        name: DS4Windows Controller Profiles
+        purpose: User data for DS4Windows, a tool that maps game controllers for use on Windows. It includes button-mapping profiles, rules that switch profiles by program, per-controller settings and activity logs.
+        if_deleted: Your custom mappings and switching rules are lost. If there are no settings in the program folder either, DS4Windows treats its next start as a first run and asks again where to store settings.
+        advice: DS4Windows can also keep its settings in its own program folder, so this may not be the data currently in use. The companion drivers for controllers are installed separately and are not kept here.
+    sources:
+      - url: "https://kanuan.github.io/DS4WSite/guides/uninstalling-ds4windows/"
+        accessed: "2026-12-28"
+      - url: "https://github.com/kanuan/DS4WSite/blob/abbc7c94bb0f04323c27eef094c04910e42c5b11/docs/guides/managing-user-data.md#L3-L28"
+        accessed: "2026-12-28"
+      - url: "https://github.com/schmaldeo/DS4Windows/blob/ecae27a553aad85417e9912105f7d789ee104971/DS4Windows/DS4Control/ScpUtil.cs#L1415-L1447"
+        accessed: "2026-12-28"
+
+  - id: system-informer.user-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/SystemInformer"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: System Informer 設定與程序註記
+        purpose: 系統監控工具 System Informer（前身為 Process Hacker）的個人設定，以及使用者替程序（執行中的程式）寫下的註記；也可能有下載的 IP 位置資料庫與快取（為加快速度而暫存的資料）。
+        if_deleted: 程式會以預設設定重新建立設定檔。自訂的介面、選項與程序註記會遺失，沒有備份時不一定能取回；下載的資料庫可能需要重新取得。
+        advice: 免安裝模式會把設定放在程式資料夾，因此這裡不一定是目前使用中的資料。
+      en:
+        name: System Informer Settings & Process Notes
+        purpose: Personal settings for System Informer, a system monitoring tool formerly named Process Hacker, along with notes you have written about processes (running programs). It may also hold a downloaded IP location database and a cache (data kept temporarily to speed things up).
+        if_deleted: The program creates a new settings file with default values. Your customized interface, options and process notes are lost and may not be recoverable without a backup. Downloaded databases may need to be obtained again.
+        advice: Portable mode keeps settings in the program folder, so this may not be the data currently in use.
+    sources:
+      - url: "https://github.com/winsiderss/systeminformer/blob/02223bca896175ee32cfaf94da3198d7f25b6530/phlib/util.c#L5702-L5776"
+        accessed: "2026-12-28"
+      - url: "https://github.com/winsiderss/systeminformer/blob/02223bca896175ee32cfaf94da3198d7f25b6530/SystemInformer/main.c#L1530-L1540"
+        accessed: "2026-12-28"
+      - url: "https://github.com/winsiderss/systeminformer/blob/02223bca896175ee32cfaf94da3198d7f25b6530/plugins/UserNotes/main.c#L262-L278"
+        accessed: "2026-12-28"
+      - url: "https://github.com/winsiderss/systeminformer/blob/02223bca896175ee32cfaf94da3198d7f25b6530/plugins/NetworkTools/country.c#L244-L258"
+        accessed: "2026-12-28"
+
+  - id: system-informer.crash-dumps
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/SystemInformer"
+        - "{ProgramData}/SystemInformer/CrashDumps"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: impossible
+    text:
+      zh-TW:
+        name: System Informer 當機診斷檔
+        purpose: 系統監控工具 System Informer 自己發生當機時，會在 ProgramData\SystemInformer\CrashDumps 存放傾印檔（記錄當時記憶體與執行狀態的檔案），供分析問題使用。
+        if_deleted: 會失去分析過去那幾次當機的線索。日後再次當機時，程式會重新建立資料夾，但記錄的是另一次當機。
+        advice: 傾印檔含有程式當時的部分記憶體內容，可能帶有私人資訊。個人設定存放在另一個位於使用者帳號下的資料夾。
+      en:
+        name: System Informer Crash Dumps
+        purpose: When System Informer, a system monitoring tool, crashes, it stores dump files (records of its memory and running state at that moment) in ProgramData\SystemInformer\CrashDumps so the problem can be analyzed.
+        if_deleted: Clues for analyzing those past crashes are lost. The program recreates the folder if it crashes again, but the new file records a different crash.
+        advice: Dump files contain part of the program's memory at the time and may include private information. Personal settings are kept in a separate folder under the user account.
+    sources:
+      - url: "https://github.com/winsiderss/systeminformer/blob/02223bca896175ee32cfaf94da3198d7f25b6530/SystemInformer/main.c#L814-L856"
+        accessed: "2026-12-28"
+      - url: "https://github.com/winsiderss/systeminformer/blob/02223bca896175ee32cfaf94da3198d7f25b6530/tools/CustomSetupTool/util.c#L1320-L1327"
+        accessed: "2026-12-28"
+
+  - id: explorerpatcher.working-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/ExplorerPatcher"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ExplorerPatcher 下載檔與工作資料
+        purpose: 工作列與檔案總管自訂工具 ExplorerPatcher 的工作資料夾，用來存放下載的 Windows 符號檔（協助程式找到系統內部功能位置的對照檔）、更新檔、天氣小工具的瀏覽資料，以及等待移除的舊檔。還原預設值時，也會在這裡產生一份預設設定檔。
+        if_deleted: 程式載入時會重新建立資料夾，符號檔或更新檔可能需要重新下載。天氣小工具的瀏覽資料會消失，其餘內容能否取回尚無官方說明。
+        advice: 程式本體安裝在 Program Files 底下的另一個資料夾，工作列等設定則使用 Windows 登錄檔（系統集中保存設定的資料庫）。
+      en:
+        name: ExplorerPatcher Downloads & Working Data
+        purpose: The working folder of ExplorerPatcher, a tool for customizing the taskbar and File Explorer. It is used for downloaded Windows symbol files (reference files that help the program locate internal system functions), update files, browsing data for the weather widget, and old files waiting to be removed. A file of default settings is also created here when settings are reset.
+        if_deleted: The program recreates the folder when it loads, and symbol or update files may need to be downloaded again. Browsing data for the weather widget is lost. Whether the rest can be recovered is not officially documented.
+        advice: The program itself is installed in a separate folder under Program Files, while taskbar and other settings use the Windows registry (the system's central settings database).
+    sources:
+      - url: "https://github.com/valinet/ExplorerPatcher/blob/7f9e2b600e87546fc1e88b9f2470b8f711cb5f36/ExplorerPatcher/dllmain.c#L11340-L11346"
+        accessed: "2026-12-28"
+      - url: "https://github.com/valinet/ExplorerPatcher/blob/7f9e2b600e87546fc1e88b9f2470b8f711cb5f36/ExplorerPatcher/symbols.c#L500-L551"
+        accessed: "2026-12-28"
+      - url: "https://github.com/valinet/ExplorerPatcher/blob/7f9e2b600e87546fc1e88b9f2470b8f711cb5f36/ExplorerPatcher/updates.cpp#L564-L600"
+        accessed: "2026-12-28"
+      - url: "https://github.com/valinet/ExplorerPatcher/blob/7f9e2b600e87546fc1e88b9f2470b8f711cb5f36/ep_weather_host/ep_weather_host.c#L1415-L1457"
+        accessed: "2026-12-28"
+      - url: "https://github.com/valinet/ExplorerPatcher/blob/7f9e2b600e87546fc1e88b9f2470b8f711cb5f36/ep_setup/ep_setup.c#L489-L508"
+        accessed: "2026-12-28"
+      - url: "https://github.com/valinet/ExplorerPatcher/blob/7f9e2b600e87546fc1e88b9f2470b8f711cb5f36/ExplorerPatcher/def.h#L4-L11"
+        accessed: "2026-12-28"
+      - url: "https://github.com/valinet/ExplorerPatcher/blob/7f9e2b600e87546fc1e88b9f2470b8f711cb5f36/ep_gui/GUI.c#L1744-L1800"
+        accessed: "2026-12-28"
+
+  - id: displaycal.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/DisplayCAL"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DisplayCAL 螢幕校色資料
+        purpose: 螢幕校色軟體 DisplayCAL 的設定、執行紀錄、下載檔與預設的成果存放處，包含校色結果、色彩描述檔（記錄螢幕如何呈現顏色的檔案），以及未完成的測量資料。
+        if_deleted: 軟體設定與存放在這裡的校色成果會遺失。沒有備份時，可能需要用校色儀器重新測量螢幕。
+        advice: 校色成果的存放位置可以在軟體中更改，因此這裡不一定包含全部成果。從舊名 dispcalGUI 升級的電腦，可能仍繼續使用名為 dispcalGUI 的資料夾。
+      en:
+        name: DisplayCAL Display Calibration Data
+        purpose: Settings, activity logs, downloads and the default results storage of DisplayCAL, a display calibration program. It includes calibration results, color profiles (files describing how a display reproduces color) and data from unfinished measurements.
+        if_deleted: Program settings and calibration results stored here are lost. Without a backup, the display may have to be measured again with a calibration instrument.
+        advice: The storage location for results can be changed in the program, so this may not contain all of them. Computers upgraded from the older name, dispcalGUI, may still be using a folder named dispcalGUI.
+    sources:
+      - url: "https://displaycal.net/SNAPSHOT_README.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/eoyilmaz/displaycal-py3/blob/b13c400966d690ec72bf4457f5da70cda6548944/DisplayCAL/config.py#L129-L148"
+        accessed: "2026-12-28"
+      - url: "https://github.com/eoyilmaz/displaycal-py3/blob/b13c400966d690ec72bf4457f5da70cda6548944/DisplayCAL/config.py#L193"
+        accessed: "2026-12-28"
+
+  - id: sunshine.host-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Sunshine/config"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sunshine 遊戲串流設定與配對資料
+        purpose: 遊戲串流主機軟體 Sunshine 的預設設定資料夾，存放串流設定、可串流的程式清單、封面圖、已配對裝置的紀錄、管理網頁的登入資料，以及用來識別這台主機的憑證與私密金鑰。
+        if_deleted: Sunshine 下次啟動時會建立空白設定、預設程式清單與新的憑證。原本的設定與清單會遺失，管理網頁需要重新設定帳號密碼，用來遊玩的裝置也可能需要重新配對。
+        advice: 這裡含有登入資料與私密金鑰，不適合分享給他人。設定檔與程式清單的位置可以更改，因此不一定全部都在這裡。
+      en:
+        name: Sunshine Game Streaming Settings & Pairings
+        purpose: The default configuration folder of Sunshine, a game streaming host. It holds streaming settings, the list of programs available for streaming, cover images, records of paired devices, sign-in data for the management web page, and the certificate and private key that identify this host.
+        if_deleted: Sunshine creates an empty configuration, a default program list and a new certificate the next time it starts. Your previous settings and list are lost, the management web page needs a new username and password, and the devices you play on may have to be paired again.
+        advice: This folder contains sign-in data and a private key, so its contents are not suitable for sharing. The locations of the configuration file and program list can be changed, so not everything is necessarily kept here.
+    sources:
+      - url: "https://github.com/LizardByte/Sunshine/blob/a8168c257e9de7cde295aae06b893bd998e3fc9f/docs/configuration.md#L13-L32"
+        accessed: "2026-12-28"
+      - url: "https://github.com/LizardByte/Sunshine/blob/a8168c257e9de7cde295aae06b893bd998e3fc9f/src/platform/windows/misc.cpp#L169-L173"
+        accessed: "2026-12-28"
+      - url: "https://github.com/LizardByte/Sunshine/blob/a8168c257e9de7cde295aae06b893bd998e3fc9f/src/config.cpp#L2177-L2198"
+        accessed: "2026-12-28"
+      - url: "https://github.com/LizardByte/Sunshine/blob/a8168c257e9de7cde295aae06b893bd998e3fc9f/src/httpcommon.cpp#L66-L74"
+        accessed: "2026-12-28"
+      - url: "https://github.com/LizardByte/Sunshine/blob/a8168c257e9de7cde295aae06b893bd998e3fc9f/src/nvhttp.cpp#L355-L390"
+        accessed: "2026-12-28"
+
+  - id: wacom.tablet-preferences
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/WTablet"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Wacom 繪圖板偏好設定
+        purpose: Wacom 繪圖板與手寫螢幕驅動程式在目前帳號下的設定，包含校準結果與使用者調整過的選項，以及觸控功能的設定檔。
+        if_deleted: 目前帳號的繪圖板偏好設定會遺失。驅動程式會在使用者登入時產生設定檔，但先前的調整沒有備份就不一定能取回，可能需要重新校準與設定。
+        advice: Wacom 提供備份與還原偏好設定的工具。由公司或學校管理的電腦，可能把設定改放在其他位置。
+      en:
+        name: Wacom Tablet Preferences
+        purpose: Settings kept for the current account by the driver for Wacom pen tablets and pen displays. It includes calibration results, options you have adjusted and a settings file for the touch function.
+        if_deleted: Tablet preferences for the current account are lost. The driver generates a settings file when the user signs in, but earlier adjustments may not be recoverable without a backup, so calibration and setup may have to be repeated.
+        advice: Wacom provides a tool for backing up and restoring preferences. Computers managed by a company or school may keep these settings in another location.
+    sources:
+      - url: "https://developer-support.wacom.com/hc/en-us/articles/9354462870167-Configuration-files-location-and-function"
+        accessed: "2026-12-28"
+      - url: "https://support.wacom.com/hc/en-us/articles/1500011495022-How-do-I-uninstall-manually-and-re-install-the-Wacom-driver-on-Windows-for-a-Pen-Tablet-Pen-Display-or-Pen-Computer"
+        accessed: "2026-12-28"
+      - url: "https://developer-support.wacom.com/hc/en-us/articles/9354494362775-System-wide-implementation-of-pen-and-tablet-settings"
+        accessed: "2026-12-28"
+      - url: "https://support.wacom.com/hc/en-us/articles/9216314174743-How-do-I-backup-or-restore-my-settings-with-driver-version-6-4-0"
+        accessed: "2026-12-28"
+
+  - id: corsair.icue-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Corsair"
+        - "{LocalAppData}/Corsair"
+        - "{ProgramData}/Corsair"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Corsair iCUE 軟體資料
+        purpose: 海盜船 iCUE（管理風扇、散熱器與周邊設備的軟體）在電腦上留下的資料夾，兩處位於目前帳號下，一處由整台電腦共用。
+        if_deleted: 官方的完整重裝流程包含在解除安裝時刪除設定，以及移除這些資料夾，並提醒整個流程會刪除已儲存的 iCUE 設定檔，需要事先匯出。哪一處存放哪些內容，以及單獨刪除其中一處的影響，尚未查得官方說明。
+        advice: iCUE 可以匯出與匯入設定檔。其他海盜船軟體也可能使用同名的資料夾。
+      en:
+        name: Corsair iCUE Software Data
+        purpose: Folders kept on the computer by Corsair iCUE, software for managing fans, coolers and peripherals. Two are under the current account and one is shared by the whole computer.
+        if_deleted: Corsair's clean reinstall procedure includes deleting settings during uninstallation and removing these folders, and warns that the process as a whole deletes saved iCUE profiles unless they are exported beforehand. No official description was found of what each location holds or what happens if only one of them is deleted.
+        advice: iCUE can export and import profiles. Other Corsair software may also use a folder with the same name.
+    sources:
+      - url: "https://www.corsair.com/us/en/explorer/diy-builder/how-tos/how-to-perform-a-clean-reinstall-of-icue/"
+        accessed: "2026-12-28"
+
+  - id: steelseries.gg-user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/SteelSeries"
+        - "{LocalAppData}/SteelSeries/GG"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SteelSeries GG 使用者資料
+        purpose: 賽睿（SteelSeries）周邊設備軟體 GG 在目前帳號下的資料，其中包含燈光功能 PRISM 的設定檔。
+        if_deleted: 自訂的 PRISM 燈光設定檔會遺失，沒有另外保存的副本時可能需要重新設定。其他內容受到的影響尚未查得官方說明。
+        advice: 整台電腦共用的 GG 資料存放在另一個位置。官方說明在電腦之間轉移燈光設定時，兩邊的 GG 版本最好相同。
+      en:
+        name: SteelSeries GG User Data
+        purpose: Data kept under the current account by GG, the SteelSeries software for peripherals. It includes profiles for PRISM, its lighting feature.
+        if_deleted: Custom PRISM lighting profiles are lost and may have to be set up again unless a copy was saved elsewhere. No official description was found of the effect on other contents.
+        advice: GG data shared by the whole computer is stored in a different location. SteelSeries recommends using the same GG version on both computers when transferring lighting profiles.
+    sources:
+      - url: "https://support.steelseries.com/hc/en-us/articles/29437772982285-How-To-Backup-Transfer-PRISM-Profiles-in-GG"
+        accessed: "2026-12-28"
+
+  - id: steelseries.program-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/SteelSeries"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SteelSeries 共用程式資料
+        purpose: 賽睿（SteelSeries）周邊設備軟體供整台電腦共用的資料，分別位於不同的子資料夾：GG 子資料夾包含 GG 的識別碼檔案，SteelSeries Engine 3 子資料夾則包含啟動時建立的連線資訊檔，供遊戲找到它並傳送燈光等效果。
+        if_deleted: 遊戲可能暫時找不到執行中的 SteelSeries 軟體，與遊戲連動的燈光等效果會受影響。其他內容能否重新產生，尚未查得官方說明。
+        advice: PRISM 燈光設定檔存放在另一個位於使用者帳號下的資料夾。裝置設定是否也存放在這裡，尚未查得官方說明。
+      en:
+        name: SteelSeries Shared Program Data
+        purpose: Data shared by the whole computer for SteelSeries peripheral software, kept in separate subfolders; the GG subfolder holds GG's identifier file, while the SteelSeries Engine 3 subfolder holds a connection file created at startup that games use to find it and send lighting and other effects.
+        if_deleted: Games may temporarily be unable to find the running SteelSeries software, affecting lighting and other effects linked to games. No official description was found of whether other contents can be regenerated.
+        advice: PRISM lighting profiles are kept in a separate folder under the user account. No official description was found of whether device settings are also stored here.
+    sources:
+      - url: "https://support.steelseries.com/hc/en-us/articles/360061143691-How-Can-I-Access-My-GG-GUID"
+        accessed: "2026-12-28"
+      - url: "https://github.com/SteelSeries/gamesense-sdk/blob/5b69e245833fe661ea0a30d459e2cbcccb3e81e7/doc/api/sending-game-events.md#L19-L35"
+        accessed: "2026-12-28"
+
+  - id: nzxt.cam-user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/NZXT CAM"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NZXT CAM 設定與設定檔
+        purpose: 硬體監控與散熱、燈光控制軟體 NZXT CAM 的個人資料，包含軟體設定、燈光與散熱設定檔、設定備份與執行紀錄。
+        if_deleted: CAM 下次啟動時會建立全新的資料夾。原本的軟體設定、燈光與散熱設定檔會遺失，放在同一處的備份也會一起消失。
+        advice: 解除安裝 CAM 後，這個資料夾仍會留下。接在 NZXT 控制器上的風扇需要由 CAM 管理，設定重設後的運轉方式可能與先前不同。
+      en:
+        name: NZXT CAM Settings & Profiles
+        purpose: Personal data for NZXT CAM, software for monitoring hardware and controlling cooling and lighting. It includes program settings, lighting and cooling profiles, settings backups and activity logs.
+        if_deleted: CAM creates a brand-new folder the next time it starts. Your previous program settings and your lighting and cooling profiles are lost, along with the backups kept in the same place.
+        advice: This folder stays behind after CAM is uninstalled. Fans connected to an NZXT controller need CAM to manage them, so they may run differently than before once settings are reset.
+    sources:
+      - url: "https://nzxt.com/en-intl/blogs/news/nzxt-cam-not-opening"
+        accessed: "2026-12-28"
+
+  - id: yasb.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/yasb"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: YASB 狀態列設定與主題
+        purpose: 桌面狀態列工具 YASB（Yet Another Status Bar）的預設設定資料夾，存放狀態列設定、版面與主題檔、使用者安裝或修改的小工具，以及執行紀錄。
+        if_deleted: 自訂的狀態列、主題與小工具會遺失，沒有備份時不一定能取回。YASB 啟動時若找不到設定檔，會重新開啟初次設定畫面。
+        advice: 名為 .env 的檔案可能含有連線服務用的權杖（作用類似密碼的字串），不適合分享給他人。設定資料夾可以改到其他位置，因此這裡不一定是目前使用中的資料。
+      en:
+        name: YASB Status Bar Settings & Themes
+        purpose: The default configuration folder of YASB (Yet Another Status Bar), a desktop status bar tool. It holds bar settings, layout and theme files, widgets you have installed or modified, and an activity log.
+        if_deleted: Your customized bars, themes and widgets are lost and may not be recoverable without a backup. If YASB finds no settings file when it starts, it opens the first-run setup again.
+        advice: A file named .env may contain tokens (strings that work like passwords) for online services, so it is not suitable for sharing. The configuration folder can be moved elsewhere, so this may not be the data currently in use.
+    sources:
+      - url: "https://github.com/amnweb/yasb/blob/001da7c114641cda24e981e579aaa11dba980976/src/settings.py#L37-L40"
+        accessed: "2026-12-28"
+      - url: "https://github.com/amnweb/yasb/blob/001da7c114641cda24e981e579aaa11dba980976/docs/Getting-Started.md#L6-L31"
+        accessed: "2026-12-28"
+      - url: "https://github.com/amnweb/yasb/blob/001da7c114641cda24e981e579aaa11dba980976/docs/Installation.md#L78-L91"
+        accessed: "2026-12-28"
+
+  - id: komorebi.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/komorebi"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: komorebi 視窗管理員執行資料
+        purpose: 自動排列視窗的工具 komorebi 在這台電腦上的執行資料，包含目前管理與隱藏的視窗紀錄、供其他程式與它溝通的連線檔、依桌布產生的配色快取（為加快速度而暫存的資料），以及登錄商業授權時輸入的電子郵件與驗證資料。
+        if_deleted: 程式下次啟動時會重新建立資料夾，配色也會重新產生。若曾登錄商業授權，需要重新輸入授權用的電子郵件並連線驗證；執行期間刪除則可能中斷其他程式與它的連線。
+        advice: 程式若異常結束，會依這裡的紀錄找回先前隱藏的視窗。主要設定檔 komorebi.json 預設在使用者資料夾中，不在這裡。
+      en:
+        name: komorebi Window Manager Runtime Data
+        purpose: Runtime data kept on this computer by komorebi, a tool that arranges windows automatically. It includes records of the windows it manages and hides, connection files other programs use to communicate with it, a cache (data kept temporarily to speed things up) of color palettes generated from wallpapers, and the email address entered when registering a commercial license, along with its validation data.
+        if_deleted: The program recreates the folder the next time it starts and generates palettes again. If a commercial license was registered, its email address must be entered again and validated online. Deleting the folder while the program is running may break its connection with other programs.
+        advice: After an unexpected exit, the program uses records here to bring back windows it had hidden. The main settings file, komorebi.json, is kept in the user folder by default, not here.
+    sources:
+      - url: "https://github.com/LGUG2Z/komorebi/blob/72aa4c97ade72b802a008bdba4bf59cca04df665/komorebi/src/lib.rs#L204-L217"
+        accessed: "2026-12-28"
+      - url: "https://github.com/LGUG2Z/komorebi/blob/72aa4c97ade72b802a008bdba4bf59cca04df665/komorebi/src/main.rs#L263-L273"
+        accessed: "2026-12-28"
+      - url: "https://github.com/LGUG2Z/komorebi/blob/72aa4c97ade72b802a008bdba4bf59cca04df665/komorebi/src/cloaked.rs#L1-L43"
+        accessed: "2026-12-28"
+      - url: "https://github.com/LGUG2Z/komorebi/blob/72aa4c97ade72b802a008bdba4bf59cca04df665/komorebi/src/workspace.rs#L444-L475"
+        accessed: "2026-12-28"
+      - url: "https://github.com/LGUG2Z/komorebi/blob/72aa4c97ade72b802a008bdba4bf59cca04df665/komorebi/src/splash.rs#L117-L135"
+        accessed: "2026-12-28"
+      - url: "https://github.com/LGUG2Z/komorebi/blob/72aa4c97ade72b802a008bdba4bf59cca04df665/komorebic/src/main.rs#L1737-L1767"
+        accessed: "2026-12-28"
+
+  - id: soundswitch.user-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/SoundSwitch"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SoundSwitch 音訊切換設定
+        purpose: 音訊裝置切換工具 SoundSwitch 的個人設定，包含選定的播放與錄音裝置、快速鍵、切換設定組合，以及執行紀錄。
+        if_deleted: 程式下次啟動時會重新建立資料夾並使用預設設定。原本選定的裝置、快速鍵與設定組合會遺失，沒有備份時可能需要重新設定。
+        advice: 程式本體安裝在其他位置。這裡只有 SoundSwitch 的設定，不包含音訊驅動程式。
+      en:
+        name: SoundSwitch Audio Switching Settings
+        purpose: Personal settings for SoundSwitch, a tool for switching audio devices. It includes the playback and recording devices you selected, keyboard shortcuts, switching profiles and activity logs.
+        if_deleted: The program recreates the folder and uses default settings the next time it starts. Your selected devices, shortcuts and profiles are lost and may have to be set up again without a backup.
+        advice: The program itself is installed elsewhere. This folder holds only SoundSwitch settings, not audio drivers.
+    sources:
+      - url: "https://github.com/Belphemur/SoundSwitch/blob/a327e2b0a13b85cf80967a2529e88d0e8253e22e/SoundSwitch/Framework/ApplicationPath.cs#L23-L42"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Belphemur/SoundSwitch/blob/a327e2b0a13b85cf80967a2529e88d0e8253e22e/SoundSwitch/Framework/Configuration/ConfigurationManager.cs#L43-L94"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Belphemur/SoundSwitch/blob/a327e2b0a13b85cf80967a2529e88d0e8253e22e/SoundSwitch/Framework/Configuration/SoundSwitchConfiguration.cs#L118-L124"
+        accessed: "2026-12-28"
+
+  - id: eartrumpet.package-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Packages/40459File-New-Project.EarTrumpet_1sdd7yawvg6ne"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: EarTrumpet 音量控制設定
+        purpose: Microsoft Store 版音量控制工具 EarTrumpet 的應用程式資料，存放快速鍵、滑鼠滾輪操作與視窗位置等個人設定。
+        if_deleted: 個人設定會遺失，沒有備份時可能需要重新設定。程式仍安裝時單獨刪除這個資料夾的完整影響，尚未查得官方說明。
+        advice: 不是以 Windows 套件形式安裝的版本，會把設定存在 Windows 登錄檔（系統集中保存設定的資料庫），不使用這個資料夾。
+      en:
+        name: EarTrumpet Volume Control Settings
+        purpose: Application data for the Microsoft Store version of EarTrumpet, a volume control tool. It holds personal settings such as keyboard shortcuts, mouse wheel behavior and window positions.
+        if_deleted: Personal settings are lost and may have to be set up again without a backup. No official description was found of the full effect of deleting only this folder while the program is still installed.
+        advice: Versions not installed as a Windows package keep their settings in the Windows registry (the system's central settings database) and do not use this folder.
+    sources:
+      - url: "https://github.com/File-New-Project/EarTrumpet/blob/cbb786862c25755b5fbbde574dd2423494583a8f/EarTrumpet.Package/Package.appxmanifest#L3"
+        accessed: "2026-12-28"
+      - url: "https://github.com/File-New-Project/EarTrumpet/blob/cbb786862c25755b5fbbde574dd2423494583a8f/EarTrumpet/DataModel/Storage/StorageFactory.cs#L7-L10"
+        accessed: "2026-12-28"
+      - url: "https://github.com/File-New-Project/EarTrumpet/blob/cbb786862c25755b5fbbde574dd2423494583a8f/EarTrumpet/DataModel/Storage/Internal/WindowsStorageSettingsBag.cs#L8-L89"
+        accessed: "2026-12-28"
+      - url: "https://github.com/File-New-Project/EarTrumpet/blob/cbb786862c25755b5fbbde574dd2423494583a8f/EarTrumpet/AppSettings.cs#L61-L178"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/apps/develop/data/store-and-retrieve-app-data"
+        accessed: "2026-12-28"

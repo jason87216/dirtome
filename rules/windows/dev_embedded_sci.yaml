@@ -1,0 +1,487 @@
+schema: 1
+
+rules:
+  - id: espressif.idf-tools
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.espressif"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ESP-IDF 開發工具（.espressif）
+        purpose: ESP-IDF（樂鑫 Espressif 為 ESP32 等晶片提供的韌體開發套件，韌體是寫入裝置晶片中執行的程式）預設把所需工具裝在這裡。tools 存放解開後的編譯與除錯工具，dist 存放下載的壓縮檔，python_env 存放專用的 Python 執行環境，idf-env.json 則記錄安裝時選擇的晶片與功能。
+        if_deleted: ESP-IDF 專案在工具重新安裝前無法建置（把原始碼轉成裝置可用的檔案）或燒錄（寫入裝置）。先前選擇的晶片與功能紀錄也會消失。
+        advice: 不同版本的工具可以並存，因此資料夾可能隨版本增加而變大。存放位置可由環境變數（系統層級的設定值）更改，Python 環境也能另外指定位置。
+      en:
+        name: ESP-IDF Development Tools (.espressif)
+        purpose: ESP-IDF (Espressif's kit for developing firmware, the program written into a device's chip, for the ESP32 and related chips) installs the tools it needs here by default. The tools subfolder holds extracted build and debugging tools, dist holds downloaded archives, python_env holds dedicated Python environments, and idf-env.json records the chips and features chosen during installation.
+        if_deleted: ESP-IDF projects cannot be built (turned from source code into files a device can use) or flashed (written to a device) until the tools are installed again. The record of previously chosen chips and features is also lost.
+        advice: Different tool versions can exist side by side, so the folder may grow as versions are added. Its location can be changed through an environment variable (a system-level setting), and the Python environments can be placed elsewhere separately.
+    sources:
+      - url: "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-guides/tools/idf-tools.html"
+        accessed: "2026-12-28"
+
+  - id: stm32cube.firmware-repository
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/STM32Cube/Repository"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: STM32Cube 韌體套件庫
+        purpose: STM32CubeMX（意法半導體 STM32 微控制器的設定與程式碼產生工具）在此存放下載的韌體套件（韌體是寫入裝置晶片中執行的程式），內容包括各系列晶片的驅動程式碼、中介軟體（介於驅動程式與應用程式之間的共用功能元件）與範例專案，也會放置下載途中的暫存檔。
+        if_deleted: 需要這些套件的程式碼產生工作，要等對應版本重新下載後才能進行。直接引用此處檔案、而非把檔案複製到專案內的專案，會因找不到檔案而無法建置（把原始碼轉成裝置可用的檔案）。
+        advice: 每個晶片系列與版本各有一個子資料夾。若曾直接修改其中的範例或驅動程式碼，那些改動只存在於此。套件庫位置可在工具設定中更改。
+      en:
+        name: STM32Cube Firmware Package Repository
+        purpose: STM32CubeMX (STMicroelectronics' configuration and code generation tool for STM32 microcontrollers) stores downloaded firmware packages here (firmware is the program written into a device's chip). They include driver code, middleware (shared components that sit between drivers and applications) and example projects for each chip series. Temporary files for downloads in progress are also placed here.
+        if_deleted: Code generation that needs these packages has to wait until the matching versions are downloaded again. Projects that refer directly to files here, instead of keeping copies inside the project, cannot be built (turned from source code into files a device can use) because the files are missing.
+        advice: Each chip series and version has its own subfolder. If examples or driver code here were edited directly, those changes exist only in this folder. The repository location can be changed in the tool's settings.
+    sources:
+      - url: "https://www.st.com/resource/en/user_manual/um1718-stm32cubemx-for-stm32-configuration-and-initialization-c-code-generation-stmicroelectronics.pdf#page=492"
+        accessed: "2026-12-28"
+      - url: "https://www.st.com/resource/en/user_manual/um1718-stm32cubemx-for-stm32-configuration-and-initialization-c-code-generation-stmicroelectronics.pdf#page=453"
+        accessed: "2026-12-28"
+      - url: "https://www.st.com/resource/en/user_manual/um1718-stm32cubemx-for-stm32-configuration-and-initialization-c-code-generation-stmicroelectronics.pdf#page=195"
+        accessed: "2026-12-28"
+      - url: "https://www.st.com/resource/en/user_manual/um1718-stm32cubemx-for-stm32-configuration-and-initialization-c-code-generation-stmicroelectronics.pdf#page=68"
+        accessed: "2026-12-28"
+
+  - id: arm.cmsis-packs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Arm/Packs"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Arm CMSIS 軟體套件
+        purpose: CMSIS-Pack（Arm 微控制器開發用的軟體套件格式）的預設安裝位置，Keil µVision 與 cpackget（管理這類套件的工具）等開發工具會使用。內容包括晶片與開發板的支援檔案、驅動程式碼和範例；.Download 存放下載的套件檔，.Web 存放公開套件清單，.Local 記錄從本機加入的套件。
+        if_deleted: 依賴這些套件的專案會找不到晶片支援檔案，在套件重新安裝前無法正常建置（把原始碼轉成裝置可用的檔案）。從本機加入的套件登記也會消失，需要重新加入。
+        advice: 同一套件可同時保留多個版本。未公開或廠商已下架的套件可能無法再次下載。套件位置可由環境變數（系統層級的設定值）更改。
+      en:
+        name: Arm CMSIS Software Packs
+        purpose: The default installation location for CMSIS-Pack (a software package format for Arm microcontroller development), used by development tools such as Keil µVision and cpackget (a tool that manages these packs). It holds support files for chips and boards, driver code and examples. The .Download subfolder keeps downloaded pack files, .Web keeps the public pack list, and .Local records packs added from the local computer.
+        if_deleted: Projects that depend on these packs cannot find their chip support files and cannot be built properly (turned from source code into files a device can use) until the packs are installed again. The registrations of packs added from the local computer are also lost and must be added again.
+        advice: Several versions of the same pack can be kept at once. Packs that were never public or have been withdrawn by a vendor may not be downloadable again. The location can be changed through an environment variable (a system-level setting).
+    sources:
+      - url: "https://arm-software.github.io/CMSIS_5/5.8.0/Pack/html/cp_PackTutorial.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Open-CMSIS-Pack/cpackget/blob/663cf97a887cc7d7a9dc9a8933c0da3fe1d4a9cc/DESIGN.md#L114-L150"
+        accessed: "2026-12-28"
+
+  - id: wolfram.user-base
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Wolfram"
+        - "{RoamingAppData}/Mathematica"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Wolfram／Mathematica 使用者設定與套件
+        purpose: Mathematica 等 Wolfram 軟體（數學與科學運算工具）的使用者資料夾。Kernel 與 FrontEnd 存放啟動時載入的個人指令和介面偏好，Applications 與 Autoload 存放擴充套件，Licensing 可存放授權密碼檔。較新版本使用名為 Wolfram 的資料夾，較舊版本使用名為 Mathematica 的資料夾。
+        if_deleted: 個人偏好、自訂啟動指令和只裝在這裡的套件會遺失。若授權密碼檔存放於此，軟體可能需要重新啟用授權。
+        advice: 授權檔屬於私人資料，備份或分享時需注意保密。給所有使用者共用的設定存放在另一個位置。此資料夾的位置可由環境變數（系統層級的設定值）更改。
+      en:
+        name: Wolfram / Mathematica User Settings and Packages
+        purpose: The user folder for Mathematica and other Wolfram software (tools for mathematical and scientific computing). Kernel and FrontEnd hold personal commands loaded at startup and interface preferences, Applications and Autoload hold add-on packages, and Licensing can hold a license password file. Newer versions use the folder named Wolfram, while older versions use the one named Mathematica.
+        if_deleted: Personal preferences, custom startup commands and packages installed only here are lost. If the license password file is stored here, the software may need to be activated again.
+        advice: License files are private data, so backups and shared copies should be kept confidential. Settings shared by all users are stored in another location. The location of this folder can be changed through an environment variable (a system-level setting).
+    sources:
+      - url: "https://reference.wolfram.com/language/tutorial/ConfigurationFiles.html"
+        accessed: "2026-12-28"
+      - url: "https://reference.wolfram.com/language/ref/$UserBaseDirectory.html"
+        accessed: "2026-12-28"
+      - url: "https://reference.wolfram.com/legacy/language/v14/ref/$UserBaseDirectory.html"
+        accessed: "2026-12-28"
+
+  - id: ghidra.user-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/ghidra"
+        - "{UserProfile}/.ghidra"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Ghidra 使用者設定
+        purpose: Ghidra（反組譯工具，可把編譯後的程式還原成較容易閱讀的指令以便分析）依版本分別在子資料夾中保存偏好設定，以及使用者自訂的工具視窗配置。11.1 版起使用 AppData/Roaming/ghidra，較早的版本使用使用者資料夾下的 .ghidra。
+        if_deleted: 對應版本的偏好設定與自訂的工具視窗配置會遺失，Ghidra 會以預設狀態重新建立設定資料夾。
+        advice: 同時存在多個版本子資料夾時，各自屬於不同版本的 Ghidra。本機快取另外存放在 AppData/Local/ghidra。設定位置可由啟動參數或環境變數（系統層級的設定值）更改。
+      en:
+        name: Ghidra User Settings
+        purpose: Ghidra (a disassembler, which turns compiled programs back into more readable instructions for analysis) keeps preferences and the user's customized tool window layouts here, in a separate subfolder for each version. Version 11.1 and later use AppData/Roaming/ghidra, while earlier versions use .ghidra under the user folder.
+        if_deleted: Preferences and customized tool window layouts for the affected version are lost, and Ghidra creates the settings folder again in its default state.
+        advice: When several version subfolders exist, each belongs to a different version of Ghidra. The local cache is stored separately in AppData/Local/ghidra. The settings location can be changed through a launch option or an environment variable (a system-level setting).
+    sources:
+      - url: "https://github.com/NationalSecurityAgency/ghidra/blob/c5dfd33d93f7368e8a8b569c18a5d33af834e4f8/Ghidra/Framework/Utility/src/main/java/utility/application/ApplicationUtilities.java#L246-L316"
+        accessed: "2026-12-28"
+      - url: "https://github.com/NationalSecurityAgency/ghidra/blob/c5dfd33d93f7368e8a8b569c18a5d33af834e4f8/Ghidra/Framework/Generic/src/main/java/ghidra/framework/preferences/Preferences.java#L94-L103"
+        accessed: "2026-12-28"
+      - url: "https://github.com/NationalSecurityAgency/ghidra/blob/c5dfd33d93f7368e8a8b569c18a5d33af834e4f8/Ghidra/Framework/Project/src/main/java/ghidra/framework/ToolUtils.java#L354-L361"
+        accessed: "2026-12-28"
+
+  - id: ghidra.local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/ghidra"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Ghidra 本機快取
+        purpose: Ghidra（反組譯工具，可把編譯後的程式還原成較容易閱讀的指令以便分析）在此暫存工作中產生或取得的檔案，例如從壓縮檔或映像檔中取出的內容、解開的資料庫、下載的除錯資訊（協助對照程式原始名稱與結構的資料），以及解壓後的說明文件。
+        if_deleted: Ghidra 會重新建立此資料夾，並在需要時再次產生或取得內容。首次開啟相關檔案可能較慢，除錯資訊則需要重新連線下載。
+        advice: Ghidra 執行期間可能正在使用這些檔案。若原始檔案或除錯資訊的來源已不存在，對應的快取內容可能無法再次取得。偏好設定存放在 AppData/Roaming/ghidra，不在這裡。
+      en:
+        name: Ghidra Local Cache
+        purpose: Ghidra (a disassembler, which turns compiled programs back into more readable instructions for analysis) temporarily stores files it produces or obtains while working here. Examples are content taken out of archives or disk images, unpacked databases, downloaded debugging information (data that helps match a program to its original names and structure) and extracted help documents.
+        if_deleted: Ghidra creates this folder again and produces or obtains the content again when needed. Opening related files for the first time may be slower, and debugging information has to be downloaded again.
+        advice: Ghidra may be using these files while it is running. If an original file or the source of the debugging information no longer exists, the matching cached content may not be obtainable again. Preferences are stored in AppData/Roaming/ghidra, not here.
+    sources:
+      - url: "https://github.com/NationalSecurityAgency/ghidra/blob/c5dfd33d93f7368e8a8b569c18a5d33af834e4f8/Ghidra/Framework/Utility/src/main/java/utility/application/ApplicationUtilities.java#L182-L231"
+        accessed: "2026-12-28"
+      - url: "https://github.com/NationalSecurityAgency/ghidra/blob/c5dfd33d93f7368e8a8b569c18a5d33af834e4f8/Ghidra/Features/Base/src/main/java/ghidra/formats/gfilesystem/FileSystemService.java#L150-L157"
+        accessed: "2026-12-28"
+      - url: "https://github.com/NationalSecurityAgency/ghidra/blob/c5dfd33d93f7368e8a8b569c18a5d33af834e4f8/Ghidra/Features/Base/src/main/java/ghidra/formats/gfilesystem/FileCache.java#L33-L63"
+        accessed: "2026-12-28"
+      - url: "https://github.com/NationalSecurityAgency/ghidra/blob/c5dfd33d93f7368e8a8b569c18a5d33af834e4f8/Ghidra/Framework/FileSystem/src/main/java/ghidra/framework/store/db/PackedDatabaseCache.java#L85-L99"
+        accessed: "2026-12-28"
+      - url: "https://github.com/NationalSecurityAgency/ghidra/blob/c5dfd33d93f7368e8a8b569c18a5d33af834e4f8/Ghidra/Features/Base/src/main/java/ghidra/app/util/bin/format/dwarf/external/LocalDirDebugInfoDProvider.java#L94-L105"
+        accessed: "2026-12-28"
+      - url: "https://github.com/NationalSecurityAgency/ghidra/blob/c5dfd33d93f7368e8a8b569c18a5d33af834e4f8/Ghidra/Features/Base/src/main/java/ghidra/app/plugin/core/script/GhidraScriptActionManager.java#L309-L324"
+        accessed: "2026-12-28"
+      - url: "https://github.com/NationalSecurityAgency/ghidra/blob/c5dfd33d93f7368e8a8b569c18a5d33af834e4f8/Ghidra/RuntimeScripts/support/launch.properties#L150-L162"
+        accessed: "2026-12-28"
+
+  - id: imhex.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/imhex"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ImHex 設定與擴充內容
+        purpose: ImHex（十六進位編輯器，可直接檢視和修改檔案中的原始位元組）在此保存設定、最近使用紀錄、視窗配置、工作區和佈景主題，也存放外掛、使用者腳本，以及描述檔案格式的樣式檔與 YARA 規則（用來辨識檔案特徵的比對條件）。從內建 Content Store（社群內容下載頁）取得的項目也放在這類資料夾中。
+        if_deleted: 個人設定、視窗配置和最近使用紀錄會遺失。自行撰寫且只存放於此的樣式檔、腳本或規則無法由軟體重新產生，下載的內容則需要重新取得。
+        advice: 可攜版（免安裝、可隨身攜帶的版本）的資料存放在程式所在資料夾，不使用此處。使用者也可以在軟體中加入其他資料夾。
+      en:
+        name: ImHex Settings and Add-on Content
+        purpose: ImHex (a hex editor, which shows and edits the raw bytes in a file) keeps settings, recent items, window layouts, workspaces and themes here. It also stores plugins, user scripts, pattern files that describe file formats, and YARA rules (matching conditions used to recognize file characteristics). Items obtained from the built-in Content Store (a download page for community content) are placed in these folders too.
+        if_deleted: Personal settings, window layouts and recent items are lost. Pattern files, scripts or rules written by the user and stored only here cannot be recreated by the software, and downloaded content must be obtained again.
+        advice: The portable version (one that runs without installation) keeps its data in the program's own folder and does not use this location. Users can also add other folders in the software.
+    sources:
+      - url: "https://github.com/WerWolv/ImHex/blob/d07e366506766f095d0313b354ee2645e8c9dd53/lib/libimhex/source/helpers/default_paths.cpp#L21-L103"
+        accessed: "2026-12-28"
+      - url: "https://github.com/WerWolv/ImHex/blob/d07e366506766f095d0313b354ee2645e8c9dd53/lib/libimhex/include/hex/helpers/default_paths.hpp#L64-L87"
+        accessed: "2026-12-28"
+      - url: "https://docs.werwolv.net/imhex/misc/content-store"
+        accessed: "2026-12-28"
+
+  - id: binary-ninja.user-folder
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Binary Ninja"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Binary Ninja 使用者資料夾
+        purpose: Binary Ninja（反組譯工具，可把編譯後的程式還原成較容易閱讀的指令以便分析）在此保存授權檔 license.dat、使用者設定和外掛，也可能包含自訂快捷鍵、佈景主題、程式碼片段、使用者建立的函式特徵（用來辨識已知函式的資料），以及自動下載的除錯符號（對照程式原始名稱的資料）。
+        if_deleted: 軟體會要求重新輸入授權。個人設定、自訂快捷鍵，以及只存放於此的函式特徵和程式碼片段會遺失，外掛需要重新安裝。
+        advice: 授權檔屬於私人資料，備份或分享時需注意保密。視窗位置與最近開啟的檔案等部分設定存放在其他位置。此資料夾的位置可由環境變數（系統層級的設定值）更改。
+      en:
+        name: Binary Ninja User Folder
+        purpose: Binary Ninja (a disassembler, which turns compiled programs back into more readable instructions for analysis) keeps the license file license.dat, user settings and plugins here. The folder may also contain custom key bindings, themes, code snippets, function signatures created by the user (data used to recognize known functions) and automatically downloaded debugging symbols (data that maps to a program's original names).
+        if_deleted: The software asks for the license again. Personal settings, custom key bindings, and signatures and snippets stored only here are lost, and plugins must be installed again.
+        advice: The license file is private data, so backups and shared copies should be kept confidential. Some settings, such as window positions and recently opened files, are stored elsewhere. The location of this folder can be changed through an environment variable (a system-level setting).
+    sources:
+      - url: "https://docs.binary.ninja/guide/index.html#user-folder"
+        accessed: "2026-12-28"
+
+  - id: ida.user-directory
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Hex-Rays"
+        - "{RoamingAppData}/Hex-Rays/IDA Pro"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: IDA 使用者資料夾
+        purpose: Hex-Rays 公司的 IDA（反組譯工具，可把編譯後的程式還原成較容易閱讀的指令以便分析）在 AppData\Roaming\Hex-Rays\IDA Pro 保存使用者層級的資料，包括可能存放於此的授權檔（.hexlic）、自行安裝的外掛、自訂快捷鍵與設定檔、使用者信任的分析資料庫清單，以及處理器模組（支援各種處理器的元件）的快取。
+        if_deleted: 自訂快捷鍵、設定檔和信任清單會遺失，裝在這裡的外掛需要重新安裝。快取部分可由 IDA 重新建立。若授權檔存放於此，IDA 可能需要重新放入授權檔才能使用。
+        advice: 授權檔屬於私人資料，備份或分享時需注意保密。在 Windows 上，視窗配置等部分設定存放在登錄檔（Windows 儲存系統與軟體設定的資料庫），不在這裡。多個 IDA 版本可能共用此資料夾中的外掛。位置可由環境變數（系統層級的設定值）更改。
+      en:
+        name: IDA User Directory
+        purpose: IDA from Hex-Rays (a disassembler, which turns compiled programs back into more readable instructions for analysis) keeps user-level data in AppData\Roaming\Hex-Rays\IDA Pro. This includes a license file (.hexlic) if it was placed here, plugins installed by the user, custom shortcuts and configuration files, lists of analysis databases the user has trusted, and a cache of processor modules (components that support different processors).
+        if_deleted: Custom shortcuts, configuration files and trust lists are lost, and plugins installed here must be installed again. IDA can rebuild the cached part. If the license file is stored here, it may have to be put back before IDA can be used.
+        advice: The license file is private data, so backups and shared copies should be kept confidential. On Windows, some settings such as window layouts are stored in the registry (the database where Windows keeps system and software settings), not here. Several IDA versions may share the plugins in this folder. The location can be changed through an environment variable (a system-level setting).
+    sources:
+      - url: "https://docs.hex-rays.com/core/disassembler/concepts/environment-variables"
+        accessed: "2026-12-28"
+      - url: "https://hex-rays.com/blog/igors-tip-of-the-week-33-idas-user-directory-idausr"
+        accessed: "2026-12-28"
+      - url: "https://docs.hex-rays.com/developer/publishing-plugins/concepts/plugin-repository-architecture"
+        accessed: "2026-12-28"
+      - url: "https://docs.hex-rays.com/getting-started/install-ida"
+        accessed: "2026-12-28"
+      - url: "https://hcli.docs.hex-rays.com/user-guide/licenses/"
+        accessed: "2026-12-28"
+
+  - id: nuclei.templates
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/nuclei-templates"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nuclei 掃描範本
+        purpose: Nuclei（ProjectDiscovery 開發的漏洞掃描工具）預設存放掃描範本的資料夾。範本是描述如何檢查某個已知安全問題的文字檔，由社群維護並由工具下載更新。github、gitlab、s3、azure 子資料夾可存放使用者另行設定來源的自訂範本。
+        if_deleted: 工具找不到官方範本時會重新下載，需要網路連線。使用者自行撰寫或修改、且只存放於此的範本會遺失，已設定來源的自訂範本則要重新取得。
+        advice: 存放位置可以更改，較新的官方說明也列出其他預設位置，因此不同版本的範本不一定在這裡。
+      en:
+        name: Nuclei Scan Templates
+        purpose: The default folder where Nuclei (a vulnerability scanner by ProjectDiscovery) stores scan templates. Templates are text files describing how to check for a known security problem. They are maintained by the community, and the tool downloads and updates them. The github, gitlab, s3 and azure subfolders can hold custom templates from sources set up by the user.
+        if_deleted: The tool downloads the official templates again when it cannot find them, which needs a network connection. Templates written or edited by the user and stored only here are lost, and custom templates from configured sources must be obtained again.
+        advice: The location can be changed, and newer official documentation lists other default locations, so templates for a given version are not necessarily here.
+    sources:
+      - url: "https://github.com/projectdiscovery/nuclei/blob/a8c88feb4a1c8e961b7902534ce3af97e9d524a4/pkg/catalog/config/nucleiconfig.go#L246-L258"
+        accessed: "2026-12-28"
+      - url: "https://github.com/projectdiscovery/nuclei/blob/a8c88feb4a1c8e961b7902534ce3af97e9d524a4/pkg/catalog/config/nucleiconfig.go#L392-L437"
+        accessed: "2026-12-28"
+      - url: "https://github.com/projectdiscovery/nuclei/blob/a8c88feb4a1c8e961b7902534ce3af97e9d524a4/pkg/installer/template.go#L77-L101"
+        accessed: "2026-12-28"
+      - url: "https://docs.projectdiscovery.io/opensource/nuclei/running"
+        accessed: "2026-12-28"
+
+  - id: clangd.user-directory
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/clangd"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: clangd 使用者設定與索引
+        purpose: clangd（為程式編輯器提供 C 與 C++ 自動完成、錯誤提示等功能的輔助程式）的使用者資料夾。config.yaml 是使用者自行撰寫、適用於各專案的個人設定，index 子資料夾則存放程式碼索引（加快查詢用的對照資料）。
+        if_deleted: 若存在 config.yaml，其中的個人設定會遺失，編輯器中的提示與檢查行為可能改變。索引可由 clangd 重新建立。
+        advice: 專案各自的設定檔與多數專案的索引存放在專案資料夾內，不在這裡。
+      en:
+        name: clangd User Settings and Index
+        purpose: The user folder for clangd (a helper program that gives code editors features such as completion and error messages for C and C++). The file config.yaml holds personal settings written by the user that apply across projects, and the index subfolder holds a code index (lookup data that speeds up searches).
+        if_deleted: If config.yaml exists, the personal settings in it are lost, and hints and checks in the editor may behave differently. clangd can rebuild the index.
+        advice: Settings files for individual projects and the index for most projects are stored inside the project folders, not here.
+    sources:
+      - url: "https://clangd.llvm.org/config"
+        accessed: "2026-12-28"
+      - url: "https://clangd.llvm.org/design/indexing"
+        accessed: "2026-12-28"
+
+  - id: clangd.index-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/clangd/index"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: clangd 程式碼索引快取
+        purpose: clangd（為程式編輯器提供 C 與 C++ 自動完成、錯誤提示等功能的輔助程式）在此存放不屬於特定專案的程式碼索引（加快查詢用的對照資料），例如標準函式庫的標頭檔（宣告可用功能的檔案）。
+        if_deleted: clangd 會在需要時重新分析並寫入索引。重建期間會使用較多處理器資源，跨檔案的查詢結果可能暫時不完整。
+        advice: 有編譯設定資料的專案，其索引存放在專案旁的 .cache/clangd/index，不在這裡。
+      en:
+        name: clangd Code Index Cache
+        purpose: clangd (a helper program that gives code editors features such as completion and error messages for C and C++) stores a code index (lookup data that speeds up searches) here for files that do not belong to a particular project, such as the header files (files that declare available functions) of the standard library.
+        if_deleted: clangd analyzes the code and writes the index again when needed. Rebuilding uses more processor time, and results of searches across files may be temporarily incomplete.
+        advice: For projects with compilation settings data, the index is stored in .cache/clangd/index next to the project, not here.
+    sources:
+      - url: "https://clangd.llvm.org/design/indexing"
+        accessed: "2026-12-28"
+      - url: "https://github.com/llvm/llvm-project/blob/06475276a76032d5ad3a039ed5c1a23e1b4eea37/clang-tools-extra/clangd/index/BackgroundIndexStorage.cpp#L104-L116"
+        accessed: "2026-12-28"
+
+  - id: bazelisk.download-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/bazelisk"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Bazelisk 下載的 Bazel 版本
+        purpose: Bazelisk（自動選用合適 Bazel 版本的啟動工具，Bazel 則是把原始碼轉成可用程式的建置工具）在此存放下載的各版本 Bazel 執行檔。
+        if_deleted: 下次需要時，Bazelisk 會重新下載專案指定的 Bazel 版本。這需要網路連線，下載完成前無法建置專案。
+        advice: 不同專案可能指定不同版本，因此這裡可能同時有多個版本。若原本的下載來源已無法連線，對應版本可能無法再次取得。存放位置可由環境變數（系統層級的設定值）更改。
+      en:
+        name: Bazel Versions Downloaded by Bazelisk
+        purpose: Bazelisk (a launcher that picks a suitable version of Bazel, a build tool that turns source code into usable programs) stores the Bazel program files it downloads here, one for each version.
+        if_deleted: Bazelisk downloads the Bazel version specified by a project again the next time it is needed. This requires a network connection, and the project cannot be built until the download finishes.
+        advice: Projects may specify different versions, so several versions may be present. If the original download source is no longer reachable, the matching version may not be obtainable again. The location can be changed through an environment variable (a system-level setting).
+    sources:
+      - url: "https://github.com/bazelbuild/bazelisk/blob/c79cd8f11a03c36b22a53e67f10aa3d1ff7c8528/README.md#L313-L315"
+        accessed: "2026-12-28"
+      - url: "https://github.com/bazelbuild/bazelisk/blob/c79cd8f11a03c36b22a53e67f10aa3d1ff7c8528/core/core.go#L396-L424"
+        accessed: "2026-12-28"
+      - url: "https://github.com/golang/go/blob/9affd0ffedd88def8409d99a04ac54a53fec1dc1/src/os/file.go#L499-L512"
+        accessed: "2026-12-28"
+
+  - id: xmake.global-directory
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/.xmake"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Xmake 全域設定與套件（.xmake）
+        purpose: Xmake（把 C、C++ 等原始碼轉成可用程式的建置工具）在此保存適用於所有專案的設定檔 xmake.conf，並在 packages 存放已安裝的套件（可重複使用的程式元件），在 plugins 存放外掛，在 cache 存放快取。
+        if_deleted: 全域設定會遺失，外掛需要重新安裝。使用這些套件的專案，在套件重新下載或編譯前可能無法建置。
+        advice: 套件與快取的位置可在設定中另外指定。若 AppData/Roaming 下已有同名的舊版資料夾，Xmake 會優先使用那一個。
+      en:
+        name: Xmake Global Settings and Packages (.xmake)
+        purpose: Xmake (a build tool that turns source code in C, C++ and other languages into usable programs) keeps the settings file xmake.conf here, which applies to all projects. Installed packages (reusable program components) are stored in packages, plugins in plugins, and cached files in cache.
+        if_deleted: Global settings are lost, and plugins must be installed again. Projects that use these packages may not build until the packages are downloaded or compiled again.
+        advice: Separate locations for packages and the cache can be chosen in the settings. If an older folder with the same name already exists under AppData/Roaming, Xmake uses that one first.
+    sources:
+      - url: "https://github.com/xmake-io/xmake/blob/9d504a08717f7f984dd916cdd5ae72cd96cfc120/xmake/core/base/global.lua#L93-L123"
+        accessed: "2026-12-28"
+      - url: "https://github.com/xmake-io/xmake/blob/9d504a08717f7f984dd916cdd5ae72cd96cfc120/xmake/core/package/package.lua#L3169"
+        accessed: "2026-12-28"
+      - url: "https://github.com/tboox/tbox/blob/abe35c82928178e621e590c88601cef8acd0ec4f/src/tbox/platform/windows/directory.c#L263-L301"
+        accessed: "2026-12-28"
+
+  - id: xmake.legacy-global-directory
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/.xmake"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Xmake 舊版全域資料夾（.xmake）
+        purpose: Xmake（把 C、C++ 等原始碼轉成可用程式的建置工具）舊版使用的全域資料夾，內容包括適用於所有專案的設定、已安裝的套件（可重複使用的程式元件）、外掛與快取。只要此資料夾存在，新版 Xmake 仍會優先使用它。
+        if_deleted: Xmake 會改用 AppData/Local 下的同名資料夾。只存在於此的全域設定會遺失，外掛需要重新安裝，相關專案也可能要重新取得套件才能建置。
+        advice: 資料夾是否仍在使用，取決於它是否存在，而非 Xmake 的版本新舊。若環境變數（系統層級的設定值）已指定其他位置，則以該位置為準。
+      en:
+        name: Xmake Legacy Global Folder (.xmake)
+        purpose: The global folder used by older versions of Xmake (a build tool that turns source code in C, C++ and other languages into usable programs). It holds settings that apply to all projects, installed packages (reusable program components), plugins and cached files. As long as this folder exists, newer versions of Xmake still use it first.
+        if_deleted: Xmake switches to the folder with the same name under AppData/Local. Global settings stored only here are lost, plugins must be installed again, and related projects may need to obtain packages again before they can be built.
+        advice: Whether the folder is still in use depends on whether it exists, not on how new the Xmake version is. If an environment variable (a system-level setting) specifies another location, that location is used instead.
+    sources:
+      - url: "https://github.com/xmake-io/xmake/blob/9d504a08717f7f984dd916cdd5ae72cd96cfc120/xmake/core/base/global.lua#L93-L123"
+        accessed: "2026-12-28"
+      - url: "https://github.com/xmake-io/xmake/blob/9d504a08717f7f984dd916cdd5ae72cd96cfc120/xmake/core/package/package.lua#L3169"
+        accessed: "2026-12-28"
+
+  - id: moonrepo.proto-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.proto"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: proto 開發工具與全域設定（.proto）
+        purpose: proto（moonrepo 開發的版本管理工具，可安裝並切換多種程式語言與開發工具的版本）在此存放資料。tools 存放已安裝的各版本工具，bin 與 shims 存放 proto 本身的程式檔，以及啟動這些工具的入口檔案，plugins 與 cache 存放外掛和快取，.prototools 則記錄使用者的全域版本選擇與設定。
+        if_deleted: 依預設方式安裝的 proto 本身，以及透過它安裝的語言與工具都將無法執行，需要重新安裝。全域的版本選擇與設定會遺失。
+        advice: 已安裝的版本越多，占用空間越大。各專案自己的 .prototools 設定檔存放在專案資料夾內，不在這裡。資料夾位置可由環境變數（系統層級的設定值）更改。
+      en:
+        name: proto Development Tools and Global Settings (.proto)
+        purpose: proto (a version manager by moonrepo that installs and switches between versions of programming languages and development tools) keeps its data here. The tools subfolder holds the installed versions, bin and shims hold the proto program itself and the entry files that start these tools, plugins and cache hold plugins and cached files, and .prototools records the user's global version choices and settings.
+        if_deleted: proto itself, when installed in the default way, and the languages and tools installed through it stop working and must be installed again. Global version choices and settings are lost.
+        advice: The more versions are installed, the more space the folder uses. Each project's own .prototools file is stored in the project folder, not here. The folder location can be changed through an environment variable (a system-level setting).
+    sources:
+      - url: "https://moonrepo.dev/docs/proto/config"
+        accessed: "2026-12-28"
+      - url: "https://github.com/moonrepo/proto/blob/64e6243b8fafc01b0fbff01b81e6d01d9a3cb19e/crates/core/src/env.rs#L53-L56"
+        accessed: "2026-12-28"
+      - url: "https://github.com/moonrepo/proto/blob/64e6243b8fafc01b0fbff01b81e6d01d9a3cb19e/crates/core/src/layout/store.rs#L104-L118"
+        accessed: "2026-12-28"
+      - url: "https://moonrepo.dev/install/proto.ps1"
+        accessed: "2026-12-28"

@@ -1019,3 +1019,433 @@ rules:
         accessed: "2026-12-24"
       - url: "https://github.com/ProtonVPN/win-app/blob/52b9967ae9b196117adce7a52774dc148672b72c/src/Client/Settings/ProtonVPN.Client.Settings/Migrations/GlobalSettingsMigrator.cs#L62-L110"
         accessed: "2026-12-24"
+
+
+  - id: openvpn-connect.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/OpenVPN Connect"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenVPN Connect 本機資料
+        purpose: OpenVPN Connect（OpenVPN 公司推出的 VPN 連線程式，VPN 是把網路流量加密後轉送的連線方式）在使用者帳號下的資料夾。官方文件說明這裡的 log 子資料夾存放連線紀錄；其他內容尚未查得官方說明。
+        if_deleted: 過去的連線紀錄會消失，排查連線問題時可參考的資訊會變少。官方文件沒有說明已匯入的連線設定檔是否也存放在這裡，因此無法排除需要重新匯入設定檔的可能。
+        advice: 更動前請先確認手邊仍有管理者或 VPN 服務提供的連線設定檔。社群版 OpenVPN GUI 是另一個程式，使用的是使用者資料夾底下的 OpenVPN 資料夾。
+      en:
+        name: OpenVPN Connect Local Data
+        purpose: The per-user folder of OpenVPN Connect, a VPN app from the OpenVPN company (a VPN encrypts and relays network traffic). Official documentation says its log subfolder holds connection logs; no official description was found of the other contents.
+        if_deleted: Past connection logs are lost, leaving less information for troubleshooting. Official documentation does not say whether imported connection profiles are also kept here, so having to import them again cannot be ruled out.
+        advice: Before changing anything here, check that you still have the connection profile supplied by your administrator or VPN provider. The community OpenVPN GUI is a different program and uses the OpenVPN folder in the user's home folder.
+    sources:
+      - url: "https://openvpn.net/as-docs/client-vpn-connectivity/"
+        accessed: "2026-12-28"
+      - url: "https://openvpn.net/as-docs/logging/"
+        accessed: "2026-12-28"
+      - url: "https://github.com/OpenVPN/openvpn-gui/blob/d0a31b51ae2ab2d18d88c6e94cf6e38922ea1ba5/README.rst?plain=1#L48-L88"
+        accessed: "2026-12-28"
+
+  - id: parsec.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Parsec"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Parsec 個人資料
+        purpose: Parsec（遠端操作電腦的程式）以「僅限目前使用者」方式安裝時使用的資料夾，存放登入驗證檔、進階設定（config.txt 與 config.json）和執行紀錄。
+        if_deleted: 可能需要重新登入 Parsec，自訂的進階設定與過去的執行紀錄會消失；沒有備份時，自訂設定可能無法取回。
+        advice: 這裡含有登入驗證檔，不宜分享給他人。以「整台電腦共用」方式安裝時，資料改放在 ProgramData 底下的 Parsec 資料夾。
+      en:
+        name: Parsec Personal Data
+        purpose: The folder used by Parsec, a remote desktop app, when it is installed for the current user only. It stores the sign-in authentication file, advanced settings (config.txt and config.json) and logs.
+        if_deleted: You may need to sign in to Parsec again, and custom advanced settings and past logs are lost. Custom settings may be unrecoverable without a backup.
+        advice: This folder includes a sign-in authentication file, so it should not be shared. When Parsec is installed for the whole computer, the data is kept in the Parsec folder under ProgramData instead.
+    sources:
+      - url: "https://support.parsec.app/hc/en-us/articles/32381199341716-Parsec-App-for-Windows"
+        accessed: "2026-12-28"
+      - url: "https://support.parsec.app/hc/en-us/articles/32381346632596-Accessing-Your-Advanced-Settings"
+        accessed: "2026-12-28"
+      - url: "https://support.parsec.app/hc/en-us/articles/32361401842836-Error-Codes-1003-Cannot-Write-File-To-Directory"
+        accessed: "2026-12-28"
+
+  - id: parsec.shared-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Parsec"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Parsec 全機共用資料
+        purpose: Parsec（遠端操作電腦的程式）以「整台電腦共用」方式安裝時使用的資料夾，存放登入驗證檔（user.bin）、進階設定（config.txt 與 config.json）和執行紀錄。
+        if_deleted: 這台電腦可能需要重新登入 Parsec，或由團隊管理者重新登錄；在此之前可能無法從遠端連入。自訂的進階設定也會消失，沒有備份時可能無法取回。
+        advice: 如果平常是從別處遠端操作這台電腦，更動後可能需要有人在電腦前重新設定。這裡含有登入驗證檔，不宜分享給他人。
+      en:
+        name: Parsec Shared Computer Data
+        purpose: The folder used by Parsec, a remote desktop app, when it is installed for the whole computer. It stores the sign-in authentication file (user.bin), advanced settings (config.txt and config.json) and logs.
+        if_deleted: This computer may need to be signed in to Parsec again or enrolled again by a team administrator, and remote connections to it may not work until then. Custom advanced settings are also lost and may be unrecoverable without a backup.
+        advice: If this computer is normally operated remotely, someone may need to be at the computer to set it up again after a change. This folder includes a sign-in authentication file, so it should not be shared.
+    sources:
+      - url: "https://support.parsec.app/hc/en-us/articles/32381199341716-Parsec-App-for-Windows"
+        accessed: "2026-12-28"
+      - url: "https://support.parsec.app/hc/en-us/articles/32381606212500-Provision-Team-Computers"
+        accessed: "2026-12-28"
+      - url: "https://support.parsec.app/hc/en-us/articles/32381346632596-Accessing-Your-Advanced-Settings"
+        accessed: "2026-12-28"
+
+  - id: resilio-sync.storage
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Resilio Sync"
+        - "{RoamingAppData}/Resilio Sync Service"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Resilio Sync 設定與同步資料庫
+        purpose: 存放 Resilio Sync（在自己的多台裝置之間直接同步檔案的程式）的設定、同步資料夾的資料庫與執行紀錄。以 Windows 服務（在背景自動執行的程式）方式執行時，資料夾名稱是 Resilio Sync Service。
+        if_deleted: Resilio Sync 會失去原本的設定與同步資料夾清單，可能需要重新加入各個資料夾，並重新設定與其他裝置的分享。沒有備份時，原本的設定可能無法取回。
+        advice: 被同步的檔案存放在各自的資料夾，不在這裡。服務若使用系統帳號執行，資料會放在 Windows 資料夾底下的其他位置。
+      en:
+        name: Resilio Sync Settings & Sync Database
+        purpose: Stores settings, the database of synced folders and logs for Resilio Sync, which syncs files directly between your own devices. When it runs as a Windows service (a program that runs automatically in the background), the folder is named Resilio Sync Service.
+        if_deleted: Resilio Sync loses its settings and its list of synced folders, and each folder may have to be added again and sharing with other devices set up again. The original settings may be unrecoverable without a backup.
+        advice: The synced files are kept in their own folders, not here. If the service runs under a system account, its data is kept elsewhere under the Windows folder.
+    sources:
+      - url: "https://help.resilio.com/hc/en-us/articles/206664690-Sync-Storage-folder"
+        accessed: "2026-12-28"
+      - url: "https://help.resilio.com/hc/en-us/articles/207724196-Sync-Service-Troubleshooting-on-Windows"
+        accessed: "2026-12-28"
+      - url: "https://help.resilio.com/hc/en-us/articles/204775029-How-to-uninstall-Sync"
+        accessed: "2026-12-28"
+
+  - id: malwarebytes.shared-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Malwarebytes"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Malwarebytes 防護資料與隔離區
+        purpose: 存放 Malwarebytes（偵測與移除惡意程式的防護軟體）的設定、執行紀錄，以及隔離區（把可疑檔案加密後另外保管的地方）。同公司的企業版 ThreatDown 也使用這個資料夾。
+        if_deleted: 防護設定與過去的紀錄可能消失，防護功能也可能無法正常運作。隔離區裡的檔案若是被誤判的正常檔案，移除後可能無法還原。
+        advice: 更動前請先在 Malwarebytes 的隔離清單中確認有沒有需要還原的檔案。隔離區裡可能有真正的惡意程式，不宜自行取出。公司電腦上的防護軟體通常由管理者統一管理。
+      en:
+        name: Malwarebytes Protection Data & Quarantine
+        purpose: Stores settings, logs and the quarantine (where suspicious files are encrypted and set aside) for Malwarebytes, software that detects and removes malware. ThreatDown, the same company's business product, also uses this folder.
+        if_deleted: Protection settings and past logs may be lost, and protection may stop working properly. If a quarantined file was actually a normal file detected by mistake, it may be impossible to restore after removal.
+        advice: Before changing anything here, check the quarantine list in Malwarebytes for files that need to be restored. The quarantine may contain real malware, so files should not be taken out by hand. Protection software on work computers is usually managed by an administrator.
+    sources:
+      - url: "https://help.malwarebytes.com/hc/en-us/articles/31589229809819-Add-Malwarebytes-to-the-allow-list-on-other-apps"
+        accessed: "2026-12-28"
+      - url: "https://support.threatdown.com/hc/en-us/articles/4413802979091-Quarantined-Detections-page-in-OneView"
+        accessed: "2026-12-28"
+      - url: "https://support.threatdown.com/hc/en-us/articles/4413789306771-Collect-Endpoint-Agent-diagnostic-logs-in-Nebula"
+        accessed: "2026-12-28"
+      - url: "https://support.threatdown.com/hc/en-us/articles/7419721172883-Endpoint-Agent-system-components"
+        accessed: "2026-12-28"
+
+  - id: eset.shared-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/ESET"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ESET 防護軟體資料
+        purpose: ESET（防毒與電腦防護軟體）各項產品共用的資料夾，內容依安裝的產品而不同。官方文件說明這裡會存放事件與防護紀錄；用於郵件伺服器的 ESET Mail Security 還會把被攔下的郵件加密後存放在這裡。
+        if_deleted: 過去的防護紀錄會消失；對防護功能的影響尚未查得官方說明，無法排除運作異常。使用 ESET Mail Security 的伺服器，還會失去尚未放行的隔離郵件，這些郵件可能無法取回。
+        advice: 更動前請先確認安裝的是哪一項 ESET 產品，並在程式中查看紀錄與隔離項目。公司電腦或伺服器上的防護軟體通常由管理者統一管理。
+      en:
+        name: ESET Protection Software Data
+        purpose: A folder shared by ESET antivirus and security products, with contents that depend on the product installed. Official documentation says event and protection logs are kept here. ESET Mail Security, which is made for mail servers, also keeps blocked email here in encrypted form.
+        if_deleted: Past protection logs are lost. No official description was found of the effect on protection, so problems cannot be ruled out. Servers running ESET Mail Security also lose quarantined email that has not been released, and it may be unrecoverable.
+        advice: Before changing anything here, check which ESET product is installed and review its logs and quarantined items in the program. Protection software on work computers and servers is usually managed by an administrator.
+    sources:
+      - url: "https://help.eset.com/emsx/12.0/en-US/idh_config_logs.html"
+        accessed: "2026-12-28"
+      - url: "https://help.eset.com/emsx/12.0/en-US/local_quarantine.html"
+        accessed: "2026-12-28"
+
+  - id: glasswire.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/GlassWire"
+        - "{LocalAppData}/GlassWire"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GlassWire 網路紀錄與設定
+        purpose: 存放 GlassWire（顯示哪些程式正在使用網路的監控與防火牆工具）的設定，以及用來繪製流量圖表的網路歷史資料庫。官方的備份說明把 ProgramData 與 LocalAppData 這兩個位置視為一組。
+        if_deleted: 可能失去部分或全部過去的網路流量歷史與自訂設定，沒有備份時可能無法取回。
+        advice: 要保留歷史與設定時，兩個位置需要一起備份。資料庫的存放位置可以在設定檔中更改，因此歷史資料不一定在這裡。
+      en:
+        name: GlassWire Network History & Settings
+        purpose: Stores settings and the network history database behind the traffic graphs for GlassWire, a monitoring and firewall tool that shows which apps are using the network. The official backup instructions treat the ProgramData and LocalAppData locations as one set.
+        if_deleted: Some or all past network traffic history and custom settings may be lost, and may be unrecoverable without a backup.
+        advice: To keep the history and settings, both locations need to be backed up together. The database location can be changed in a settings file, so the history may not be stored here.
+    sources:
+      - url: "https://www.glasswire.com/userguide/"
+        accessed: "2026-12-28"
+
+  - id: deluge.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/deluge"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Deluge 設定與下載工作
+        purpose: 存放 Deluge（BT 下載程式）的設定、下載工作清單、已加入的種子檔（描述下載內容的小檔案）、自行安裝的外掛，以及遠端連線用的帳號密碼檔。
+        if_deleted: 下載與分享中的工作會從清單消失，偏好設定、外掛與連線帳號也要重新設定。需要重新加入種子檔並檢查已下載的檔案；找不到原本的種子時，未完成的下載可能無法繼續。
+        advice: 已下載的檔案存放在程式設定的下載位置，預設不在這裡。帳號密碼檔也在這個資料夾，不宜分享給他人。
+      en:
+        name: Deluge Settings & Downloads List
+        purpose: Stores settings, the list of downloads, added torrent files (small files that describe a download), user-installed plugins and the account and password file for remote connections for Deluge, a BitTorrent download app.
+        if_deleted: Active downloads and shares disappear from the list, and preferences, plugins and connection accounts must be set up again. Torrent files must be added again and the downloaded files checked. Unfinished downloads may be impossible to resume if the original torrents cannot be found.
+        advice: Downloaded files are kept in the download location set in the app, which is not here by default. The account and password file is also in this folder, so it should not be shared.
+    sources:
+      - url: "https://github.com/deluge-torrent/deluge/blob/41a41fcd9fe19a10dbe1aaba47fd03c739212319/deluge/common.py#L105-L168"
+        accessed: "2026-12-28"
+      - url: "https://github.com/deluge-torrent/deluge/blob/41a41fcd9fe19a10dbe1aaba47fd03c739212319/deluge/core/torrentmanager.py#L839-L870"
+        accessed: "2026-12-28"
+      - url: "https://github.com/deluge-torrent/deluge/blob/41a41fcd9fe19a10dbe1aaba47fd03c739212319/deluge/core/authmanager.py#L204-L225"
+        accessed: "2026-12-28"
+      - url: "https://github.com/deluge-torrent/deluge/blob/41a41fcd9fe19a10dbe1aaba47fd03c739212319/deluge/pluginmanagerbase.py#L393-L394"
+        accessed: "2026-12-28"
+
+  - id: nicotine-plus.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/nicotine"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nicotine+ 設定與下載檔案
+        purpose: 存放 Nicotine+（連接 Soulseek 網路的檔案分享程式）的設定、登入資料、好友名單、傳輸清單、聊天紀錄與分享檔案的索引。下載完成、下載到一半和他人傳來的檔案，預設也放在這裡。
+        if_deleted: 還沒移到別處的下載檔案會一併消失，登入資料、好友名單、傳輸清單與聊天紀錄也會不見；沒有備份時可能無法取回。
+        advice: 更動前請先查看裡面的 downloads、incomplete 與 received 資料夾。下載位置可以在程式設定中更改。這裡含有登入資料，不宜分享給他人。
+      en:
+        name: Nicotine+ Settings & Downloaded Files
+        purpose: Stores settings, sign-in data, the buddy list, transfer lists, chat logs and an index of shared files for Nicotine+, a file-sharing app for the Soulseek network. Completed downloads, partial downloads and files sent by other users are also saved here by default.
+        if_deleted: Downloaded files that have not been moved elsewhere are lost too, along with sign-in data, the buddy list, transfer lists and chat logs. They may be unrecoverable without a backup.
+        advice: Before changing anything here, look in the downloads, incomplete and received folders inside. The download location can be changed in the app's settings. This data includes sign-in details, so it should not be shared.
+    sources:
+      - url: "https://github.com/nicotine-plus/nicotine-plus/blob/bc34f98d374240c62d46cd1d4d5462dc4e53b886/pynicotine/config.py#L74-L79"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nicotine-plus/nicotine-plus/blob/bc34f98d374240c62d46cd1d4d5462dc4e53b886/pynicotine/config.py#L161-L187"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nicotine-plus/nicotine-plus/blob/bc34f98d374240c62d46cd1d4d5462dc4e53b886/pynicotine/config.py#L280-L291"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nicotine-plus/nicotine-plus/blob/bc34f98d374240c62d46cd1d4d5462dc4e53b886/pynicotine/transfers.py#L104"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nicotine-plus/nicotine-plus/blob/bc34f98d374240c62d46cd1d4d5462dc4e53b886/pynicotine/shares.py#L769-L781"
+        accessed: "2026-12-28"
+
+  - id: aria2.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.aria2"
+        - "{UserProfile}/.config/aria2"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: aria2 使用者設定
+        purpose: 存放 aria2（以文字指令操作的下載工具）的設定檔 aria2.conf。舊有的 .aria2 資料夾裡還可能有 DHT 路由表（尋找 BT 下載來源時使用的節點清單）。
+        if_deleted: 自訂的下載設定會消失；若另一處沒有設定檔，aria2 會改用預設值。沒有備份時，自訂內容可能無法取回。DHT 路由表若一併消失，程式需要重新尋找節點。
+        advice: aria2 會先找 .aria2 裡的設定檔，找不到時才使用 .config 底下的 aria2 資料夾。設定檔裡可能寫有下載用的帳號密碼，不宜直接分享給他人。
+      en:
+        name: aria2 User Settings
+        purpose: Stores the aria2.conf settings file for aria2, a download tool operated with text commands. The older .aria2 folder may also hold DHT routing tables (lists of nodes used to find BitTorrent download sources).
+        if_deleted: Custom download settings are lost, and if no settings file exists in the other location, aria2 uses its defaults instead. Customizations may be unrecoverable without a backup. If the DHT routing tables are lost as well, the program has to find nodes again.
+        advice: aria2 looks for the settings file in .aria2 first and uses the aria2 folder under .config only if none is found. The settings file may contain user names and passwords for downloads, so it should not be shared as is.
+    sources:
+      - url: "https://github.com/aria2/aria2/blob/9e7273583f83e881e3ec067b523ba88724088d2f/doc/manual-src/en/aria2c.rst?plain=1#L1975-L2051"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aria2/aria2/blob/9e7273583f83e881e3ec067b523ba88724088d2f/src/util.cc#L1763-L1825"
+        accessed: "2026-12-28"
+
+  - id: bitwarden.cli-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Bitwarden CLI"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Bitwarden 命令列工具資料
+        purpose: 存放 Bitwarden（密碼管理程式）命令列工具（以文字指令操作的版本，指令名稱是 bw）的本機資料，包含加密過的密碼庫副本、登入狀態與伺服器設定。
+        if_deleted: 需要在命令列工具重新登入，登入後可從伺服器重新下載密碼庫；使用自架伺服器時，也要重新設定伺服器位址。如果無法登入帳號，就不能從伺服器取回密碼庫。
+        advice: 更動前請先確認記得主密碼（開啟密碼庫的密碼），也能完成兩步驟驗證。使用這個工具的自動化程式可能會因登入狀態消失而停擺。Bitwarden 電腦版的資料存放在另一個資料夾。
+      en:
+        name: Bitwarden CLI Data
+        purpose: Stores the local data of the Bitwarden command-line tool (the version of the password manager operated with text commands, named bw), including an encrypted copy of the vault, sign-in state and server settings.
+        if_deleted: You must sign in again in the command-line tool, after which the vault can be downloaded from the server again. With a self-hosted server, its address must also be set again. If you cannot sign in to the account, the vault cannot be recovered from the server.
+        advice: Before changing anything here, make sure you remember the master password (the password that opens the vault) and can complete two-step login. Automated scripts that use this tool may stop working when the sign-in state is lost. The Bitwarden desktop app keeps its data in a separate folder.
+    sources:
+      - url: "https://bitwarden.com/help/data-storage/"
+        accessed: "2026-12-28"
+      - url: "https://bitwarden.com/help/cli/"
+        accessed: "2026-12-28"
+      - url: "https://github.com/bitwarden/clients/blob/6fdd01bf2bdcee11012e77942ebdff66062b3296/apps/cli/src/service-container/service-container.ts#L412-L428"
+        accessed: "2026-12-28"
+
+  - id: 1password.cli-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/op"
+        - "{UserProfile}/.op"
+        - "{UserProfile}/.config/.op"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 1Password 命令列工具設定
+        purpose: 存放 1Password（密碼管理程式）命令列工具（以文字指令操作的版本，指令名稱是 op）的設定檔，記錄曾用帳號密碼與 Secret Key（帳號專屬的安全金鑰）手動登入的帳號資料。
+        if_deleted: 手動加入的帳號會從命令列工具中消失，需要重新輸入登入網址、電子郵件、Secret Key 與帳號密碼。手邊沒有 Secret Key 時，可能無法重新加入帳號。
+        advice: 更動前請先確認能取得帳號的 Secret Key。透過 1Password 電腦版登入的帳號不會記錄在這個設定檔。其中 .config/.op 僅在環境變數 XDG_CONFIG_HOME 指向 .config 時才會使用。這裡含有帳號資料，不宜分享給他人。
+      en:
+        name: 1Password CLI Settings
+        purpose: Stores the settings file of the 1Password command-line tool (the version of the password manager operated with text commands, named op). It records details of accounts signed in to manually with the account password and Secret Key (a security key unique to the account).
+        if_deleted: Manually added accounts disappear from the command-line tool, and the sign-in address, email address, Secret Key and account password must be entered again. Without the Secret Key, it may not be possible to add the account again.
+        advice: Before changing anything here, confirm that you can get the account's Secret Key. Accounts signed in to through the 1Password desktop app are not recorded in this settings file. The .config/.op path is used only when the XDG_CONFIG_HOME environment variable points to .config. This folder contains account details, so it should not be shared.
+    sources:
+      - url: "https://www.1password.dev/cli/config-directories"
+        accessed: "2026-12-28"
+      - url: "https://www.1password.dev/cli/uninstall"
+        accessed: "2026-12-28"
+      - url: "https://www.1password.dev/cli/sign-in-manually"
+        accessed: "2026-12-28"
+
+  - id: gopass.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/gopass"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: gopass 設定與解密金鑰
+        purpose: 存放 gopass（以文字指令操作的密碼管理工具）的設定檔。選用 age（一種檔案加密方式）或 gopass 內建的 OpenPGP 加密時，用來解開密碼的私密金鑰也可能存放在這裡。
+        if_deleted: gopass 的設定會消失，另外加入或放在自訂位置的密碼庫需要重新指定。若私密金鑰存放在這裡且沒有另外備份，密碼庫裡的內容可能再也無法解開。
+        advice: 更動前請先確認密碼庫使用哪一種加密方式，以及金鑰是否另有備份。密碼庫本身預設存放在 LocalAppData 底下的 gopass 資料夾。這裡可能含有私密金鑰，不宜分享給他人。
+      en:
+        name: gopass Settings & Decryption Keys
+        purpose: Stores the settings file of gopass, a password manager operated with text commands. If age (a file encryption method) or gopass's built-in OpenPGP encryption is used, the private keys that unlock the passwords may be kept here as well.
+        if_deleted: gopass settings are lost, and password stores that were added separately or kept in a custom location must be set up again. If the private keys are kept here and were not backed up, the contents of the password store may never be readable again.
+        advice: Before changing anything here, check which encryption method the password store uses and whether the keys are backed up. The password store itself is kept in the gopass folder under LocalAppData by default. This folder may contain private keys, so it should not be shared.
+    sources:
+      - url: "https://github.com/gopasspw/gopass/blob/202af3d30b24fbc59fd303d33691756a321558ee/docs/config.md?plain=1#L62"
+        accessed: "2026-12-28"
+      - url: "https://github.com/gopasspw/gopass/blob/202af3d30b24fbc59fd303d33691756a321558ee/pkg/appdir/appdir_windows.go#L8-L21"
+        accessed: "2026-12-28"
+      - url: "https://github.com/gopasspw/gopass/blob/202af3d30b24fbc59fd303d33691756a321558ee/internal/config/location.go#L15-L25"
+        accessed: "2026-12-28"
+      - url: "https://github.com/gopasspw/gopass/blob/202af3d30b24fbc59fd303d33691756a321558ee/internal/backend/crypto/age/age.go#L89"
+        accessed: "2026-12-28"
+      - url: "https://github.com/gopasspw/gopass/blob/202af3d30b24fbc59fd303d33691756a321558ee/internal/backend/crypto/gpg/openpgp/openpgp.go#L163-L176"
+        accessed: "2026-12-28"
+
+  - id: gopass.password-stores
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/gopass"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: gopass 密碼庫與快取
+        purpose: gopass（以文字指令操作的密碼管理工具）預設存放密碼庫的位置，加密過的密碼就在其中的 stores 資料夾。這裡也放有快取（可加快執行的暫存資料）。
+        if_deleted: 存放在這裡的密碼庫會消失。若沒有同步到其他裝置或遠端版本庫（保存檔案與修改紀錄的線上空間），也沒有備份，裡面的密碼可能無法取回。
+        advice: 更動前請先確認密碼庫是否已同步或備份。若使用者資料夾底下已有 .password-store 資料夾，主要密碼庫可能沿用那個位置，而不在這裡。
+      en:
+        name: gopass Password Stores & Cache
+        purpose: The default location where gopass, a password manager operated with text commands, keeps password stores. The encrypted passwords are in the stores folder inside it. Cached data (temporary data that can speed things up) is also kept here.
+        if_deleted: Password stores kept here are lost. If they were not synced to another device or a remote repository (online space that keeps files and their change history) and there is no backup, the passwords in them may be unrecoverable.
+        advice: Before changing anything here, confirm that the password stores are synced or backed up. If a .password-store folder already exists in the user's home folder, the main password store may use that location instead of this one.
+    sources:
+      - url: "https://github.com/gopasspw/gopass/blob/202af3d30b24fbc59fd303d33691756a321558ee/pkg/appdir/appdir_windows.go#L23-L51"
+        accessed: "2026-12-28"
+      - url: "https://github.com/gopasspw/gopass/blob/202af3d30b24fbc59fd303d33691756a321558ee/internal/config/location.go#L27-L68"
+        accessed: "2026-12-28"
+      - url: "https://github.com/gopasspw/gopass/blob/202af3d30b24fbc59fd303d33691756a321558ee/internal/cache/disk.go#L32"
+        accessed: "2026-12-28"
