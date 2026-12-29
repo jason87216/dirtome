@@ -2040,3 +2040,251 @@ rules:
         accessed: "2026-12-28"
       - url: "https://www.electronjs.org/docs/latest/api/app#appgetpathname"
         accessed: "2026-12-28"
+
+  - id: withsecure.program-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/F-Secure"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WithSecure 防護軟體共用元件
+        purpose: 企業防護軟體 WithSecure 在這台電腦上的共用資料夾，沿用 F-Secure 這個名稱。官方把它列為防護程式執行檔所在的位置之一。
+        if_deleted: 放在這裡的程式元件會缺少，防護功能可能無法正常運作。官方未說明缺少的內容會不會自動補回。
+        advice: 公司電腦上的防護軟體通常由資訊管理人員統一管理。另一部分程式檔案放在 Program Files (x86) 底下的 F-Secure 資料夾。
+      en:
+        name: WithSecure Shared Components
+        purpose: A folder shared by everyone on this computer for the WithSecure business security software, which keeps the F-Secure folder name. The official documentation lists it as one of the places where the security program's executable files are located.
+        if_deleted: Program components stored here go missing, and protection may stop working properly. The official documentation does not say whether missing content is restored automatically.
+        advice: Security software on work computers is usually managed centrally by IT administrators. Other program files are kept in the F-Secure folder under Program Files (x86).
+    sources:
+      - url: "https://support.withsecure.com/en/support-articles/list-of-all-withsecure-processes-and-the-folders-they-are-located-in-a-windows-system/"
+        accessed: "2026-12-29"
+
+  - id: withsecure.scan-reports
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/F-Secure"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WithSecure 掃描報告
+        purpose: 企業防護軟體 WithSecure 替目前使用者保存資料的資料夾，已知內容是 AntiVirus 底下 ScanningReports 子資料夾裡的病毒掃描報告。
+        if_deleted: 過去的掃描報告可能無法再從這台電腦查看。其他內容與完整影響，尚未查得官方說明。
+        advice: 由 Elements 管理平台（企業集中管理防護軟體的網站）管理的電腦，最近一次掃描報告也能在平台上查看。
+      en:
+        name: WithSecure Scan Reports
+        purpose: A folder where the WithSecure business security software keeps data for the current user. Its known content is virus scan reports, in the ScanningReports subfolder under AntiVirus.
+        if_deleted: Past scan reports may no longer be viewable from this computer. No official description was found of the other contents or the full effect.
+        advice: On computers managed through the Elements portal, a website businesses use to manage their security software centrally, the latest scan report can also be viewed there.
+    sources:
+      - url: "https://support.withsecure.com/en/support-articles/how-to-create-a-targeted-scheduled-scanning-task-for-elements-endpoint-protection/"
+        accessed: "2026-12-29"
+
+  - id: filezilla-server.settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/filezilla-server"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FileZilla Server 伺服器設定
+        purpose: 檔案傳輸伺服器軟體 FileZilla Server 與 FileZilla Pro Enterprise Server 在使用預設的 Windows 系統帳號（SYSTEM）以背景服務運作時，存放伺服器設定檔的預設位置。
+        if_deleted: 管理者調整過的伺服器設定會遺失，沒有備份時可能無法取回，連線服務也可能因此無法照原本方式運作。
+        advice: 若服務改用自訂帳號執行，設定檔可能放在該帳號的 LocalAppData，管理者也可以把設定檔改放到其他資料夾。管理介面自己的設定另外放在 LocalAppData 底下的 filezilla-server-gui；只用來連線到別人伺服器的 FileZilla 用戶端，資料也不在這裡。
+      en:
+        name: FileZilla Server Settings
+        purpose: The default location where the file transfer server programs FileZilla Server and FileZilla Pro Enterprise Server keep their server configuration files when running as a Windows service under the default SYSTEM account.
+        if_deleted: Server settings changed by the administrator are lost and may be unrecoverable without a backup. The connection service may also stop working the way it did before.
+        advice: If the service runs under a custom account, configuration files may be in that account's LocalAppData instead, and administrators can also move them to another folder. The administration interface keeps its own settings in filezilla-server-gui under LocalAppData. The FileZilla client, which only connects to other servers, does not keep its data here either.
+    sources:
+      - url: "https://filezillapro.com/docs/server/faq-server/filezilla-servers-configuration-files/"
+        accessed: "2026-12-29"
+      - url: "https://filezillapro.com/docs/server/faq-server/how-to-change-configuration-files-are-stored/"
+        accessed: "2026-12-29"
+
+  - id: keepass.user-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/KeePass"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: KeePass 個人設定
+        purpose: 密碼管理程式 KeePass 安裝版替目前使用者保存個人設定的資料夾。2.x 版的設定檔是 KeePass.config.xml，1.x 版則是 KeePass.ini。
+        if_deleted: 個人調整過的程式設定會遺失，沒有備份時可能需要重新設定。
+        advice: 存放密碼的資料庫是另外的檔案（副檔名通常是 .kdbx 或 .kdb），沒有固定位置，通常不在這裡；如果當初存在這個資料夾，刪除時會一併消失。可攜版（不需安裝的版本）通常把設定存在程式所在的資料夾。
+      en:
+        name: KeePass Personal Settings
+        purpose: The folder where the installed version of the KeePass password manager keeps the current user's settings. The settings file is KeePass.config.xml in version 2.x and KeePass.ini in version 1.x.
+        if_deleted: Personal program settings are lost and may have to be set up again without a backup.
+        advice: The database that holds your passwords is a separate file, usually ending in .kdbx or .kdb. It has no fixed location and is usually not here. If it was saved in this folder, it is lost along with it. The portable version, which needs no installation, usually keeps its settings in the program's own folder.
+    sources:
+      - url: "https://keepass.info/help/base/configuration.html"
+        accessed: "2026-12-29"
+      - url: "https://keepass.info/help/base/cmdline.html"
+        accessed: "2026-12-29"
+
+  - id: citrix.workspace-user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/ICAClient"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Citrix 遠端連線個人設定
+        purpose: Citrix 用戶端（用來開啟公司遠端桌面與應用程式的軟體）替目前使用者保存連線設定的資料夾，例如 APPSRV.INI 可指定遠端連線使用的鍵盤語言。
+        if_deleted: 個人調整過的連線設定（例如鍵盤語言）會遺失，沒有備份時可能需要重新設定。程式會不會自動重建預設檔案，尚未查得官方說明。
+        advice: 公司電腦上的這些設定可能由資訊管理人員調整過，用來配合公司的遠端環境。
+      en:
+        name: Citrix Personal Connection Settings
+        purpose: A folder where the Citrix client, which opens a company's remote desktops and apps, keeps connection settings for the current user. For example, APPSRV.INI can set the keyboard language used in remote sessions.
+        if_deleted: Personally adjusted connection settings, such as the keyboard language, are lost and may have to be set up again without a backup. No official description was found of whether the program recreates the default files automatically.
+        advice: On work computers, IT administrators may have adjusted these settings to suit the company's remote environment.
+    sources:
+      - url: "https://support.citrix.com/external/article/CTX129166/how-to-change-the-default-keyboard-langu.html"
+        accessed: "2026-12-29"
+      - url: "https://support.citrix.com/external/article/CTX115648/error-the-network-connection-to-your-app.html"
+        accessed: "2026-12-29"
+
+  - id: citrix.workspace-local-install
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Citrix"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Citrix Workspace 個人安裝檔案
+        purpose: Citrix Workspace（用來開啟公司遠端桌面與應用程式的軟體）只為目前使用者安裝時，程式放在這裡的 ICA Client 子資料夾，安裝紀錄則放在 Logs 子資料夾。
+        if_deleted: 以個人方式安裝的 Citrix Workspace 會缺少程式檔案而無法執行，可能需要重新安裝。
+        advice: 由系統管理員為整台電腦安裝時，程式放在 Program Files 或 Program Files (x86) 底下的 Citrix 資料夾；這種情況下，這個資料夾還會存放哪些內容，尚未查得官方說明。
+      en:
+        name: Citrix Workspace Per-User Installation
+        purpose: When Citrix Workspace, which opens a company's remote desktops and apps, is installed only for the current user, the program is kept in the ICA Client subfolder here and installation logs are kept in the Logs subfolder.
+        if_deleted: A Citrix Workspace app installed for the current user loses its program files, cannot run and may need to be reinstalled.
+        advice: When an administrator installs it for the whole computer, the program is kept in the Citrix folder under Program Files or Program Files (x86). No official description was found of what else this folder holds in that case.
+    sources:
+      - url: "https://docs.citrix.com/us/en/citrix-workspace-app-for-windows/2607-ltsr/install.html"
+        accessed: "2026-12-29"
+
+  - id: tightvnc.program-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/TightVNC"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TightVNC 共用資料夾
+        purpose: 遠端操作電腦的軟體 TightVNC 2.8.85 安裝程式建立的共用資料夾，可供伺服器寫入共用執行紀錄檔使用；沒有啟用或寫入紀錄時可能是空的。
+        if_deleted: 既有的執行紀錄會消失，對不同版本的完整影響與是否會自動重建尚未確認。
+        advice: 上述位置與紀錄用途係核對官方 2.8.85 固定版本原始碼封裝檔得知；較新版本的行為與實際存放內容可能不同。
+      en:
+        name: TightVNC Shared Folder
+        purpose: A computer-wide folder created by the TightVNC 2.8.85 installer (remote desktop software) that can hold shared server log files. When logging is not active or no logs have been written, it may be empty.
+        if_deleted: Existing log files are lost. Full effects across versions and whether the folder is automatically recreated are unconfirmed.
+        advice: This path and logging role were verified from the official 2.8.85 fixed-version source archive; newer versions may behave differently or store other files.
+    sources:
+      - url: "https://www.tightvnc.com/download/2.8.85/tightvnc-2.8.85-src-gpl.zip"
+        accessed: "2026-12-29"
+      - url: "https://www.tightvnc.com/whatsnew.php"
+        accessed: "2026-12-29"
+
+  - id: cisco.secure-client-program-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Cisco/Cisco Secure Client"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cisco Secure Client 共用設定資料夾
+        purpose: Cisco Secure Client（公司或學校常用的遠端連線與資安軟體，前身為 AnyConnect）供整台電腦共用的資料夾。內容包括 VPN（透過加密通道連回內部網路）的連線設定檔、各項附加功能模組的設定，以及軟體更新紀錄。這裡也可能存放登入前需要套用的共用偏好設定，例如是否在程式啟動時自動連線。
+        if_deleted: VPN 的部分功能可能無法使用，附加模組也可能停止運作。例如缺少 Secure Access 模組的設定檔時，軟體會顯示「Profile is missing」。部分 VPN 設定檔可在連線時由伺服器重新下載，其他設定可能需要由管理單位重新提供。存放在這裡的自訂連線偏好也可能遺失。
+        advice: 實際內容依安裝的模組而異，設定檔通常由公司或學校的資訊人員配發。舊版 AnyConnect 使用另一個名稱的資料夾。
+      en:
+        name: Cisco Secure Client Shared Settings Folder
+        purpose: A computer-wide folder used by Cisco Secure Client (remote connection and security software common in companies and schools, formerly AnyConnect). It holds connection profiles for the VPN (an encrypted link back to an internal network), settings for optional feature modules, and a software update log. It may also store shared preferences that apply before sign-in, such as whether to connect automatically when the client starts.
+        if_deleted: Some VPN features may become unavailable and optional modules may stop working. For example, when the profile for the Secure Access module is missing, the software shows "Profile is missing". Some VPN profiles can be downloaded again from the server when connecting, while other settings may have to be provided again by the managing organization. Customized connection preferences stored here may also be lost.
+        advice: The actual contents depend on which modules are installed, and the profiles are usually distributed by the IT staff of a company or school. Older AnyConnect versions use a folder with a different name.
+    sources:
+      - url: "https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secure-Client-5/admin/guide/b-cisco-secure-client-admin-guide-5-1/deploy-anyconnect.html"
+        accessed: "2026-12-29"
+      - url: "https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secure-Client-5/admin/guide/b-cisco-secure-client-admin-guide-5-1/anyconnect-profile-editor.html"
+        accessed: "2026-12-29"
+      - url: "https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/secure-client-windows-mac-linux-intro/manual-installation-of-cisco-secure-client-windows-and-macos.html"
+        accessed: "2026-12-29"
+
+  - id: cisco.anyconnect-program-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Cisco/Cisco AnyConnect Secure Mobility Client"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cisco AnyConnect 共用設定資料夾
+        purpose: Cisco AnyConnect（公司或學校常用的遠端連線軟體，後來改名為 Cisco Secure Client）供整台電腦共用的資料夾。內容包括 VPN（透過加密通道連回內部網路）的連線設定檔、記錄本機安全設定的 AnyConnectLocalPolicy.xml，以及附加功能模組的設定。
+        if_deleted: 缺少 VPN 連線設定檔時，自動連線等部分功能無法使用。本機安全設定檔不會由 VPN 伺服器配發，自訂過的內容需要重新安裝或由管理單位重新提供。
+        advice: 上述內容依據 AnyConnect 4.0 版的官方管理手冊，其他版本可能不同。改名後的 Cisco Secure Client 使用另一個名稱的資料夾。
+      en:
+        name: Cisco AnyConnect Shared Settings Folder
+        purpose: A computer-wide folder used by Cisco AnyConnect (remote connection software common in companies and schools, later renamed Cisco Secure Client). It holds connection profiles for the VPN (an encrypted link back to an internal network), AnyConnectLocalPolicy.xml, which records local security settings, and settings for optional feature modules.
+        if_deleted: Without a VPN connection profile, some features such as automatic connection are unavailable. The local security settings file is not distributed by the VPN server, so customized content has to be installed again or provided again by the managing organization.
+        advice: This description is based on the official administrator guide for AnyConnect 4.0, and other versions may differ. The renamed Cisco Secure Client uses a folder with a different name.
+    sources:
+      - url: "https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/anyconnect40/administration/guide/b_AnyConnect_Administrator_Guide_4-0/anyconnect-profile-editor.html"
+        accessed: "2026-12-29"
+      - url: "https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/anyconnect40/administration/guide/b_AnyConnect_Administrator_Guide_4-0/deploy-anyconnect.html"
+        accessed: "2026-12-29"

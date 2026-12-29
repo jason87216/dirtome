@@ -493,3 +493,114 @@ rules:
         accessed: "2026-12-28"
       - url: "https://learn.microsoft.com/en-us/windows/apps/develop/data/store-and-retrieve-app-data"
         accessed: "2026-12-28"
+
+  - id: amd.installer-extraction
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SystemDrive}/AMD"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AMD 安裝程式解壓縮資料夾
+        purpose: AMD 安裝程式暫時解開安裝檔案的位置。依 AMD 的 HIP SDK（開發顯示卡運算程式的工具）安裝說明，安裝完成後已安裝的元件不依賴這裡的檔案，安裝程式也會移除暫存解壓檔。
+        if_deleted: 安裝還在進行時刪除，安裝可能失敗；若使用者自行把這裡選為安裝目的地，刪除會影響已安裝的軟體。其他 AMD 軟體留在這裡的檔案是否還會用到，尚未查得官方說明。
+        advice: 這個資料夾與 LocalAppData 底下的 AMD 資料夾是不同位置，用途也不同。
+      en:
+        name: AMD Installer Extraction Folder
+        purpose: The place where AMD installers temporarily unpack installation files. According to AMD's installation guide for the HIP SDK, a toolkit for developing programs that compute on graphics cards, installed components do not depend on these files after installation completes and the installer removes the temporary unpacked files.
+        if_deleted: Deleting it while an installation is in progress may cause that installation to fail, and if the user chose this folder as the installation target, deleting it affects the installed software. No official description was found of whether files left here by other AMD software are needed later.
+        advice: This folder is separate from the AMD folder under LocalAppData and serves a different purpose.
+    sources:
+      - url: "https://rocm.docs.amd.com/projects/install-on-windows/en/latest/install/install.html"
+        accessed: "2026-12-29"
+
+  - id: logitech.options-plus-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Logishrd/LogiOptionsPlus"
+        - "{ProgramData}/Logishrd/LogiOptionsPlus"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Logitech Options+ 相關資料
+        purpose: 羅技滑鼠與鍵盤設定軟體 Logitech Options+ 的資料夾，分別位於目前使用者的資料區與整台電腦共用的資料區。官方說明解除安裝後，這裡可能留下殘餘檔案。
+        if_deleted: 軟體仍在使用時刪除的影響，尚未查得官方說明；按鍵或裝置的個人設定可能受到影響。
+        advice: 官方只在完整移除軟體的步驟中提到這兩個位置，沒有列出裡面存放的內容。
+      en:
+        name: Logitech Options+ Related Data
+        purpose: Folders for Logitech Options+, the settings software for Logitech mice and keyboards. One is in the current user's data area and the other in the area shared by the whole computer. The official instructions note that leftover files may remain here after uninstalling.
+        if_deleted: No official description was found of the effect of deleting them while the software is still in use. Personal button or device settings may be affected.
+        advice: The official documentation mentions these two locations only in the steps for removing the software completely and does not list what they contain.
+    sources:
+      - url: "https://support.logi.com/hc/en-us/articles/26832619554711-How-do-I-completely-uninstall-Logitech-Options-and-Options-and-reinstall-them-on-Windows-and-macOS"
+        accessed: "2026-12-29"
+
+  - id: logitech.plugin-service
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Logi"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Logi 外掛與個人設定
+        purpose: 羅技外掛服務（LogiPluginService，讓 Logitech Options+ 等軟體使用外掛功能的元件）在目前使用者帳號下的資料夾，包含安裝於此的外掛程式（Plugins 子資料夾）與可由使用者編輯的個人設定檔（如 LoupedeckSettings.ini）。
+        if_deleted: 放在這裡的外掛程式與個人設定會遺失，依賴它們的外掛功能可能無法使用，可能需要重新安裝外掛或軟體。
+        advice: 整台電腦共用的 ProgramData/Logi 是另一個資料夾；官方在完整移除 Logitech Options+ 的步驟中也有列出這兩個位置。
+      en:
+        name: Logi Plugins and Personal Settings
+        purpose: The current user's folder for LogiPluginService, Logitech's plugin service that lets software such as Logitech Options+ use add-on features. It holds plugins installed here (in the Plugins subfolder) and user-editable settings files such as LoupedeckSettings.ini.
+        if_deleted: Plugins and personal settings kept here are lost, and plugin features that depend on them may stop working. Plugins or the software may need to be reinstalled.
+        advice: The machine-wide ProgramData/Logi folder is a separate location. Official instructions for completely removing Logitech Options+ list both locations.
+    sources:
+      - url: "https://support.logi.com/hc/en-us/articles/26832619554711-How-do-I-completely-uninstall-Logitech-Options-and-Options-and-reinstall-them-on-Windows-and-macOS"
+        accessed: "2026-12-29"
+      - url: "https://logitech.github.io/actions-sdk-docs/csharp/plugin-development/introduction/"
+        accessed: "2026-12-29"
+      - url: "https://logitech.github.io/actions-sdk-docs/csharp/plugin-features/install-and-uninstall/"
+        accessed: "2026-12-29"
+      - url: "https://logitech.github.io/actions-sdk-docs/csharp/icons/icon-editor/"
+        accessed: "2026-12-29"
+
+  - id: logitech.program-data-logi
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Logi"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Logi 全機共用資料
+        purpose: 羅技外掛服務（LogiPluginService）與 Logitech Options+ 等軟體在整台電腦共用資料區的資料夾。官方在完整移除與重新安裝軟體的說明中列出了這個位置。
+        if_deleted: 軟體仍在使用時刪除的確切影響尚未查得官方說明，相關外掛或裝置功能可能受到影響。
+        advice: 官方文件只列出這個位置，沒有說明裡面所有檔案的用途。個別使用者的外掛與設定另外存放在 LocalAppData/Logi。
+      en:
+        name: Logi Machine-Wide Data
+        purpose: A folder in the computer-wide data area associated with Logitech's plugin service (LogiPluginService) and software such as Logitech Options+. Official instructions for completely removing and reinstalling the software list this location.
+        if_deleted: No official description was found of the exact effect of deleting it while the software is still in use. Related plugin or device features may be affected.
+        advice: Official documentation lists this location without describing the purpose of every file inside. Per-user plugins and settings are kept separately in LocalAppData/Logi.
+    sources:
+      - url: "https://support.logi.com/hc/en-us/articles/26832619554711-How-do-I-completely-uninstall-Logitech-Options-and-Options-and-reinstall-them-on-Windows-and-macOS"
+        accessed: "2026-12-29"

@@ -485,3 +485,33 @@ rules:
         accessed: "2026-12-28"
       - url: "https://moonrepo.dev/install/proto.ps1"
         accessed: "2026-12-28"
+
+  - id: mathworks.matlab-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/MathWorks/MATLAB"
+        - "{RoamingAppData}/MathWorks/MATLAB/R20??a"
+        - "{RoamingAppData}/MathWorks/MATLAB/R20??b"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MATLAB 個人設定資料夾
+        purpose: 數值計算軟體 MATLAB 與相關 MathWorks 產品存放個人設定的預設位置，內容包括偏好設定、收藏的常用指令，以及視窗版面配置。每個版本各有一個以版本名稱命名的子資料夾，例如 R2025a。
+        if_deleted: MATLAB 啟動時通常會重新建立設定資料夾。若無法使用原本的位置，部分情況下會改用暫存資料夾。自訂的偏好設定、收藏指令與版面配置可能遺失，沒有備份時能否找回尚未確認。
+        advice: 解除安裝 MATLAB 時，移除這個資料夾的選項預設沒有勾選，因此電腦上已沒有 MATLAB 時，資料夾仍可能留著。
+      en:
+        name: MATLAB Personal Settings Folder
+        purpose: The default location where MATLAB (numerical computing software) and related MathWorks products keep personal settings, including preferences, saved favorite commands and window layouts. Each release has its own subfolder named after the release, such as R2025a.
+        if_deleted: MATLAB normally recreates its settings folder at startup. If the original location is unavailable, it may use a temporary folder in some circumstances. Customized preferences, favorite commands and layouts may be lost, and recovery without a backup is unconfirmed.
+        advice: When MATLAB is uninstalled, the option to remove this folder is not selected by default, so the folder may remain on a computer that no longer has MATLAB.
+    sources:
+      - url: "https://www.mathworks.com/help/matlab/ref/prefdir.html"
+        accessed: "2026-12-29"
+      - url: "https://www.mathworks.com/help/matlab/matlab_env/where-matlab-stores-settings.html"
+        accessed: "2026-12-29"

@@ -1008,3 +1008,31 @@ rules:
         accessed: "2026-12-29"
       - url: "https://github.com/beetbox/beets/blob/a0daf3ff199d293c35e92baee3eae199410e2751/docs/reference/config.rst?plain=1#L1321-L1335"
         accessed: "2026-12-29"
+
+  - id: cockos.reaper-user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/REAPER"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: REAPER 使用者資料與設定
+        purpose: 錄音與音樂製作軟體 REAPER 存放個人資料的資料夾。內容包括偏好設定、視窗版面、最近使用的專案清單、軟體註冊資料、外掛（擴充音效或樂器的附加程式）的自訂預設值，以及使用者建立的效果組合、專案與音軌範本、指令碼（自動執行操作的小程式）和佈景主題。
+        if_deleted: 個人設定、註冊資料，以及只存放在這裡的預設值、範本、效果組合與指令碼會遺失，沒有備份時可能無法找回。
+        advice: 可攜式安裝（把程式與設定放在同一個自選資料夾的安裝方式）有自己的設定，不使用這裡的設定檔。專案與錄音檔的存放位置可另外指定，不一定在這個資料夾內。
+      en:
+        name: REAPER User Data and Settings
+        purpose: The folder where REAPER (audio recording and music production software) keeps personal data. It holds preferences, window layouts, the list of recent projects, product registration data and custom presets for plug-ins (add-on effects or instruments), as well as effect chains, project and track templates, scripts (small programs that automate tasks) and themes created or added by the user.
+        if_deleted: Personal settings, registration data, and any presets, templates, effect chains and scripts stored only here are lost and may be unrecoverable without a backup.
+        advice: A portable installation (one that keeps the program and its settings together in a chosen folder) has its own settings and does not use the settings files here. The locations for projects and recordings can be set separately, so they are not necessarily in this folder.
+    sources:
+      - url: "https://www.reaper.fm/sdk/walter/images.php"
+        accessed: "2026-12-29"
+      - url: "https://dlx.reaper.fm/userguide/html/"
+        accessed: "2026-12-29"

@@ -1,6 +1,6 @@
 # 待收集資料夾清單（Windows）
 
-建立日期：2026-12-22（最後更新：2026-12-29）。Wave 1–7 全部可查證快道項目皆已完成收錄與獨立複核（目前全庫 **1,005 條**有效 Windows 規則）；下方保留尚待 E3 乾淨環境實測項目與後續細化追蹤清單。
+建立日期：2026-12-22（最後更新：2026-12-29）。Wave 1–8 全部可查證快道、瀏覽器補證與實機高頻補漏項目皆已完成收錄與跨模型獨立審查（目前全庫 **1,050 條**有效 Windows 規則）；下方保留尚待乾淨虛擬機 E3 實測項目與後續細化追蹤清單。
 
 > 未標記 ✅ 的路徑與來源方向都是**選題假設，尚未查證**。收錄時依 [WORKFLOW.md](WORKFLOW.md) 逐欄查證，查無實證的欄位填 `unknown`。部分項目位於現有總目錄規則底下（如 `{RoamingAppData}/Microsoft`），目的是補上更精確的子資料夾說明。
 
@@ -25,7 +25,7 @@
 | 3 | ✅ | `{Windows}/SoftwareDistribution` | Windows Update 下載區（`windows.software-distribution`） | 已收錄（E1 複核通過） |
 | 4 | ✅ | `{SystemDrive}/$Recycle.Bin` | 資源回收筒（`windows.recycle-bin`） | 已收錄（E1 複核通過） |
 | 5 | ✅ | `{SystemDrive}/System Volume Information` | 還原點與磁碟中繼資料（`windows.system-volume-information`） | 已收錄（E1 複核通過） |
-| 6 | P1 | `{SystemDrive}/$WinREAgent`、`{SystemDrive}/$Windows.~WS`（✅ `$WINDOWS.~BT` 已收錄為 `windows.upgrade-working-folder`） | 升級與修復環境暫存 | Microsoft Learn（Windows 安裝、WinRE）或 E3 實測 |
+| 6 | ✅／P1 | `{SystemDrive}/$WinREAgent`（✅ `windows.winre-agent`，保守 ⚪ 待乾淨 VM 補證）、`$WINDOWS.~BT`（✅）；`{SystemDrive}/$Windows.~WS`（待乾淨 VM） | 升級與修復環境暫存 | `$WinREAgent` 已收錄單機觀察 ⚪；`$Windows.~WS` 續待乾淨 VM E3 實測 |
 | 7 | ✅ | `{SystemDrive}/Recovery` | 修復環境自訂資料夾（`windows.recovery`） | 已收錄（E1 複核通過） |
 | 8 | ✅ | `{SystemDrive}/PerfLogs` | 效能記錄（`windows.perflogs`） | 已收錄（E1 複核通過） |
 | 9 | ✅ | `{Windows}/Temp` | 系統暫存（`windows.temp`） | 已收錄（E1 複核通過） |
@@ -40,7 +40,7 @@
 |---|---|---|---|---|
 | 13 | ✅ | `{RoamingAppData}/Microsoft/Windows/Start Menu` | 開始功能表捷徑（`windows.start-menu`） | 已收錄（E1 複核通過） |
 | 14 | ✅ | `{RoamingAppData}/Microsoft/Windows/Recent` | 最近使用項目（`windows.recent-items`） | 已收錄（E1 複核通過） |
-| 15 | P1 | `{LocalAppData}/Microsoft/Windows/Explorer` | 縮圖與圖示快取 | **需 E3 乾淨環境實測**（缺單一微軟文件明寫快取路徑） |
+| 15 | ✅ | `{LocalAppData}/Microsoft/Windows/Explorer` | 縮圖與圖示快取（`windows.explorer-thumbnail-icon-cache`，保守 ⚪） | 已收錄（單機唯讀觀察 ＋ Microsoft 縮圖文件，續待乾淨 VM E3 補證） |
 | 16 | ✅ | `{LocalAppData}/Microsoft/Windows/INetCache` | 系統網路快取（`windows.inetcache`） | 已收錄（E1 複核通過） |
 | 17 | ✅ | `{RoamingAppData}/Microsoft/Signatures` | Outlook 簽名檔（`microsoft-outlook.signatures`） | 已收錄（E1 複核通過） |
 | 18 | ✅ | `{LocalAppData}/Microsoft/Outlook` | Outlook 離線資料檔 OST（`microsoft-outlook.local-data`） | 已收錄（E1 複核通過） |
@@ -102,7 +102,7 @@
 | 54 | ✅ | `{ProgramData}/Battle.net` | Battle.net 資料（`blizzard.battlenet-data`） | 已收錄（E1 複核通過） |
 | 55 | ✅ | `{ProgramFiles}/EA Games`（`ea.games`；`EA Desktop` 待續補） | EA 遊戲安裝目錄 | 已收錄（E1 複核通過） |
 | 56 | ✅ | `{ProgramFilesX86}/Ubisoft/Ubisoft Game Launcher` | Ubisoft Connect（`ubisoft.connect`） | 已收錄（E1 複核通過） |
-| 57 | P1 | `{SystemDrive}/NVIDIA`、`{SystemDrive}/AMD` | 顯示卡驅動解壓暫存 | NVIDIA／AMD 支援頁或 E3 實測 |
+| 57 | ✅／P1 | `{SystemDrive}/AMD`（✅ `amd.installer-extraction`，保守 ⚪）；`{SystemDrive}/NVIDIA`（待乾淨 VM） | 顯示卡驅動解壓暫存 | `C:\AMD` 已以 AMD HIP SDK E1 收錄；`C:\NVIDIA` 缺一手文件續待 E3 實測 |
 
 ## 7. 雲端同步、生產力與創作（7）
 
@@ -129,6 +129,7 @@
 - **Wave 5 AI／開發／文書／安全工具擴充（2026-12-24，已完成 ✅）**：依既有分類搜尋候選，新增 **94 條**有效規則（`dev_ai.yaml` 24、新檔 `dev_ai_apps.yaml` 23、新檔 `dev_web_dotnet.yaml` 25、`office_notes.yaml` 11、`security_net.yaml` 11；🔴 67｜🟡 3｜🟢 12｜⚪ 12）。2 組獨立複核結果為 69 PASS、25 FIX，全部處理完畢（`lyx.user-data` 改為收窄至 `lyx2.*`），其中 5 條因混放使用者資料升級為 🔴（`insightface.home`、`llama-index.cache`、`selenium.manager-cache`、`powershell.core-local-data`、`nx.user-data`）。Codex 最終審查後再收斂 4 條：`angular.build-cache` 因來源只涵蓋 `.angular/cache` 由 🟢 改 ⚪、`nx.task-cache` 移除無法辨識的 `**/.nx/cache`、`nx.workspace-folder` 補 `nx.json` 條件、`lyx.user-data` 收窄。新增 210 條契約案例並完成 `revision 11` 本機打包，全庫達 **719 條**。
 - **Wave 6 系統深層／硬體周邊／DAW 與 3D／嵌入式與遊戲生態擴充（2026-12-28，已完成 ✅）**：以雙組研究員盤點排重 **125 項**全新候選（`fast` 113、`slow` 12），分 6A（4 檔 52 項）與 6B（5 檔 61 項）平行撰寫，共新增 **127 條**有效規則（新檔 `hardware_sys.yaml` 16、`creative_audio.yaml` 16、`dev_embedded_sci.yaml` 16，並擴充 `system.yaml` 15、`security_net.yaml` 14、`gaming_media.yaml` 14、`apps.yaml` 13、`creative.yaml` 13、`dev_editors.yaml` 10；🔴 101｜🟡 3｜🟢 3｜⚪ 20）。經 4 組獨立複核與 1 組 **Codex 跨模型終審**處理全部發現：`windows.cryptnet-url-cache` 由 🟢 收緊為 ⚪、`0ad.cache` 與 `0ad.local-data` 因暫存存檔與舊版重播升為 🔴、`microsoft-power-bi.desktop-data` 與 `komorebi.local-data` 由 ⚪ 升級為 🔴、`windows.disc-burning-staging` 收窄為內層 `Burn/Burn` `subtree`、`eartrumpet.package-data` 改精確套件家族名、`houdini.user-preferences` 與 `zbrush.public-data` 收窄萬用字元、`steelseries.program-data` 移除易混淆子路徑，並補齊 `ida.user-directory`、`moonrepo.proto-home`、`wabbajack.local-data`、`digikam.local-data` 等關鍵細節。已補齊 **309 條**契約測試案例（累計 **1,737 條** `match_cases`）並完成 `revision 12` 本機打包，全庫達 **846 條**；另將 12 項 `slow`（Logitech Options+、Citrix Workspace、AnyDesk、Cisco Secure Client、KeePass 2.x、Unreal Engine DDC、Unity、Autodesk Fusion、EA App、Rockstar Games、Riot Games、MATLAB）與查證無一手依據之路徑（RetroArch、`{LocalAppData}/DisplayCAL`、`{LocalAppData}/GnuCash`、`{RoamingAppData}/waveterm`）轉列待 E3。
 - **Wave 7 跨模型（Claude 撰寫 → Codex 獨立審查）全面擴充（2026-12-28–29，已完成 ✅）**：以雙組研究員盤點排重 **146 項**全新候選（整合後 `fast` 134、`slow` 10），並追加 Wave 7C（跨工具 `.agents` 與主流 AI／IDE 專案隱藏設定夾 10 條），分 7A（4 檔 69 項：`system.yaml` 18、新檔 `media_players.yaml` 20、`utilities.yaml` 21、`security_net.yaml` 18）、7B（4 檔 65 項：`dev_infra.yaml` 16、`dev_languages.yaml` 22、`creative_audio.yaml` 16、`gaming_media.yaml` 18）與 7C（`dev_ai_apps.yaml` 6、`dev_editors.yaml` 4）平行撰寫，共新增 **159 條**有效規則，**正式突破千條門檻達 `1,005` 條**（🔴 810｜🟡 27｜🟢 52｜⚪ 116）。全面導入 **Codex (`gpt-6.3-astra`) 跨模型獨立審查**（5 組分區深審全數 159 條），套用 49 項發現修正：包含 `czkawka.local-cache`、`pytest.project-cache` 由 🟢 收緊為 ⚪、`vlang.build-cache` 因 `vpm.log` 由 🟢 收緊為 🟡、`nodejs.yarn-berry-global` 因 PnP 執行依賴由 🟡 升為 🔴、`windows.account-pictures` 與 `musicbrainz-picard.plugins` 由 ⚪ 升為 🔴、`surge-xt.factory-library` 與 `erlang.rebar3-cache` 依原始碼證據調整為 ⚪、`moonlight.cache`／`nuitka.cache`／`ente-auth.user-data`／`vfox.user-home`／`tmodloader.user-data` 收窄過寬或未實作路徑、`actual-budget.local-budgets`／`wesnoth.user-data`／`agent-skills.project` 補 `self_contains` 結構標記、`clementine.local-data` 補中層路徑、`tuxguitar.user-config` 對齊 `{UserProfile}/AppData/Roaming/tuxguitar`、`cursor.project-config` 移除 E4 論壇來源改採官方 `cursor.com/changelog` 與 `docs.grok.com`；其餘新增 🟢（`mpc-hc.shader-cache`、`moonlight.cache`、`ruff.project-cache`、`trivy.cache`、`dlang.dub-build-cache`、`pyinstaller.cache`、`mypy.project-cache`）與 4 條新 `subtree`（`windows.offline-files-cache`、`windows.windowsapps`、`windows.pictures-special-folders`、`86box.virtual-machines`）全數經原始碼或官方文件核實通過。已補齊 Wave 7 契約測試案例（新增 383 條、累計 **2,120 條** `match_cases`，並依使用者確認更新 2 條早期 `.cursor`/`.gemini` 專案層舊反例預期）並完成 `revision 13` 本機打包；另將 10 項 `slow`（AnyDesk、FileZilla Server、KeePass 2.x、foobar2000、TeamSpeak 3、REAPER、Burp Suite、Factorio、RimWorld、Stardew Valley）與查無實作依據之路徑（`{RoamingAppData}/Luanti`、`tModLoader-1.4.4`、WaveLab 403 說明頁）轉列待 E3／後續追蹤。
+- **Wave 8 真機高頻補漏 ＋ BACKLOG 閉源硬骨頭全面收網（2026-12-29，已完成 ✅）**：先以唯讀 `validator scan` 體檢 1,005 條規則在真機上的未命中熱區（抓出 12 組高頻系統／AI／工具通用缺口），再連同本清單積累之 33 項閉源／`slow` 項目（合計 45 項）進行雙組分流、瀏覽器實讀補證與跨模型撰寫／審查（Claude Opus 5.6 撰寫 → 3 組 Codex `gpt-6.3-astra` 獨立深審），共新增 **45 條**有效規則（`system.yaml` 10、`security_net.yaml` 9、`gaming_media.yaml` 7、`dev_ai_apps.yaml` 6、`hardware_sys.yaml` 4、`dev.yaml` 2、`comms_browsers.yaml` 2、`apps.yaml` 1、`media_players.yaml` 1、`dev_embedded_sci.yaml` 1、`creative.yaml` 1、`creative_audio.yaml` 1），全庫達 **`1,050` 條**（🔴 831｜🟡 27｜🟢 53｜⚪ 139）並建立首批 15 份零個資觀察紀錄（`evidence/<rule-id>.md`）。重點成果：(1) **補齊 33 條具一手官方來源（E1/E2）規則**（涵蓋 WhatsApp MSIX 精確 PFN、Unity ×4 含經核實成立之 🟢 `unity.upm-cache`、Factorio、Stardew Valley、foobar2000 v2、KeePass 2.x、FileZilla Server、Citrix Workspace ×2、VMware Tools、Azure Storage Explorer、WinSCP 舊版個人安裝、F-Secure/WithSecure ×2、Logitech Options+ 與 Logi 外掛服務、AMD `C:\AMD`、TeamSpeak 3 快取、`USOShared`、`claude-cli-nodejs`、`github-copilot.cli-local-app` 經 VS Code 原始碼升級為 🔴、`t3-code.startup-task` 與 `tightvnc.program-data` 均補齊官方原始碼，以及透過瀏覽器補證收錄之 **MATLAB**、**Cisco Secure Client**、**Cisco AnyConnect**、**Autodesk Roaming**、**REAPER**、**Razer ProgramData**）；(2) **補齊 12 條系統／AI 單機唯讀觀察 ⚪ 識別規則**（`USOPrivate`、`ProgramData/Packages`、`OneDrive` ×2、`Microsoft Help`、`regid.1991-06.com.microsoft`、`ProgramData/SoftwareDistribution`、`$WinREAgent`、`Windows/Explorer` 縮圖快取、`ProgramData/Claude`、`Antigravity` ×2，均附無個資 `evidence/*.md` 並誠實標記非乾淨 VM、未達正式 E3）；(3) **結案不收錄（1 項）**：RetroArch（官方原始碼 `1ac64460` 證實 Windows 預設讀寫程式目錄，不建立 `{RoamingAppData}/RetroArch`）；(4) **剩餘 14 項確切阻礙（含 Autodesk Local，保留待乾淨 VM E3）**：WeChat 4.x（`xwechat_files`）、CapCut（缺官方路徑頁）、`{SystemDrive}/NVIDIA`、`{SystemDrive}/$Windows.~WS`、Burp Suite（缺 Windows 路徑頁）、MSI Afterburner（官方無明文路徑頁）、RimWorld（僅論壇頁設 Cloudflare 驗證頁）、AnyDesk／`{LocalAppData}/Autodesk`／Unreal Engine DDC／Steam `shadercache`／Riot Games／EA App／Rockstar Games（本機網路層遭 `ERR_CONNECTION_RESET` 或 `ERR_SSL_PROTOCOL_ERROR` 阻斷）。已補齊 **96 條**契約測試案例（累計 **2,216 條** `match_cases`）並完成 `revision 14` 本機打包。
 
 ---
 
@@ -145,7 +146,7 @@
 | 67 | ✅ | `{Documents}/ShareX` | ShareX 截圖與設定（`sharex.personal-folder`） | 已收錄（E2 複核通過） |
 | 68 | ✅ | `{RoamingAppData}/WinRAR` | WinRAR 個人設定資料夾（`rarlab-winrar.user-config`，保守 ⚪） | 已收錄（E1 複核通過；主題路徑待 E3） |
 | 69 | ✅ | `{RoamingAppData}/FileZilla` | FileZilla 站台與設定（`filezilla-client.settings`） | 已收錄（E1 複核通過） |
-| 70 | ✅ | `{RoamingAppData}/WinSCP`、`…/WinSCP/Extensions`（`{LocalAppData}/WinSCP` 待 E3） | WinSCP 使用者安裝的擴充功能（`winscp.user-extensions`，保守 ⚪） | 已收錄（E1+E2 複核通過；`{LocalAppData}/WinSCP` 查無來源） |
+| 70 | ✅ | `{RoamingAppData}/WinSCP`、`…/WinSCP/Extensions`、`{LocalAppData}/WinSCP` | WinSCP 擴充功能與舊版個人安裝（`winscp.user-extensions`、`winscp.per-user-install`） | 已全數收錄（E1+E2 複核通過；舊版個人安裝目錄於 Wave 8 補齊） |
 | 71 | ✅ | `{RoamingAppData}/Microsoft/Windows/SendTo` | 右鍵「傳送到」選單項目（`windows.send-to`，保守 ⚪） | 已收錄（E1 複核通過） |
 
 ### W2-2. 辦公、筆記與閱讀（6）
@@ -164,7 +165,7 @@
 | # | P | 路徑樣式 | 項目 | 一手查證結果 |
 |---|---|---|---|---|
 | 78 | ✅ | `{RoamingAppData}/Signal` | Signal 電腦版訊息與設定（`signal.desktop-data`） | 已收錄（E2 複核通過） |
-| 79 | P0 | `{LocalAppData}/Packages/*WhatsApp*` | WhatsApp Windows 版資料 | **需 E3 乾淨環境實測**（官方網域無記載 `Packages` 路徑） |
+| 79 | ✅ | `{LocalAppData}/Packages/5319275A.WhatsAppDesktop_cv1g1gvanyjgm` | WhatsApp Windows 套件資料（`whatsapp.package-data`，保守 ⚪） | 已收錄（Microsoft Store 官方商品頁精確 PFN ＋ MSIX 文件，Wave 8 複核通過） |
 | 80 | ✅ | `{LocalAppData}/SynologyDrive` | Synology Drive 用戶端本機資料（`synology-drive.client-data`，保守 ⚪） | 已收錄（E1 複核通過；`log` 以外行為待 E3） |
 | 81 | ✅ | `{LocalAppData}/MEGAsync`、`{LocalAppData}/Mega Limited/MEGAsync` | MEGA 程式本體與帳號同步設定（`mega.desktop-program`、`mega.desktop-data`） | 已收錄（E2 複核通過，拆為兩條） |
 | 82 | ✅ | `{RoamingAppData}/Nextcloud` | Nextcloud 電腦版設定（`nextcloud.desktop-config`） | 已收錄（E1+E2 複核通過，複核收緊為 🔴） |
@@ -190,7 +191,7 @@
 | 92 | ✅ | `{UserProfile}/.kube` | Kubernetes 叢集連線設定（`kubernetes.kube-home`） | 已收錄（E1+E2 複核通過） |
 | 93 | ✅ | `{UserProfile}/.azure` | Azure CLI 設定與登入資料（`azure.cli-home`） | 已收錄（E1+E2 複核通過） |
 | 94 | ✅ | `{UserProfile}/.VirtualBox`、`{UserProfile}/VirtualBox VMs` | VirtualBox 全域設定與虛擬機磁碟（`virtualbox.global-config`、`virtualbox.machines`） | 已收錄（E1 複核通過，拆為兩條） |
-| 95 | ✅／P0 | `{Documents}/Virtual Machines`（✅ `vmware.workstation-machines`）；`{RoamingAppData}/VMware`（待 E3） | VMware Workstation 虛擬機與設定 | 虛擬機資料夾已收錄（E1 複核通過）；`{RoamingAppData}/VMware` 待 E3／人工核對 |
+| 95 | ✅ | `{Documents}/Virtual Machines`、`{RoamingAppData}/VMware` | VMware Workstation 虛擬機與工具設定（`vmware.workstation-machines`、`vmware.user-tools-config`） | 已全數收錄（Broadcom TechDocs E1 複核通過；`RoamingAppData/VMware` 於 Wave 8 補齊） |
 | 96 | ✅ | `{RoamingAppData}/DBeaverData` | DBeaver 資料庫連線與工作區（`dbeaver.data`） | 已收錄（E1+E2 複核通過） |
 | 97 | ✅ | `{RoamingAppData}/Postman`、`{LocalAppData}/Postman` | Postman 本機資料（`postman.data`） | 已收錄（E1 複核通過） |
 | 98 | ⏹️ | `{UserProfile}/.npm`、`{UserProfile}/.yarn` | 非 Windows 預設套件快取路徑 | **結案不收錄**（一手來源確認 Windows 預設為 `{LocalAppData}/npm-cache` 與 `{LocalAppData}/Yarn`，既有規則已涵蓋） |
@@ -202,7 +203,7 @@
 | 99 | P1 | `{SystemDrive}/Riot Games`、`{LocalAppData}/Riot Games` | Riot Client 與遊戲檔案／設定 | **需 E3 實測或人工核對**（Riot 支援站連線受限無法讀取原文） |
 | 100 | ✅ | `{LocalAppData}/GOG.com`、`{ProgramData}/GOG.com` | GOG Galaxy 使用者與共用資料（`gog.galaxy-local-data`、`gog.galaxy-program-data`，保守 ⚪） | 已收錄（E2 複核通過） |
 | 101 | ✅ | `{LocalAppData}/LGHUB`、`{ProgramData}/LGHUB` | Logitech G HUB 個人設定與共用資料（`logitech.ghub-settings`、`logitech.ghub-program-data`；`{RoamingAppData}/LGHUB` 可列後續候選） | 已收錄（E1 複核通過） |
-| 102 | ✅／P2 | `{LocalAppData}/Razer`（✅ `razer.local-data`，保守 ⚪）；`{ProgramData}/Razer`（待 E3） | Razer 軟體資料 | `LocalAppData/Razer` 已收錄（E2 複核通過）；`ProgramData/Razer` 因支援站瀏覽器檢測轉待 E3／人工核對 |
+| 102 | ✅ | `{LocalAppData}/Razer`、`{ProgramData}/Razer` | Razer 軟體個人與共用資料（`razer.local-data`、`razer.program-data`，保守 ⚪） | 已全數收錄（E2 跨模型複核通過；`ProgramData/Razer` 於 Wave 8 補齊） |
 | 103 | ✅ | `{ProgramData}/ASUS` | ASUS 軟體共用資料（`asus.program-data`，保守 ⚪） | 已收錄（E1 複核通過；目前僅證實 GPU Tweak II） |
 | 104 | P2 | `{ProgramFilesX86}/MSI Afterburner` | MSI Afterburner 超頻設定檔（Profiles） | **需 E3 乾淨環境實測**（官方頁 403 且無官方明文路徑） |
 

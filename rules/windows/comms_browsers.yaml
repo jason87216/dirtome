@@ -944,3 +944,67 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/electron/electron/blob/54b8578b4db6f629df14f2ee884235863ef710c8/docs/api/app.md?plain=1#L1076-L1088"
         accessed: "2026-12-23"
+
+  - id: whatsapp.package-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Packages/5319275A.WhatsAppDesktop_cv1g1gvanyjgm"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WhatsApp 套件資料
+        purpose: Microsoft Store 版通訊軟體 WhatsApp 的 Windows 套件（由系統統一安裝與管理的程式格式）資料夾，系統依套件名稱為每個程式分開保存資料。
+        if_deleted: 確切影響尚未查得官方說明。WhatsApp 存在這台電腦上的設定與檔案可能遺失，可能需要重新設定或登入。
+        advice: 官方未列出這裡的實際內容，無法確認是否包含只存在這台電腦上的資料。依微軟的說明，移除這類套件程式時，由系統管理的應用程式資料也會一併消失。
+      en:
+        name: WhatsApp Package Data
+        purpose: The Windows package (an app format installed and managed by the system) data folder for the Microsoft Store version of the WhatsApp messenger. The system keeps data separately for each app, based on the package name.
+        if_deleted: No official description of the exact effect was found. Settings and files WhatsApp keeps on this computer may be lost, and you may need to set it up or sign in again.
+        advice: The actual contents are not officially listed, so it cannot be confirmed whether they include data that exists only on this computer. According to Microsoft, uninstalling a packaged app also removes the app data managed by the system.
+    sources:
+      - url: "https://apps.microsoft.com/detail/9nksqgp7f2nh"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/windows/msix/msix-troubleshooting-guide"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/package-identity-overview"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/windows/msix/desktop/flexible-virtualization"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/windows/apps/develop/data/store-and-retrieve-app-data"
+        accessed: "2026-12-29"
+
+  - id: teamspeak.client-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/TS3Client/cache"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TeamSpeak 3 快取
+        purpose: 語音通話軟體 TeamSpeak 3 用戶端的快取（為了加快讀取而暫存的資料）資料夾。
+        if_deleted: 完整影響尚未查得官方說明。連線到伺服器時，可能出現圖示找不到或無法載入的訊息（若伺服器本身未提供該圖示檔案，也可能出現類似訊息）。
+        advice: 3.5.0 版官方版本公告的發布者曾提到，當該版本啟動當機時可將此資料夾內容暫時移空作為權宜做法（該問題已於 3.5.1 版修正）。這項說明只涵蓋 cache 子資料夾，不包括上層的 TS3Client 資料夾。
+      en:
+        name: TeamSpeak 3 Cache
+        purpose: The cache folder (data kept temporarily to speed up loading) of the TeamSpeak 3 voice chat client.
+        if_deleted: No official description of the full effect was found. Messages about missing or unloaded icons may appear when connecting to a server (similar messages can also occur when the server itself no longer provides the icon file).
+        advice: The author of the official version 3.5.0 release announcement noted removing files from this folder as a temporary workaround for a startup crash in that release (fixed in 3.5.1). That note covers only the cache subfolder, not the TS3Client folder above it.
+    sources:
+      - url: "https://community.teamspeak.com/t/teamspeak-3-client-3-5-0/3964"
+        accessed: "2026-12-29"
+      - url: "https://community.teamspeak.com/t/teamspeak-3-client-3-5-0/3964/84"
+        accessed: "2026-12-29"
+      - url: "https://community.teamspeak.com/t/teamspeak-3-client-3-5-1/4360"
+        accessed: "2026-12-29"

@@ -2284,3 +2284,283 @@ rules:
         accessed: "2026-12-28"
       - url: "https://support.microsoft.com/en-us/windows/hardware/camera/fix-a-missing-camera-roll-in-windows"
         accessed: "2026-12-28"
+
+  - id: windows.update-orchestrator-shared
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/USOShared"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 更新協調記錄資料夾（USOShared）
+        purpose: Windows Update 的協調服務（負責安排更新的掃描、下載、安裝與重新啟動順序）使用的共用資料夾。其中的 Logs 子資料夾存放事件追蹤記錄（.etl），記下更新何時開始下載，以及更新通知是否顯示等過程。
+        if_deleted: 已有的更新過程記錄會消失，之後若要追查更新沒有下載或通知沒有出現的原因，可參考的資料會變少。微軟文件沒有說明移除整個資料夾後是否會自動重建。
+        advice: 微軟文件只說明 Logs 子資料夾的用途，沒有列出這個資料夾可能存放的其他內容。更新檔本身存放在別的位置。
+      en:
+        name: Windows Update Orchestrator Logs (USOShared)
+        purpose: Shared folder used by the Windows Update orchestrator, the service that arranges the order of scanning, downloading, installing, and restarting for updates. Its Logs subfolder holds event trace logs (.etl) that record steps such as when an update download starts and whether update notifications are shown.
+        if_deleted: Existing records of update activity are lost, leaving less information for finding out why an update did not download or a notification did not appear. Microsoft's documentation does not say whether the whole folder is re-created automatically after removal.
+        advice: Microsoft's documentation only describes the Logs subfolder and does not list other content this folder may hold. The update files themselves are stored elsewhere.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-logs"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/windows/deployment/update/how-windows-update-works"
+        accessed: "2026-12-29"
+
+  - id: windows.update-orchestrator-private
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/USOPrivate"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 更新協調資料夾（USOPrivate）
+        purpose: 從名稱與內容看，可能與 Windows Update 的協調服務（負責安排更新的掃描、下載、安裝與重新啟動順序）有關。實測時可看到 Store、updates 等子資料夾，但微軟沒有公開說明這個位置的詳細用途。
+        if_deleted: 影響尚未確認。微軟文件沒有說明移除後更新功能會有什麼變化，也沒有說明資料夾是否會自動重建。
+        advice: 名稱相近的 USOShared 有官方文件說明其記錄用途，但那些說明不適用於這個資料夾。
+      en:
+        name: Windows Update Orchestrator Folder (USOPrivate)
+        purpose: Judging by its name and contents, this folder may be related to the Windows Update orchestrator, the service that arranges the order of scanning, downloading, installing, and restarting for updates. Subfolders such as Store and updates were observed, but Microsoft has not publicly described this location in detail.
+        if_deleted: The effect has not been confirmed. Microsoft's documentation does not say how removal would affect updates or whether the folder is re-created automatically.
+        advice: The similarly named USOShared folder has official documentation describing its logs, but that description does not apply to this folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/deployment/update/how-windows-update-works"
+        accessed: "2026-12-29"
+
+  - id: windows.programdata-packages
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Packages"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ProgramData 中的 Packages 資料夾
+        purpose: 位於所有帳號共用的 ProgramData 區、名稱為 Packages 的資料夾；從名稱與位置看可能與以「套件」形式安裝的 Windows 應用程式（例如 Microsoft Store 應用程式）有關。Windows 限制了讀取權限，實測時無法查看內容，微軟也沒有公開說明這個位置的詳細用途。
+        if_deleted: 影響尚未確認。無法排除其中有應用程式仍在使用的資料，也沒有官方文件說明是否會自動重建。
+        advice: 這裡與各帳號自己的應用程式套件資料夾（位於 AppData 的 Local 中）是不同的位置。開啟時出現權限不足的訊息，是因為系統限制存取，不代表資料夾已損壞。
+      en:
+        name: Packages Folder in ProgramData
+        purpose: A folder named Packages in the machine-wide ProgramData area; judging by its name and location, it may be related to Windows apps installed as packages, such as Microsoft Store apps. Windows restricts read access, so its contents could not be viewed during observation, and Microsoft has not publicly described this location in detail.
+        if_deleted: The effect has not been confirmed. It cannot be ruled out that apps still use data stored here, and no official documentation says whether the folder is re-created automatically.
+        advice: This is a different location from each account's own app package folder, which is under Local in AppData. A permission message when opening it reflects restricted system access and does not mean the folder is damaged.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/msix/overview"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/package-identity-overview"
+        accessed: "2026-12-29"
+
+  - id: windows.onedrive-programdata
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Microsoft OneDrive"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OneDrive 全機共用資料夾（ProgramData 的 Microsoft OneDrive）
+        purpose: 從名稱與位置看，可能與微軟雲端同步程式 OneDrive 在所有帳號共用的資料區中的運作有關。微軟文件沒有說明這個位置存放什麼。
+        if_deleted: 影響尚未確認。沒有官方文件說明移除後 OneDrive 的同步或更新會不會受影響，也沒有說明是否會自動重建。
+        advice: 這裡通常不是存放同步文件的 OneDrive 資料夾。同步的個人檔案預設在使用者資料夾底下的 OneDrive 中，不過使用者也可以在設定裡改到其他位置。
+      en:
+        name: OneDrive Machine-Wide Folder (Microsoft OneDrive in ProgramData)
+        purpose: Judging by its name and location, this folder may be related to OneDrive, Microsoft's cloud sync app, in the data area shared by all accounts. Microsoft's documentation does not describe what this location holds.
+        if_deleted: The effect has not been confirmed. No official documentation says whether removal affects OneDrive syncing or updates, or whether the folder is re-created automatically.
+        advice: This is normally not the OneDrive folder that holds synced documents. Synced personal files are kept in the OneDrive folder inside the user folder by default, though the user can choose another location.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/sharepoint/per-machine-installation"
+        accessed: "2026-12-29"
+      - url: "https://support.microsoft.com/en-us/onedrive/change-the-location-of-your-onedrive-folder"
+        accessed: "2026-12-29"
+
+  - id: windows.onedrive-local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/OneDrive"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OneDrive 個人帳號本機資料夾（AppData 的 OneDrive）
+        purpose: 從名稱與位置看，可能與微軟雲端同步程式 OneDrive 在目前帳號的應用程式資料區中的運作有關。實測時可看到名為 Cache（快取，也就是暫時保存的資料）的子資料夾，但微軟文件沒有說明這個位置存放什麼。
+        if_deleted: 影響尚未確認。子資料夾雖然名為 Cache，但沒有官方文件說明內容能否重新產生，也無法排除含有尚未同步的資料。
+        advice: 這裡通常與使用者資料夾底下預設存放同步文件的 OneDrive，以及 AppData 中 Microsoft 資料夾內的個人安裝版 OneDrive 程式目錄不同。
+      en:
+        name: OneDrive Per-Account Local Folder (OneDrive in AppData)
+        purpose: Judging by its name and location, this folder may be related to OneDrive, Microsoft's cloud sync app, in the current account's app data area. A subfolder named Cache (temporarily kept data) was observed, but Microsoft's documentation does not describe what this location holds.
+        if_deleted: The effect has not been confirmed. Although the subfolder is named Cache, no official documentation says whether its contents can be regenerated, and unsynced data cannot be ruled out.
+        advice: This location is normally separate from both the default OneDrive sync folder inside the user folder and the per-user OneDrive program directory inside the Microsoft folder in AppData.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/sharepoint/per-machine-installation"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/sharepoint/deploy-on-windows"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/sharepoint/onedrive-overview"
+        accessed: "2026-12-29"
+      - url: "https://support.microsoft.com/en-us/onedrive/change-the-location-of-your-onedrive-folder"
+        accessed: "2026-12-29"
+
+  - id: windows.microsoft-help
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Microsoft Help"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft 本機說明資料夾（Microsoft Help）
+        purpose: 從名稱看，與微軟軟體安裝在電腦上的說明文件有關，位於所有帳號共用的資料區。微軟文件沒有說明這個位置由哪個軟體建立，或存放哪些內容。
+        if_deleted: 影響尚未確認。使用這些資料的軟體，其離線說明可能無法開啟或搜尋，也沒有官方文件說明是否會自動重建。
+        advice: Visual Studio 的說明檢視器（Help Viewer）使用另一個資料夾 HelpLibrary2 存放離線說明，官方對該位置的說明不適用於這裡。
+      en:
+        name: Microsoft Local Help Data (Microsoft Help)
+        purpose: Judging by its name, this folder is related to help documentation that Microsoft software installs on the computer, and it sits in the data area shared by all accounts. Microsoft's documentation does not say which software creates this location or what it holds.
+        if_deleted: The effect has not been confirmed. Offline help in software that uses this data may fail to open or search, and no official documentation says whether the folder is re-created automatically.
+        advice: Help Viewer for Visual Studio stores offline help in a different folder named HelpLibrary2, and the official description of that location does not apply here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/visualstudio/help-viewer/administrator-guide"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/visualstudio/help-viewer/overview"
+        accessed: "2026-12-29"
+
+  - id: windows.microsoft-swid-tags
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/regid.1991-06.com.microsoft"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft 軟體識別標籤資料夾（regid.1991-06.com.microsoft）
+        purpose: 存放軟體識別標籤（SWID，副檔名 .swidtag）。這是依國際標準 ISO/IEC 19770-2 製作的小型描述檔，記錄某個軟體的名稱、版本與發行者等資訊，供軟體盤點工具辨識電腦上裝了什麼。資料夾名稱中的 regid 是標籤建立者的登記代號，這裡指微軟。
+        if_deleted: 依靠這些標籤的軟體盤點或資產管理工具，可能無法正確辨識相關的微軟產品。對軟體本身是否有影響，以及標籤是否會自動重建，尚未確認。
+        advice: 名稱看起來像亂碼，但屬於標準的命名方式。由公司管理的電腦可能會用這類標籤清點已安裝的軟體。
+      en:
+        name: Microsoft Software Identification Tags (regid.1991-06.com.microsoft)
+        purpose: Holds software identification (SWID) tags, which use the .swidtag extension. These small description files follow the international standard ISO/IEC 19770-2 and record details such as a product's name, version, and publisher so that inventory tools can recognize what is installed. The regid in the folder name is the registration identifier of the tag creator, in this case Microsoft.
+        if_deleted: Software inventory or asset management tools that rely on these tags may not correctly recognize the related Microsoft products. Whether the software itself is affected, and whether the tags are re-created automatically, has not been confirmed.
+        advice: The name may look like random characters, but it follows a standard naming style. Computers managed by an organization may use tags like these to take inventory of installed software.
+    sources:
+      - url: "https://csrc.nist.gov/projects/software-identification-swid"
+        accessed: "2026-12-29"
+      - url: "https://csrc.nist.gov/pubs/ir/8060/final"
+        accessed: "2026-12-29"
+
+  - id: windows.programdata-software-distribution
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/SoftwareDistribution"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ProgramData 中的 SoftwareDistribution 資料夾
+        purpose: 與 Windows Update 工作資料夾同名，但位於所有帳號共用的資料區。實測時是空的。微軟文件沒有說明這個位置的用途，也沒有說明由哪個元件建立。
+        if_deleted: 影響尚未確認。沒有官方文件說明移除後的變化，也沒有說明是否會自動重建。
+        advice: 微軟文件介紹的 Windows Update 下載與資料庫位置，是 Windows 資料夾底下的 SoftwareDistribution，不是這一個。該處的說明與排解步驟不適用於這裡。
+      en:
+        name: SoftwareDistribution Folder in ProgramData
+        purpose: Shares its name with the Windows Update working folder but sits in the data area shared by all accounts. It was empty when observed. Microsoft's documentation does not describe the purpose of this location or which component creates it.
+        if_deleted: The effect has not been confirmed. No official documentation describes what changes after removal or whether the folder is re-created automatically.
+        advice: The Windows Update download and database location described by Microsoft is the SoftwareDistribution folder inside the Windows folder, not this one. The descriptions and troubleshooting steps for that folder do not apply here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update"
+        accessed: "2026-12-29"
+
+  - id: windows.winre-agent
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SystemDrive}/$WinREAgent"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 修復環境代理資料夾（$WinREAgent）
+        purpose: 從名稱與內容看，可能與更新 Windows 修復環境（WinRE，電腦無法正常開機時用來修復的小型系統）有關。實測時可看到 Backup、Rollback、Scratch 子資料夾，名稱分別有備份、復原、暫存的意思。微軟文件沒有說明這個資料夾的詳細用途。
+        if_deleted: 影響尚未確認。若更新仍在進行或需要退回，缺少這些內容可能造成失敗。沒有官方文件說明是否會自動重建。
+        advice: 這個資料夾位於系統磁碟根目錄下，與實際存放修復環境的修復磁碟分割不同。微軟會透過 Windows Update 更新修復環境，因此資料夾可能在更新前後出現。
+      en:
+        name: Windows Recovery Environment Agent Folder ($WinREAgent)
+        purpose: Judging by its name and contents, this folder may be related to updating the Windows Recovery Environment (WinRE), a small system used for repairs when the computer cannot start normally. Subfolders named Backup, Rollback, and Scratch (temporary work) were observed. Microsoft's documentation does not describe this folder in detail.
+        if_deleted: The effect has not been confirmed. If an update is still in progress or needs to be rolled back, missing contents may cause it to fail. No official documentation says whether the folder is re-created automatically.
+        advice: This folder sits at the root of the system drive and is separate from the recovery partition that holds the recovery environment itself. Microsoft updates the recovery environment through Windows Update, so the folder may appear around the time of an update.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-recovery-environment--windows-re--technical-reference"
+        accessed: "2026-12-29"
+      - url: "https://support.microsoft.com/en-us/topic/kb5075039-windows-recovery-environment-update-for-windows-10-version-21h2-and-22h2-march-3-2026-aac888cb-fd3e-4bc0-9ef6-eabd32d4039e"
+        accessed: "2026-12-29"
+
+  - id: windows.explorer-thumbnail-icon-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/Windows/Explorer"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 檔案總管縮圖與圖示快取資料夾（Explorer）
+        purpose: 存放檔案總管的縮圖快取（檔名以 thumbcache_ 開頭）與圖示快取（檔名以 iconcache_ 開頭）。快取是預先存好的小圖，讓 Windows 再次顯示同一批檔案時，不必每次重新讀取原始檔案。
+        if_deleted: 原始的相片、影片與文件不在這裡。縮圖快取缺少時，Windows 會在需要時重新產生縮圖，資料夾第一次顯示可能較慢。整個資料夾移除後的影響尚未確認，也不確定其他內容是否會重建。
+        advice: 縮圖是原始圖片或影片的縮小畫面，因此這裡可能留有私人照片的影像。微軟文件沒有完整列出這個資料夾的內容。
+      en:
+        name: File Explorer Thumbnail and Icon Cache (Explorer)
+        purpose: Holds File Explorer's thumbnail cache (file names starting with thumbcache_) and icon cache (file names starting with iconcache_). A cache keeps small images prepared in advance so Windows does not have to read the original files again each time it shows them.
+        if_deleted: Original photos, videos, and documents are not stored here. When the thumbnail cache is missing, Windows generates thumbnails again as needed, and folders may be slower to display the first time. The effect of removing the whole folder has not been confirmed, and it is uncertain whether other contents are re-created.
+        advice: Thumbnails are reduced versions of original pictures or videos, so images of private photos may remain here. Microsoft's documentation does not provide a full list of this folder's contents.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/thumbnail-providers"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/api/thumbcache/nn-thumbcache-ithumbnailcache"
+        accessed: "2026-12-29"

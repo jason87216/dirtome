@@ -1741,3 +1741,37 @@ rules:
     sources:
       - url: "https://github.com/canton7/SyncTrayzor/blob/234ff60a160f87e574869dd6d761643f40125dfa/README.md#L132-L200"
         accessed: "2026-12-28"
+
+  - id: winscp.per-user-install
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/WinSCP"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WinSCP 舊版個人安裝目錄
+        purpose: 檔案傳輸軟體 WinSCP 的較舊版本只為目前使用者安裝時，預設放置程式檔案的位置。
+        if_deleted: 安裝在這裡的 WinSCP 會缺少程式檔案而無法執行，可能需要重新安裝。如果設定檔也存在這裡，連線站台與個人設定會一併遺失。
+        advice: 安裝版的設定預設存在 Windows 登錄檔（系統集中保存設定的資料庫）；改用 INI 設定檔時，會優先存在程式所在的資料夾，也就可能在這裡。較新的版本改為預設安裝在 LocalAppData 底下的 Programs 資料夾。
+      en:
+        name: WinSCP Older Per-User Installation
+        purpose: The default location for program files when an older version of WinSCP, a file transfer program, is installed only for the current user.
+        if_deleted: A copy of WinSCP installed here loses its program files, cannot run and may need to be reinstalled. If its settings file is also kept here, saved sites and personal settings are lost with it.
+        advice: The installed version keeps its settings in the Windows registry (the system's central settings database) by default. When switched to an INI settings file, it first tries to save that file in the program's own folder, which may be this one. Newer versions install by default in the Programs folder under LocalAppData.
+    sources:
+      - url: "https://winscp.net/eng/docs/ui_installer_selectdir"
+        accessed: "2026-12-29"
+      - url: "https://winscp.net/eng/docs/ui_installer"
+        accessed: "2026-12-29"
+      - url: "https://winscp.net/eng/docs/config"
+        accessed: "2026-12-29"
+      - url: "https://github.com/winscp/winscp/blob/cdee6fcedf5c49406608c26f35e2eccc428230ba/deployment/winscpsetup.iss#L1010"
+        accessed: "2026-12-29"
+      - url: "https://github.com/winscp/winscp/blob/75955d70a09cbf682d79804412e002578f8e482a/deployment/winscpsetup.iss#L106"
+        accessed: "2026-12-29"

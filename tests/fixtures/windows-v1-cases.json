@@ -1689,8 +1689,9 @@
     {
       "name": "winscp_local_negative",
       "path": "C:\\Users\\TestUser\\AppData\\Local\\WinSCP",
-      "expected_light": "white",
-      "expected_rule_id": null
+      "expected_light": "red",
+      "expected_rule_id": "winscp.per-user-install",
+      "expected_reason_code": "REQUIRED_PROGRAM"
     },
     {
       "name": "libreoffice_root_red",
@@ -13802,6 +13803,678 @@
     {
       "name": "w7c_devcontainer_pf86_excluded",
       "path": "C:\\Program Files (x86)\\App\\.devcontainer",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_winscp_per_user_install",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\WinSCP",
+      "expected_light": "red",
+      "expected_rule_id": "winscp.per-user-install",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w8_winscp_per_user_install_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\WinSCP_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_whatsapp_package_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\5319275A.WhatsAppDesktop_cv1g1gvanyjgm",
+      "expected_light": "white",
+      "expected_rule_id": "whatsapp.package-data",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_whatsapp_package_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\5319275A.WhatsAppDesktop_cv1g1gvanyjgm_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_teamspeak_client_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\TS3Client\\cache",
+      "expected_light": "white",
+      "expected_rule_id": "teamspeak.client-cache",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_teamspeak_client_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\TS3Client\\cache_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_vmware_user_tools_config",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\VMware",
+      "expected_light": "red",
+      "expected_rule_id": "vmware.user-tools-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w8_vmware_user_tools_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\VMware_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_azure_storage_explorer_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\StorageExplorer",
+      "expected_light": "red",
+      "expected_rule_id": "azure-storage-explorer.data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w8_azure_storage_explorer_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\StorageExplorer_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_claude_code_local_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\claude-cli-nodejs",
+      "expected_light": "white",
+      "expected_rule_id": "claude.code-local-cache",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_claude_code_local_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\claude-cli-nodejs_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_claude_program_data",
+      "path": "C:\\ProgramData\\Claude",
+      "expected_light": "white",
+      "expected_rule_id": "claude.program-data",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_claude_program_data_neg",
+      "path": "C:\\ProgramData\\Claude_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_github_copilot_cli_local_app",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\GitHubCopilotCLI",
+      "expected_light": "red",
+      "expected_rule_id": "github-copilot.cli-local-app",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w8_github_copilot_cli_local_app_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\GitHubCopilotCLI_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_google_antigravity_desktop_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Antigravity",
+      "expected_light": "white",
+      "expected_rule_id": "google-antigravity.desktop-data",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_google_antigravity_desktop_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Antigravity_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_google_antigravity_updater",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\antigravity-updater",
+      "expected_light": "white",
+      "expected_rule_id": "google-antigravity.updater",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_google_antigravity_updater_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\antigravity-updater_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_t3_code_startup_task",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\t3code",
+      "expected_light": "white",
+      "expected_rule_id": "t3-code.startup-task",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_t3_code_startup_task_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\t3code_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_unity_roaming_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Unity",
+      "expected_light": "red",
+      "expected_rule_id": "unity.roaming-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w8_unity_roaming_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Unity_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_unity_local_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Unity",
+      "expected_light": "red",
+      "expected_rule_id": "unity.local-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w8_unity_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Unity_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_unity_upm_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Unity\\cache\\upm",
+      "expected_light": "green",
+      "expected_rule_id": "unity.upm-cache",
+      "expected_reason_code": "AUTO_REBUILD"
+    },
+    {
+      "name": "w8_unity_upm_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Unity\\cache\\upm_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_unity_shared_data",
+      "path": "C:\\ProgramData\\Unity",
+      "expected_light": "red",
+      "expected_rule_id": "unity.shared-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w8_unity_shared_data_neg",
+      "path": "C:\\ProgramData\\Unity_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_factorio_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Factorio",
+      "expected_light": "red",
+      "expected_rule_id": "factorio.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w8_factorio_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Factorio_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_stardew_valley_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\StardewValley",
+      "expected_light": "red",
+      "expected_rule_id": "stardew-valley.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w8_stardew_valley_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\StardewValley_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_amd_installer_extraction",
+      "path": "C:\\AMD",
+      "expected_light": "white",
+      "expected_rule_id": "amd.installer-extraction",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_amd_installer_extraction_neg",
+      "path": "C:\\AMD_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_logitech_options_plus_data_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Logishrd\\LogiOptionsPlus",
+      "expected_light": "white",
+      "expected_rule_id": "logitech.options-plus-data",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_logitech_options_plus_data_p2",
+      "path": "C:\\ProgramData\\Logishrd\\LogiOptionsPlus",
+      "expected_light": "white",
+      "expected_rule_id": "logitech.options-plus-data",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_logitech_options_plus_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Logishrd\\LogiOptionsPlus_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_logitech_plugin_service",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Logi",
+      "expected_light": "red",
+      "expected_rule_id": "logitech.plugin-service",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w8_logitech_plugin_service_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Logi_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_logitech_program_data_logi",
+      "path": "C:\\ProgramData\\Logi",
+      "expected_light": "white",
+      "expected_rule_id": "logitech.program-data-logi",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_logitech_program_data_logi_neg",
+      "path": "C:\\ProgramData\\Logi_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_foobar2000_v2_profile",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\foobar2000-v2",
+      "expected_light": "red",
+      "expected_rule_id": "foobar2000.v2-profile",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w8_foobar2000_v2_profile_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\foobar2000-v2_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_withsecure_program_data",
+      "path": "C:\\ProgramData\\F-Secure",
+      "expected_light": "red",
+      "expected_rule_id": "withsecure.program-data",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w8_withsecure_program_data_neg",
+      "path": "C:\\ProgramData\\F-Secure_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_withsecure_scan_reports",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\F-Secure",
+      "expected_light": "white",
+      "expected_rule_id": "withsecure.scan-reports",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_withsecure_scan_reports_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\F-Secure_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_filezilla_server_settings",
+      "path": "C:\\ProgramData\\filezilla-server",
+      "expected_light": "red",
+      "expected_rule_id": "filezilla-server.settings",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w8_filezilla_server_settings_neg",
+      "path": "C:\\ProgramData\\filezilla-server_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_keepass_user_settings",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\KeePass",
+      "expected_light": "red",
+      "expected_rule_id": "keepass.user-settings",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w8_keepass_user_settings_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\KeePass_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_citrix_workspace_user_config",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ICAClient",
+      "expected_light": "red",
+      "expected_rule_id": "citrix.workspace-user-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w8_citrix_workspace_user_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ICAClient_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_citrix_workspace_local_install",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Citrix",
+      "expected_light": "red",
+      "expected_rule_id": "citrix.workspace-local-install",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w8_citrix_workspace_local_install_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Citrix_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_tightvnc_program_data",
+      "path": "C:\\ProgramData\\TightVNC",
+      "expected_light": "white",
+      "expected_rule_id": "tightvnc.program-data",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_tightvnc_program_data_neg",
+      "path": "C:\\ProgramData\\TightVNC_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_windows_update_orchestrator_shared",
+      "path": "C:\\ProgramData\\USOShared",
+      "expected_light": "white",
+      "expected_rule_id": "windows.update-orchestrator-shared",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_windows_update_orchestrator_shared_neg",
+      "path": "C:\\ProgramData\\USOShared_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_windows_update_orchestrator_private",
+      "path": "C:\\ProgramData\\USOPrivate",
+      "expected_light": "white",
+      "expected_rule_id": "windows.update-orchestrator-private",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_windows_update_orchestrator_private_neg",
+      "path": "C:\\ProgramData\\USOPrivate_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_windows_programdata_packages",
+      "path": "C:\\ProgramData\\Packages",
+      "expected_light": "white",
+      "expected_rule_id": "windows.programdata-packages",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_windows_programdata_packages_neg",
+      "path": "C:\\ProgramData\\Packages_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_windows_onedrive_programdata",
+      "path": "C:\\ProgramData\\Microsoft OneDrive",
+      "expected_light": "white",
+      "expected_rule_id": "windows.onedrive-programdata",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_windows_onedrive_programdata_neg",
+      "path": "C:\\ProgramData\\Microsoft OneDrive_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_windows_onedrive_local_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\OneDrive",
+      "expected_light": "white",
+      "expected_rule_id": "windows.onedrive-local-cache",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_windows_onedrive_local_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\OneDrive_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_windows_microsoft_help",
+      "path": "C:\\ProgramData\\Microsoft Help",
+      "expected_light": "white",
+      "expected_rule_id": "windows.microsoft-help",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_windows_microsoft_help_neg",
+      "path": "C:\\ProgramData\\Microsoft Help_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_windows_microsoft_swid_tags",
+      "path": "C:\\ProgramData\\regid.1991-06.com.microsoft",
+      "expected_light": "white",
+      "expected_rule_id": "windows.microsoft-swid-tags",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_windows_microsoft_swid_tags_neg",
+      "path": "C:\\ProgramData\\regid.1991-06.com.microsoft_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_windows_programdata_software_distribution",
+      "path": "C:\\ProgramData\\SoftwareDistribution",
+      "expected_light": "white",
+      "expected_rule_id": "windows.programdata-software-distribution",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_windows_programdata_software_distribution_neg",
+      "path": "C:\\ProgramData\\SoftwareDistribution_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_windows_winre_agent",
+      "path": "C:\\$WinREAgent",
+      "expected_light": "white",
+      "expected_rule_id": "windows.winre-agent",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_windows_winre_agent_neg",
+      "path": "C:\\$WinREAgent_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_windows_explorer_thumbnail_icon_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\Explorer",
+      "expected_light": "white",
+      "expected_rule_id": "windows.explorer-thumbnail-icon-cache",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w8_windows_explorer_thumbnail_icon_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\Explorer_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_teamspeak_parent_not_matched_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\TS3Client",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w8_whatsapp_other_pfn_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\5319275A.WhatsAppDesktop_other",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "mathworks_matlab_settings_root_positive",
+      "path": "C:/Users/TestUser/AppData/Roaming/MathWorks/MATLAB",
+      "expected_light": "red",
+      "expected_rule_id": "mathworks.matlab-settings",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "mathworks_matlab_settings_r2025a_positive",
+      "path": "C:/Users/TestUser/AppData/Roaming/MathWorks/MATLAB/R2025a",
+      "expected_light": "red",
+      "expected_rule_id": "mathworks.matlab-settings",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "mathworks_matlab_settings_r2026b_positive",
+      "path": "C:/Users/TestUser/AppData/Roaming/MathWorks/MATLAB/R2026b",
+      "expected_light": "red",
+      "expected_rule_id": "mathworks.matlab-settings",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "mathworks_matlab_settings_r2025a_old_negative",
+      "path": "C:/Users/TestUser/AppData/Roaming/MathWorks/MATLAB/R2025a_old",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "mathworks_matlab_settings_r20notes_negative",
+      "path": "C:/Users/TestUser/AppData/Roaming/MathWorks/MATLAB/R20notes",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "cisco_secure_client_program_data_positive",
+      "path": "C:/ProgramData/Cisco/Cisco Secure Client",
+      "expected_light": "red",
+      "expected_rule_id": "cisco.secure-client-program-data",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "cisco_secure_client_program_data_local_negative",
+      "path": "C:/Users/TestUser/AppData/Local/Cisco/Cisco Secure Client",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "cisco_anyconnect_program_data_positive",
+      "path": "C:/ProgramData/Cisco/Cisco AnyConnect Secure Mobility Client",
+      "expected_light": "red",
+      "expected_rule_id": "cisco.anyconnect-program-data",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "cisco_anyconnect_program_data_vpn_client_negative",
+      "path": "C:/ProgramData/Cisco/Cisco AnyConnect VPN Client",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "autodesk_roaming_data_positive",
+      "path": "C:/Users/TestUser/AppData/Roaming/Autodesk",
+      "expected_light": "red",
+      "expected_rule_id": "autodesk.roaming-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "autodesk_roaming_data_local_negative",
+      "path": "C:/Users/TestUser/AppData/Local/Autodesk",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "cockos_reaper_user_data_positive",
+      "path": "C:/Users/TestUser/AppData/Roaming/REAPER",
+      "expected_light": "red",
+      "expected_rule_id": "cockos.reaper-user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "cockos_reaper_user_data_local_negative",
+      "path": "C:/Users/TestUser/AppData/Local/REAPER",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "razer_program_data_positive",
+      "path": "C:/ProgramData/Razer",
+      "expected_light": "white",
+      "expected_rule_id": "razer.program-data",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "razer_program_data_roaming_negative",
+      "path": "C:/Users/TestUser/AppData/Roaming/Razer",
       "expected_light": "white",
       "expected_rule_id": null,
       "expected_reason_code": "NO_RULE"

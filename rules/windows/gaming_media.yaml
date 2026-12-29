@@ -2832,3 +2832,213 @@ rules:
         accessed: "2026-12-29"
       - url: "https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide"
         accessed: "2026-12-29"
+
+  - id: unity.roaming-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Unity"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Unity 編輯器偏好設定與素材商店下載
+        purpose: 遊戲開發工具 Unity 編輯器的個人資料夾。Editor-5.x 內有偏好設定資料夾，存放跨專案共用的個人檔案；Asset Store-5.x 預設存放從 Unity 素材商店下載的素材包（.unitypackage 格式的模型、音效等開發素材）。
+        if_deleted: 存放在這裡的個人偏好檔案會消失，可能需要重新設定編輯器。下載過的素材包也會消失，再次使用時需要重新下載，前提是商店仍提供該素材。
+        advice: 資料夾名稱中的 5.x 是沿用的舊編號，較新版本的 Unity 也使用同樣的名稱。素材包的存放位置可以由使用者改到別處。
+      en:
+        name: Unity Editor Preferences and Asset Store Downloads
+        purpose: A personal data folder of the Unity Editor, a game development tool. Editor-5.x contains a preferences folder for personal files shared across projects. Asset Store-5.x is the default place for asset packages (development materials such as models and sounds in .unitypackage format) downloaded from the Unity Asset Store.
+        if_deleted: Personal preference files kept here are lost, and the editor may need to be set up again. Downloaded asset packages are also lost and must be downloaded again before reuse, provided the store still offers them.
+        advice: The 5.x in the folder names is an old number that has been kept, and newer Unity versions use the same names. The location of asset packages can be changed by the user.
+    sources:
+      - url: "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityeditor/filepathattribute/location/preferencesfolder"
+        accessed: "2026-12-29"
+      - url: "https://docs.unity.com/en-us/engine/6000.3/manual/assets-and-media/asset-store/downloads/packages"
+        accessed: "2026-12-29"
+
+  - id: unity.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Unity"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Unity 授權、紀錄與套件快取
+        purpose: 遊戲開發工具 Unity 在目前使用者帳號下的混合資料夾。licenses 存放登入帳號取得的授權檔，或向公司授權伺服器借用的授權檔；Editor 存放編輯器與套件管理的執行紀錄；cache 存放下載過的套件（可加入專案的功能模組）。若這台電腦架設過 1.x 版的 Unity 授權伺服器，LicensingServer 還會有伺服器設定與使用紀錄資料庫。
+        if_deleted: Unity 可能需要重新登入或重新取得授權才能使用，紀錄會消失，套件在需要時要重新下載。若這台電腦是 1.x 版授權伺服器，保存在這裡的伺服器設定、個人授權及使用紀錄會消失，其他依賴它的電腦可能受影響。
+        advice: 這裡同時有可重新下載的快取與授權資料，兩者性質不同。套件快取集中在 cache\upm 子資料夾，另有單獨說明；全體使用者共用的授權檔可能另存於 ProgramData/Unity。
+      en:
+        name: Unity Licenses, Logs and Package Cache
+        purpose: A mixed data folder of Unity, a game development tool, for the current user account. The licenses subfolder holds license files obtained by signing in or borrowed from an organization's license server. Editor holds logs from the editor and its package manager, and cache holds downloaded packages (feature modules that can be added to projects). If this computer has hosted version 1.x of the Unity license server, LicensingServer also holds the server settings and a usage record database.
+        if_deleted: Unity may require signing in or obtaining a license again before use, logs are lost, and packages must be downloaded again when needed. If this computer is a version 1.x license server, the server settings, per-user licenses and usage records stored here are lost, and other computers relying on it may be affected.
+        advice: This folder holds both cache that can be downloaded again and license data, which are different in nature. The package cache is kept in the cache\upm subfolder and is described separately, while licenses shared by all users may be stored in ProgramData/Unity.
+    sources:
+      - url: "https://docs.unity.com/en-us/engine/7000.0/manual/get-started/install-and-upgrade/licenses-and-activation/activation-faq"
+        accessed: "2026-12-29"
+      - url: "https://docs.unity.com/en-us/engine/6000.3/manual/get-started/project-configuration/log-files"
+        accessed: "2026-12-29"
+      - url: "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/package-manager-caches/upm-cache"
+        accessed: "2026-12-29"
+      - url: "https://docs.unity.com/en-us/licensing-server/server-paths"
+        accessed: "2026-12-29"
+
+  - id: unity.upm-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Unity/cache/upm"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Unity 套件下載快取
+        purpose: 遊戲開發工具 Unity 的套件管理功能，把從套件來源伺服器下載過的套件（可加入專案的功能模組）保存一份在這裡，讓不同專案重複使用，並可在離線時安裝已下載過的套件。
+        if_deleted: 之後有專案需要安裝這些套件時，Unity 會重新下載，安裝時間會變長。沒有網路，或來源伺服器已不再提供該套件時，就無法重新取得。
+        advice: 從素材商店下載的 .unitypackage 素材包另外存放，不在這裡。使用者可以把快取改到別的位置，這時預設資料夾可能不存在或不再更新。
+      en:
+        name: Unity Package Download Cache
+        purpose: The package manager in Unity, a game development tool, keeps a copy here of packages (feature modules that can be added to projects) downloaded from package servers. This lets different projects reuse them and allows packages already downloaded to be installed while offline.
+        if_deleted: Unity downloads these packages again when a project needs to install them, so installation takes longer. They cannot be obtained again without a network connection, or if the package server no longer offers them.
+        advice: Asset packages in .unitypackage format downloaded from the Asset Store are stored separately, not here. The cache can be moved to another location by the user, in which case the default folder may be missing or no longer updated.
+    sources:
+      - url: "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/package-manager-caches/upm-cache"
+        accessed: "2026-12-29"
+      - url: "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityeditor/packagemanager/client/clearcache"
+        accessed: "2026-12-29"
+
+  - id: unity.shared-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Unity"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Unity 全機共用授權與設定
+        purpose: 遊戲開發工具 Unity 供整台電腦共用的資料夾，可能包含以序號啟用的授權檔 Unity_lic.ulf，以及管理者自行建立的套件管理設定檔 upmconfig.toml。由系統帳號執行 Unity 時，套件快取也預設放在這裡。若這台電腦架設了 2.0 以上版本的 Unity 授權伺服器，伺服器的設定、授權檔、使用紀錄資料庫與執行紀錄也在這裡。
+        if_deleted: 以序號啟用的 Unity 可能需要重新啟用授權，自行建立的共用設定會消失。若這台電腦是 2.0 以上版本的授權伺服器，伺服器的設定、授權與使用紀錄也會消失，其他依賴它的電腦可能無法取得授權。
+        advice: 這裡的內容會影響這台電腦上的所有使用者。一般使用者的私人套件登入驗證資訊預設存在個人使用者資料夾的 .upmconfig.toml，由系統帳號執行時才可能放在 ProgramData 下的專用設定檔，分享或備份前需留意內容。
+      en:
+        name: Unity Shared Licenses and Settings for All Users
+        purpose: A folder shared by the whole computer for Unity, a game development tool. It may contain Unity_lic.ulf, the license file for serial number activation, and upmconfig.toml, a package manager settings file created by an administrator. When Unity runs under a system account, its package cache is also here by default. If this computer hosts version 2.0 or later of the Unity license server, the server settings, license files, usage record database and logs are here too.
+        if_deleted: Unity activated with a serial number may need its license activated again, and shared settings you created are lost. If this computer hosts a version 2.0 or later license server, its settings, licenses and usage records are also lost, and other computers relying on it may be unable to obtain licenses.
+        advice: The contents affect all users of this computer. Personal credentials for private package registries are stored by default in .upmconfig.toml in each user's home folder, whereas system-account runs may keep dedicated settings under ProgramData; review files before sharing or backing up.
+    sources:
+      - url: "https://docs.unity.com/en-us/engine/7000.0/manual/get-started/install-and-upgrade/licenses-and-activation/activation-faq"
+        accessed: "2026-12-29"
+      - url: "https://docs.unity.com/en-us/engine/6000.6/manual/packages-list/upm-config/files"
+        accessed: "2026-12-29"
+      - url: "https://docs.unity.com/en-us/engine/6000.0/manual/packages-list/package-manager-caches/upm-cache"
+        accessed: "2026-12-29"
+      - url: "https://docs.unity.com/en-us/licensing-server/server-paths"
+        accessed: "2026-12-29"
+
+  - id: factorio.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Factorio"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Factorio 存檔、模組與設定
+        purpose: 工廠建造遊戲 Factorio 在 Windows 上（安裝版與 Steam 版）預設的個人資料夾。saves 是遊戲存檔，mods 是已安裝的模組（玩家製作的擴充內容），config 子資料夾存放遊戲設定，archive 則可能有多人連線不同步時產生的問題報告。
+        if_deleted: 遊戲存檔、模組與個人設定會消失。重新安裝遊戲只能取回遊戲程式，沒有另外備份的存檔可能無法找回。
+        advice: 官方提供的 ZIP 免安裝壓縮版預設把存檔與設定放在遊戲解壓縮目錄內，不使用這裡；使用者也可以在設定檔中更改資料存放位置。
+      en:
+        name: Factorio Saves, Mods and Settings
+        purpose: The default personal data folder on Windows (installer and Steam versions) for Factorio, a factory building game. The saves subfolder holds saved games, mods holds installed mods (add-on content made by players), the config subfolder holds game settings, and archive may hold problem reports created when a multiplayer game falls out of sync.
+        if_deleted: Saved games, mods and personal settings are lost. Reinstalling the game restores only the game program, and saves without a separate backup may not be recoverable.
+        advice: The official ZIP portable archive keeps saves and settings inside the extracted game directory instead of here, and users can also change where data is stored in the settings file.
+    sources:
+      - url: "https://www.factorio.com/support/help"
+        accessed: "2026-12-29"
+      - url: "https://forums.factorio.com/viewtopic.php?p=11602#p11602"
+        accessed: "2026-12-29"
+      - url: "https://forums.factorio.com/viewtopic.php?t=53851"
+        accessed: "2026-12-29"
+      - url: "https://forums.factorio.com/viewtopic.php?t=68653"
+        accessed: "2026-12-29"
+      - url: "https://forums.factorio.com/viewtopic.php?p=432254#p432254"
+        accessed: "2026-12-29"
+
+  - id: stardew-valley.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/StardewValley"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 星露谷物語存檔與錯誤紀錄
+        purpose: 農場生活遊戲《星露谷物語》（Stardew Valley）在 Windows 上的個人資料夾。Saves 是遊戲存檔，每個角色各有一個以角色名稱加上數字命名的子資料夾；ErrorLogs 是遊戲發生錯誤時留下的紀錄。
+        if_deleted: 所有角色的農場進度會消失，錯誤紀錄也會一併消失。沒有另外備份的存檔可能無法找回。
+        advice: 遊戲自動保留的前一天備份（檔名結尾為 _old）和存檔放在同一個角色資料夾，會跟著一起消失。有些玩家也會把手動備份放在這裡。
+      en:
+        name: Stardew Valley Saves and Error Logs
+        purpose: The personal data folder on Windows for Stardew Valley, a farm life game. Saves holds saved games, with one subfolder per character named after the character plus a number. ErrorLogs holds records left when the game runs into an error.
+        if_deleted: Farm progress for every character is lost, along with the error logs. Saves without a separate backup may not be recoverable.
+        advice: The previous day's backup kept automatically by the game (file names ending in _old) is in the same character folder as the save, so it is lost together with it. Some players also keep manual backups here.
+    sources:
+      - url: "https://www.stardewvalley.net/missing-corrupt-save-file-troubleshooting-guide/"
+        accessed: "2026-12-29"
+      - url: "https://www.stardewvalley.net/stardew-valley-v1-3-beta/"
+        accessed: "2026-12-29"
+      - url: "https://forums.stardewvalley.net/threads/please-read-this-before-reporting-1-6.31177/"
+        accessed: "2026-12-29"
+
+  - id: razer.program-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Razer"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Razer 軟體共用資料夾
+        purpose: Razer（雷蛇）軟體供整台電腦共用的資料夾。目前可確認的用途是，遊戲輔助軟體 Razer Cortex 的遠端遊玩功能會在其中的 RemotePlayHost 子資料夾，記錄虛擬螢幕（由軟體模擬的螢幕）的解析度與更新頻率。
+        if_deleted: 遠端遊玩功能記錄的虛擬螢幕設定會消失。資料夾是否會自動重建，以及其他 Razer 軟體受到的影響，都尚未確認。
+        advice: 這裡可能還有其他 Razer 軟體的資料。燈光效果、按鍵與巨集（將一連串操作指定給單一按鍵）設定是否存放在這裡，尚未查得可核對的官方說明。
+      en:
+        name: Razer Software Shared Folder
+        purpose: A computer-wide folder used by Razer software. The use confirmed so far is that the remote play feature of the gaming utility Razer Cortex records the resolution and refresh rate of its virtual display (a screen simulated by software) in the RemotePlayHost subfolder.
+        if_deleted: The virtual display setting recorded by the remote play feature is lost. Whether the folder is recreated automatically and how other Razer software is affected are unconfirmed.
+        advice: Data from other Razer software may also be stored here. No verifiable official statement has been found on whether lighting effects, key assignments and macros (sequences of actions assigned to a single key) are kept here.
+    sources:
+      - url: "https://github.com/razerofficial/Cortex-PC-Remote-Play-Host/blob/336e7fe11f4130d7379a33ace986439e7cd2b92e/src/nvhttp.cpp#L1525-L1536"
+        accessed: "2026-12-29"

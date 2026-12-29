@@ -1718,3 +1718,67 @@ rules:
         accessed: "2026-12-23"
       - url: "https://learning.postman.com/docs/getting-started/basics/syncing/"
         accessed: "2026-12-23"
+
+  - id: vmware.user-tools-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/VMware"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VMware 工具個人設定與登入憑證
+        purpose: VMware（在電腦裡模擬另一台電腦的虛擬化軟體系列）的多種工具在此保存目前使用者的資料。官方文件列出的內容有 OVF Tool（匯入與匯出虛擬機的工具）設定檔 ovftool.cfg、存放伺服器帳號密碼的 credstore，以及 PowerCLI（用指令管理 VMware 環境的工具）的個人設定。
+        if_deleted: 只存在這裡的工具設定與已儲存的伺服器帳號密碼會遺失，依賴這些帳號密碼自動登入的程式可能需要重新設定。
+        advice: 實際內容取決於安裝了哪些 VMware 產品。credstore 內的 vicredentials.xml 含有登入資料，備份或分享時需注意保密。VMware Workstation 的虛擬機檔案預設另存在「文件」裡的 Virtual Machines，不在這裡。
+      en:
+        name: VMware Tool Settings and Sign-In Credentials
+        purpose: Several tools in the VMware family (virtualization software that simulates another computer inside this one) keep the current user's data here. Official documentation lists the ovftool.cfg settings file for OVF Tool (which imports and exports virtual machines), a credstore folder holding server user names and passwords, and personal settings for PowerCLI (a tool for managing VMware environments with commands).
+        if_deleted: Tool settings and saved server user names and passwords kept only here are lost, and programs that rely on them to sign in automatically may need to be set up again.
+        advice: Actual contents depend on which VMware products are installed. The vicredentials.xml file inside credstore holds sign-in data, so backups and shared copies should be kept confidential. VMware Workstation keeps virtual machine files by default in Virtual Machines under Documents, not here.
+    sources:
+      - url: "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere-sdks-tools/9-1/ovf-tool-user-s-guide/using-ovf-tool-commands/configuration-files.html"
+        accessed: "2026-12-29"
+      - url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/administration-sdks-cli-and-tools/introduction-to-the-vcf-programming-guide/the-vsphere-web-services-sdk/authentication-and-authorization/using-the-credential-store-for-automated-login/credential-store-backing-file.html"
+        accessed: "2026-12-29"
+      - url: "https://techdocs.broadcom.com/us/en/vmware-cis/vcf/power-cli/latest/powercli/configuring-vmware-vsphere-powercli/configuring-vsphere-powercli-for-different-users-and-user-groups/vsphere-powercli-configuration-files.html"
+        accessed: "2026-12-29"
+      - url: "https://techdocs.broadcom.com/us/en/vmware-cis/desktop-hypervisors/workstation-pro/17-0/using-vmware-workstation-pro/creating-virtual-machines-in-workstation-user-guide/preparing-to-create-a-new-virtual-machine/specifying-the-virtual-machine-name-and-file-location/virtual-machines-directory.html"
+        accessed: "2026-12-29"
+
+  - id: azure-storage-explorer.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/StorageExplorer"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Azure Storage Explorer 設定與附加資源
+        purpose: Azure Storage Explorer（瀏覽與管理微軟 Azure 雲端儲存空間的軟體）在此保存設定檔 settings.json、使用者手動附加的儲存體帳戶與資源連線，以及 certs 資料夾裡匯入的 TLS/SSL 憑證（用來確認連線對象身分的檔案）。
+        if_deleted: 手動附加的帳戶與資源會從軟體中消失，需要重新附加；軟體設定也會遺失。匯入的憑證若沒有其他備份，需要重新取得並匯入。這個資料夾記錄的是連線資料，不是雲端上的檔案本身。
+        advice: 微軟文件把此資料夾列為無法從畫面移除附加資源時的處理位置，並提醒先備份 certs 的內容。該文件的路徑少寫了 Roaming 這一層，微軟在問答站與問題回報中列出的位置則是 AppData 的 Roaming 底下。
+      en:
+        name: Azure Storage Explorer Settings and Attached Resources
+        purpose: Azure Storage Explorer (software for browsing and managing Microsoft Azure cloud storage) keeps its settings.json settings file and connections to manually attached storage accounts and resources here. Imported TLS/SSL certificates (files used to confirm the identity of a connection) are stored in its certs subfolder.
+        if_deleted: Manually attached accounts and resources disappear from the program and have to be attached again, and program settings are lost. Imported certificates have to be obtained and imported again if there is no other backup. This folder records connection data, not the files in the cloud themselves.
+        advice: Microsoft's documentation names this folder as the place to deal with attached resources that cannot be removed on screen, and advises backing up the contents of certs first. The path in that document leaves out the Roaming level, while Microsoft's Q&A site and issue tracker replies give the location under Roaming in AppData.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/azure/azure-storage/blobs/alerts/storage-explorer-troubleshooting"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/answers/questions/972543/microsoft-azure-storage-explorer-problem"
+        accessed: "2026-12-29"
+      - url: "https://github.com/microsoft/AzureStorageExplorer/issues/6811"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-29"

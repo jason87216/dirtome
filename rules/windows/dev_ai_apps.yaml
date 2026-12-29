@@ -1024,3 +1024,187 @@ rules:
         accessed: "2026-12-29"
       - url: "https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/config/storage.ts#L344-L362"
         accessed: "2026-12-29"
+
+  - id: claude.code-local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/claude-cli-nodejs"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Claude Code 的 MCP 伺服器紀錄檔
+        purpose: Claude Code（Anthropic 的 AI 程式助理）使用的本機資料夾。官方文件記載其中的 Cache 子資料夾存放 MCP 伺服器（讓 AI 助理連接外部工具與資料的程式）的紀錄檔。
+        if_deleted: 先前的 MCP 伺服器紀錄會消失，之後排查外部工具連線問題時就沒有這些舊紀錄可看。官方文件沒有說明刪除後是否會重新建立，也沒有說明是否還有其他用途。
+        advice: 紀錄檔可能帶有外部工具的執行訊息，分享前需留意內容。Claude Code 的設定、登入憑證與對話紀錄預設存放在使用者資料夾的 .claude，不在這裡。
+      en:
+        name: Claude Code MCP Server Logs
+        purpose: A local folder used by Claude Code (Anthropic's AI coding assistant). Official documentation says its Cache subfolder holds logs for MCP servers (programs that connect the AI assistant to external tools and data).
+        if_deleted: Earlier MCP server logs are removed and are no longer available when troubleshooting connections to external tools. The official documentation does not say whether the folder is created again after deletion, or whether it has other uses.
+        advice: Logs may include messages from external tools, so check the contents before sharing them. Claude Code settings, sign-in credentials and conversation records are stored by default in .claude under the user folder, not here.
+    sources:
+      - url: "https://claude.com/docs/third-party/claude-desktop/ssh-hosts"
+        accessed: "2026-12-29"
+      - url: "https://code.claude.com/docs/en/settings"
+        accessed: "2026-12-29"
+      - url: "https://code.claude.com/docs/en/authentication"
+        accessed: "2026-12-29"
+
+  - id: claude.program-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Claude"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Claude 桌面版全機共用資料
+        purpose: 位於全機共用位置的 Claude 資料夾。在一台裝有 Claude 桌面版的 Windows 11 電腦上，唯讀觀察只看到 Logs 子資料夾，從檔名判斷可能是 Cowork（讓 Claude 在虛擬機，也就是模擬出來的電腦中工作的功能）背景服務的紀錄檔。
+        if_deleted: 既有的服務紀錄會消失，之後排查問題時就沒有這些舊紀錄可看。目前沒有找到官方文件說明刪除後的影響，也不確定其他版本是否會在此存放別的資料。
+        advice: 這裡的說明來自單一電腦的觀察，內容可能因版本與安裝方式而不同。個人設定與診斷紀錄另外存放在使用者自己的 AppData 裡的 Claude 資料夾。官方文件所列的組織外掛位置在 Program Files，不在這裡。
+      en:
+        name: Claude Desktop Machine-Wide Data
+        purpose: A Claude folder in a location shared by the whole computer. On one Windows 11 computer with Claude Desktop installed, read-only observation found only a Logs subfolder containing a log file whose name suggests the background service for Cowork (a feature that lets Claude work inside a virtual machine, a simulated computer).
+        if_deleted: Existing service logs are removed and are no longer available for troubleshooting. No official documentation was found on the effects of deletion, and it is uncertain whether other versions keep different data here.
+        advice: This description comes from observing a single computer, and contents may differ by version and installation method. Personal settings and diagnostic logs are kept separately in the Claude folders under the user's own AppData. The organization plugin location given in official documentation is in Program Files, not here.
+    sources:
+      - url: "https://claude.com/docs/desktop/deploy-windows"
+        accessed: "2026-12-29"
+      - url: "https://claude.com/docs/third-party/claude-desktop/organization-plugins"
+        accessed: "2026-12-29"
+      - url: "https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop"
+        accessed: "2026-12-29"
+
+  - id: github-copilot.cli-local-app
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/GitHubCopilotCLI"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GitHub Copilot CLI 本機安裝目錄
+        purpose: GitHub Copilot CLI（在終端機中使用的 AI 程式助理）的個人安裝目錄。當透過個人版安裝程式（MSI）安裝時，會把執行檔 copilot.exe 放在這裡並加入使用者的命令搜尋路徑。
+        if_deleted: 使用這份安裝的 Copilot CLI 將無法從原位置啟動，可能需要重新安裝。
+        advice: 個人設定與對話紀錄預設存放在使用者資料夾的 .copilot，快取則在 AppData/Local/copilot，兩者都不是這個資料夾。
+      en:
+        name: GitHub Copilot CLI Local Install Directory
+        purpose: The per-user installation directory for GitHub Copilot CLI (an AI coding assistant used in a terminal). When installed via the per-user MSI installer, copilot.exe is placed here and added to the user's command search path.
+        if_deleted: A Copilot CLI installation running from here will no longer start from its original location and may need to be reinstalled.
+        advice: Personal settings and session history are stored by default in .copilot under the user folder, and caches in AppData/Local/copilot. Neither of them is this folder.
+    sources:
+      - url: "https://github.com/microsoft/vscode/blob/5a56265bc564145b0f4ca5a774abff090fe89144/copilot_shim/src/setup/mod.rs#L29"
+        accessed: "2026-12-29"
+      - url: "https://github.com/microsoft/vscode/blob/5a56265bc564145b0f4ca5a774abff090fe89144/copilot_shim/src/setup/windows.rs#L172-L177"
+        accessed: "2026-12-29"
+      - url: "https://github.com/microsoft/vscode/blob/5a56265bc564145b0f4ca5a774abff090fe89144/copilot_shim/REQUIREMENTS.md#L729-L732"
+        accessed: "2026-12-29"
+      - url: "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli"
+        accessed: "2026-12-29"
+      - url: "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference"
+        accessed: "2026-12-29"
+
+  - id: google-antigravity.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Antigravity"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Google Antigravity 桌面版介面資料
+        purpose: Google Antigravity（以 AI 代理協助寫程式的桌面軟體）的使用者資料夾。在一台裝有 2.35.1 版的 Windows 11 電腦上，唯讀觀察看到名為 Cache、Logs、Preferences 與 Local State 等項目。
+        if_deleted: 快取與紀錄檔會消失，相關介面設定與本機狀態可能遺失。官方文件沒有說明這個資料夾，實際刪除影響尚未確認，也無法確定是否還有其他只存在這裡的資料。
+        advice: 這裡的說明來自單一電腦的觀察，內容可能因版本而不同。官方文件記載的個人規則與技能（可重複使用的工作說明）存放在使用者資料夾的 .gemini，不在這裡。
+      en:
+        name: Google Antigravity Desktop Interface Data
+        purpose: A user data folder for Google Antigravity (desktop software that uses AI agents to help write code). On one Windows 11 computer with version 2.35.1 installed, read-only observation found items named Cache, Logs, Preferences and Local State.
+        if_deleted: Caches and logs are removed, and related interface settings and local state may be lost. The official documentation does not describe this folder, so the actual effects of deletion are unconfirmed and it is uncertain whether other data exists only here.
+        advice: This description comes from observing a single computer, and contents may differ by version. Personal rules and skills (reusable task instructions) described in the official documentation are stored in .gemini under the user folder, not here.
+    sources:
+      - url: "https://antigravity.google/docs/overview/"
+        accessed: "2026-12-29"
+      - url: "https://antigravity.google/docs/rules/"
+        accessed: "2026-12-29"
+      - url: "https://antigravity.google/docs/skills/"
+        accessed: "2026-12-29"
+
+  - id: google-antigravity.updater
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/antigravity-updater"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Google Antigravity 更新程式資料夾
+        purpose: 從名稱與內容判斷，這是 Google Antigravity（以 AI 代理協助寫程式的桌面軟體）更新時使用的資料夾。在一台裝有 2.35.1 版的 Windows 11 電腦上，唯讀觀察看到一個安裝程式檔，以及從名稱判斷可能存放待安裝更新檔的 pending 子資料夾。
+        if_deleted: 已下載的安裝與更新檔會消失，之後更新時可能需要重新下載。官方文件沒有說明這個資料夾，因此無法確認對更新功能的實際影響。
+        advice: 這裡的說明來自單一電腦的觀察，其他版本可能不同。更新進行中時，更新程式可能正在使用這裡的檔案。
+      en:
+        name: Google Antigravity Updater Folder
+        purpose: Judging by its name and contents, this folder is used when updating Google Antigravity (desktop software that uses AI agents to help write code). On one Windows 11 computer with version 2.35.1 installed, read-only observation found an installer file and a pending subfolder whose name suggests a downloaded pending update.
+        if_deleted: Downloaded installer and update files are removed and may have to be downloaded again for a later update. The official documentation does not describe this folder, so the actual effect on updating is unconfirmed.
+        advice: This description comes from observing a single computer, and other versions may differ. While an update is in progress, the updater may be using files here.
+    sources:
+      - url: "https://antigravity.google/docs/overview/"
+        accessed: "2026-12-29"
+
+  - id: t3-code.startup-task
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/t3code"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: T3 Code 背景服務排程檔
+        purpose: T3 Code（集中操作多種 AI 程式代理的控制介面）在 Windows 設定背景服務時，會在此存放一份工作排程（讓 Windows 自動啟動程式的設定）的定義檔 t3code-task.xml。沒有設定背景服務時，資料夾可能是空的，唯讀觀察的一台電腦即是如此。
+        if_deleted: Windows 的工作排程器另有自己的一份設定，但 T3 Code 查看或修復背景服務時會讀取這裡的檔案，刪除後可能需要重新設定背景服務。除此之外的影響未經確認。
+        advice: 對話資料庫、設定與工作樹（同一專案的另一份工作副本）預設存放在使用者資料夾的 .t3，桌面版介面資料則在 AppData/Roaming/t3code-v2，兩者都不在這裡。
+      en:
+        name: T3 Code Background Service Task File
+        purpose: When a background service is set up on Windows, T3 Code (a control interface for several AI coding agents) keeps a definition file named t3code-task.xml here for a scheduled task (a setting that lets Windows start a program automatically). Without a background service the folder may be empty, as it was on the one computer observed.
+        if_deleted: Windows Task Scheduler keeps its own copy of the setting, but T3 Code reads the file here when checking or repairing the background service, so the service may need to be set up again after deletion. Other effects are unconfirmed.
+        advice: The chat database, settings and worktrees (additional working copies of the same project) are stored by default in .t3 under the user folder, and desktop interface data is in AppData/Roaming/t3code-v2. Neither is kept here.
+    sources:
+      - url: "https://github.com/pingdotgg/t3code/blob/416f703e8b4e54bf97ba7e1d5430cf94991e8a07/apps/server/src/cloud/bootService.ts#L69-L70"
+        accessed: "2026-12-29"
+      - url: "https://github.com/pingdotgg/t3code/blob/416f703e8b4e54bf97ba7e1d5430cf94991e8a07/apps/server/src/cloud/bootService.ts#L118-L119"
+        accessed: "2026-12-29"
+      - url: "https://github.com/pingdotgg/t3code/blob/416f703e8b4e54bf97ba7e1d5430cf94991e8a07/apps/server/src/cloud/bootService.ts#L390-L391"
+        accessed: "2026-12-29"
+      - url: "https://github.com/pingdotgg/t3code/blob/416f703e8b4e54bf97ba7e1d5430cf94991e8a07/apps/server/src/cloud/bootService.ts#L748-L750"
+        accessed: "2026-12-29"
+      - url: "https://github.com/pingdotgg/t3code/blob/416f703e8b4e54bf97ba7e1d5430cf94991e8a07/apps/server/src/serviceLauncher.ts#L210-L216"
+        accessed: "2026-12-29"

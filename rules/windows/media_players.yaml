@@ -648,3 +648,29 @@ rules:
         accessed: "2026-12-28"
       - url: "https://support.plex.tv/articles/windows-and-macos-intro-installation/"
         accessed: "2026-12-28"
+
+  - id: foobar2000.v2-profile
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/foobar2000-v2"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: foobar2000 第 2 版播放清單與設定
+        purpose: 音樂播放器 foobar2000 第 2 版在一般安裝（非可攜式安裝）下的個人設定資料夾，保存播放清單、媒體櫃（播放器整理出的音樂目錄）資料、各項設定，以及使用者自行加裝的元件（擴充功能）。
+        if_deleted: 播放清單、媒體櫃資料與個人設定會消失，自行加裝的元件也需要重新安裝。沒有另外備份時，自己編排的播放清單可能無法找回。
+        advice: 第 2 版會把變更即時存進這裡。第 1 版（v1.x）另有獨立的設定資料夾，升級時不會被更動，但不包含升級之後的變更。可攜式安裝（設定跟著程式放在同一處）的資料通常在安裝資料夾裡，不在這裡。
+      en:
+        name: foobar2000 v2 Playlists and Settings
+        purpose: The personal settings folder of version 2 of the foobar2000 music player when installed normally (not as a portable install). It keeps playlists, media library data (the player's catalog of your music), settings, and components (add-ons) installed by the user.
+        if_deleted: Playlists, media library data and personal settings are lost, and components you added need to be installed again. Without a separate backup, playlists you arranged yourself may not be recoverable.
+        advice: Version 2 saves changes here immediately. Version 1 (v1.x) has its own separate settings folder, which is left untouched by the upgrade but does not include changes made after it. A portable install (settings kept together with the program) normally keeps its data in the installation folder, not here.
+    sources:
+      - url: "https://www.foobar2000.org/changelog"
+        accessed: "2026-12-29"

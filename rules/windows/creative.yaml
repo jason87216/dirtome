@@ -1688,3 +1688,31 @@ rules:
         accessed: "2026-12-28"
       - url: "https://github.com/FreeCAD/FreeCAD/blob/1b709401ec49c24beb05afe68b859e318f811332/src/Gui/PreferencePages/DlgSettingsCacheDirectory.cpp#L232-L269"
         accessed: "2026-12-28"
+
+  - id: autodesk.roaming-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Autodesk"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Autodesk 使用者資料夾
+        purpose: Autodesk（Fusion 等設計與繪圖軟體的開發公司）的產品在目前使用者帳號下的資料夾。已知內容包括從 Autodesk App Store 安裝的增益集（擴充軟體功能的附加程式），以及 3D 設計軟體 Fusion 預設存放指令碼（自動執行操作的小程式）與增益集的位置。
+        if_deleted: 只存放在這裡的增益集可能無法繼續使用，需要重新安裝或從備份還原。自行撰寫且沒有其他副本的指令碼與增益集會遺失。其他 Autodesk 產品受到的影響尚未確認。
+        advice: 不同 Autodesk 產品可能共用這個資料夾。Fusion 新建指令碼與增益集的位置可以在偏好設定中更改，因此部分檔案可能存放在別處。
+      en:
+        name: Autodesk User Folder
+        purpose: A folder under the current user account used by products from Autodesk (the developer of design and drawing software such as Fusion). Known contents include add-ins (extra programs that extend the software) installed from the Autodesk App Store, and the default location where the 3D design software Fusion keeps scripts (small programs that automate tasks) and add-ins.
+        if_deleted: Add-ins stored only here may stop working and may need to be reinstalled or restored from a backup. Self-written scripts and add-ins with no other copies will be lost. The effect on other Autodesk products is unconfirmed.
+        advice: Different Autodesk products may share this folder. The location where Fusion creates new scripts and add-ins can be changed in its preferences, so some files may be stored elsewhere.
+    sources:
+      - url: "https://github.com/AutodeskFusion360/FusionAPIReference/blob/07814d19ac63bb3ff0d55e3d35517cf3a71bad8c/Fusion_API_Documentation/files/WritingDebugging_UM.htm#L479-L504"
+        accessed: "2026-12-29"
+      - url: "https://github.com/AutodeskFusion360/FusionAPIReference/blob/07814d19ac63bb3ff0d55e3d35517cf3a71bad8c/Fusion_API_Documentation/files/ScriptSourceLocations.htm#L58-L73"
+        accessed: "2026-12-29"
