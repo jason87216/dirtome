@@ -174,6 +174,76 @@
     "C:/Program Files/Vendor/nx_workspace-folder": [
       "nx.json",
       ".nx"
+    ],
+    "C:/Users/TestUser/AppData/Roaming/vnc": [
+      "x509_known_hosts"
+    ],
+    "D:/OneDrive/Documents/Actual/My-Budget-2026": [
+      "db.sqlite",
+      "metadata.json"
+    ],
+    "D:/OneDrive/Documents/Actual/PartialBudget": [
+      "db.sqlite"
+    ],
+    "D:/OneDrive/Documents/Actual/RandomNotes": [
+      "notes.txt"
+    ],
+    "D:/OneDrive/Documents/My Games/Wesnoth1.18": [
+      "data",
+      "saves"
+    ],
+    "D:/OneDrive/Documents/My Games/Wesnoth1.backup": [
+      "notes.txt"
+    ],
+    "D:/OneDrive/Documents/My Games/WesnothBackup": [
+      "data"
+    ],
+    "D:/Projects/w7_aws_sam_build_folder/.aws-sam": [
+      "build.toml",
+      "build"
+    ],
+    "D:/Projects/w7_aws_sam_nomarker/.aws-sam": [
+      "build"
+    ],
+    "C:/Program Files/SampleApp/.aws-sam": [
+      "build.toml"
+    ],
+    "D:/Projects/w7_ruff_project_cache/.ruff_cache": [
+      "CACHEDIR.TAG"
+    ],
+    "D:/Projects/w7_ruff_nomarker/.ruff_cache": [
+      "other.txt"
+    ],
+    "C:/Windows/.ruff_cache": [
+      "CACHEDIR.TAG"
+    ],
+    "D:/Projects/w7_mypy_project_cache/.mypy_cache": [
+      "CACHEDIR.TAG"
+    ],
+    "D:/Projects/w7_mypy_nomarker/.mypy_cache": [
+      "other.txt"
+    ],
+    "C:/ProgramData/Vendor/.mypy_cache": [
+      "CACHEDIR.TAG"
+    ],
+    "D:/Projects/w7_pytest_project_cache/.pytest_cache": [
+      "CACHEDIR.TAG"
+    ],
+    "D:/Projects/w7_pytest_nomarker/.pytest_cache": [
+      "other.txt"
+    ],
+    "C:/Program Files (x86)/Vendor/.pytest_cache": [
+      "CACHEDIR.TAG"
+    ],
+    "D:/Projects/w7c_app/.agents": [
+      "skills",
+      "rules"
+    ],
+    "D:/Projects/w7c_nomarker/.agents": [
+      "notes.txt"
+    ],
+    "C:/Windows/.agents": [
+      "skills"
     ]
   },
   "unreadable_dirs": [],
@@ -1394,8 +1464,9 @@
     {
       "name": "cursor_home_project_negative",
       "path": "D:\\Code\\site\\.cursor",
-      "expected_light": "white",
-      "expected_rule_id": null
+      "expected_light": "red",
+      "expected_rule_id": "cursor.project-config",
+      "expected_reason_code": "USER_DATA_LOSS"
     },
     {
       "name": "games_my_games_redirected_positive",
@@ -1490,8 +1561,9 @@
     {
       "name": "gemini_project_folder_negative",
       "path": "C:\\Users\\TestUser\\Projects\\.gemini",
-      "expected_light": "white",
-      "expected_rule_id": null
+      "expected_light": "red",
+      "expected_rule_id": "google.gemini-cli-project-config",
+      "expected_reason_code": "USER_DATA_LOSS"
     },
     {
       "name": "users_public_red",
@@ -11040,6 +11112,2699 @@
       "expected_rule_id": "microsoft-office.document-cache",
       "expected_reason_code": "INHERITED_RED_SUBTREE",
       "expected_inherited_from": "microsoft-office.document-cache"
+    },
+    {
+      "name": "w7_openmpt_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\OpenMPT",
+      "expected_light": "red",
+      "expected_rule_id": "openmpt.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_openmpt_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\OpenMPT_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_steinberg_user_settings",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Steinberg",
+      "expected_light": "red",
+      "expected_rule_id": "steinberg.user-settings",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_steinberg_user_settings_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Steinberg_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_slic3r_user_config",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Slic3r",
+      "expected_light": "red",
+      "expected_rule_id": "slic3r.user-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_slic3r_user_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Slic3r_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_fritzing_app_data_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Fritzing",
+      "expected_light": "red",
+      "expected_rule_id": "fritzing.app-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_fritzing_app_data_p2",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Fritzing\\Fritzing",
+      "expected_light": "red",
+      "expected_rule_id": "fritzing.app-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_fritzing_app_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Fritzing_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_fritzing_documents",
+      "path": "D:\\OneDrive\\Documents\\Fritzing",
+      "expected_light": "red",
+      "expected_rule_id": "fritzing.documents",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_fritzing_documents_neg",
+      "path": "D:\\OneDrive\\Documents\\Fritzing_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_surge_xt_user_library_p1",
+      "path": "D:\\OneDrive\\Documents\\Surge XT",
+      "expected_light": "red",
+      "expected_rule_id": "surge-xt.user-library",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_surge_xt_user_library_p2",
+      "path": "D:\\OneDrive\\Documents\\Surge Synth Team\\Surge XT",
+      "expected_light": "red",
+      "expected_rule_id": "surge-xt.user-library",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_surge_xt_user_library_neg",
+      "path": "D:\\OneDrive\\Documents\\Surge XT_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_surge_xt_factory_library",
+      "path": "C:\\ProgramData\\Surge XT",
+      "expected_light": "white",
+      "expected_rule_id": "surge-xt.factory-library",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w7_surge_xt_factory_library_neg",
+      "path": "C:\\ProgramData\\Surge XT_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_bespoke_synth_user_data",
+      "path": "D:\\OneDrive\\Documents\\BespokeSynth",
+      "expected_light": "red",
+      "expected_rule_id": "bespoke-synth.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_bespoke_synth_user_data_neg",
+      "path": "D:\\OneDrive\\Documents\\BespokeSynth_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_sonic_pi_user_data",
+      "path": "C:\\Users\\TestUser\\.sonic-pi",
+      "expected_light": "red",
+      "expected_rule_id": "sonic-pi.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_sonic_pi_user_data_neg",
+      "path": "C:\\Users\\TestUser\\.sonic-pi_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_chainner_app_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\chaiNNer",
+      "expected_light": "red",
+      "expected_rule_id": "chainner.app-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_chainner_app_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\chaiNNer_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_gmic_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\gmic",
+      "expected_light": "red",
+      "expected_rule_id": "gmic.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_gmic_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\gmic_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_clementine_local_data_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Clementine",
+      "expected_light": "red",
+      "expected_rule_id": "clementine.local-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_clementine_local_data_p2",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Clementine\\Clementine",
+      "expected_light": "red",
+      "expected_rule_id": "clementine.local-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_clementine_local_data_p3",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Clementine\\Clementine\\Clementine",
+      "expected_light": "red",
+      "expected_rule_id": "clementine.local-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_clementine_local_data_p4",
+      "path": "C:\\Users\\TestUser\\.config\\Clementine",
+      "expected_light": "red",
+      "expected_rule_id": "clementine.local-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_clementine_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Clementine_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_tuxguitar_user_config",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\tuxguitar",
+      "expected_light": "red",
+      "expected_rule_id": "tuxguitar.user-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_tuxguitar_user_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\tuxguitar_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_makehuman_user_data",
+      "path": "D:\\OneDrive\\Documents\\makehuman",
+      "expected_light": "red",
+      "expected_rule_id": "makehuman.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_makehuman_user_data_neg",
+      "path": "D:\\OneDrive\\Documents\\makehuman_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_pinta_user_settings",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Pinta",
+      "expected_light": "red",
+      "expected_rule_id": "pinta.user-settings",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_pinta_user_settings_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Pinta_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_beets_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\beets",
+      "expected_light": "red",
+      "expected_rule_id": "beets.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_beets_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\beets_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_alibaba_cloud_cli_home",
+      "path": "C:\\Users\\TestUser\\.aliyun",
+      "expected_light": "red",
+      "expected_rule_id": "alibaba-cloud.cli-home",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_alibaba_cloud_cli_home_neg",
+      "path": "C:\\Users\\TestUser\\.aliyun_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_aws_sam_build_folder",
+      "path": "D:\\Projects\\w7_aws_sam_build_folder\\.aws-sam",
+      "expected_light": "yellow",
+      "expected_rule_id": "aws.sam-build-folder",
+      "expected_reason_code": "RECOVERABLE_USER_DATA"
+    },
+    {
+      "name": "w7_aws_sam_build_folder_neg",
+      "path": "D:\\Projects\\w7_aws_sam_build_folder\\.aws-sam_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_aws_sam_cli_config",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\AWS SAM",
+      "expected_light": "yellow",
+      "expected_rule_id": "aws.sam-cli-config",
+      "expected_reason_code": "RECOVERABLE_USER_DATA"
+    },
+    {
+      "name": "w7_aws_sam_cli_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\AWS SAM_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_dbt_profiles",
+      "path": "C:\\Users\\TestUser\\.dbt",
+      "expected_light": "red",
+      "expected_rule_id": "dbt.profiles",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_dbt_profiles_neg",
+      "path": "C:\\Users\\TestUser\\.dbt_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_digitalocean_doctl_config",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\doctl",
+      "expected_light": "red",
+      "expected_rule_id": "digitalocean.doctl-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_digitalocean_doctl_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\doctl_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_krew_home",
+      "path": "C:\\Users\\TestUser\\.krew",
+      "expected_light": "red",
+      "expected_rule_id": "krew.home",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_krew_home_neg",
+      "path": "C:\\Users\\TestUser\\.krew_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_mkcert_local_ca",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\mkcert",
+      "expected_light": "red",
+      "expected_rule_id": "mkcert.local-ca",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_mkcert_local_ca_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\mkcert_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_nektos_act_config",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\act",
+      "expected_light": "red",
+      "expected_rule_id": "nektos.act-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_nektos_act_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\act_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_oracle_oci_cli_home",
+      "path": "C:\\Users\\TestUser\\.oci",
+      "expected_light": "red",
+      "expected_rule_id": "oracle.oci-cli-home",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_oracle_oci_cli_home_neg",
+      "path": "C:\\Users\\TestUser\\.oci_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_prefect_home",
+      "path": "C:\\Users\\TestUser\\.prefect",
+      "expected_light": "red",
+      "expected_rule_id": "prefect.home",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_prefect_home_neg",
+      "path": "C:\\Users\\TestUser\\.prefect_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_projectdiscovery_subfinder_config",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\subfinder",
+      "expected_light": "red",
+      "expected_rule_id": "projectdiscovery.subfinder-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_projectdiscovery_subfinder_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\subfinder_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_ruff_project_cache",
+      "path": "D:\\Projects\\w7_ruff_project_cache\\.ruff_cache",
+      "expected_light": "green",
+      "expected_rule_id": "ruff.project-cache",
+      "expected_reason_code": "AUTO_REBUILD"
+    },
+    {
+      "name": "w7_ruff_project_cache_neg",
+      "path": "D:\\Projects\\w7_ruff_project_cache\\.ruff_cache_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_semgrep_home",
+      "path": "C:\\Users\\TestUser\\.semgrep",
+      "expected_light": "red",
+      "expected_rule_id": "semgrep.home",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_semgrep_home_neg",
+      "path": "C:\\Users\\TestUser\\.semgrep_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_smallstep_step_home",
+      "path": "C:\\Users\\TestUser\\.step",
+      "expected_light": "red",
+      "expected_rule_id": "smallstep.step-home",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_smallstep_step_home_neg",
+      "path": "C:\\Users\\TestUser\\.step_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_talos_talosctl_home",
+      "path": "C:\\Users\\TestUser\\.talos",
+      "expected_light": "red",
+      "expected_rule_id": "talos.talosctl-home",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_talos_talosctl_home_neg",
+      "path": "C:\\Users\\TestUser\\.talos_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_trivy_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\trivy",
+      "expected_light": "green",
+      "expected_rule_id": "trivy.cache",
+      "expected_reason_code": "AUTO_REBUILD"
+    },
+    {
+      "name": "w7_trivy_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\trivy_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_nim_nimble",
+      "path": "C:\\Users\\TestUser\\.nimble",
+      "expected_light": "red",
+      "expected_rule_id": "nim.nimble",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_nim_nimble_neg",
+      "path": "C:\\Users\\TestUser\\.nimble_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_vlang_modules",
+      "path": "C:\\Users\\TestUser\\.vmodules",
+      "expected_light": "red",
+      "expected_rule_id": "vlang.modules",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_vlang_modules_neg",
+      "path": "C:\\Users\\TestUser\\.vmodules_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_vlang_build_cache",
+      "path": "C:\\Users\\TestUser\\.vmodules\\.cache",
+      "expected_light": "yellow",
+      "expected_rule_id": "vlang.build-cache",
+      "expected_reason_code": "NOT_RECOVERABLE"
+    },
+    {
+      "name": "w7_vlang_build_cache_neg",
+      "path": "C:\\Users\\TestUser\\.vmodules\\.cache_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_dlang_dub_local_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\dub",
+      "expected_light": "red",
+      "expected_rule_id": "dlang.dub-local-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_dlang_dub_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\dub_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_dlang_dub_build_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\dub\\cache",
+      "expected_light": "green",
+      "expected_rule_id": "dlang.dub-build-cache",
+      "expected_reason_code": "AUTO_REBUILD"
+    },
+    {
+      "name": "w7_dlang_dub_build_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\dub\\cache_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_dlang_dub_settings",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\dub",
+      "expected_light": "red",
+      "expected_rule_id": "dlang.dub-settings",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_dlang_dub_settings_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\dub_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_pyinstaller_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\pyinstaller",
+      "expected_light": "green",
+      "expected_rule_id": "pyinstaller.cache",
+      "expected_reason_code": "AUTO_REBUILD"
+    },
+    {
+      "name": "w7_pyinstaller_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\pyinstaller_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_nuitka_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Nuitka\\Nuitka\\Cache",
+      "expected_light": "yellow",
+      "expected_rule_id": "nuitka.cache",
+      "expected_reason_code": "MANUAL_REBUILD"
+    },
+    {
+      "name": "w7_nuitka_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Nuitka\\Nuitka\\Cache_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_python_rye",
+      "path": "C:\\Users\\TestUser\\.rye",
+      "expected_light": "red",
+      "expected_rule_id": "python.rye",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_python_rye_neg",
+      "path": "C:\\Users\\TestUser\\.rye_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_clojure_leiningen_home",
+      "path": "C:\\Users\\TestUser\\.lein",
+      "expected_light": "red",
+      "expected_rule_id": "clojure.leiningen-home",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_clojure_leiningen_home_neg",
+      "path": "C:\\Users\\TestUser\\.lein_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_erlang_rebar3_config",
+      "path": "C:\\Users\\TestUser\\.config\\rebar3",
+      "expected_light": "red",
+      "expected_rule_id": "erlang.rebar3-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_erlang_rebar3_config_neg",
+      "path": "C:\\Users\\TestUser\\.config\\rebar3_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_erlang_rebar3_cache",
+      "path": "C:\\Users\\TestUser\\.cache\\rebar3",
+      "expected_light": "white",
+      "expected_rule_id": "erlang.rebar3-cache",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w7_erlang_rebar3_cache_neg",
+      "path": "C:\\Users\\TestUser\\.cache\\rebar3_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_ocaml_opam_root_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\opam",
+      "expected_light": "red",
+      "expected_rule_id": "ocaml.opam-root",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_ocaml_opam_root_p2",
+      "path": "C:\\Users\\TestUser\\.opam",
+      "expected_light": "red",
+      "expected_rule_id": "ocaml.opam-root",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_ocaml_opam_root_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\opam_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_racket_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Racket",
+      "expected_light": "red",
+      "expected_rule_id": "racket.user-data",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_racket_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Racket_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_thonny_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Thonny",
+      "expected_light": "red",
+      "expected_rule_id": "thonny.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_thonny_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Thonny_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_luarocks_user_tree",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\luarocks",
+      "expected_light": "red",
+      "expected_rule_id": "luarocks.user-tree",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_luarocks_user_tree_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\luarocks_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_processing_sketchbook",
+      "path": "D:\\OneDrive\\Documents\\Processing",
+      "expected_light": "red",
+      "expected_rule_id": "processing.sketchbook",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_processing_sketchbook_neg",
+      "path": "D:\\OneDrive\\Documents\\Processing_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_vfox_user_home",
+      "path": "C:\\Users\\TestUser\\.vfox",
+      "expected_light": "red",
+      "expected_rule_id": "vfox.user-home",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_vfox_user_home_neg",
+      "path": "C:\\Users\\TestUser\\.vfox_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_nodejs_yarn_berry_global",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Yarn\\Berry",
+      "expected_light": "red",
+      "expected_rule_id": "nodejs.yarn-berry-global",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_nodejs_yarn_berry_global_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Yarn\\Berry_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_perl_cpanminus_work",
+      "path": "C:\\Users\\TestUser\\.cpanm",
+      "expected_light": "yellow",
+      "expected_rule_id": "perl.cpanminus-work",
+      "expected_reason_code": "NOT_RECOVERABLE"
+    },
+    {
+      "name": "w7_perl_cpanminus_work_neg",
+      "path": "C:\\Users\\TestUser\\.cpanm_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_mypy_project_cache",
+      "path": "D:\\Projects\\w7_mypy_project_cache\\.mypy_cache",
+      "expected_light": "green",
+      "expected_rule_id": "mypy.project-cache",
+      "expected_reason_code": "AUTO_REBUILD"
+    },
+    {
+      "name": "w7_mypy_project_cache_neg",
+      "path": "D:\\Projects\\w7_mypy_project_cache\\.mypy_cache_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_pytest_project_cache",
+      "path": "D:\\Projects\\w7_pytest_project_cache\\.pytest_cache",
+      "expected_light": "white",
+      "expected_rule_id": "pytest.project-cache",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w7_pytest_project_cache_neg",
+      "path": "D:\\Projects\\w7_pytest_project_cache\\.pytest_cache_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_86box_virtual_machines",
+      "path": "C:\\Users\\TestUser\\86Box VMs",
+      "expected_light": "red",
+      "expected_rule_id": "86box.virtual-machines",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_86box_virtual_machines_subtree_child",
+      "path": "C:\\Users\\TestUser\\86Box VMs\\Nested\\SubData",
+      "expected_light": "red",
+      "expected_rule_id": "86box.virtual-machines",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "86box.virtual-machines"
+    },
+    {
+      "name": "w7_86box_virtual_machines_subtree_overrides_pycache",
+      "path": "C:\\Users\\TestUser\\86Box VMs\\Nested\\__pycache__",
+      "expected_light": "red",
+      "expected_rule_id": "86box.virtual-machines",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "86box.virtual-machines"
+    },
+    {
+      "name": "w7_86box_virtual_machines_neg",
+      "path": "C:\\Users\\TestUser\\86Box VMs_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_vintage_story_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\VintagestoryData",
+      "expected_light": "red",
+      "expected_rule_id": "vintage-story.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_vintage_story_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\VintagestoryData_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_mindustry_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Mindustry",
+      "expected_light": "red",
+      "expected_rule_id": "mindustry.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_mindustry_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Mindustry_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_wesnoth_user_data",
+      "path": "D:\\OneDrive\\Documents\\My Games\\Wesnoth1.18",
+      "expected_light": "red",
+      "expected_rule_id": "wesnoth.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_wesnoth_user_data_neg",
+      "path": "D:\\OneDrive\\Documents\\My Games\\Wesnoth1.18_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_warzone_2100_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Warzone 2100 Project",
+      "expected_light": "red",
+      "expected_rule_id": "warzone-2100.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_warzone_2100_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Warzone 2100 Project_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_openra_user_data_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\OpenRA",
+      "expected_light": "red",
+      "expected_rule_id": "openra.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_openra_user_data_p2",
+      "path": "D:\\OneDrive\\Documents\\OpenRA",
+      "expected_light": "red",
+      "expected_rule_id": "openra.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_openra_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\OpenRA_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_luanti_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Minetest",
+      "expected_light": "red",
+      "expected_rule_id": "luanti.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_luanti_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Minetest_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_cataclysm_dda_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\cataclysm-dda",
+      "expected_light": "red",
+      "expected_rule_id": "cataclysm-dda.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_cataclysm_dda_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\cataclysm-dda_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_xonotic_user_data",
+      "path": "C:\\Users\\TestUser\\Saved Games\\xonotic",
+      "expected_light": "red",
+      "expected_rule_id": "xonotic.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_xonotic_user_data_neg",
+      "path": "C:\\Users\\TestUser\\Saved Games\\xonotic_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_airshipper_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\airshipper",
+      "expected_light": "red",
+      "expected_rule_id": "airshipper.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_airshipper_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\airshipper_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_shadps4_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\shadPS4",
+      "expected_light": "red",
+      "expected_rule_id": "shadps4.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_shadps4_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\shadPS4_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_technic_launcher_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\.technic",
+      "expected_light": "red",
+      "expected_rule_id": "technic-launcher.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_technic_launcher_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\.technic_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_gdlauncher_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\gdlauncher_next",
+      "expected_light": "red",
+      "expected_rule_id": "gdlauncher.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_gdlauncher_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\gdlauncher_next_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_gale_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\com.kesomannen.gale",
+      "expected_light": "red",
+      "expected_rule_id": "gale.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_gale_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\com.kesomannen.gale_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_reloaded_ii_config",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Reloaded-Mod-Loader-II",
+      "expected_light": "red",
+      "expected_rule_id": "reloaded-ii.config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_reloaded_ii_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Reloaded-Mod-Loader-II_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_special_k_user_data",
+      "path": "D:\\OneDrive\\Documents\\My Mods\\SpecialK",
+      "expected_light": "red",
+      "expected_rule_id": "special-k.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_special_k_user_data_neg",
+      "path": "D:\\OneDrive\\Documents\\My Mods\\SpecialK_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_terraria_user_data",
+      "path": "D:\\OneDrive\\Documents\\My Games\\Terraria",
+      "expected_light": "red",
+      "expected_rule_id": "terraria.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_terraria_user_data_neg",
+      "path": "D:\\OneDrive\\Documents\\My Games\\Terraria_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_tmodloader_user_data_p1",
+      "path": "D:\\OneDrive\\Documents\\My Games\\Terraria\\tModLoader",
+      "expected_light": "red",
+      "expected_rule_id": "tmodloader.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_tmodloader_user_data_p2",
+      "path": "D:\\OneDrive\\Documents\\My Games\\Terraria\\tModLoader-preview",
+      "expected_light": "red",
+      "expected_rule_id": "tmodloader.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_tmodloader_user_data_p3",
+      "path": "D:\\OneDrive\\Documents\\My Games\\Terraria\\tModLoader-dev",
+      "expected_light": "red",
+      "expected_rule_id": "tmodloader.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_tmodloader_user_data_p4",
+      "path": "D:\\OneDrive\\Documents\\My Games\\Terraria\\tModLoader-1.4.3",
+      "expected_light": "red",
+      "expected_rule_id": "tmodloader.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_tmodloader_user_data_neg",
+      "path": "D:\\OneDrive\\Documents\\My Games\\Terraria\\tModLoader_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_jellyfin_desktop_data_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Jellyfin Desktop",
+      "expected_light": "red",
+      "expected_rule_id": "jellyfin.desktop-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_jellyfin_desktop_data_p2",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\JellyfinMediaPlayer",
+      "expected_light": "red",
+      "expected_rule_id": "jellyfin.desktop-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_jellyfin_desktop_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Jellyfin Desktop_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_strawberry_local_data_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Strawberry",
+      "expected_light": "red",
+      "expected_rule_id": "strawberry.local-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_strawberry_local_data_p2",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Strawberry\\Strawberry",
+      "expected_light": "red",
+      "expected_rule_id": "strawberry.local-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_strawberry_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Strawberry_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_audacious_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\audacious",
+      "expected_light": "red",
+      "expected_rule_id": "audacious.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_audacious_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\audacious_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_smplayer_user_data",
+      "path": "C:\\Users\\TestUser\\.smplayer",
+      "expected_light": "red",
+      "expected_rule_id": "smplayer.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_smplayer_user_data_neg",
+      "path": "C:\\Users\\TestUser\\.smplayer_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_mpc_hc_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MPC-HC",
+      "expected_light": "red",
+      "expected_rule_id": "mpc-hc.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_mpc_hc_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MPC-HC_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_mpc_hc_shader_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MPC-HC\\ShaderCache",
+      "expected_light": "green",
+      "expected_rule_id": "mpc-hc.shader-cache",
+      "expected_reason_code": "AUTO_REBUILD"
+    },
+    {
+      "name": "w7_mpc_hc_shader_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MPC-HC\\ShaderCache_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_mpc_be_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MPC-BE",
+      "expected_light": "red",
+      "expected_rule_id": "mpc-be.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_mpc_be_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MPC-BE_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_gpodder_home",
+      "path": "D:\\OneDrive\\Documents\\gPodder",
+      "expected_light": "red",
+      "expected_rule_id": "gpodder.home",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_gpodder_home_neg",
+      "path": "D:\\OneDrive\\Documents\\gPodder_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_halloy_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\halloy",
+      "expected_light": "red",
+      "expected_rule_id": "halloy.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_halloy_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\halloy_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_chatterino_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Chatterino2",
+      "expected_light": "red",
+      "expected_rule_id": "chatterino.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_chatterino_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Chatterino2_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_gallery_dl_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\gallery-dl",
+      "expected_light": "red",
+      "expected_rule_id": "gallery-dl.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_gallery_dl_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\gallery-dl_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_spotdl_user_data",
+      "path": "C:\\Users\\TestUser\\.spotdl",
+      "expected_light": "red",
+      "expected_rule_id": "spotdl.user-data",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_spotdl_user_data_neg",
+      "path": "C:\\Users\\TestUser\\.spotdl_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_freetube_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\FreeTube",
+      "expected_light": "red",
+      "expected_rule_id": "freetube.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_freetube_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\FreeTube_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_musicbrainz_picard_config",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MusicBrainz",
+      "expected_light": "red",
+      "expected_rule_id": "musicbrainz-picard.config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_musicbrainz_picard_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MusicBrainz_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_musicbrainz_picard_plugins",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MusicBrainz\\Picard",
+      "expected_light": "red",
+      "expected_rule_id": "musicbrainz-picard.plugins",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_musicbrainz_picard_plugins_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MusicBrainz\\Picard_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_musicbrainz_picard_local_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\MusicBrainz\\Picard",
+      "expected_light": "red",
+      "expected_rule_id": "musicbrainz-picard.local-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_musicbrainz_picard_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\MusicBrainz\\Picard_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_streamlink_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\streamlink",
+      "expected_light": "red",
+      "expected_rule_id": "streamlink.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_streamlink_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\streamlink_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_sonarr_app_data",
+      "path": "C:\\ProgramData\\Sonarr",
+      "expected_light": "red",
+      "expected_rule_id": "sonarr.app-data",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_sonarr_app_data_neg",
+      "path": "C:\\ProgramData\\Sonarr_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_radarr_app_data",
+      "path": "C:\\ProgramData\\Radarr",
+      "expected_light": "red",
+      "expected_rule_id": "radarr.app-data",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_radarr_app_data_neg",
+      "path": "C:\\ProgramData\\Radarr_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_plex_desktop_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Plex",
+      "expected_light": "red",
+      "expected_rule_id": "plex.desktop-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_plex_desktop_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Plex_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_clash_verge_rev_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev",
+      "expected_light": "red",
+      "expected_rule_id": "clash-verge-rev.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_clash_verge_rev_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\io.github.clash-verge-rev.clash-verge-rev_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_clash_party_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\mihomo-party",
+      "expected_light": "red",
+      "expected_rule_id": "clash-party.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_clash_party_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\mihomo-party_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_clash_nyanpasu_config_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Clash Nyanpasu",
+      "expected_light": "red",
+      "expected_rule_id": "clash-nyanpasu.config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_clash_nyanpasu_config_p2",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Clash Nyanpasu\\config",
+      "expected_light": "red",
+      "expected_rule_id": "clash-nyanpasu.config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_clash_nyanpasu_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Clash Nyanpasu_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_clash_nyanpasu_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Clash Nyanpasu\\data",
+      "expected_light": "red",
+      "expected_rule_id": "clash-nyanpasu.data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_clash_nyanpasu_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Clash Nyanpasu\\data_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_hiddify_user_data_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Hiddify",
+      "expected_light": "red",
+      "expected_rule_id": "hiddify.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_hiddify_user_data_p2",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Hiddify\\hiddify",
+      "expected_light": "red",
+      "expected_rule_id": "hiddify.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_hiddify_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Hiddify_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_v2rayn_local_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\v2rayN",
+      "expected_light": "red",
+      "expected_rule_id": "v2rayn.local-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_v2rayn_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\v2rayN_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_netbird_service_data",
+      "path": "C:\\ProgramData\\Netbird",
+      "expected_light": "red",
+      "expected_rule_id": "netbird.service-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_netbird_service_data_neg",
+      "path": "C:\\ProgramData\\Netbird_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_moonlight_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Moonlight Game Streaming Project\\Moonlight\\cache",
+      "expected_light": "green",
+      "expected_rule_id": "moonlight.cache",
+      "expected_reason_code": "AUTO_REBUILD"
+    },
+    {
+      "name": "w7_moonlight_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Moonlight Game Streaming Project\\Moonlight\\cache_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_electerm_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\electerm",
+      "expected_light": "red",
+      "expected_rule_id": "electerm.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_electerm_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\electerm_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_backrest_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\backrest",
+      "expected_light": "red",
+      "expected_rule_id": "backrest.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_backrest_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\backrest_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_box_drive_local_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Box\\Box",
+      "expected_light": "red",
+      "expected_rule_id": "box-drive.local-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_box_drive_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Box\\Box_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_tigervnc_viewer_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\TigerVNC",
+      "expected_light": "red",
+      "expected_rule_id": "tigervnc.viewer-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_tigervnc_viewer_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\TigerVNC_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_tigervnc_legacy_viewer_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\vnc",
+      "expected_light": "red",
+      "expected_rule_id": "tigervnc.legacy-viewer-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_tigervnc_legacy_viewer_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\vnc_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_freerdp_user_config",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\freerdp",
+      "expected_light": "red",
+      "expected_rule_id": "freerdp.user-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_freerdp_user_config_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\freerdp_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_caddy_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Caddy",
+      "expected_light": "red",
+      "expected_rule_id": "caddy.data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_caddy_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Caddy_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_croc_user_config",
+      "path": "C:\\Users\\TestUser\\.config\\croc",
+      "expected_light": "red",
+      "expected_rule_id": "croc.user-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_croc_user_config_neg",
+      "path": "C:\\Users\\TestUser\\.config\\croc_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_ipfs_kubo_repo",
+      "path": "C:\\Users\\TestUser\\.ipfs",
+      "expected_light": "red",
+      "expected_rule_id": "ipfs-kubo.repo",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_ipfs_kubo_repo_neg",
+      "path": "C:\\Users\\TestUser\\.ipfs_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_motrix_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Motrix",
+      "expected_light": "red",
+      "expected_rule_id": "motrix.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_motrix_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Motrix_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_minidump",
+      "path": "C:\\Windows\\Minidump",
+      "expected_light": "white",
+      "expected_rule_id": "windows.minidump",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w7_windows_minidump_neg",
+      "path": "C:\\Windows\\Minidump_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_panther",
+      "path": "C:\\Windows\\Panther",
+      "expected_light": "white",
+      "expected_rule_id": "windows.panther",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w7_windows_panther_neg",
+      "path": "C:\\Windows\\Panther_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_inf",
+      "path": "C:\\Windows\\INF",
+      "expected_light": "red",
+      "expected_rule_id": "windows.inf",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "name": "w7_windows_inf_neg",
+      "path": "C:\\Windows\\INF_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_policy_definitions",
+      "path": "C:\\Windows\\PolicyDefinitions",
+      "expected_light": "red",
+      "expected_rule_id": "windows.policy-definitions",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "name": "w7_windows_policy_definitions_neg",
+      "path": "C:\\Windows\\PolicyDefinitions_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_offline_files_cache",
+      "path": "C:\\Windows\\CSC",
+      "expected_light": "red",
+      "expected_rule_id": "windows.offline-files-cache",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_windows_offline_files_cache_subtree_child",
+      "path": "C:\\Windows\\CSC\\Nested\\SubData",
+      "expected_light": "red",
+      "expected_rule_id": "windows.offline-files-cache",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.offline-files-cache"
+    },
+    {
+      "name": "w7_windows_offline_files_cache_subtree_overrides_pycache",
+      "path": "C:\\Windows\\CSC\\Nested\\__pycache__",
+      "expected_light": "red",
+      "expected_rule_id": "windows.offline-files-cache",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.offline-files-cache"
+    },
+    {
+      "name": "w7_windows_offline_files_cache_neg",
+      "path": "C:\\Windows\\CSC_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_debug_logs",
+      "path": "C:\\Windows\\Debug",
+      "expected_light": "white",
+      "expected_rule_id": "windows.debug-logs",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w7_windows_debug_logs_neg",
+      "path": "C:\\Windows\\Debug_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_dotnet_framework",
+      "path": "C:\\Windows\\Microsoft.NET",
+      "expected_light": "red",
+      "expected_rule_id": "windows.dotnet-framework",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "name": "w7_windows_dotnet_framework_neg",
+      "path": "C:\\Windows\\Microsoft.NET_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_dotnet_legacy_gac",
+      "path": "C:\\Windows\\assembly",
+      "expected_light": "red",
+      "expected_rule_id": "windows.dotnet-legacy-gac",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_windows_dotnet_legacy_gac_neg",
+      "path": "C:\\Windows\\assembly_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_theme_resources",
+      "path": "C:\\Windows\\Resources",
+      "expected_light": "red",
+      "expected_rule_id": "windows.theme-resources",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "name": "w7_windows_theme_resources_neg",
+      "path": "C:\\Windows\\Resources_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_user_themes",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\Themes",
+      "expected_light": "red",
+      "expected_rule_id": "windows.user-themes",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_windows_user_themes_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Microsoft\\Windows\\Themes_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_windowsapps",
+      "path": "C:\\Program Files\\WindowsApps",
+      "expected_light": "red",
+      "expected_rule_id": "windows.windowsapps",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_windows_windowsapps_subtree_child",
+      "path": "C:\\Program Files\\WindowsApps\\Nested\\SubData",
+      "expected_light": "red",
+      "expected_rule_id": "windows.windowsapps",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.windowsapps"
+    },
+    {
+      "name": "w7_windows_windowsapps_subtree_overrides_pycache",
+      "path": "C:\\Program Files\\WindowsApps\\Nested\\__pycache__",
+      "expected_light": "red",
+      "expected_rule_id": "windows.windowsapps",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.windowsapps"
+    },
+    {
+      "name": "w7_windows_windowsapps_neg",
+      "path": "C:\\Program Files\\WindowsApps_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_common_program_files_p1",
+      "path": "C:\\Program Files\\Common Files",
+      "expected_light": "red",
+      "expected_rule_id": "windows.common-program-files",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_windows_common_program_files_p2",
+      "path": "C:\\Program Files (x86)\\Common Files",
+      "expected_light": "red",
+      "expected_rule_id": "windows.common-program-files",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "name": "w7_windows_common_program_files_neg",
+      "path": "C:\\Program Files\\Common Files_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_device_metadata_store",
+      "path": "C:\\ProgramData\\Microsoft\\Windows\\DeviceMetadataStore",
+      "expected_light": "white",
+      "expected_rule_id": "windows.device-metadata-store",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w7_windows_device_metadata_store_neg",
+      "path": "C:\\ProgramData\\Microsoft\\Windows\\DeviceMetadataStore_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_provisioning_packages",
+      "path": "C:\\ProgramData\\Microsoft\\Provisioning",
+      "expected_light": "white",
+      "expected_rule_id": "windows.provisioning-packages",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w7_windows_provisioning_packages_neg",
+      "path": "C:\\ProgramData\\Microsoft\\Provisioning_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_intune_management_extension",
+      "path": "C:\\ProgramData\\Microsoft\\IntuneManagementExtension",
+      "expected_light": "white",
+      "expected_rule_id": "windows.intune-management-extension",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w7_windows_intune_management_extension_neg",
+      "path": "C:\\ProgramData\\Microsoft\\IntuneManagementExtension_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_account_pictures_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Windows\\AccountPictures",
+      "expected_light": "red",
+      "expected_rule_id": "windows.account-pictures",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_windows_account_pictures_p2",
+      "path": "C:\\Users\\Public\\AccountPictures",
+      "expected_light": "red",
+      "expected_rule_id": "windows.account-pictures",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_windows_account_pictures_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Windows\\AccountPictures_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_libraries",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Windows\\Libraries",
+      "expected_light": "red",
+      "expected_rule_id": "windows.libraries",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_windows_libraries_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Microsoft\\Windows\\Libraries_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_windows_pictures_special_folders_p1",
+      "path": "C:\\Users\\TestUser\\Pictures\\Screenshots",
+      "expected_light": "red",
+      "expected_rule_id": "windows.pictures-special-folders",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_windows_pictures_special_folders_p1_subtree_child",
+      "path": "C:\\Users\\TestUser\\Pictures\\Screenshots\\Nested\\SubData",
+      "expected_light": "red",
+      "expected_rule_id": "windows.pictures-special-folders",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.pictures-special-folders"
+    },
+    {
+      "name": "w7_windows_pictures_special_folders_p1_subtree_overrides_pycache",
+      "path": "C:\\Users\\TestUser\\Pictures\\Screenshots\\Nested\\__pycache__",
+      "expected_light": "red",
+      "expected_rule_id": "windows.pictures-special-folders",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.pictures-special-folders"
+    },
+    {
+      "name": "w7_windows_pictures_special_folders_p2",
+      "path": "C:\\Users\\TestUser\\Pictures\\Camera Roll",
+      "expected_light": "red",
+      "expected_rule_id": "windows.pictures-special-folders",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_windows_pictures_special_folders_p2_subtree_child",
+      "path": "C:\\Users\\TestUser\\Pictures\\Camera Roll\\Nested\\SubData",
+      "expected_light": "red",
+      "expected_rule_id": "windows.pictures-special-folders",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.pictures-special-folders"
+    },
+    {
+      "name": "w7_windows_pictures_special_folders_p2_subtree_overrides_pycache",
+      "path": "C:\\Users\\TestUser\\Pictures\\Camera Roll\\Nested\\__pycache__",
+      "expected_light": "red",
+      "expected_rule_id": "windows.pictures-special-folders",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.pictures-special-folders"
+    },
+    {
+      "name": "w7_windows_pictures_special_folders_p3",
+      "path": "C:\\Users\\TestUser\\Pictures\\Saved Pictures",
+      "expected_light": "red",
+      "expected_rule_id": "windows.pictures-special-folders",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_windows_pictures_special_folders_p3_subtree_child",
+      "path": "C:\\Users\\TestUser\\Pictures\\Saved Pictures\\Nested\\SubData",
+      "expected_light": "red",
+      "expected_rule_id": "windows.pictures-special-folders",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.pictures-special-folders"
+    },
+    {
+      "name": "w7_windows_pictures_special_folders_p3_subtree_overrides_pycache",
+      "path": "C:\\Users\\TestUser\\Pictures\\Saved Pictures\\Nested\\__pycache__",
+      "expected_light": "red",
+      "expected_rule_id": "windows.pictures-special-folders",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_inherited_from": "windows.pictures-special-folders"
+    },
+    {
+      "name": "w7_windows_pictures_special_folders_neg",
+      "path": "C:\\Users\\TestUser\\Pictures\\Screenshots_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_nvda_user_data_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\nvda",
+      "expected_light": "red",
+      "expected_rule_id": "nvda.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_nvda_user_data_p2",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\nvda",
+      "expected_light": "red",
+      "expected_rule_id": "nvda.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_nvda_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\nvda_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_screentogif_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ScreenToGif",
+      "expected_light": "red",
+      "expected_rule_id": "screentogif.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_screentogif_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\ScreenToGif_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_picgo_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\picgo",
+      "expected_light": "red",
+      "expected_rule_id": "picgo.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_picgo_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\picgo_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_piclist_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\piclist",
+      "expected_light": "red",
+      "expected_rule_id": "piclist.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_piclist_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\piclist_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_barrier_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Barrier",
+      "expected_light": "red",
+      "expected_rule_id": "barrier.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_barrier_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Barrier_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_wiztree_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\WizTree3",
+      "expected_light": "red",
+      "expected_rule_id": "wiztree.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_wiztree_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\WizTree3_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_onecommander_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\OneCommander",
+      "expected_light": "red",
+      "expected_rule_id": "onecommander.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_onecommander_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\OneCommander_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_far_manager_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Far Manager",
+      "expected_light": "red",
+      "expected_rule_id": "far-manager.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_far_manager_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Far Manager_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_far_manager_local_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Far Manager",
+      "expected_light": "red",
+      "expected_rule_id": "far-manager.local-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_far_manager_local_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Far Manager_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_krokiet_user_data_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Qarmin\\Krokiet",
+      "expected_light": "red",
+      "expected_rule_id": "krokiet.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_krokiet_user_data_p2",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Qarmin\\Czkawka",
+      "expected_light": "red",
+      "expected_rule_id": "krokiet.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_krokiet_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Qarmin\\Krokiet_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_czkawka_local_cache",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Qarmin\\Czkawka\\cache",
+      "expected_light": "white",
+      "expected_rule_id": "czkawka.local-cache",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w7_czkawka_local_cache_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Qarmin\\Czkawka\\cache_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_activitywatch_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\activitywatch",
+      "expected_light": "red",
+      "expected_rule_id": "activitywatch.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_activitywatch_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\activitywatch_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_super_productivity_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\superProductivity",
+      "expected_light": "red",
+      "expected_rule_id": "super-productivity.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_super_productivity_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\superProductivity_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_stretchly_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Stretchly",
+      "expected_light": "red",
+      "expected_rule_id": "stretchly.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_stretchly_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Stretchly_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_pdf_arranger_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\pdfarranger",
+      "expected_light": "red",
+      "expected_rule_id": "pdf-arranger.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_pdf_arranger_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\pdfarranger_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_actual_budget_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Actual",
+      "expected_light": "red",
+      "expected_rule_id": "actual-budget.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_actual_budget_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Actual_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_actual_budget_local_budgets",
+      "path": "D:\\OneDrive\\Documents\\Actual\\My-Budget-2026",
+      "expected_light": "red",
+      "expected_rule_id": "actual-budget.local-budgets",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_actual_budget_local_budgets_neg",
+      "path": "D:\\OneDrive\\Documents\\Actual\\My-Budget-2026_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_money_manager_ex_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MoneyManagerEx",
+      "expected_light": "red",
+      "expected_rule_id": "money-manager-ex.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_money_manager_ex_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\MoneyManagerEx_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_nanazip_package_data_p1",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\40174MouriNaruto.NanaZip_gnj4mf6z9tkrc",
+      "expected_light": "white",
+      "expected_rule_id": "nanazip.package-data",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w7_nanazip_package_data_p2",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\40174MouriNaruto.NanaZipPreview_gnj4mf6z9tkrc",
+      "expected_light": "white",
+      "expected_rule_id": "nanazip.package-data",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "name": "w7_nanazip_package_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Packages\\40174MouriNaruto.NanaZip_gnj4mf6z9tkrc_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_proton_pass_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Proton Pass",
+      "expected_light": "red",
+      "expected_rule_id": "proton-pass.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_proton_pass_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Proton Pass_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_ente_auth_user_data",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Ente Technologies, Inc\\Ente Auth",
+      "expected_light": "red",
+      "expected_rule_id": "ente-auth.user-data",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7_ente_auth_user_data_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Ente Technologies, Inc\\Ente Auth_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_actual_budget_partial_marker_neg",
+      "path": "D:\\OneDrive\\Documents\\Actual\\PartialBudget",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_actual_budget_no_marker_neg",
+      "path": "D:\\OneDrive\\Documents\\Actual\\RandomNotes",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_actual_budget_parent_neg",
+      "path": "D:\\OneDrive\\Documents\\Actual",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_wesnoth_no_data_marker_neg",
+      "path": "D:\\OneDrive\\Documents\\My Games\\Wesnoth1.backup",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_wesnoth_non_version_prefix_neg",
+      "path": "D:\\OneDrive\\Documents\\My Games\\WesnothBackup",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_aws_sam_build_no_marker_neg",
+      "path": "D:\\Projects\\w7_aws_sam_nomarker\\.aws-sam",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_aws_sam_build_programfiles_excluded",
+      "path": "C:\\Program Files\\SampleApp\\.aws-sam",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_ruff_cache_no_marker_neg",
+      "path": "D:\\Projects\\w7_ruff_nomarker\\.ruff_cache",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_ruff_cache_windows_excluded",
+      "path": "C:\\Windows\\.ruff_cache",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_mypy_cache_no_marker_neg",
+      "path": "D:\\Projects\\w7_mypy_nomarker\\.mypy_cache",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_mypy_cache_programdata_excluded",
+      "path": "C:\\ProgramData\\Vendor\\.mypy_cache",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_pytest_cache_no_marker_neg",
+      "path": "D:\\Projects\\w7_pytest_nomarker\\.pytest_cache",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_pytest_cache_pf86_excluded",
+      "path": "C:\\Program Files (x86)\\Vendor\\.pytest_cache",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_moonlight_parent_narrowed_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Moonlight Game Streaming Project\\Moonlight",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_nuitka_parent_narrowed_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Local\\Nuitka",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_ente_auth_vendor_parent_narrowed_neg",
+      "path": "C:\\Users\\TestUser\\AppData\\Roaming\\Ente Technologies, Inc",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_tmodloader_144_not_matched_neg",
+      "path": "D:\\OneDrive\\Documents\\My Games\\Terraria\\tModLoader-1.4.4",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7_vfox_legacy_unconditional_neg",
+      "path": "C:\\Users\\TestUser\\.version-fox",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_agent_skills_user_home",
+      "path": "C:\\Users\\TestUser\\.agents",
+      "expected_light": "red",
+      "expected_rule_id": "agent-skills.user-home",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_agent_skills_project",
+      "path": "D:\\Projects\\w7c_app\\.agents",
+      "expected_light": "red",
+      "expected_rule_id": "agent-skills.project",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_claude_project_config",
+      "path": "D:\\Projects\\w7c_app\\.claude",
+      "expected_light": "red",
+      "expected_rule_id": "claude.project-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_cursor_project_config",
+      "path": "D:\\Projects\\w7c_app\\.cursor",
+      "expected_light": "red",
+      "expected_rule_id": "cursor.project-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_openai_codex_project_config",
+      "path": "D:\\Projects\\w7c_app\\.codex",
+      "expected_light": "red",
+      "expected_rule_id": "openai.codex-project-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_google_gemini_cli_project_config",
+      "path": "D:\\Projects\\w7c_app\\.gemini",
+      "expected_light": "red",
+      "expected_rule_id": "google.gemini-cli-project-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_vscode_workspace_settings",
+      "path": "D:\\Projects\\w7c_app\\.vscode",
+      "expected_light": "red",
+      "expected_rule_id": "vscode.workspace-settings",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_jetbrains_project_settings",
+      "path": "D:\\Projects\\w7c_app\\.idea",
+      "expected_light": "red",
+      "expected_rule_id": "jetbrains.project-settings",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_github_repository_config",
+      "path": "D:\\Projects\\w7c_app\\.github",
+      "expected_light": "red",
+      "expected_rule_id": "github.repository-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_devcontainers_project_config",
+      "path": "D:\\Projects\\w7c_app\\.devcontainer",
+      "expected_light": "red",
+      "expected_rule_id": "devcontainers.project-config",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_excl_user_claude_stays_home",
+      "path": "C:\\Users\\TestUser\\.claude",
+      "expected_light": "red",
+      "expected_rule_id": "claude.desktop-and-cli",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_excl_user_codex_stays_home",
+      "path": "C:\\Users\\TestUser\\.codex",
+      "expected_light": "red",
+      "expected_rule_id": "openai.codex-cli",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_excl_user_vscode_stays_extensions",
+      "path": "C:\\Users\\TestUser\\.vscode",
+      "expected_light": "red",
+      "expected_rule_id": "vscode.extensions",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "name": "w7c_agent_skills_user_home_neg",
+      "path": "C:\\Users\\TestUser\\.agents_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_agent_skills_project_no_skills_neg",
+      "path": "D:\\Projects\\w7c_nomarker\\.agents",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_claude_project_neg",
+      "path": "D:\\Projects\\w7c_app\\.claude_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_cursor_project_neg",
+      "path": "D:\\Projects\\w7c_app\\.cursor_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_codex_project_neg",
+      "path": "D:\\Projects\\w7c_app\\.codex_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_gemini_project_neg",
+      "path": "D:\\Projects\\w7c_app\\.gemini_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_vscode_workspace_neg",
+      "path": "D:\\Projects\\w7c_app\\.vscode_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_jetbrains_project_neg",
+      "path": "D:\\Projects\\w7c_app\\.idea_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_github_repo_neg",
+      "path": "D:\\Projects\\w7c_app\\.github_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_devcontainers_project_neg",
+      "path": "D:\\Projects\\w7c_app\\.devcontainer_unrelated",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_claude_worktrees_child_not_inherited",
+      "path": "D:\\Projects\\w7c_app\\.claude\\worktrees",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_idea_shelf_child_not_inherited",
+      "path": "D:\\Projects\\w7c_app\\.idea\\shelf",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_agent_skills_windows_excluded",
+      "path": "C:\\Windows\\.agents",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_claude_programfiles_excluded",
+      "path": "C:\\Program Files\\App\\.claude",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_cursor_windows_excluded",
+      "path": "C:\\Windows\\.cursor",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_codex_programdata_excluded",
+      "path": "C:\\ProgramData\\Tool\\.codex",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_gemini_pf86_excluded",
+      "path": "C:\\Program Files (x86)\\Tool\\.gemini",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_vscode_programfiles_excluded",
+      "path": "C:\\Program Files\\App\\.vscode",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_idea_programdata_excluded",
+      "path": "C:\\ProgramData\\Tool\\.idea",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_github_windows_excluded",
+      "path": "C:\\Windows\\Sub\\.github",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "w7c_devcontainer_pf86_excluded",
+      "path": "C:\\Program Files (x86)\\App\\.devcontainer",
+      "expected_light": "white",
+      "expected_rule_id": null,
+      "expected_reason_code": "NO_RULE"
     }
   ],
   "fail_closed_cases": [

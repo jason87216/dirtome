@@ -1327,3 +1327,581 @@ rules:
         accessed: "2026-12-24"
       - url: "https://github.com/mountain-loop/yaak/blob/4be7e84886d7b550ffaf8a1dd061acd5932ae2d2/crates/yaak-models/src/models.rs#L550"
         accessed: "2026-12-24"
+
+  - id: alibaba-cloud.cli-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.aliyun"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 阿里雲命令列工具設定與登入金鑰
+        purpose: 阿里雲 CLI（管理阿里雲服務的命令列工具，也就是用文字指令操作的程式）的個人資料夾。config.json 存放各組帳號設定，依登入方式不同，可能含有存取金鑰（證明身分的機密字串）、臨時權杖或私密金鑰。plugins 子資料夾是安裝的外掛。
+        if_deleted: 帳號設定與存放在這裡的登入資料會遺失，需要重新設定，外掛也需要重新安裝。阿里雲上的主機、檔案等資源不在此資料夾內。
+        advice: 存取金鑰可用來操作阿里雲帳號，這個資料夾的內容不可外流，備份時也需保密。外掛位置可以變更，不一定都在這裡。
+      en:
+        name: Alibaba Cloud CLI Settings and Access Keys
+        purpose: The personal folder of Alibaba Cloud CLI (a command-line tool, meaning a program operated with typed commands, for managing Alibaba Cloud services). The config.json file holds settings for each account profile and, depending on the sign-in method, may contain access keys (secret strings that prove identity), temporary tokens or private keys. The plugins subfolder holds installed plugins.
+        if_deleted: Account settings and sign-in data stored here are lost and must be set up again, and plugins must be installed again. Resources on Alibaba Cloud, such as servers and files, are not stored in this folder.
+        advice: Access keys can be used to operate the Alibaba Cloud account, so the content of this folder must not be disclosed, and backups must be kept confidential. The plugin location can be changed, so plugins are not necessarily here.
+    sources:
+      - url: "https://github.com/aliyun/aliyun-cli/blob/09aef2a181dc4dcd5bf4a13a73fea28d8f474fec/config/configuration.go#L30-L34"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aliyun/aliyun-cli/blob/09aef2a181dc4dcd5bf4a13a73fea28d8f474fec/config/configuration.go#L391-L411"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aliyun/aliyun-cli/blob/09aef2a181dc4dcd5bf4a13a73fea28d8f474fec/config/profile.go#L95-L125"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aliyun/aliyun-cli/blob/09aef2a181dc4dcd5bf4a13a73fea28d8f474fec/cli/plugin/manager.go#L119-L131"
+        accessed: "2026-12-28"
+
+  - id: aws.sam-build-folder
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.aws-sam"
+      exclude_paths:
+        - "{Windows}/.aws-sam"
+        - "{Windows}/*/.aws-sam"
+        - "{Windows}/*/*/.aws-sam"
+        - "{Windows}/*/*/*/.aws-sam"
+        - "{Windows}/*/*/*/*/.aws-sam"
+        - "{ProgramFiles}/.aws-sam"
+        - "{ProgramFiles}/*/.aws-sam"
+        - "{ProgramFiles}/*/*/.aws-sam"
+        - "{ProgramFiles}/*/*/*/.aws-sam"
+        - "{ProgramFiles}/*/*/*/*/.aws-sam"
+        - "{ProgramFilesX86}/.aws-sam"
+        - "{ProgramFilesX86}/*/.aws-sam"
+        - "{ProgramFilesX86}/*/*/.aws-sam"
+        - "{ProgramFilesX86}/*/*/*/.aws-sam"
+        - "{ProgramFilesX86}/*/*/*/*/.aws-sam"
+        - "{ProgramData}/.aws-sam"
+        - "{ProgramData}/*/.aws-sam"
+        - "{ProgramData}/*/*/.aws-sam"
+        - "{ProgramData}/*/*/*/.aws-sam"
+        - "{ProgramData}/*/*/*/*/.aws-sam"
+      self_contains: ["build.toml"]
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: true
+      recovery: manual
+    text:
+      zh-TW:
+        name: AWS SAM 專案建置輸出（.aws-sam）
+        purpose: AWS SAM CLI（開發與部署 AWS 雲端程式的命令列工具，也就是用文字指令操作的程式）在專案中建立的資料夾。build 存放由專案程式碼產生、準備部署的檔案，cache 與 deps 存放可重複使用的建置結果與相依套件，build.toml 記錄這些結果的對應關係。使用過自動部署流程設定功能時，pipeline 子資料夾還會有 pipelineconfig.toml，記錄相關雲端資源的名稱與識別碼。
+        if_deleted: 建置結果會消失，部署或在本機測試前需要用原始專案重新建置，並可能重新下載相依套件。pipelineconfig.toml 若存在也會消失，之後設定自動部署流程時需要重新提供或建立這些資源資訊。已部署到 AWS 的服務不在此資料夾內。
+        advice: 專案原始碼通常在這個資料夾之外。pipelineconfig.toml 含有雲端帳號的資源識別碼，build.toml 也可能寫入建置時提供的環境變數（執行程式時傳入的設定值，可能含機密資料），分享時需留意。建置輸出與快取的位置可以變更，不一定都在這裡。
+      en:
+        name: AWS SAM Project Build Output (.aws-sam)
+        purpose: A folder created in a project by AWS SAM CLI (a command-line tool, meaning a program operated with typed commands, for developing and deploying programs on the AWS cloud). The build subfolder holds files produced from project code and ready to deploy, cache and deps hold reusable build results and dependency packages, and build.toml records how these results relate to each other. If the feature for setting up automated deployment has been used, the pipeline subfolder also holds pipelineconfig.toml, which records names and identifiers of related cloud resources.
+        if_deleted: Build results are lost, so the original project must be built again before deployment or local testing, and dependency packages may be downloaded again. If pipelineconfig.toml exists, it is lost too, and this resource information must be provided or created again the next time automated deployment is set up. Services already deployed to AWS are not stored in this folder.
+        advice: Project source code is normally outside this folder. The pipelineconfig.toml file contains cloud resource identifiers, and build.toml may record build-time environment variables (settings passed to the program, which can contain secrets), so take care when sharing them. The locations of build output and caches can be changed, so they are not necessarily all here.
+    sources:
+      - url: "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-build.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aws/aws-sam-cli/blob/5cf7613e2cc107496475efc63b18da6bbf6197aa/samcli/commands/_utils/constants.py#L9-L13"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aws/aws-sam-cli/blob/5cf7613e2cc107496475efc63b18da6bbf6197aa/samcli/lib/build/build_graph.py#L106-L109"
+        accessed: "2026-12-29"
+      - url: "https://github.com/aws/aws-sam-cli/blob/5cf7613e2cc107496475efc63b18da6bbf6197aa/samcli/lib/build/build_graph.py#L231-L233"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aws/aws-sam-cli/blob/5cf7613e2cc107496475efc63b18da6bbf6197aa/samcli/lib/build/app_builder.py#L345-L371"
+        accessed: "2026-12-29"
+      - url: "https://github.com/aws/aws-sam-cli/blob/5cf7613e2cc107496475efc63b18da6bbf6197aa/samcli/commands/pipeline/bootstrap/cli.py#L35-L36"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aws/aws-sam-cli/blob/5cf7613e2cc107496475efc63b18da6bbf6197aa/samcli/lib/pipeline/bootstrap/stage.py#L382-L440"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aws/aws-sam-cli/blob/5cf7613e2cc107496475efc63b18da6bbf6197aa/samcli/commands/pipeline/init/interactive_init_flow.py#L249-L254"
+        accessed: "2026-12-28"
+
+  - id: aws.sam-cli-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/AWS SAM"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: manual
+    text:
+      zh-TW:
+        name: AWS SAM CLI 個人設定與下載內容
+        purpose: AWS SAM CLI（開發與部署 AWS 雲端程式的命令列工具，也就是用文字指令操作的程式）的個人資料夾。metadata.json 記錄這份安裝的識別碼與是否傳送使用統計等設定，資料夾裡也會有下載的專案範本，以及在本機測試時下載的 Lambda 層（供多個雲端程式共用的套件）。
+        if_deleted: 使用統計等偏好需要重新設定，安裝識別碼會重新產生，範本與 Lambda 層在需要時會再次下載。
+        advice: 各專案的程式碼與設定在專案自己的資料夾，AWS 登入金鑰通常存放在使用者資料夾下的 .aws，兩者都不在這裡。Lambda 層的下載位置可以變更。
+      en:
+        name: AWS SAM CLI Personal Settings and Downloads
+        purpose: The personal folder of AWS SAM CLI (a command-line tool, meaning a program operated with typed commands, for developing and deploying programs on the AWS cloud). The metadata.json file records an identifier for this installation and settings such as whether usage statistics are sent. The folder also holds downloaded project templates and Lambda layers (packages shared by multiple cloud programs) downloaded for local testing.
+        if_deleted: Preferences such as usage statistics must be set again, the installation identifier is generated again, and templates and Lambda layers are downloaded again when needed.
+        advice: Code and settings of each project are in the project's own folder, and AWS sign-in keys are normally kept in .aws under the user folder, so neither is here. The download location for Lambda layers can be changed.
+    sources:
+      - url: "https://github.com/aws/aws-sam-cli/blob/5cf7613e2cc107496475efc63b18da6bbf6197aa/samcli/cli/global_config.py#L26-L36"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aws/aws-sam-cli/blob/5cf7613e2cc107496475efc63b18da6bbf6197aa/samcli/cli/global_config.py#L98-L106"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aws/aws-sam-cli/blob/5cf7613e2cc107496475efc63b18da6bbf6197aa/samcli/cli/global_config.py#L342-L367"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aws/aws-sam-cli/blob/5cf7613e2cc107496475efc63b18da6bbf6197aa/samcli/commands/init/init_templates.py#L85-L95"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aws/aws-sam-cli/blob/5cf7613e2cc107496475efc63b18da6bbf6197aa/samcli/commands/local/cli_common/options.py#L29-L43"
+        accessed: "2026-12-28"
+      - url: "https://github.com/pallets/click/blob/fb0a8e1a6283e5267478120a6cc0a01909fff3b0/src/click/utils.py#L452-L457"
+        accessed: "2026-12-28"
+
+  - id: dbt.profiles
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.dbt"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: dbt 資料庫連線設定
+        purpose: dbt（整理與轉換資料庫內容的開發工具）預設在這裡存放 profiles.yml，也就是連接各個資料庫所需的位址、帳號與密碼等設定。使用 dbt 雲端平台的命令列工具時，含有登入憑證的 dbt_cloud.yml 也放在這裡。.user.yml 則是使用統計用的識別碼。
+        if_deleted: 資料庫連線設定與登入憑證會遺失，需要重新填寫或下載，在此之前使用這些設定的 dbt 專案無法連線到資料庫。資料庫中的資料與專案程式碼不在此資料夾內。
+        advice: 檔案可能直接寫有資料庫密碼或權杖（證明身分的機密字串），內容不可外流，備份時也需保密。profiles.yml 也可能放在專案資料夾或其他指定位置。
+      en:
+        name: dbt Database Connection Settings
+        purpose: By default, dbt (a development tool for organizing and transforming database content) keeps profiles.yml here, which holds the addresses, accounts, passwords and other settings needed to connect to databases. When the command-line tool for the dbt cloud platform is used, dbt_cloud.yml, which contains sign-in credentials, is also kept here. The .user.yml file is an identifier for usage statistics.
+        if_deleted: Database connection settings and sign-in credentials are lost and must be entered or downloaded again. Until then, dbt projects that use these settings cannot connect to their databases. Data in the databases and project code are not stored in this folder.
+        advice: Files may contain database passwords or tokens (secret strings that prove identity) in plain form, so the content must not be disclosed, and backups must be kept confidential. The profiles.yml file may also be in a project folder or another specified location.
+    sources:
+      - url: "https://docs.getdbt.com/docs/local/profiles.yml"
+        accessed: "2026-12-28"
+      - url: "https://docs.getdbt.com/docs/platform/configure-dbt-cli"
+        accessed: "2026-12-28"
+      - url: "https://github.com/dbt-labs/dbt-core/blob/b3f4b54835fd2b1dbc2026be2e1da478a8966d25/core/dbt/config/profile.py#L173-L176"
+        accessed: "2026-12-28"
+      - url: "https://github.com/dbt-labs/dbt-core/blob/b3f4b54835fd2b1dbc2026be2e1da478a8966d25/core/dbt/tracking.py#L141-L149"
+        accessed: "2026-12-28"
+
+  - id: digitalocean.doctl-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/doctl"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DigitalOcean doctl 設定與登入權杖
+        purpose: doctl（管理 DigitalOcean 雲端服務的命令列工具，也就是用文字指令操作的程式）的設定資料夾。config.yaml 存放存取權杖（證明身分的機密字串）、多個帳號的登入資料與各項預設值。
+        if_deleted: 登入狀態與自訂的預設值會遺失，需要重新提供權杖並設定。DigitalOcean 上的主機與其他雲端資源不在此資料夾內。
+        advice: 權杖可用來操作 DigitalOcean 帳號，config.yaml 的內容不可外流，備份時也需保密。執行時可以指定其他設定檔，因此登入資料不一定只在這裡。
+      en:
+        name: DigitalOcean doctl Settings and Sign-In Tokens
+        purpose: The settings folder of doctl (a command-line tool, meaning a program operated with typed commands, for managing DigitalOcean cloud services). The config.yaml file holds access tokens (secret strings that prove identity), sign-in data for multiple accounts and default values.
+        if_deleted: Sign-in state and customized default values are lost, so a token must be provided and settings made again. Servers and other cloud resources on DigitalOcean are not stored in this folder.
+        advice: Tokens can be used to operate the DigitalOcean account, so the content of config.yaml must not be disclosed, and backups must be kept confidential. Another settings file can be specified at run time, so sign-in data is not necessarily only here.
+    sources:
+      - url: "https://github.com/digitalocean/doctl/blob/eb501e693c917f78454ded00d7ba09fda44555b3/commands/doit.go#L160-L173"
+        accessed: "2026-12-28"
+      - url: "https://github.com/digitalocean/doctl/blob/eb501e693c917f78454ded00d7ba09fda44555b3/commands/auth.go#L374-L390"
+        accessed: "2026-12-28"
+      - url: "https://github.com/digitalocean/doctl/blob/eb501e693c917f78454ded00d7ba09fda44555b3/README.md#L407-L441"
+        accessed: "2026-12-28"
+      - url: "https://github.com/golang/go/blob/9affd0ffedd88def8409d99a04ac54a53fec1dc1/src/os/file.go#L552-L564"
+        accessed: "2026-12-28"
+
+  - id: krew.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.krew"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Krew 與 kubectl 外掛
+        purpose: Krew（kubectl 的外掛管理工具，kubectl 是用文字指令操作 Kubernetes 容器管理系統的程式）的資料夾。store 存放已安裝的外掛，bin 是執行外掛的入口，receipts 記錄安裝了哪些外掛，index 是外掛清單。
+        if_deleted: 透過 Krew 安裝的 kubectl 外掛將無法執行，Krew 本身若以預設方式安裝也會失效，需要重新安裝 Krew 與各個外掛。自行加入的外掛清單來源也需要重新加入。kubectl 本身的叢集連線設定通常在使用者資料夾下的 .kube，不在這裡。
+        advice: 可參考 receipts 了解目前安裝的外掛。這個位置可以透過環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: Krew and kubectl Plugins
+        purpose: The folder of Krew (a plugin manager for kubectl, the program that operates the Kubernetes container management system with typed commands). The store subfolder holds installed plugins, bin holds the entry points that run them, receipts records which plugins are installed, and index holds plugin lists.
+        if_deleted: The kubectl plugins installed through Krew cannot run. If Krew itself was installed in the default way, it stops working too, so Krew and each plugin must be installed again. Plugin list sources added by the user must also be added again. Cluster connection settings of kubectl itself are normally in .kube under the user folder, not here.
+        advice: The receipts subfolder shows which plugins are currently installed. This location can be changed with an environment variable (a system setting a program reads at startup).
+    sources:
+      - url: "https://krew.sigs.k8s.io/docs/user-guide/setup/install/"
+        accessed: "2026-12-28"
+      - url: "https://krew.sigs.k8s.io/docs/user-guide/custom-indexes/"
+        accessed: "2026-12-28"
+      - url: "https://github.com/kubernetes-sigs/krew/blob/2799d5c1bae04c1365e52ded602f7d5468b3a083/internal/environment/environment.go#L33-L114"
+        accessed: "2026-12-28"
+
+  - id: mkcert.local-ca
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/mkcert"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: mkcert 本機根憑證與私密金鑰
+        purpose: mkcert（替本機開發中的網站製作 HTTPS 加密連線憑證的工具）在這裡存放自行建立的根憑證 rootCA.pem，以及對應的私密金鑰 rootCA-key.pem。根憑證是電腦用來判斷其他憑證是否可信的依據，私密金鑰則是用來簽發憑證的機密檔案。
+        if_deleted: 原本的私密金鑰無法重新產生，不能再用同一個根憑證簽發新憑證。舊根憑證若仍留在系統信任清單且未過期，先前簽發的網站憑證仍可能繼續使用；mkcert 再次執行時會建立另一組根憑證，改用新根憑證時需要重新設為信任並重新簽發網站憑證。
+        advice: rootCA-key.pem 極為敏感，絕對不可外流或分享。取得它的人可以製作這台電腦會信任的假網站憑證，進而攔截加密連線。若這台電腦只安裝了從別處複製來的根憑證，資料夾內可能沒有私密金鑰。這個位置可以透過環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: mkcert Local Root Certificate and Private Key
+        purpose: mkcert (a tool that makes certificates for HTTPS encrypted connections to websites under development on the local computer) keeps the root certificate it created, rootCA.pem, and the matching private key, rootCA-key.pem, here. A root certificate is what the computer uses to judge whether other certificates can be trusted, and the private key is the secret file used to issue certificates.
+        if_deleted: The original private key cannot be generated again, so new certificates can no longer be issued with the same root certificate. Previously issued website certificates may continue working while the old root certificate remains trusted and valid. The next time mkcert runs, it creates a different root certificate, and switching to that new root certificate requires trusting it and issuing website certificates again.
+        advice: The rootCA-key.pem file is extremely sensitive and must never be disclosed or shared. Anyone who obtains it can make fake website certificates that this computer trusts, and use them to intercept encrypted connections. On computers where only the root certificate was installed, the private key may not be present here. This location can be changed with an environment variable (a system setting a program reads at startup).
+    sources:
+      - url: "https://github.com/FiloSottile/mkcert/blob/1c1dc4ed27ed5936046b6398d39cab4d657a2d8e/main.go#L152-L153"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FiloSottile/mkcert/blob/1c1dc4ed27ed5936046b6398d39cab4d657a2d8e/main.go#L240-L265"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FiloSottile/mkcert/blob/1c1dc4ed27ed5936046b6398d39cab4d657a2d8e/cert.go#L281-L311"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FiloSottile/mkcert/blob/1c1dc4ed27ed5936046b6398d39cab4d657a2d8e/cert.go#L353-L363"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FiloSottile/mkcert/blob/1c1dc4ed27ed5936046b6398d39cab4d657a2d8e/README.md?plain=1#L32"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FiloSottile/mkcert/blob/1c1dc4ed27ed5936046b6398d39cab4d657a2d8e/README.md?plain=1#L188-L197"
+        accessed: "2026-12-29"
+
+  - id: nektos.act-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/act"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: act 個人設定
+        purpose: act（在自己的電腦上執行 GitHub Actions 自動化流程的命令列工具，也就是用文字指令操作的程式）的設定資料夾。actrc 檔案記錄每次執行時要套用的選項，例如使用哪一種執行環境映像檔（預先打包好的系統環境）。
+        if_deleted: 自訂的執行選項會遺失。若沒有其他位置的設定，act 下次執行流程時可能會再次詢問要使用哪一種映像檔。
+        advice: 選項由使用者自行填寫，可能含有權杖或密碼，分享前需檢查內容。act 下載的動作與快取預設在使用者資料夾下的 .cache，不在這裡。
+      en:
+        name: act Personal Settings
+        purpose: The settings folder of act (a command-line tool, meaning a program operated with typed commands, for running GitHub Actions automation workflows on one's own computer). The actrc file records options applied on every run, such as which runtime image (a pre-packaged system environment) to use.
+        if_deleted: Customized run options are lost. If there are no settings in other locations, act may ask again which image to use the next time a workflow runs.
+        advice: Options are entered by the user and may contain tokens or passwords, so check the content before sharing. Actions and caches downloaded by act are in .cache under the user folder by default, not here.
+    sources:
+      - url: "https://github.com/nektos/act/blob/9ae6f10002ba61c3af7112d2a2df1458e22d872a/cmd/root.go#L139-L156"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nektos/act/blob/9ae6f10002ba61c3af7112d2a2df1458e22d872a/cmd/root.go#L753-L795"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nektos/act/blob/9ae6f10002ba61c3af7112d2a2df1458e22d872a/cmd/root.go#L123-L127"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nektos/act/blob/9ae6f10002ba61c3af7112d2a2df1458e22d872a/cmd/dir.go#L15-L27"
+        accessed: "2026-12-28"
+      - url: "https://github.com/adrg/xdg/blob/aa865a51a1b35fd06925fd6b8604991e79e3167e/paths_windows.go#L17-L22"
+        accessed: "2026-12-28"
+
+  - id: oracle.oci-cli-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.oci"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Oracle 雲端命令列工具設定與金鑰
+        purpose: Oracle 雲端（OCI）的命令列工具（用文字指令操作的程式）與開發套件共用的資料夾。config 存放帳號識別資料與金鑰位置，預設也會把 API 私密金鑰（證明身分的機密檔案）放在這裡，sessions 子資料夾存放以瀏覽器登入取得的權杖與金鑰，oci_cli_rc 則是自訂的預設值。
+        if_deleted: 帳號設定會遺失，只存在這裡的私密金鑰也無法找回，需要產生新的金鑰並重新登記到 Oracle 雲端帳號。雲端上的主機與資料不在此資料夾內。
+        advice: 私密金鑰與權杖可用來操作 Oracle 雲端帳號，內容不可外流，備份時也需保密。金鑰與設定檔可以放在其他位置，不一定都在這裡。
+      en:
+        name: Oracle Cloud CLI Settings and Keys
+        purpose: A folder shared by the command-line tool (a program operated with typed commands) and development kits for Oracle Cloud (OCI). The config file holds account identifiers and key locations, and API private keys (secret files that prove identity) are also placed here by default. The sessions subfolder holds tokens and keys obtained by signing in through a browser, and oci_cli_rc holds customized default values.
+        if_deleted: Account settings are lost, and private keys stored only here cannot be retrieved, so new keys must be generated and registered with the Oracle Cloud account again. Servers and data in the cloud are not stored in this folder.
+        advice: Private keys and tokens can be used to operate the Oracle Cloud account, so the content must not be disclosed, and backups must be kept confidential. Keys and settings files can be placed elsewhere, so they are not necessarily all here.
+    sources:
+      - url: "https://docs.oracle.com/en-us/iaas/Content/API/Concepts/sdkconfig.htm"
+        accessed: "2026-12-28"
+      - url: "https://github.com/oracle/oci-cli/blob/a7f73eaa2035f6bffa01388e5d7674f7c946cb32/src/oci_cli/cli_setup.py#L215-L225"
+        accessed: "2026-12-28"
+      - url: "https://github.com/oracle/oci-cli/blob/a7f73eaa2035f6bffa01388e5d7674f7c946cb32/src/oci_cli/cli_session.py#L153-L159"
+        accessed: "2026-12-28"
+      - url: "https://github.com/oracle/oci-cli/blob/a7f73eaa2035f6bffa01388e5d7674f7c946cb32/src/oci_cli/cli_constants.py#L5-L6"
+        accessed: "2026-12-28"
+
+  - id: prefect.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.prefect"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Prefect 設定與本機執行紀錄
+        purpose: Prefect（安排與監看自動化工作流程的工具）的個人資料夾。profiles.toml 存放各組連線設定，登入 Prefect 雲端服務後也包含 API 金鑰（證明身分的機密字串）。prefect.db 是在本機執行伺服器時使用的資料庫，storage 則是儲存在本機的工作結果。
+        if_deleted: 連線設定與登入資料會遺失，需要重新設定。只存在本機資料庫的流程執行紀錄與相關設定，以及本機儲存的工作結果也會消失。存放在 Prefect 雲端服務或其他資料庫的紀錄不受影響。
+        advice: API 金鑰可用來存取 Prefect 帳號，內容不可外流，備份時也需保密。Prefect 執行期間資料庫可能正在寫入。各項內容的位置都可以變更，不一定都在這裡。
+      en:
+        name: Prefect Settings and Local Run Records
+        purpose: The personal folder of Prefect (a tool for scheduling and monitoring automated workflows). The profiles.toml file holds sets of connection settings and, after signing in to the Prefect cloud service, also contains API keys (secret strings that prove identity). The prefect.db file is the database used when a server runs on the local computer, and storage holds work results saved locally.
+        if_deleted: Connection settings and sign-in data are lost and must be set up again. Workflow run records and related settings that exist only in the local database, along with work results saved locally, also disappear. Records kept in the Prefect cloud service or another database are not affected.
+        advice: API keys can be used to access the Prefect account, so the content must not be disclosed, and backups must be kept confidential. The database may be in use while Prefect is running. The location of each item can be changed, so they are not necessarily all here.
+    sources:
+      - url: "https://www.prefect.io/docs/v3/how-to-guides/configuration/manage-settings"
+        accessed: "2026-12-28"
+      - url: "https://github.com/PrefectHQ/prefect/blob/07bc6a2475faab33cf21a4a7b02629baba45b300/src/prefect/settings/models/root.py#L103-L115"
+        accessed: "2026-12-28"
+      - url: "https://github.com/PrefectHQ/prefect/blob/07bc6a2475faab33cf21a4a7b02629baba45b300/src/prefect/settings/models/root.py#L282-L293"
+        accessed: "2026-12-28"
+      - url: "https://github.com/PrefectHQ/prefect/blob/07bc6a2475faab33cf21a4a7b02629baba45b300/src/prefect/settings/models/_defaults.py#L76-L77"
+        accessed: "2026-12-28"
+      - url: "https://github.com/PrefectHQ/prefect/blob/07bc6a2475faab33cf21a4a7b02629baba45b300/src/prefect/cli/cloud/__init__.py#L271-L276"
+        accessed: "2026-12-28"
+
+  - id: projectdiscovery.subfinder-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/subfinder"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: subfinder 設定與查詢服務金鑰
+        purpose: subfinder（查詢某個網域底下有哪些子網域的資安檢測工具）的設定資料夾。config.yaml 存放執行選項，provider-config.yaml 存放使用者填入的各家查詢服務 API 金鑰（證明身分的機密字串）。
+        if_deleted: 自訂的執行選項與填入的 API 金鑰會遺失，需要重新填寫，在此之前需要金鑰的查詢來源無法使用。另外儲存的查詢結果不受影響。
+        advice: API 金鑰可能連結到付費或有用量限制的帳號，provider-config.yaml 的內容不可外流，備份時也需保密。兩個設定檔的位置都可以變更。
+      en:
+        name: subfinder Settings and Lookup Service Keys
+        purpose: The settings folder of subfinder (a security testing tool that looks up which subdomains exist under a domain). The config.yaml file holds run options, and provider-config.yaml holds API keys (secret strings that prove identity) entered by the user for various lookup services.
+        if_deleted: Customized run options and entered API keys are lost and must be entered again. Until then, lookup sources that require a key cannot be used. Lookup results saved elsewhere are not affected.
+        advice: API keys may be tied to accounts that are paid or have usage limits, so the content of provider-config.yaml must not be disclosed, and backups must be kept confidential. The locations of both settings files can be changed.
+    sources:
+      - url: "https://github.com/projectdiscovery/subfinder/blob/a8e427424bd4651c4c2c4013007a898e3c5813cf/pkg/runner/options.go#L27-L29"
+        accessed: "2026-12-28"
+      - url: "https://github.com/projectdiscovery/subfinder/blob/a8e427424bd4651c4c2c4013007a898e3c5813cf/pkg/runner/config.go#L15-L53"
+        accessed: "2026-12-28"
+      - url: "https://github.com/projectdiscovery/utils/blob/b48ee6345abc2cc2042ae8238112051617a170b9/folder/std_dirs.go#L26-L42"
+        accessed: "2026-12-28"
+      - url: "https://github.com/golang/go/blob/9affd0ffedd88def8409d99a04ac54a53fec1dc1/src/os/file.go#L552-L564"
+        accessed: "2026-12-28"
+
+  - id: ruff.project-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.ruff_cache"
+      exclude_paths:
+        - "{Windows}/.ruff_cache"
+        - "{Windows}/*/.ruff_cache"
+        - "{Windows}/*/*/.ruff_cache"
+        - "{Windows}/*/*/*/.ruff_cache"
+        - "{Windows}/*/*/*/*/.ruff_cache"
+        - "{ProgramFiles}/.ruff_cache"
+        - "{ProgramFiles}/*/.ruff_cache"
+        - "{ProgramFiles}/*/*/.ruff_cache"
+        - "{ProgramFiles}/*/*/*/.ruff_cache"
+        - "{ProgramFiles}/*/*/*/*/.ruff_cache"
+        - "{ProgramFilesX86}/.ruff_cache"
+        - "{ProgramFilesX86}/*/.ruff_cache"
+        - "{ProgramFilesX86}/*/*/.ruff_cache"
+        - "{ProgramFilesX86}/*/*/*/.ruff_cache"
+        - "{ProgramFilesX86}/*/*/*/*/.ruff_cache"
+        - "{ProgramData}/.ruff_cache"
+        - "{ProgramData}/*/.ruff_cache"
+        - "{ProgramData}/*/*/.ruff_cache"
+        - "{ProgramData}/*/*/*/.ruff_cache"
+        - "{ProgramData}/*/*/*/*/.ruff_cache"
+      self_contains: ["CACHEDIR.TAG"]
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Ruff 檢查快取（.ruff_cache）
+        purpose: Ruff（檢查與整理 Python 程式碼的工具）在專案中建立的快取，記錄先前檢查過的檔案結果，讓下次只需處理有變動的檔案。CACHEDIR.TAG 是標示此資料夾為快取的檔案。
+        if_deleted: 下次檢查時，Ruff 會重新分析本次指定的檔案，並在啟用快取時建立新的紀錄，第一次會比較慢。
+        advice: 這裡不含自己撰寫的程式碼，Ruff 的規則設定也在專案的設定檔中，不在這裡。快取位置可以變更，不一定都使用這個名稱。
+      en:
+        name: Ruff Check Cache (.ruff_cache)
+        purpose: A cache created in a project by Ruff (a tool that checks and formats Python code). It records results for files checked earlier so that only changed files need to be processed the next time. The CACHEDIR.TAG file marks this folder as a cache.
+        if_deleted: Ruff rechecks the files selected for the next run and recreates cached results when caching is enabled, so that run is slower.
+        advice: This folder does not contain code you wrote, and Ruff's rule settings are in the project's settings files, not here. The cache location can be changed, so it does not always use this name.
+    sources:
+      - url: "https://docs.astral.sh/ruff/settings/#cache-dir"
+        accessed: "2026-12-28"
+      - url: "https://github.com/astral-sh/ruff/blob/a9021780829f902e04e3ab0f1991c66e1f09c220/crates/ruff_cache/src/lib.rs#L8-L13"
+        accessed: "2026-12-28"
+      - url: "https://github.com/astral-sh/ruff/blob/a9021780829f902e04e3ab0f1991c66e1f09c220/crates/ruff/src/cache.rs#L137-L153"
+        accessed: "2026-12-28"
+      - url: "https://github.com/astral-sh/ruff/blob/a9021780829f902e04e3ab0f1991c66e1f09c220/crates/ruff/src/cache.rs#L416-L436"
+        accessed: "2026-12-28"
+      - url: "https://github.com/astral-sh/ruff/blob/a9021780829f902e04e3ab0f1991c66e1f09c220/crates/ruff/src/commands/check.rs#L44-L82"
+        accessed: "2026-12-29"
+
+  - id: semgrep.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.semgrep"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Semgrep 設定與登入權杖
+        purpose: Semgrep（掃描程式碼中安全問題的工具）的個人資料夾。settings.yml 存放登入後取得的 API 權杖（證明身分的機密字串）與匿名識別碼，semgrep.log 是執行紀錄。
+        if_deleted: 登入狀態會遺失，需要重新登入，執行紀錄也會消失。Semgrep 再次執行時會建立新的設定檔。放在專案中的掃描規則不受影響。
+        advice: 權杖可用來存取 Semgrep 帳號，settings.yml 的內容不可外流，備份時也需保密。設定檔與紀錄檔的位置可以變更。
+      en:
+        name: Semgrep Settings and Sign-In Token
+        purpose: The personal folder of Semgrep (a tool that scans code for security problems). The settings.yml file holds the API token (a secret string that proves identity) obtained after signing in and an anonymous identifier, and semgrep.log is a run log.
+        if_deleted: Sign-in state is lost and signing in again is required, and the run log also disappears. Semgrep creates a new settings file the next time it runs. Scan rules kept in projects are not affected.
+        advice: The token can be used to access the Semgrep account, so the content of settings.yml must not be disclosed, and backups must be kept confidential. The locations of the settings and log files can be changed.
+    sources:
+      - url: "https://github.com/semgrep/semgrep/blob/1ddf67633d7d8330ca701918e1904a750772017c/cli/src/semgrep/env.py#L155-L174"
+        accessed: "2026-12-28"
+      - url: "https://github.com/semgrep/semgrep/blob/1ddf67633d7d8330ca701918e1904a750772017c/cli/src/semgrep/settings.py#L49-L75"
+        accessed: "2026-12-28"
+      - url: "https://github.com/semgrep/semgrep/blob/1ddf67633d7d8330ca701918e1904a750772017c/cli/src/semgrep/settings.py#L117-L133"
+        accessed: "2026-12-28"
+
+  - id: smallstep.step-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.step"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Smallstep step 憑證設定與金鑰
+        purpose: step（建立與管理數位憑證的命令列工具，也就是用文字指令操作的程式，數位憑證是網路上證明身分的電子文件）的個人資料夾。config 存放連線與預設設定，certs 存放根憑證等憑證檔案。若曾在這台電腦建立憑證授權中心（負責簽發憑證的服務），secrets 子資料夾會有它的私密金鑰，db 則可能存放簽發紀錄。
+        if_deleted: 連線設定與憑證會遺失，需要重新設定。只存在這裡的憑證授權中心私密金鑰無法找回，也就不能再用原本的憑證授權中心簽發憑證。
+        advice: 私密金鑰極為敏感，取得它的人可能冒用身分或簽發受信任的憑證，內容不可外流，備份時也需保密。這個位置可以透過環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: Smallstep step Certificate Settings and Keys
+        purpose: The personal folder of step (a command-line tool, meaning a program operated with typed commands, for creating and managing digital certificates, which are electronic documents that prove identity on a network). The config subfolder holds connection and default settings, and certs holds certificate files such as root certificates. If a certificate authority (a service that issues certificates) was created on this computer, the secrets subfolder holds its private keys, and db may hold issuance records.
+        if_deleted: Connection settings and certificates are lost and must be set up again. Private keys of a certificate authority stored only here cannot be retrieved, so certificates can no longer be issued with the original certificate authority.
+        advice: Private keys are extremely sensitive, because anyone who obtains them may be able to impersonate an identity or issue trusted certificates. The content must not be disclosed, and backups must be kept confidential. This location can be changed with an environment variable (a system setting a program reads at startup).
+    sources:
+      - url: "https://github.com/smallstep/cli-utils/blob/4df451dc9498c1b325ab8aaee96003fc74f5ef44/step/config.go#L47-L73"
+        accessed: "2026-12-28"
+      - url: "https://github.com/smallstep/cli-utils/blob/4df451dc9498c1b325ab8aaee96003fc74f5ef44/step/config.go#L117-L164"
+        accessed: "2026-12-28"
+      - url: "https://github.com/smallstep/certificates/blob/066a86ccb950b97f0add8a975c3f6b55c0446b0a/pki/pki.go#L78-L131"
+        accessed: "2026-12-28"
+
+  - id: talos.talosctl-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.talos"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Talos 叢集連線設定與金鑰
+        purpose: talosctl（管理 Talos Linux 主機的命令列工具，也就是用文字指令操作的程式，Talos Linux 是專門執行 Kubernetes 容器管理系統的作業系統）的個人資料夾。config 存放各個叢集（一組共同運作的主機）的連線位址、憑證與私密金鑰，keys 子資料夾存放登入用的金鑰，clusters 則是在本機建立測試叢集時的狀態資料。
+        if_deleted: 叢集的連線設定與金鑰會遺失，沒有其他副本時將無法用 talosctl 管理這些叢集，需要重新取得設定。本機測試叢集的狀態資料也會消失。遠端叢集本身不在此資料夾內。
+        advice: config 內的憑證與私密金鑰可用來管理整個叢集，內容不可外流，備份時也需保密。這個位置可以透過環境變數（程式啟動時讀取的系統設定值）變更。
+      en:
+        name: Talos Cluster Connection Settings and Keys
+        purpose: The personal folder of talosctl (a command-line tool, meaning a program operated with typed commands, for managing Talos Linux machines; Talos Linux is an operating system dedicated to running the Kubernetes container management system). The config file holds connection addresses, certificates and private keys for each cluster (a group of machines working together), the keys subfolder holds keys used for signing in, and clusters holds state data for test clusters created on the local computer.
+        if_deleted: Cluster connection settings and keys are lost. Without another copy, these clusters cannot be managed with talosctl until the settings are obtained again. State data of local test clusters also disappears. Remote clusters themselves are not stored in this folder.
+        advice: Certificates and private keys in config can be used to manage an entire cluster, so the content must not be disclosed, and backups must be kept confidential. This location can be changed with an environment variable (a system setting a program reads at startup).
+    sources:
+      - url: "https://github.com/siderolabs/talos/blob/af2170e93096ba14fb1fcdf64380cac5b28d01cd/pkg/machinery/client/config/path.go#L23-L58"
+        accessed: "2026-12-28"
+      - url: "https://github.com/siderolabs/talos/blob/af2170e93096ba14fb1fcdf64380cac5b28d01cd/pkg/machinery/client/config/path.go#L68-L84"
+        accessed: "2026-12-28"
+      - url: "https://github.com/siderolabs/talos/blob/af2170e93096ba14fb1fcdf64380cac5b28d01cd/pkg/machinery/client/config/config.go#L53-L82"
+        accessed: "2026-12-28"
+      - url: "https://github.com/siderolabs/talos/blob/af2170e93096ba14fb1fcdf64380cac5b28d01cd/cmd/talosctl/cmd/mgmt/cluster/cluster.go#L49-L56"
+        accessed: "2026-12-28"
+
+  - id: trivy.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/trivy"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Trivy 弱點資料庫與掃描快取
+        purpose: Trivy（檢查軟體套件與容器映像檔是否有已知安全弱點的工具，容器映像檔是預先打包好的程式執行環境）的快取資料夾。裡面是從網路下載的弱點資料庫、Java 套件索引與檢查規則，以及先前掃描過的分析結果。
+        if_deleted: 下次掃描時會重新下載所需的資料庫並重新分析，第一次需要網路連線且花費較多時間。
+        advice: 在無法連線的環境中，弱點資料庫可能是人工放入的；若又設定為略過更新，Trivy 不會自動重新下載。Trivy 的設定檔與外掛不在這裡，掃描報告則存放在執行時指定的位置。快取位置可以變更。
+      en:
+        name: Trivy Vulnerability Database and Scan Cache
+        purpose: The cache folder of Trivy (a tool that checks software packages and container images, which are pre-packaged environments for running programs, for known security vulnerabilities). It holds the vulnerability database, Java package index and check rules downloaded from the internet, along with analysis results from earlier scans.
+        if_deleted: The next scan downloads the databases it needs and runs the analysis again, so the first scan requires an internet connection and takes longer.
+        advice: In environments without a connection, the vulnerability database may have been placed here by hand. If updates are also set to be skipped, Trivy does not download it again automatically. Trivy's settings file and plugins are not here, and scan reports are saved wherever was specified at run time. The cache location can be changed.
+    sources:
+      - url: "https://trivy.dev/docs/latest/configuration/cache/"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aquasecurity/trivy/blob/e09679ddcec148327ed7f021d6bfbb01b54f3589/pkg/cache/dir.go#L8-L15"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aquasecurity/trivy/blob/e09679ddcec148327ed7f021d6bfbb01b54f3589/pkg/commands/artifact/run.go#L329-L347"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aquasecurity/trivy/blob/e09679ddcec148327ed7f021d6bfbb01b54f3589/pkg/commands/clean/run.go#L22-L64"
+        accessed: "2026-12-28"
+      - url: "https://github.com/aquasecurity/trivy/blob/e09679ddcec148327ed7f021d6bfbb01b54f3589/pkg/utils/fsutils/fs.go#L20-L32"
+        accessed: "2026-12-28"
+      - url: "https://github.com/golang/go/blob/9affd0ffedd88def8409d99a04ac54a53fec1dc1/src/os/file.go#L499-L511"
+        accessed: "2026-12-28"

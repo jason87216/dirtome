@@ -683,3 +683,344 @@ rules:
     sources:
       - url: "https://docs.devin.ai/desktop/devin-desktop-faq"
         accessed: "2026-12-24"
+
+  - id: agent-skills.user-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.agents"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AI 代理共用的個人技能與外掛清單（.agents）
+        purpose: 多種 AI 代理（能依指示操作檔案與程式的 AI 工具）共用的個人資料夾。其中的 skills 保存技能，也就是可重複使用的工作說明，有時附帶腳本與參考文件；多種 AI 工具（如 OpenAI Codex、Gemini CLI、GitHub Copilot）可能從這裡讀取個人技能。部分工具也會在 plugins 子資料夾保存外掛清單，供使用者選用額外功能。技能安裝工具 skills 也可能在此放一個 .skill-lock.json，記錄技能從哪裡安裝。
+        if_deleted: 讀取這裡的 AI 工具都會找不到這些個人技能或外掛清單，只存在這裡的自訂技能、外掛清單與安裝來源紀錄會遺失。有些工具的技能資料夾可能只是指向這裡的連結，那些連結也會失效。
+        advice: 自己撰寫或修改過的技能不一定有其他備份。從網路安裝的技能通常可以重新取得，但在本機做過的修改不會跟著回來。
+      en:
+        name: Shared Personal Skills & Plugins for AI Agents (.agents)
+        purpose: A personal folder shared by several AI agents (AI tools that can work with files and programs as instructed). Its skills folder holds skills, which are reusable task instructions that sometimes come with scripts and reference documents. Several AI tools (such as OpenAI Codex, Gemini CLI and GitHub Copilot) can read personal skills from here. Some also keep a list of available plugins in the plugins subfolder. The skills installer may also keep a .skill-lock.json file here that records where skills were installed from.
+        if_deleted: AI tools that read this folder can no longer find these personal skills or plugin lists, and custom skills, plugin lists and install source records kept only here are lost. Skill folders of some tools may only be links pointing here, and those links stop working too.
+        advice: Skills you wrote or modified may have no other backup. Skills installed from the internet can usually be obtained again, but changes made on this computer do not come back with them.
+    sources:
+      - url: "https://agentskills.io/client-implementation/adding-skills-support"
+        accessed: "2026-12-29"
+      - url: "https://learn.chatgpt.com/docs/build-skills"
+        accessed: "2026-12-29"
+      - url: "https://developers.openai.com/plugins/build/plugins"
+        accessed: "2026-12-29"
+      - url: "https://docs.github.com/en/copilot/concepts/customizations/agent-skills"
+        accessed: "2026-12-29"
+      - url: "https://github.com/openai/codex/blob/cfbdbdcc4a6308425c91e70d30fca332f1bdd530/codex-rs/ext/skills/src/host_roots.rs#L151-L166"
+        accessed: "2026-12-29"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/docs/cli/skills.md?plain=1#L44-L56"
+        accessed: "2026-12-29"
+      - url: "https://github.com/vercel-labs/skills/blob/cf40f6eb937e8ec9212250622e95d59b276f6802/src/lock/global.ts#L8-L20"
+        accessed: "2026-12-29"
+      - url: "https://github.com/vercel-labs/skills/blob/cf40f6eb937e8ec9212250622e95d59b276f6802/src/lock/global.ts#L44-L50"
+        accessed: "2026-12-29"
+      - url: "https://github.com/vercel-labs/skills/blob/cf40f6eb937e8ec9212250622e95d59b276f6802/src/agents/installer.ts#L63-L68"
+        accessed: "2026-12-29"
+      - url: "https://github.com/vercel-labs/skills/blob/cf40f6eb937e8ec9212250622e95d59b276f6802/src/agents/installer.ts#L141-L144"
+        accessed: "2026-12-29"
+
+  - id: agent-skills.project
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.agents"
+      exclude_paths:
+        - "{UserProfile}/.agents"
+        - "{Windows}/.agents"
+        - "{Windows}/*/.agents"
+        - "{Windows}/*/*/.agents"
+        - "{Windows}/*/*/*/.agents"
+        - "{Windows}/*/*/*/*/.agents"
+        - "{ProgramFiles}/.agents"
+        - "{ProgramFiles}/*/.agents"
+        - "{ProgramFiles}/*/*/.agents"
+        - "{ProgramFiles}/*/*/*/.agents"
+        - "{ProgramFiles}/*/*/*/*/.agents"
+        - "{ProgramFilesX86}/.agents"
+        - "{ProgramFilesX86}/*/.agents"
+        - "{ProgramFilesX86}/*/*/.agents"
+        - "{ProgramFilesX86}/*/*/*/.agents"
+        - "{ProgramFilesX86}/*/*/*/*/.agents"
+        - "{ProgramData}/.agents"
+        - "{ProgramData}/*/.agents"
+        - "{ProgramData}/*/*/.agents"
+        - "{ProgramData}/*/*/*/.agents"
+        - "{ProgramData}/*/*/*/*/.agents"
+      self_contains: ["skills"]
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 專案內的 AI 代理共用技能與設定（.agents）
+        purpose: 專案中供多種 AI 代理（能依指示操作檔案與程式的 AI 工具）共用的資料夾。其中的 skills 保存這個專案專用的技能，也就是可重複使用的工作說明，有時附帶腳本與參考文件，供 OpenAI Codex、Gemini CLI、GitHub Copilot 與 Grok Build（原 Cursor）等工具讀取。這裡也可能保存專案規則、外掛清單與自訂 AI 助手等設定。
+        if_deleted: 在這個專案中，這些 AI 工具會找不到存放於此的技能與設定。尚未提交到版本控制（保存檔案修改歷史的系統，例如 Git）、也沒有其他備份的內容會遺失。
+        advice: 這個資料夾常隨專案一起分享；若刪除變更已分享到共用版本，協作者更新到該版本後也會少了這些內容。專案程式碼本身通常不放在這裡。
+      en:
+        name: Shared AI Agent Skills & Config in a Project (.agents)
+        purpose: A folder inside a project shared by several AI agents (AI tools that can work with files and programs as instructed). Its skills folder holds skills for this project, which are reusable task instructions that sometimes come with scripts and reference documents, readable by tools such as OpenAI Codex, Gemini CLI, GitHub Copilot and Grok Build (formerly Cursor). This folder may also contain project rules, plugin lists and custom AI assistants.
+        if_deleted: These AI tools can no longer find the skills and settings stored here when working in this project. Contents that were not committed to version control (a system that keeps the change history of files, such as Git) and have no other backup are lost.
+        advice: This folder is often shared along with the project; if the removal is shared, collaborators lose these files when they update to that version. The project code itself is usually not kept here.
+    sources:
+      - url: "https://agentskills.io/client-implementation/adding-skills-support"
+        accessed: "2026-12-29"
+      - url: "https://antigravity.google/docs/customization-discovery/"
+        accessed: "2026-12-29"
+      - url: "https://learn.chatgpt.com/docs/build-skills"
+        accessed: "2026-12-29"
+      - url: "https://developers.openai.com/plugins/build/plugins"
+        accessed: "2026-12-29"
+      - url: "https://docs.github.com/en/copilot/concepts/customizations/agent-skills"
+        accessed: "2026-12-29"
+      - url: "https://docs.grok.com/build/agents-window/skills"
+        accessed: "2026-12-29"
+      - url: "https://git-scm.com/docs/git-pull"
+        accessed: "2026-12-29"
+      - url: "https://github.com/openai/codex/blob/cfbdbdcc4a6308425c91e70d30fca332f1bdd530/codex-rs/ext/skills/src/host_roots.rs#L243-L249"
+        accessed: "2026-12-29"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/docs/cli/skills.md?plain=1#L46-L56"
+        accessed: "2026-12-29"
+
+  - id: claude.project-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.claude"
+      exclude_paths:
+        - "{UserProfile}/.claude"
+        - "{Windows}/.claude"
+        - "{Windows}/*/.claude"
+        - "{Windows}/*/*/.claude"
+        - "{Windows}/*/*/*/.claude"
+        - "{Windows}/*/*/*/*/.claude"
+        - "{ProgramFiles}/.claude"
+        - "{ProgramFiles}/*/.claude"
+        - "{ProgramFiles}/*/*/.claude"
+        - "{ProgramFiles}/*/*/*/.claude"
+        - "{ProgramFiles}/*/*/*/*/.claude"
+        - "{ProgramFilesX86}/.claude"
+        - "{ProgramFilesX86}/*/.claude"
+        - "{ProgramFilesX86}/*/*/.claude"
+        - "{ProgramFilesX86}/*/*/*/.claude"
+        - "{ProgramFilesX86}/*/*/*/*/.claude"
+        - "{ProgramData}/.claude"
+        - "{ProgramData}/*/.claude"
+        - "{ProgramData}/*/*/.claude"
+        - "{ProgramData}/*/*/*/.claude"
+        - "{ProgramData}/*/*/*/*/.claude"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Claude Code 專案設定（.claude）
+        purpose: Claude Code（Anthropic 的 AI 程式開發工具）在專案中使用的資料夾，可能包含共用設定（settings.json）、只屬於自己的設定（settings.local.json）、專案指示（CLAUDE.md）、規則、自訂指令、技能（可重複使用的工作說明）、子代理（分擔特定工作的 AI 助手）及其筆記。實際內容因專案而異，有些專案只有其中一兩項。
+        if_deleted: Claude Code 在這個專案中會失去這裡的指示、權限設定、自訂指令與技能。只存在本機的檔案，例如通常不會提交到版本控制（保存檔案修改歷史的系統，例如 Git）的 settings.local.json，會遺失且需要重新設定。
+        advice: 若裡面有 worktrees 資料夾，那是 Claude Code 為平行工作建立的專案副本，可能含有尚未提交的程式碼修改。個人層級的設定與對話紀錄預設放在使用者資料夾的另一個 .claude，不在這裡。
+      en:
+        name: Claude Code Project Settings (.claude)
+        purpose: A folder used inside a project by Claude Code (Anthropic's AI coding tool). It may contain shared settings (settings.json), settings that belong only to you (settings.local.json), project instructions (CLAUDE.md), rules, custom commands, skills (reusable task instructions), and subagents (AI helpers that take on specific tasks) with their notes. Contents vary by project, and some projects have only one or two of these.
+        if_deleted: Claude Code loses the instructions, permission settings, custom commands and skills kept here for this project. Files that exist only on this computer, such as settings.local.json, which is usually not committed to version control (a system that keeps the change history of files, such as Git), are lost and have to be set up again.
+        advice: If there is a worktrees folder inside, it holds copies of the project that Claude Code created for parallel work, and they may contain code changes that have not been committed. Personal settings and conversation records are kept by default in a separate .claude folder in the user folder, not here.
+    sources:
+      - url: "https://code.claude.com/docs/en/claude-directory"
+        accessed: "2026-12-29"
+      - url: "https://code.claude.com/docs/en/settings"
+        accessed: "2026-12-29"
+      - url: "https://code.claude.com/docs/en/skills"
+        accessed: "2026-12-29"
+      - url: "https://code.claude.com/docs/en/memory"
+        accessed: "2026-12-29"
+      - url: "https://code.claude.com/docs/en/worktrees"
+        accessed: "2026-12-29"
+
+  - id: cursor.project-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.cursor"
+      exclude_paths:
+        - "{UserProfile}/.cursor"
+        - "{Windows}/.cursor"
+        - "{Windows}/*/.cursor"
+        - "{Windows}/*/*/.cursor"
+        - "{Windows}/*/*/*/.cursor"
+        - "{Windows}/*/*/*/*/.cursor"
+        - "{ProgramFiles}/.cursor"
+        - "{ProgramFiles}/*/.cursor"
+        - "{ProgramFiles}/*/*/.cursor"
+        - "{ProgramFiles}/*/*/*/.cursor"
+        - "{ProgramFiles}/*/*/*/*/.cursor"
+        - "{ProgramFilesX86}/.cursor"
+        - "{ProgramFilesX86}/*/.cursor"
+        - "{ProgramFilesX86}/*/*/.cursor"
+        - "{ProgramFilesX86}/*/*/*/.cursor"
+        - "{ProgramFilesX86}/*/*/*/*/.cursor"
+        - "{ProgramData}/.cursor"
+        - "{ProgramData}/*/.cursor"
+        - "{ProgramData}/*/*/.cursor"
+        - "{ProgramData}/*/*/*/.cursor"
+        - "{ProgramData}/*/*/*/*/.cursor"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cursor 專案設定（.cursor）
+        purpose: Cursor（內建 AI 的程式編輯器，現已改名為 Grok Build）在專案中使用的資料夾，可能包含給 AI 的專案規則（rules）、技能（skills，可重複使用的工作說明）、子代理（agents，分擔特定工作的 AI 助手）、外部工具連線設定（mcp.json），以及在特定時機自動執行的動作設定（hooks.json）。
+        if_deleted: AI 在這個專案中不再套用這裡的規則、技能與自動動作，也連不上只在此設定的外部工具。尚未提交到版本控制（保存檔案修改歷史的系統，例如 Git）、也沒有其他備份的內容會遺失。
+        advice: Grok Build 桌面版（原名 Cursor）仍使用這個資料夾，因此它不是舊版留下的殘留檔案。mcp.json 可能含有連線用的密鑰，分享時需要留意。跨專案使用的個人設定放在使用者資料夾的另一個 .cursor，不在這裡。
+      en:
+        name: Cursor Project Settings (.cursor)
+        purpose: A folder used inside a project by Cursor (a code editor with built-in AI, now renamed Grok Build). It may contain project rules for the AI (rules), skills (reusable task instructions), subagents (agents, AI helpers that take on specific tasks), external tool connection settings (mcp.json), and settings for actions that run automatically at certain moments (hooks.json).
+        if_deleted: The AI no longer applies the rules, skills and automatic actions kept here for this project, and cannot connect to external tools configured only here. Contents that were not committed to version control (a system that keeps the change history of files, such as Git) and have no other backup are lost.
+        advice: The Grok Build desktop app, formerly Cursor, still uses this folder, so it is not a leftover from an old version. The mcp.json file may contain secrets used for connections, which matters when sharing it. Personal settings used across projects are kept in a separate .cursor folder in the user folder, not here.
+    sources:
+      - url: "https://cursor.com/changelog"
+        accessed: "2026-12-29"
+      - url: "https://docs.grok.com/build/agents-window/rules"
+        accessed: "2026-12-29"
+      - url: "https://docs.grok.com/build/agents-window/skills"
+        accessed: "2026-12-29"
+      - url: "https://docs.grok.com/build/agents-window/mcp"
+        accessed: "2026-12-29"
+      - url: "https://docs.grok.com/build/agents-window/hooks"
+        accessed: "2026-12-29"
+      - url: "https://docs.grok.com/build/agents-window/subagents"
+        accessed: "2026-12-29"
+
+  - id: openai.codex-project-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.codex"
+      exclude_paths:
+        - "{UserProfile}/.codex"
+        - "{Windows}/.codex"
+        - "{Windows}/*/.codex"
+        - "{Windows}/*/*/.codex"
+        - "{Windows}/*/*/*/.codex"
+        - "{Windows}/*/*/*/*/.codex"
+        - "{ProgramFiles}/.codex"
+        - "{ProgramFiles}/*/.codex"
+        - "{ProgramFiles}/*/*/.codex"
+        - "{ProgramFiles}/*/*/*/.codex"
+        - "{ProgramFiles}/*/*/*/*/.codex"
+        - "{ProgramFilesX86}/.codex"
+        - "{ProgramFilesX86}/*/.codex"
+        - "{ProgramFilesX86}/*/*/.codex"
+        - "{ProgramFilesX86}/*/*/*/.codex"
+        - "{ProgramFilesX86}/*/*/*/*/.codex"
+        - "{ProgramData}/.codex"
+        - "{ProgramData}/*/.codex"
+        - "{ProgramData}/*/*/.codex"
+        - "{ProgramData}/*/*/*/.codex"
+        - "{ProgramData}/*/*/*/*/.codex"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenAI Codex 專案設定（.codex）
+        purpose: Codex（OpenAI 的 AI 程式開發工具）在專案中使用的資料夾，可能包含專案設定（config.toml）、在特定時機自動執行的動作設定（hooks.json）、決定哪些指令可以執行的規則（rules）、子代理（agents，分擔特定工作的 AI 助手）與技能（skills，可重複使用的工作說明）。
+        if_deleted: Codex 不再套用這裡的設定、規則、自動動作與子代理，其他層級的設定仍可能生效。尚未提交到版本控制（保存檔案修改歷史的系統，例如 Git）、也沒有其他備份的內容會遺失。
+        advice: Codex 只在使用者信任該專案時才載入這裡的設定。目前的官方說明把專案技能放在 .agents 資料夾，因此技能可能不在這裡。個人設定與對話紀錄預設放在使用者資料夾的另一個 .codex。
+      en:
+        name: OpenAI Codex Project Settings (.codex)
+        purpose: A folder used inside a project by Codex (OpenAI's AI coding tool). It may contain project settings (config.toml), settings for actions that run automatically at certain moments (hooks.json), rules that decide which commands may run (rules), subagents (agents, AI helpers that take on specific tasks) and skills (reusable task instructions).
+        if_deleted: Codex stops applying the settings, rules, hooks and subagents stored here. Settings from other levels may still apply. Contents that were not committed to version control (a system that keeps the change history of files, such as Git) and have no other backup are lost.
+        advice: Codex loads the settings here only when the user trusts the project. Current official documentation places project skills in the .agents folder, so skills may not be here. Personal settings and conversation records are kept by default in a separate .codex folder in the user folder.
+    sources:
+      - url: "https://learn.chatgpt.com/docs/config-file/config-advanced"
+        accessed: "2026-12-29"
+      - url: "https://learn.chatgpt.com/docs/agent-configuration/rules"
+        accessed: "2026-12-29"
+      - url: "https://learn.chatgpt.com/docs/agent-configuration/subagents"
+        accessed: "2026-12-29"
+      - url: "https://learn.chatgpt.com/docs/build-skills"
+        accessed: "2026-12-29"
+      - url: "https://github.com/openai/codex/blob/cfbdbdcc4a6308425c91e70d30fca332f1bdd530/codex-rs/config/src/loader/mod.rs#L2026-L2046"
+        accessed: "2026-12-29"
+      - url: "https://github.com/openai/codex/blob/cfbdbdcc4a6308425c91e70d30fca332f1bdd530/codex-rs/ext/skills/src/host_roots.rs#L141-L150"
+        accessed: "2026-12-29"
+
+  - id: google.gemini-cli-project-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.gemini"
+      exclude_paths:
+        - "{UserProfile}/.gemini"
+        - "{Windows}/.gemini"
+        - "{Windows}/*/.gemini"
+        - "{Windows}/*/*/.gemini"
+        - "{Windows}/*/*/*/.gemini"
+        - "{Windows}/*/*/*/*/.gemini"
+        - "{ProgramFiles}/.gemini"
+        - "{ProgramFiles}/*/.gemini"
+        - "{ProgramFiles}/*/*/.gemini"
+        - "{ProgramFiles}/*/*/*/.gemini"
+        - "{ProgramFiles}/*/*/*/*/.gemini"
+        - "{ProgramFilesX86}/.gemini"
+        - "{ProgramFilesX86}/*/.gemini"
+        - "{ProgramFilesX86}/*/*/.gemini"
+        - "{ProgramFilesX86}/*/*/*/.gemini"
+        - "{ProgramFilesX86}/*/*/*/*/.gemini"
+        - "{ProgramData}/.gemini"
+        - "{ProgramData}/*/.gemini"
+        - "{ProgramData}/*/*/.gemini"
+        - "{ProgramData}/*/*/*/.gemini"
+        - "{ProgramData}/*/*/*/*/.gemini"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Gemini CLI 專案設定（.gemini）
+        purpose: Gemini CLI（Google 在終端機裡使用的 AI 助理工具）在專案中使用的資料夾，可能包含專案設定（settings.json）、自訂指令（commands）、技能（skills，可重複使用的工作說明）、子代理（agents，分擔特定工作的 AI 助手），以及限制程式活動範圍的沙箱設定。
+        if_deleted: Gemini CLI 在這個專案中會改用個人或預設設定，不再提供這裡的自訂指令、技能與子代理。尚未提交到版本控制（保存檔案修改歷史的系統，例如 Git）、也沒有其他備份的內容會遺失。
+        advice: 這裡也可能有 .env 檔案（存放程式啟動時讀取的設定值），內容可能包含 API 金鑰（連線服務用的密碼），分享時需要留意。個人設定與登入資料預設放在使用者資料夾的另一個 .gemini，不在這裡。
+      en:
+        name: Gemini CLI Project Settings (.gemini)
+        purpose: A folder used inside a project by Gemini CLI (Google's AI assistant tool used in a terminal). It may contain project settings (settings.json), custom commands (commands), skills (reusable task instructions), subagents (agents, AI helpers that take on specific tasks), and sandbox settings that limit what programs can reach.
+        if_deleted: Gemini CLI falls back to personal or default settings in this project and no longer offers the custom commands, skills and subagents kept here. Contents that were not committed to version control (a system that keeps the change history of files, such as Git) and have no other backup are lost.
+        advice: There may also be a .env file here (it holds values a program reads at startup), which may include API keys (passwords used to connect to services), so take care when sharing. Personal settings and sign-in data are kept by default in a separate .gemini folder in the user folder, not here.
+    sources:
+      - url: "https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/docs/reference/configuration.md?plain=1#L48-L51"
+        accessed: "2026-12-29"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/docs/reference/configuration.md?plain=1#L82-L88"
+        accessed: "2026-12-29"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/docs/reference/configuration.md?plain=1#L2657-L2672"
+        accessed: "2026-12-29"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/docs/cli/custom-commands.md?plain=1#L14-L17"
+        accessed: "2026-12-29"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/docs/cli/skills.md?plain=1#L46-L56"
+        accessed: "2026-12-29"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/config/storage.ts#L203-L205"
+        accessed: "2026-12-29"
+      - url: "https://github.com/google-gemini/gemini-cli/blob/65067659da4db7a7f354379b7aa118b3cf2b749a/packages/core/src/config/storage.ts#L344-L362"
+        accessed: "2026-12-29"

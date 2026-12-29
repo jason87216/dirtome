@@ -1,0 +1,650 @@
+schema: 1
+rules:
+  - id: jellyfin.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Jellyfin Desktop"
+        - "{LocalAppData}/JellyfinMediaPlayer"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Jellyfin 桌面播放器設定與本機資料
+        purpose: Jellyfin 桌面播放器（連線到 Jellyfin 影音伺服器的用戶端）存放設定檔與日誌的位置。目前版本（Jellyfin Desktop）在 profiles 底下的各設定檔子資料夾存放設定與 mpv.conf（調整播放核心用的設定檔）；舊版（JellyfinMediaPlayer）則直接放在資料夾根目錄。
+        if_deleted: 播放器的個人設定與自行加入的 mpv.conf 會消失，沒有另外備份的內容可能無法取回，也可能需要重新連線與登入伺服器。
+        advice: 影片、音樂與伺服器端的觀看紀錄由 Jellyfin 伺服器管理，不屬於這個用戶端資料夾。目前版本會為每個設定檔（各自獨立的一組設定）分開存放資料。
+      en:
+        name: Jellyfin Desktop Player Settings and Local Data
+        purpose: Where the Jellyfin desktop player (a client that connects to a Jellyfin media server) keeps its configuration files and logs. Current versions (Jellyfin Desktop) store settings and mpv.conf (a settings file for adjusting the playback engine) inside per-profile subfolders under profiles, while older versions (JellyfinMediaPlayer) keep them directly in the root folder.
+        if_deleted: Personal player settings and any mpv.conf you added are lost, and content without a separate backup may be unrecoverable. You may also need to reconnect and sign in to the server again.
+        advice: Videos, music and server-side watch history are managed by the Jellyfin server and are not part of this client folder. Current versions keep data separately for each profile (an independent set of settings).
+    sources:
+      - url: "https://github.com/jellyfin/jellyfin-desktop/blob/d8cf8516b0004a7d2716188bf338173d3220be45/README.md?plain=1#L26-L32"
+        accessed: "2026-12-28"
+      - url: "https://github.com/jellyfin/jellyfin-desktop/blob/d8cf8516b0004a7d2716188bf338173d3220be45/src/main.cpp#L506-L511"
+        accessed: "2026-12-28"
+      - url: "https://github.com/jellyfin/jellyfin-desktop/blob/41ba4348addd46b806ba7bd1a0c92b457ae5ed7c/README.md?plain=1#L150-L161"
+        accessed: "2026-12-28"
+
+  - id: strawberry.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Strawberry"
+        - "{LocalAppData}/Strawberry/Strawberry"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Strawberry 音樂播放器曲庫與播放清單
+        purpose: Strawberry 音樂播放器的資料位置，內層的 Strawberry 資料夾中有曲庫資料庫 strawberry.db（記錄音樂資料夾、歌曲資訊與播放清單），也存放專輯封面與快取。
+        if_deleted: 播放器會以空白的資料庫重新開始，原本的曲庫設定與播放清單會遺失，沒有另外備份就無法取回。音樂檔案本身不會因此被刪除。
+        advice: Windows 版的一般偏好設定另外存放在登錄檔（Windows 集中保存設定的資料庫），不在這個資料夾。
+      en:
+        name: Strawberry Music Player Library and Playlists
+        purpose: The data location of Strawberry Music Player. The inner Strawberry folder contains the library database strawberry.db (which records music folders, song information and playlists), along with album covers and caches.
+        if_deleted: The player starts over with an empty database. The existing library setup and playlists are lost and cannot be recovered without a separate backup. The music files themselves are not deleted by this.
+        advice: On Windows, general preferences are kept separately in the registry (the database where Windows stores settings), not in this folder.
+    sources:
+      - url: "https://wiki.strawberrymusicplayer.org/wiki/Database_integrity_check"
+        accessed: "2026-12-28"
+      - url: "https://github.com/strawberrymusicplayer/strawberry/blob/501b546aafe0d11301cc82db2b8a0331070e40f2/src/core/database.cpp#L97"
+        accessed: "2026-12-28"
+      - url: "https://github.com/strawberrymusicplayer/strawberry/blob/501b546aafe0d11301cc82db2b8a0331070e40f2/src/core/database.cpp#L146-L158"
+        accessed: "2026-12-28"
+      - url: "https://github.com/strawberrymusicplayer/strawberry/blob/501b546aafe0d11301cc82db2b8a0331070e40f2/src/core/song.cpp#L1580-L1602"
+        accessed: "2026-12-28"
+      - url: "https://github.com/strawberrymusicplayer/strawberry/blob/501b546aafe0d11301cc82db2b8a0331070e40f2/src/core/settings.cpp#L28-L33"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qt/qtbase/blob/c07c2d5a527a644d36e7853d55132ae38921682f/src/corelib/io/qsettings.cpp#L2212-L2220"
+        accessed: "2026-12-28"
+
+  - id: audacious.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/audacious"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Audacious 播放器設定與播放清單
+        purpose: Audacious 音樂播放器的個人資料位置，config 檔案保存設定，playlists 子資料夾保存播放清單。
+        if_deleted: 播放器會以預設設定和空白播放清單重新開始，原本的設定與播放清單會消失，沒有另外備份的內容可能無法取回。
+        advice: 播放清單記錄歌曲位置與相關資訊，音樂檔案本身留在原來的資料夾。
+      en:
+        name: Audacious Player Settings and Playlists
+        purpose: The personal data location of the Audacious music player. The config file holds settings, and the playlists subfolder holds playlists.
+        if_deleted: The player starts over with default settings and an empty playlist. Existing settings and playlists are lost, and content without a separate backup may be unrecoverable.
+        advice: Playlists record where songs are located along with related track information. The music files themselves stay in their original folders.
+    sources:
+      - url: "https://github.com/audacious-media-player/audacious/blob/17f55ed4d574705b0b7dda5e48b09cf539ce81c9/src/libaudcore/runtime.cc#L249-L263"
+        accessed: "2026-12-28"
+      - url: "https://github.com/audacious-media-player/audacious/blob/17f55ed4d574705b0b7dda5e48b09cf539ce81c9/src/libaudcore/config.cc#L257-L267"
+        accessed: "2026-12-28"
+      - url: "https://github.com/audacious-media-player/audacious/blob/17f55ed4d574705b0b7dda5e48b09cf539ce81c9/src/libaudcore/playlist-utils.cc#L323-L390"
+        accessed: "2026-12-28"
+      - url: "https://github.com/audacious-media-player/audacious-plugins/blob/b732da7cdb474c85e9e32d7dcf6446709e22c168/src/audpl/audpl.cc#L135-L191"
+        accessed: "2026-12-28"
+      - url: "https://docs.gtk.org/glib/func.get_user_config_dir.html"
+        accessed: "2026-12-28"
+
+  - id: smplayer.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.smplayer"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SMPlayer 設定、最愛與播放記憶
+        purpose: SMPlayer 影音播放器的個人資料位置，包含偏好設定（smplayer.ini）、最愛清單，以及針對個別影片記住的播放設定。
+        if_deleted: 偏好設定、最愛清單與各影片記住的播放設定會消失，沒有另外備份的內容可能無法取回。影片檔案不在這裡。
+        advice: 免安裝的可攜版會把這些資料放在程式自己的資料夾，不使用這個位置。
+      en:
+        name: SMPlayer Settings, Favorites and Playback Memory
+        purpose: The personal data location of the SMPlayer media player, including preferences (smplayer.ini), the favorites list, and playback settings remembered for individual videos.
+        if_deleted: Preferences, the favorites list and the playback settings remembered for each video are lost, and content without a separate backup may be unrecoverable. Video files are not kept here.
+        advice: The portable edition, which runs without installation, keeps this data in its own program folder instead of this location.
+    sources:
+      - url: "https://github.com/smplayer-dev/smplayer/blob/1ae2a742ad883714e5ba43059db029e6b4196d5f/src/paths.cpp#L154-L178"
+        accessed: "2026-12-28"
+      - url: "https://github.com/smplayer-dev/smplayer/blob/1ae2a742ad883714e5ba43059db029e6b4196d5f/src/global.cpp#L50-L58"
+        accessed: "2026-12-28"
+      - url: "https://github.com/smplayer-dev/smplayer/blob/1ae2a742ad883714e5ba43059db029e6b4196d5f/src/basegui.cpp#L457-L458"
+        accessed: "2026-12-28"
+      - url: "https://github.com/smplayer-dev/smplayer/blob/1ae2a742ad883714e5ba43059db029e6b4196d5f/src/filesettings.cpp#L27-L31"
+        accessed: "2026-12-28"
+
+  - id: mpc-hc.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/MPC-HC"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MPC-HC 播放清單與附屬資料
+        purpose: MPC-HC 影音播放器在需要時建立的資料夾，可能包含記住的播放清單（default.mpcpl）、播放紀錄、使用者自訂的工具列圖示，以及著色器快取（預先準備好的畫面處理程式暫存）。
+        if_deleted: 存放在這裡的播放清單、播放紀錄與自訂圖示會消失，沒有另外備份的內容可能無法取回。影片檔案不在這裡。
+        advice: 實際內容依啟用的選項而異。一般偏好設定保存在登錄檔（Windows 集中保存設定的資料庫）或程式旁邊的 INI 設定檔，不在這個資料夾。
+      en:
+        name: MPC-HC Playlist and Companion Data
+        purpose: A folder that the MPC-HC media player creates when needed. It may contain the remembered playlist (default.mpcpl), playback history, custom toolbar images added by the user, and a shader cache (prepared image-processing code).
+        if_deleted: Any playlist, playback history and custom images stored here are lost, and content without a separate backup may be unrecoverable. Video files are not kept here.
+        advice: The actual contents depend on which options are enabled. General preferences are kept in the registry (the database where Windows stores settings) or in an INI settings file next to the program, not in this folder.
+    sources:
+      - url: "https://github.com/clsid2/mpc-hc/blob/8b07f39c4f3c5648caf2a1f068aee431a6655f2c/src/mpc-hc/mplayerc.cpp#L1080-L1163"
+        accessed: "2026-12-28"
+      - url: "https://github.com/clsid2/mpc-hc/blob/8b07f39c4f3c5648caf2a1f068aee431a6655f2c/src/mpc-hc/PlayerPlaylistBar.cpp#L1955-L1985"
+        accessed: "2026-12-28"
+      - url: "https://github.com/clsid2/mpc-hc/blob/8b07f39c4f3c5648caf2a1f068aee431a6655f2c/src/mpc-hc/PlayerToolBar.cpp#L142-L161"
+        accessed: "2026-12-28"
+      - url: "https://github.com/clsid2/mpc-hc/blob/8b07f39c4f3c5648caf2a1f068aee431a6655f2c/distrib/mpc-hc_setup.iss#L474-L488"
+        accessed: "2026-12-28"
+
+  - id: mpc-hc.shader-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/MPC-HC/ShaderCache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: MPC-HC 著色器快取（ShaderCache）
+        purpose: 啟用著色器快取選項時，MPC-HC 會把編譯好的著色器（處理影片畫面的小程式）暫存在這裡，下次使用時不必重新編譯。
+        if_deleted: 選項仍啟用時，MPC-HC 會重新建立資料夾，並在需要時再次編譯著色器，之後第一次套用可能較慢。
+        advice: 著色器快取選項預設關閉。播放清單與播放紀錄可能存放在上一層的 MPC-HC 資料夾，不屬於此快取。MPC-HC 執行時，部分檔案可能正在使用。
+      en:
+        name: MPC-HC Shader Cache (ShaderCache)
+        purpose: When the shader cache option is enabled, MPC-HC keeps compiled shaders (small programs that process the video image) here so that they do not need to be compiled again next time.
+        if_deleted: While the option remains enabled, MPC-HC recreates the folder and compiles shaders again when they are needed. Applying them may be slower the first time afterward.
+        advice: The shader cache option is off by default. The playlist and playback history may be kept in the parent MPC-HC folder and are not part of this cache. Some files may be in use while MPC-HC is running.
+    sources:
+      - url: "https://github.com/clsid2/mpc-hc/blob/8b07f39c4f3c5648caf2a1f068aee431a6655f2c/src/mpc-hc/AppSettings.cpp#L2706-L2709"
+        accessed: "2026-12-28"
+      - url: "https://github.com/clsid2/mpc-hc/blob/8b07f39c4f3c5648caf2a1f068aee431a6655f2c/src/filters/renderer/VideoRenderers/RenderersSettings.cpp#L59"
+        accessed: "2026-12-28"
+      - url: "https://github.com/clsid2/mpc-hc/blob/8b07f39c4f3c5648caf2a1f068aee431a6655f2c/src/filters/renderer/VideoRenderers/PixelShaderCache.cpp#L66-L108"
+        accessed: "2026-12-28"
+      - url: "https://github.com/clsid2/mpc-hc/blob/8b07f39c4f3c5648caf2a1f068aee431a6655f2c/src/filters/renderer/VideoRenderers/PixelShaderCache.cpp#L233-L238"
+        accessed: "2026-12-28"
+      - url: "https://github.com/clsid2/mpc-hc/blob/8b07f39c4f3c5648caf2a1f068aee431a6655f2c/src/filters/renderer/VideoRenderers/PixelShaderCompiler.cpp#L128-L160"
+        accessed: "2026-12-28"
+
+  - id: mpc-be.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/MPC-BE"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MPC-BE 最愛、播放紀錄與著色器
+        purpose: MPC-BE 影音播放器的個人資料位置，包含最愛清單、播放紀錄、播放清單，以及 Shaders 與 Shaders11 子資料夾中的著色器（處理影片畫面的小程式）。選擇把設定存在使用者資料夾時，INI 設定檔也會在這裡。
+        if_deleted: 最愛清單、播放紀錄、播放清單與自行新增或修改的著色器會消失，沒有另外備份的內容可能無法取回。影片檔案不在這裡。
+        advice: 著色器資料夾不存在時，程式啟動時會嘗試補回內建的預設著色器，但不包含使用者自己寫的內容。設定改存在程式資料夾時，這些資料也會跟著放在那裡。
+      en:
+        name: MPC-BE Favorites, History and Shaders
+        purpose: The personal data location of the MPC-BE media player, including the favorites list, playback history, playlists, and shaders (small programs that process the video image) in the Shaders and Shaders11 subfolders. If settings are set to be stored in the user folder, the INI settings file is here as well.
+        if_deleted: The favorites list, playback history, playlists and any shaders you added or changed are lost, and content without a separate backup may be unrecoverable. Video files are not kept here.
+        advice: If the shader folders are missing, the program tries to restore the built-in default shaders at startup, but this does not include shaders written by the user. When settings are stored in the program folder instead, this data is kept there too.
+    sources:
+      - url: "https://github.com/Aleksoid1978/MPC-BE/blob/f2b6e0ed0d2be661d17f5cc89a10d41af878761b/src/apps/mplayerc/mplayerc.cpp#L240-L258"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Aleksoid1978/MPC-BE/blob/f2b6e0ed0d2be661d17f5cc89a10d41af878761b/src/apps/mplayerc/mplayerc.cpp#L997-L1050"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Aleksoid1978/MPC-BE/blob/f2b6e0ed0d2be661d17f5cc89a10d41af878761b/src/apps/mplayerc/PlayerPlaylistBar.cpp#L2798-L2813"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Aleksoid1978/MPC-BE/blob/f2b6e0ed0d2be661d17f5cc89a10d41af878761b/src/DSUtil/Profile.cpp#L38-L71"
+        accessed: "2026-12-28"
+
+  - id: gpodder.home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/gPodder"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: gPodder 播客訂閱與下載單集
+        purpose: 播客（可訂閱的網路音訊節目）管理程式 gPodder 的主資料夾，Database 檔案記錄訂閱與單集資訊，Settings.json 保存設定，Downloads 子資料夾存放已下載的單集。
+        if_deleted: 訂閱清單、收聽狀態、設定與放在這裡的已下載單集會消失。已從節目來源下架的單集可能無法重新下載。
+        advice: 匯出的 OPML 檔（通用的訂閱清單格式）保存節目訂閱資訊，不包含單集的收聽狀態。使用者也可以把主資料夾或下載位置改到別處，可攜版則使用程式自己的 config 資料夾。
+      en:
+        name: gPodder Podcast Subscriptions and Downloaded Episodes
+        purpose: The home folder of gPodder, a manager for podcasts (online audio shows you can subscribe to). The Database file records subscriptions and episode information, Settings.json holds settings, and the Downloads subfolder holds downloaded episodes.
+        if_deleted: The subscription list, listening status, settings and downloaded episodes kept here are lost. Episodes that the publisher has taken down may not be available to download again.
+        advice: An exported OPML file (a common subscription list format) stores show subscription details, not the listening status of episodes. The home folder or download location can also be moved elsewhere, and the portable edition uses its own config folder.
+    sources:
+      - url: "https://gpodder.github.io/docs/user-manual.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/gpodder/gpodder/blob/deff20223dadbea241db11479aad4395db21b490/src/gpodder/__init__.py#L166-L211"
+        accessed: "2026-12-28"
+      - url: "https://github.com/gpodder/gpodder/blob/deff20223dadbea241db11479aad4395db21b490/src/gpodder/opml.py#L139-L152"
+        accessed: "2026-12-28"
+
+  - id: halloy.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/halloy"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Halloy 聊天設定與對話紀錄
+        purpose: IRC（一種歷史悠久的網路聊天室協定）用戶端 Halloy 的資料位置，包含設定檔 config.toml、佈景主題、音效、對話紀錄與程式日誌。
+        if_deleted: 伺服器連線設定、自訂主題、本機對話紀錄與未送出的草稿會消失，沒有另外備份的內容可能無法取回。
+        advice: 設定檔可能含有聊天伺服器的登入資訊。
+      en:
+        name: Halloy Chat Settings and History
+        purpose: The data location of Halloy, a client for IRC (a long-standing internet chat room protocol), including the config.toml settings file, themes, sounds, chat history and program logs.
+        if_deleted: Server connection settings, custom themes, local chat history and unsent drafts are lost, and content without a separate backup may be unrecoverable.
+        advice: The settings file may contain sign-in information for chat servers.
+    sources:
+      - url: "https://halloy.chat/configuration"
+        accessed: "2026-12-28"
+      - url: "https://halloy.chat/uninstallation"
+        accessed: "2026-12-28"
+      - url: "https://github.com/squidowl/halloy/blob/292529069f6130a4188d8689b91d7c867da4f5b6/data/src/environment.rs#L23-L108"
+        accessed: "2026-12-28"
+      - url: "https://github.com/squidowl/halloy/blob/292529069f6130a4188d8689b91d7c867da4f5b6/data/src/input.rs#L511-L513"
+        accessed: "2026-12-28"
+
+  - id: chatterino.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Chatterino2"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Chatterino 聊天室設定與紀錄
+        purpose: Twitch 直播聊天室用戶端 Chatterino 的資料位置，Settings 子資料夾保存設定與帳號登入資訊，另有聊天紀錄、外掛、佈景主題與快取等子資料夾。
+        if_deleted: 個人設定、自訂內容與存在本機的聊天紀錄會消失，沒有另外備份的內容可能無法取回，也需要重新登入帳號。
+        advice: 設定檔可能含有 Twitch 帳號的登入權杖（代替密碼的憑證）。可攜版會把資料放在程式自己的資料夾。
+      en:
+        name: Chatterino Chat Settings and Logs
+        purpose: The data location of Chatterino, a chat client for Twitch live streams. The Settings subfolder holds settings and account sign-in information, and other subfolders hold chat logs, plugins, themes and caches.
+        if_deleted: Personal settings, custom content and chat logs stored on this computer are lost, and content without a separate backup may be unrecoverable. You will also need to sign in again.
+        advice: The settings files may contain a sign-in token for a Twitch account (a credential used in place of a password). The portable edition keeps its data in its own program folder.
+    sources:
+      - url: "https://wiki.chatterino.com/Settings/"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Chatterino/chatterino2/blob/77058e1b210939de591e0b8fcf8b765a2512f2eb/src/singletons/Paths.cpp#L85-L155"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Chatterino/chatterino2/blob/77058e1b210939de591e0b8fcf8b765a2512f2eb/src/providers/twitch/TwitchAccountManager.cpp#L311-L321"
+        accessed: "2026-12-28"
+
+  - id: gallery-dl.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/gallery-dl"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: gallery-dl 設定與登入快取
+        purpose: 圖庫下載工具 gallery-dl 的資料位置，可放置使用者撰寫的設定檔（例如 config.json），預設也在這裡建立 cache.sqlite3，保存各網站的登入狀態、Cookie（網站用來辨識使用者的資料）與存取權杖（代替密碼的憑證）。
+        if_deleted: 放在這裡的自訂設定會消失，沒有另外備份的內容可能無法取回，部分網站可能需要重新登入或授權。
+        advice: 這些檔案可能含有網站帳號的登入資訊。設定檔也可以放在使用者資料夾的其他位置，不一定在這裡。
+      en:
+        name: gallery-dl Settings and Sign-in Cache
+        purpose: The data location of the image gallery downloader gallery-dl. It can hold a settings file written by the user (such as config.json). By default, cache.sqlite3 is also created here to keep sign-in sessions, cookies (data websites use to recognize a user) and access tokens (credentials used in place of a password).
+        if_deleted: Custom settings kept here are lost, and content without a separate backup may be unrecoverable. Some websites may require signing in or authorizing access again.
+        advice: These files may contain sign-in information for website accounts. The settings file can also be placed elsewhere in the user folder, so it is not always here.
+    sources:
+      - url: "https://github.com/mikf/gallery-dl/blob/856b72931b3a51fda276e557fd6ad1d266db9940/docs/configuration.rst?plain=1#L9786-L9799"
+        accessed: "2026-12-28"
+      - url: "https://github.com/mikf/gallery-dl/blob/856b72931b3a51fda276e557fd6ad1d266db9940/gallery_dl/config.py#L53-L58"
+        accessed: "2026-12-28"
+      - url: "https://github.com/mikf/gallery-dl/blob/856b72931b3a51fda276e557fd6ad1d266db9940/gallery_dl/cache.py#L46-L63"
+        accessed: "2026-12-28"
+
+  - id: spotdl.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.spotdl"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: spotDL 設定與輔助程式
+        purpose: 音樂下載工具 spotDL 的資料位置，包含設定檔 config.json、Spotify 查詢快取、暫存檔與錯誤紀錄。由 spotDL 代為下載的 FFmpeg（影音轉檔程式）也會放在這裡。
+        if_deleted: 自訂設定會消失，沒有另外備份的內容可能無法取回。如果 spotDL 使用的是放在這裡的 FFmpeg，在重新取得之前可能無法轉檔。
+        advice: 設定檔與快取可能含有 Spotify 的存取憑證。網頁介面的工作階段資料也在這裡，未改用其他輸出位置時，其中可能有已下載的歌曲。
+      en:
+        name: spotDL Settings and Helper Programs
+        purpose: The data location of the music download tool spotDL, including the config.json settings file, Spotify lookup caches, temporary files and error logs. A copy of FFmpeg (a media conversion program) downloaded through spotDL is also placed here.
+        if_deleted: Custom settings are lost, and content without a separate backup may be unrecoverable. If spotDL relies on the FFmpeg copy kept here, conversion may not work until it is obtained again.
+        advice: The settings file and caches may contain Spotify access credentials. Session data for the web interface is also here and may include downloaded songs unless another output location is used.
+    sources:
+      - url: "https://spotdl.readthedocs.io/en/latest/usage/"
+        accessed: "2026-12-28"
+      - url: "https://github.com/spotDL/spotify-downloader/blob/58ced9af69dce17d33ff280bafbcc917a9dba0aa/spotdl/utils/config.py#L48-L151"
+        accessed: "2026-12-28"
+      - url: "https://github.com/spotDL/spotify-downloader/blob/58ced9af69dce17d33ff280bafbcc917a9dba0aa/spotdl/utils/ffmpeg.py#L190-L242"
+        accessed: "2026-12-28"
+      - url: "https://github.com/spotDL/spotify-downloader/blob/58ced9af69dce17d33ff280bafbcc917a9dba0aa/spotdl/console/web.py#L152-L160"
+        accessed: "2026-12-28"
+
+  - id: freetube.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/FreeTube"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FreeTube 訂閱、播放清單與觀看紀錄
+        purpose: YouTube 桌面用戶端 FreeTube 的資料位置，以數個 .db 檔案分別保存訂閱與設定檔分組、播放清單、觀看紀錄、搜尋紀錄和偏好設定。
+        if_deleted: 訂閱名單、播放清單、觀看紀錄與偏好設定會消失，沒有另外匯出或備份的內容可能無法取回。
+        advice: FreeTube 把這些資料存在這台電腦上。資料夾中也有播放器快取，與個人資料放在同一層。
+      en:
+        name: FreeTube Subscriptions, Playlists and Watch History
+        purpose: The data location of FreeTube, a desktop client for YouTube. Several .db files separately hold subscriptions and profile groups, playlists, watch history, search history and preferences.
+        if_deleted: Subscriptions, playlists, watch history and preferences are lost, and content that was not exported or backed up elsewhere may be unrecoverable.
+        advice: FreeTube stores this data on this computer. The folder also contains a player cache alongside the personal data.
+    sources:
+      - url: "https://docs.freetubeapp.io/usage/data-location/"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FreeTubeApp/FreeTube/blob/d84507ccc74f1d7f1361ec0a9ce82b10d02b194f/src/datastores/index.js#L10-L40"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FreeTubeApp/FreeTube/blob/d84507ccc74f1d7f1361ec0a9ce82b10d02b194f/src/main/index.js#L323"
+        accessed: "2026-12-28"
+
+  - id: musicbrainz-picard.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/MusicBrainz"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MusicBrainz Picard 設定檔
+        purpose: 音樂標籤（寫在音樂檔裡的歌名、演出者等資訊）整理工具 MusicBrainz Picard 的設定位置，主要設定檔是 Picard.ini，升級版本時也會在旁邊留下舊版設定的備份。
+        if_deleted: 標籤處理偏好、檔案命名規則等個人設定會消失，旁邊的舊版設定備份也會一併移除，沒有另外保存的內容可能無法取回。
+        advice: 已寫入音樂檔案的標籤不受影響。Picard 的工作階段與快取位於 AppData\Local 底下的另一個資料夾。
+      en:
+        name: MusicBrainz Picard Configuration
+        purpose: The settings location of MusicBrainz Picard, a tool for organizing music tags (information such as title and artist written inside music files). The main settings file is Picard.ini, and backups of older settings are left next to it when the program is upgraded.
+        if_deleted: Personal settings such as tagging preferences and file naming rules are lost, together with the older settings backups next to them. Content not saved elsewhere may be unrecoverable.
+        advice: Tags already written to music files are not affected. Picard sessions and caches are in a different folder under AppData\Local.
+    sources:
+      - url: "https://picard-docs.musicbrainz.org/en/v2.13/faq/faq_config.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/metabrainz/picard/blob/0431a3e7cbaacaed58e811863b0325ad76944aa3/picard/config.py#L784-L812"
+        accessed: "2026-12-28"
+      - url: "https://github.com/metabrainz/picard/blob/0431a3e7cbaacaed58e811863b0325ad76944aa3/picard/config.py#L890-L949"
+        accessed: "2026-12-28"
+
+  - id: musicbrainz-picard.plugins
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/MusicBrainz/Picard"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MusicBrainz Picard 外掛與命令輸入紀錄
+        purpose: 較新版本的 MusicBrainz Picard 存放應用程式資料的位置，使用者安裝的外掛（擴充功能）位於 plugins3 子資料夾，在支援互動式命令歷史的環境中也可能保存命令輸入紀錄檔 shell_history。
+        if_deleted: 已安裝的外掛會移除，相關功能在重新安裝之前無法使用；命令輸入紀錄也會消失且無法自動復原。其他檔案是否都能重新產生，目前沒有找到官方說明。
+        advice: 主要設定檔 Picard.ini 位於上一層的 MusicBrainz 資料夾。2.x 版的外掛則預設放在 AppData\Local 底下的 Picard 資料夾。
+      en:
+        name: MusicBrainz Picard Plugins and Command History
+        purpose: Where newer versions of MusicBrainz Picard keep application data. Plugins (add-on features) installed by the user are in the plugins3 subfolder, and in environments that support interactive command history, the folder may also keep a shell_history file of commands entered by the user.
+        if_deleted: Installed plugins are removed, and their features are unavailable until they are installed again. Command history is also lost and cannot be restored automatically. No official statement was found on whether every other file here can be regenerated.
+        advice: The main settings file, Picard.ini, is in the parent MusicBrainz folder. Version 2.x keeps plugins in the Picard folder under AppData\Local by default.
+    sources:
+      - url: "https://github.com/metabrainz/picard/blob/0431a3e7cbaacaed58e811863b0325ad76944aa3/picard/const/appdirs.py#L57-L71"
+        accessed: "2026-12-28"
+      - url: "https://github.com/metabrainz/picard/blob/0431a3e7cbaacaed58e811863b0325ad76944aa3/picard/cli/shell.py#L243-L268"
+        accessed: "2026-12-28"
+      - url: "https://github.com/metabrainz/picard/blob/0431a3e7cbaacaed58e811863b0325ad76944aa3/picard/cli/shell.py#L299-L318"
+        accessed: "2026-12-28"
+      - url: "https://github.com/metabrainz/picard/blob/8a062c9a7c103e1abed485e62f75bdc332753311/picard/const/appdirs.py#L50-L53"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qt/qtbase/blob/c07c2d5a527a644d36e7853d55132ae38921682f/src/corelib/io/qstandardpaths_win.cpp#L84-L215"
+        accessed: "2026-12-28"
+
+  - id: musicbrainz-picard.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/MusicBrainz/Picard"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MusicBrainz Picard 工作階段、外掛與快取
+        purpose: MusicBrainz Picard 在本機的資料位置。較新版本預設把使用者儲存的工作階段（整理到一半的專輯與檔案清單）放在 sessions 子資料夾，2.x 版的外掛（擴充功能）放在 plugins 子資料夾，cache 子資料夾則是網路查詢等快取。
+        if_deleted: 儲存在這裡的工作階段與 2.x 版外掛會消失，沒有另外備份的內容可能無法取回。網路快取會在之後查詢時重新下載。
+        advice: 主要設定檔 Picard.ini 位於 AppData\Roaming 底下的 MusicBrainz 資料夾。較新版本的 cache 子資料夾也可能有尚未送出的收聽紀錄。
+      en:
+        name: MusicBrainz Picard Sessions, Plugins and Cache
+        purpose: The local data location of MusicBrainz Picard. Newer versions keep sessions saved by the user (lists of albums and files still being organized) in the sessions subfolder by default. Version 2.x keeps plugins (add-on features) in the plugins subfolder, and the cache subfolder holds caches such as network lookups.
+        if_deleted: Sessions and version 2.x plugins stored here are lost, and content without a separate backup may be unrecoverable. The network cache is downloaded again during later lookups.
+        advice: The main settings file, Picard.ini, is in the MusicBrainz folder under AppData\Roaming. In newer versions, the cache subfolder may also contain listening records that have not been submitted yet.
+    sources:
+      - url: "https://github.com/metabrainz/picard/blob/0431a3e7cbaacaed58e811863b0325ad76944aa3/picard/const/appdirs.py#L41-L92"
+        accessed: "2026-12-28"
+      - url: "https://github.com/metabrainz/picard/blob/8a062c9a7c103e1abed485e62f75bdc332753311/picard/const/appdirs.py#L42-L53"
+        accessed: "2026-12-28"
+      - url: "https://github.com/metabrainz/picard/blob/0431a3e7cbaacaed58e811863b0325ad76944aa3/picard/webservice/__init__.py#L538-L542"
+        accessed: "2026-12-28"
+      - url: "https://github.com/metabrainz/picard/blob/0431a3e7cbaacaed58e811863b0325ad76944aa3/picard/ui/player/listenbrainz.py#L323-L334"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qt/qtbase/blob/c07c2d5a527a644d36e7853d55132ae38921682f/src/corelib/io/qstandardpaths_win.cpp#L84-L215"
+        accessed: "2026-12-28"
+
+  - id: streamlink.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/streamlink"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Streamlink 設定與自訂外掛
+        purpose: 直播串流工具 Streamlink（把網路直播轉交給影音播放器）的資料位置，包含使用者撰寫的設定檔 config、個別網站的設定檔、plugins 子資料夾中自行加入的外掛（擴充功能），以及外掛快取 plugin-cache.json。
+        if_deleted: 自訂設定與自行加入的外掛會消失，沒有另外備份的內容可能無法取回，部分網站可能需要重新登入。
+        advice: 設定檔與外掛快取可能含有直播網站的登入資訊。Streamlink 內建的外掛隨程式安裝，不在這裡。
+      en:
+        name: Streamlink Settings and Custom Plugins
+        purpose: The data location of Streamlink, a tool that passes online live streams to a media player. It includes the config file written by the user, settings files for individual sites, plugins (add-on features) the user added in the plugins subfolder, and the plugin cache plugin-cache.json.
+        if_deleted: Custom settings and plugins you added are lost, and content without a separate backup may be unrecoverable. Some sites may require signing in again.
+        advice: The settings files and plugin cache may contain sign-in information for streaming sites. Built-in Streamlink plugins are installed with the program and are not kept here.
+    sources:
+      - url: "https://streamlink.github.io/latest/cli/config.html"
+        accessed: "2026-12-28"
+      - url: "https://streamlink.github.io/latest/cli/plugin-sideloading.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/streamlink/streamlink/blob/ce38c8419c123822da67cd5c13b9f614a146526e/src/streamlink/cache.py#L24-L30"
+        accessed: "2026-12-28"
+      - url: "https://github.com/streamlink/streamlink/blob/ce38c8419c123822da67cd5c13b9f614a146526e/src/streamlink/plugin/plugin.py#L551-L592"
+        accessed: "2026-12-28"
+
+  - id: sonarr.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Sonarr"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sonarr 程式與影集管理資料
+        purpose: 影集媒體庫管理工具 Sonarr 在 Windows 預設安裝與資料位置下的主要資料夾，包含資料庫 sonarr.db、設定檔 config.xml、日誌與影集封面。Windows 安裝程式也把程式本體放在這裡的 bin 子資料夾。
+        if_deleted: 使用 Windows 預設安裝與資料位置時，Sonarr 將無法執行，存放於此的影集清單、下載規則與各項設定也會消失。重新安裝只能取回程式，個人資料需要有另外保存的備份才能還原。
+        advice: 內建備份功能預設也把備份檔放在這裡的 Backups 子資料夾，若未改到別處會和原始資料一起消失。影集檔案存放在使用者指定的媒體資料夾。
+      en:
+        name: Sonarr Program and TV Library Data
+        purpose: The main folder of Sonarr, a tool for managing a TV series library, when using the default Windows install and data locations. It contains the sonarr.db database, the config.xml settings file, logs and series artwork. The Windows installer also places the program itself in the bin subfolder here.
+        if_deleted: When using the default Windows install and data locations, Sonarr can no longer run, and the series list, download rules and settings kept here are lost. Reinstalling restores only the program. Personal data can be restored only from a backup kept elsewhere.
+        advice: The built-in backup feature also places backup files in the Backups subfolder here by default, so unless moved elsewhere they are lost together with the original data. Video files are kept in the media folders chosen by the user.
+    sources:
+      - url: "https://wiki.servarr.com/sonarr/appdata-directory"
+        accessed: "2026-12-28"
+      - url: "https://wiki.servarr.com/sonarr/faq"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Sonarr/Sonarr/blob/f8e9c8e6c363f4d8a225332f772afcff858f1109/distribution/windows/setup/sonarr.iss#L28-L57"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Sonarr/Sonarr/blob/f8e9c8e6c363f4d8a225332f772afcff858f1109/src/NzbDrone.Common/Extensions/PathExtensions.cs#L14-L17"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Sonarr/Sonarr/blob/f8e9c8e6c363f4d8a225332f772afcff858f1109/src/NzbDrone.Core/Backup/BackupService.cs#L179-L194"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Sonarr/Sonarr/blob/f8e9c8e6c363f4d8a225332f772afcff858f1109/src/NzbDrone.Core/Configuration/ConfigService.cs#L432"
+        accessed: "2026-12-28"
+
+  - id: radarr.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Radarr"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Radarr 程式與電影管理資料
+        purpose: 電影媒體庫管理工具 Radarr 在 Windows 預設安裝與資料位置下的主要資料夾，包含資料庫 radarr.db、設定檔 config.xml、日誌與電影封面。Windows 安裝程式也把程式本體放在這裡的 bin 子資料夾。
+        if_deleted: 使用 Windows 預設安裝與資料位置時，Radarr 將無法執行，存放於此的電影清單、下載規則與各項設定也會消失。重新安裝只能取回程式，個人資料需要有另外保存的備份才能還原。
+        advice: 內建備份功能預設也把備份檔放在這裡的 Backups 子資料夾，若未改到別處會和原始資料一起消失。電影檔案存放在使用者指定的媒體資料夾。
+      en:
+        name: Radarr Program and Movie Library Data
+        purpose: The main folder of Radarr, a tool for managing a movie library, when using the default Windows install and data locations. It contains the radarr.db database, the config.xml settings file, logs and movie artwork. The Windows installer also places the program itself in the bin subfolder here.
+        if_deleted: When using the default Windows install and data locations, Radarr can no longer run, and the movie list, download rules and settings kept here are lost. Reinstalling restores only the program. Personal data can be restored only from a backup kept elsewhere.
+        advice: The built-in backup feature also places backup files in the Backups subfolder here by default, so unless moved elsewhere they are lost together with the original data. Movie files are kept in the media folders chosen by the user.
+    sources:
+      - url: "https://wiki.servarr.com/radarr/appdata-directory"
+        accessed: "2026-12-28"
+      - url: "https://wiki.servarr.com/radarr/faq"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Radarr/Radarr/blob/165227518482f001ed3a18c86175e2a12072b9cb/distribution/windows/setup/radarr.iss#L24-L56"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Radarr/Radarr/blob/165227518482f001ed3a18c86175e2a12072b9cb/src/NzbDrone.Common/Extensions/PathExtensions.cs#L14-L18"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Radarr/Radarr/blob/165227518482f001ed3a18c86175e2a12072b9cb/src/NzbDrone.Core/Backup/BackupService.cs#L174-L189"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Radarr/Radarr/blob/165227518482f001ed3a18c86175e2a12072b9cb/src/NzbDrone.Core/Configuration/ConfigService.cs#L436"
+        accessed: "2026-12-28"
+
+  - id: plex.desktop-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Plex"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Plex 桌面播放器本機資料與離線下載
+        purpose: Plex 桌面播放器（觀看 Plex 影音庫的用戶端）的本機資料位置，包含日誌，以及使用者下載供離線觀看的影片與音樂。
+        if_deleted: 已下載的離線內容會消失，需要來源伺服器仍有該內容才能重新下載，也可能需要重新登入或設定播放器。
+        advice: 離線內容位於這裡的 Plex Media Server\Sync 子資料夾。它與 AppData\Local 底下另一個同名的 Plex Media Server 資料夾不同，後者屬於 Plex 伺服器程式。
+      en:
+        name: Plex Desktop Player Local Data and Offline Downloads
+        purpose: The local data location of the Plex desktop player (a client for watching a Plex media library), including logs and the videos and music the user downloaded for offline use.
+        if_deleted: Downloaded offline content is lost and can be downloaded again only if the source server still has it. You may also need to sign in to the player or set it up again.
+        advice: Offline content is in the Plex Media Server\Sync subfolder here. This is different from the separate folder also named Plex Media Server directly under AppData\Local, which belongs to the Plex server program.
+    sources:
+      - url: "https://support.plex.tv/articles/windows-mac-app-logs/"
+        accessed: "2026-12-28"
+      - url: "https://support.plex.tv/articles/downloads-on-desktop/"
+        accessed: "2026-12-28"
+      - url: "https://support.plex.tv/articles/windows-and-macos-intro-installation/"
+        accessed: "2026-12-28"

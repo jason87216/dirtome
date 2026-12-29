@@ -1868,3 +1868,220 @@ rules:
         accessed: "2026-12-28"
       - url: "https://github.com/ClementTsang/bottom/blob/3b04192ea45ed053595990a7e614f3709dadc7a3/src/options.rs#L148-L219"
         accessed: "2026-12-28"
+
+  - id: vscode.workspace-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.vscode"
+      exclude_paths:
+        - "{UserProfile}/.vscode"
+        - "{Windows}/.vscode"
+        - "{Windows}/*/.vscode"
+        - "{Windows}/*/*/.vscode"
+        - "{Windows}/*/*/*/.vscode"
+        - "{Windows}/*/*/*/*/.vscode"
+        - "{ProgramFiles}/.vscode"
+        - "{ProgramFiles}/*/.vscode"
+        - "{ProgramFiles}/*/*/.vscode"
+        - "{ProgramFiles}/*/*/*/.vscode"
+        - "{ProgramFiles}/*/*/*/*/.vscode"
+        - "{ProgramFilesX86}/.vscode"
+        - "{ProgramFilesX86}/*/.vscode"
+        - "{ProgramFilesX86}/*/*/.vscode"
+        - "{ProgramFilesX86}/*/*/*/.vscode"
+        - "{ProgramFilesX86}/*/*/*/*/.vscode"
+        - "{ProgramData}/.vscode"
+        - "{ProgramData}/*/.vscode"
+        - "{ProgramData}/*/*/.vscode"
+        - "{ProgramData}/*/*/*/.vscode"
+        - "{ProgramData}/*/*/*/*/.vscode"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VS Code 專案設定（.vscode）
+        purpose: VS Code（程式碼編輯器）放在專案資料夾中的設定，只對該專案生效。常見內容有 settings.json（編輯器設定）、tasks.json（可手動或依設定自動執行的工作）、launch.json（除錯，也就是逐步執行程式來找出問題的設定）與 extensions.json（建議安裝的擴充功能）。部分專案還有舊式 mcp.json，保存 AI 助理連接外部工具的設定。
+        if_deleted: 只存在這裡的專案設定、工作與除錯設定會遺失，需要重新建立。專案的設定會改用 VS Code 的個人設定或預設值，原本依賴這些工作或除錯設定的操作可能無法執行。
+        advice: 這些檔案可能已隨專案納入版本控制（記錄檔案歷次修改的系統），也可能只存在本機，兩者需分別確認。專案的程式碼通常不在這裡。使用者資料夾正下方的同名 .vscode 用途不同，存放的是已安裝的擴充功能。
+      en:
+        name: VS Code Project Settings (.vscode)
+        purpose: Settings that VS Code (a code editor) keeps inside a project folder and applies only to that project. Common contents are settings.json (editor settings), tasks.json (tasks run manually or automatically when configured), launch.json (settings for debugging, meaning running a program step by step to find problems) and extensions.json (recommended extensions). Some projects also contain a legacy mcp.json file with external tool connection settings for AI assistants.
+        if_deleted: Project settings, tasks and debugging settings stored only here are lost and must be created again. The project then uses the personal settings or defaults of VS Code, and actions that relied on these tasks or debugging settings may no longer run.
+        advice: These files may already be in version control (a system that records the history of file changes) along with the project, or they may exist only on this computer, so each case needs to be checked. The project's source code is usually not here. The folder with the same name directly under the user folder serves a different purpose and holds installed extensions.
+    sources:
+      - url: "https://code.visualstudio.com/docs/configure/settings"
+        accessed: "2026-12-29"
+      - url: "https://code.visualstudio.com/docs/debugtest/tasks"
+        accessed: "2026-12-29"
+      - url: "https://code.visualstudio.com/docs/debugtest/debugging-configuration"
+        accessed: "2026-12-29"
+      - url: "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace"
+        accessed: "2026-12-29"
+      - url: "https://code.visualstudio.com/docs/agents/reference/mcp-configuration"
+        accessed: "2026-12-29"
+
+  - id: jetbrains.project-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.idea"
+      exclude_paths:
+        - "{Windows}/.idea"
+        - "{Windows}/*/.idea"
+        - "{Windows}/*/*/.idea"
+        - "{Windows}/*/*/*/.idea"
+        - "{Windows}/*/*/*/*/.idea"
+        - "{ProgramFiles}/.idea"
+        - "{ProgramFiles}/*/.idea"
+        - "{ProgramFiles}/*/*/.idea"
+        - "{ProgramFiles}/*/*/*/.idea"
+        - "{ProgramFiles}/*/*/*/*/.idea"
+        - "{ProgramFilesX86}/.idea"
+        - "{ProgramFilesX86}/*/.idea"
+        - "{ProgramFilesX86}/*/*/.idea"
+        - "{ProgramFilesX86}/*/*/*/.idea"
+        - "{ProgramFilesX86}/*/*/*/*/.idea"
+        - "{ProgramData}/.idea"
+        - "{ProgramData}/*/.idea"
+        - "{ProgramData}/*/*/.idea"
+        - "{ProgramData}/*/*/*/.idea"
+        - "{ProgramData}/*/*/*/*/.idea"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: JetBrains 開發工具專案設定（.idea）
+        purpose: IntelliJ IDEA 等 JetBrains 開發工具在專案資料夾中保存的設定，包括專案結構、程式碼風格、檢查項目，以及執行與除錯設定。其中 workspace.xml 保存個人的工作區設定，shelf 子資料夾則可能存有擱置的變更（暫時收起、尚未提交到版本紀錄的程式碼修改）。
+        if_deleted: 只存在這裡的專案設定與個人工作區設定會遺失。若 shelf 子資料夾中有擱置的變更，那些尚未提交的程式碼修改也會一併消失。之後即使重新產生 .idea，也不會找回原本的內容。
+        advice: 團隊共用的設定可能已納入版本控制（記錄檔案歷次修改的系統），但 workspace.xml 與 shelf 屬於不建議共用的內容，通常只存在本機。擱置變更的存放位置可以更改，不一定在這裡。
+      en:
+        name: JetBrains IDE Project Settings (.idea)
+        purpose: Settings that IntelliJ IDEA and other JetBrains development tools keep inside a project folder, including project structure, code style, inspections, and run and debug settings. The workspace.xml file holds personal workspace settings, and the shelf subfolder may hold shelved changes (code edits set aside for later and not yet committed to the version history).
+        if_deleted: Project settings and personal workspace settings stored only here are lost. If the shelf subfolder holds shelved changes, those uncommitted code edits are gone as well. Even if .idea is generated again later, the original contents do not come back.
+        advice: Settings shared by a team may already be in version control (a system that records the history of file changes), but workspace.xml and shelf are not recommended for sharing and usually exist only on this computer. The location for shelved changes can be changed, so they are not always here.
+    sources:
+      - url: "https://www.jetbrains.com/help/idea/configure-project-settings.html"
+        accessed: "2026-12-29"
+      - url: "https://www.jetbrains.com/help/idea/creating-and-managing-projects.html"
+        accessed: "2026-12-29"
+      - url: "https://www.jetbrains.com/help/idea/run-debug-configuration.html"
+        accessed: "2026-12-29"
+      - url: "https://www.jetbrains.com/help/idea/shelving-and-unshelving-changes.html"
+        accessed: "2026-12-29"
+
+  - id: github.repository-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.github"
+      exclude_paths:
+        - "{Windows}/.github"
+        - "{Windows}/*/.github"
+        - "{Windows}/*/*/.github"
+        - "{Windows}/*/*/*/.github"
+        - "{Windows}/*/*/*/*/.github"
+        - "{ProgramFiles}/.github"
+        - "{ProgramFiles}/*/.github"
+        - "{ProgramFiles}/*/*/.github"
+        - "{ProgramFiles}/*/*/*/.github"
+        - "{ProgramFiles}/*/*/*/*/.github"
+        - "{ProgramFilesX86}/.github"
+        - "{ProgramFilesX86}/*/.github"
+        - "{ProgramFilesX86}/*/*/.github"
+        - "{ProgramFilesX86}/*/*/*/.github"
+        - "{ProgramFilesX86}/*/*/*/*/.github"
+        - "{ProgramData}/.github"
+        - "{ProgramData}/*/.github"
+        - "{ProgramData}/*/*/.github"
+        - "{ProgramData}/*/*/*/.github"
+        - "{ProgramData}/*/*/*/*/.github"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GitHub 專案自動化與範本設定（.github）
+        purpose: 專案提供給 GitHub（存放與協作開發程式碼的網站）讀取的設定。常見內容有 workflows 子資料夾中的自動化流程（例如自動測試或發布）、問題回報與合併請求（請他人審查並納入修改）的範本、指定審查負責人的 CODEOWNERS，以及提供給 GitHub Copilot（AI 程式助理）的指令與技能。
+        if_deleted: 尚未提交且沒有其他備份的流程、範本與指令會遺失。若刪除變更已上傳，相關功能可能在採用該變更的分支失效。
+        advice: 若檔案先前已提交到版本控制（記錄檔案歷次修改的系統），通常可從版本紀錄或 GitHub 取回；從網路下載並解壓縮的原始碼也可能帶有這個資料夾，但不一定附有版本紀錄。
+      en:
+        name: GitHub Project Automation and Templates (.github)
+        purpose: Project settings read by GitHub (a website for hosting and collaborating on code). Common contents are automated workflows in the workflows subfolder (such as automatic testing or publishing), templates for issue reports and pull requests (requests for others to review and include changes), the CODEOWNERS file that assigns reviewers, and instructions and skills for GitHub Copilot (an AI coding assistant).
+        if_deleted: Uncommitted workflows, templates and instructions without another backup are lost. If the deletion is pushed, affected features may stop working on branches that incorporate it.
+        advice: Files committed earlier to version control (a system that records the history of file changes) can usually be retrieved from the version history or from GitHub. Source code downloaded and extracted from the web may also include this folder, but does not always come with a version history.
+    sources:
+      - url: "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows"
+        accessed: "2026-12-29"
+      - url: "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates"
+        accessed: "2026-12-29"
+      - url: "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+        accessed: "2026-12-29"
+      - url: "https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions"
+        accessed: "2026-12-29"
+      - url: "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills"
+        accessed: "2026-12-29"
+      - url: "https://git-scm.com/docs/git-restore"
+        accessed: "2026-12-29"
+
+  - id: devcontainers.project-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.devcontainer"
+      exclude_paths:
+        - "{Windows}/.devcontainer"
+        - "{Windows}/*/.devcontainer"
+        - "{Windows}/*/*/.devcontainer"
+        - "{Windows}/*/*/*/.devcontainer"
+        - "{Windows}/*/*/*/*/.devcontainer"
+        - "{ProgramFiles}/.devcontainer"
+        - "{ProgramFiles}/*/.devcontainer"
+        - "{ProgramFiles}/*/*/.devcontainer"
+        - "{ProgramFiles}/*/*/*/.devcontainer"
+        - "{ProgramFiles}/*/*/*/*/.devcontainer"
+        - "{ProgramFilesX86}/.devcontainer"
+        - "{ProgramFilesX86}/*/.devcontainer"
+        - "{ProgramFilesX86}/*/*/.devcontainer"
+        - "{ProgramFilesX86}/*/*/*/.devcontainer"
+        - "{ProgramFilesX86}/*/*/*/*/.devcontainer"
+        - "{ProgramData}/.devcontainer"
+        - "{ProgramData}/*/.devcontainer"
+        - "{ProgramData}/*/*/.devcontainer"
+        - "{ProgramData}/*/*/*/.devcontainer"
+        - "{ProgramData}/*/*/*/*/.devcontainer"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 開發容器專案設定（.devcontainer）
+        purpose: 專案的開發容器設定。開發容器是把開發所需的工具與環境包在一起、與電腦其他部分隔開的執行空間，VS Code 等工具會依這裡的 devcontainer.json 建立它。資料夾內也可能有 Dockerfile（描述環境如何組成的檔案）與安裝用的腳本。
+        if_deleted: 只存在這裡的環境設定與腳本會遺失，需要重新撰寫。開發工具找不到這份設定時，可能無法照原本的方式建立或重建該專案的開發容器。
+        advice: 這些檔案可能已隨專案納入版本控制（記錄檔案歷次修改的系統），也可能只存在本機。同一專案可以有多組設定，分別放在下一層的子資料夾中，因此 devcontainer.json 不一定直接位於這裡。
+      en:
+        name: Dev Container Project Settings (.devcontainer)
+        purpose: The development container settings of a project. A development container is a running space that bundles the tools and environment needed for development and keeps them apart from the rest of the computer. Tools such as VS Code create it from the devcontainer.json file here. The folder may also hold a Dockerfile (a file describing how the environment is put together) and setup scripts.
+        if_deleted: Environment settings and scripts stored only here are lost and must be written again. When development tools cannot find these settings, they may be unable to create or rebuild the project's development container in the original way.
+        advice: These files may already be in version control (a system that records the history of file changes) along with the project, or they may exist only on this computer. One project can have several sets of settings, each in a subfolder one level down, so devcontainer.json is not always directly here.
+    sources:
+      - url: "https://containers.dev/implementors/spec/"
+        accessed: "2026-12-29"
+      - url: "https://containers.dev/implementors/json_reference/"
+        accessed: "2026-12-29"
+      - url: "https://code.visualstudio.com/docs/devcontainers/create-dev-container"
+        accessed: "2026-12-29"

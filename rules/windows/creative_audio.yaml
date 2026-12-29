@@ -469,3 +469,542 @@ rules:
         accessed: "2026-12-28"
       - url: "https://community.mp3tag.de/t/freedb-and-web-sources/2748"
         accessed: "2026-12-28"
+
+  - id: openmpt.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/OpenMPT"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenMPT 設定、快速鍵與歌曲範本
+        purpose: 音樂製作軟體 OpenMPT（以逐列填寫音符的方式編曲）存放個人資料的資料夾，包含主要設定檔 mptrack.ini、快速鍵設定、使用者建立的歌曲範本與自訂音律，也有記錄外掛掃描結果的快取檔。
+        if_deleted: 個人設定會回到預設值，只存放在這裡的自訂快速鍵、歌曲範本與音律會遺失。外掛的掃描紀錄也會一併消失。
+        advice: 可攜模式的資料放在程式所在的資料夾，不使用這裡。自動儲存的歌曲預設放在 AppData\Local 中的另一個 OpenMPT 資料夾。
+      en:
+        name: OpenMPT Settings, Shortcuts and Song Templates
+        purpose: The personal data folder of OpenMPT, music production software in which notes are entered row by row. It holds the main settings file mptrack.ini, keyboard shortcut settings, song templates made by the user and custom tunings, plus a cache file that records plug-in scan results.
+        if_deleted: Personal settings return to their defaults, and custom shortcuts, song templates and tunings stored only here are lost. The record of scanned plug-ins disappears as well.
+        advice: In portable mode the data is kept in the program's own folder and this one is not used. Autosaved songs go by default to a separate OpenMPT folder in AppData\Local.
+    sources:
+      - url: "https://github.com/OpenMPT/openmpt/blob/e5a6854fd40728a517430372b415bbd10c38e743/mptrack/Mptrack.cpp#L996-L1032"
+        accessed: "2026-12-29"
+      - url: "https://github.com/OpenMPT/openmpt/blob/e5a6854fd40728a517430372b415bbd10c38e743/mptrack/Mptrack.cpp#L1083-L1086"
+        accessed: "2026-12-29"
+      - url: "https://github.com/OpenMPT/openmpt/blob/e5a6854fd40728a517430372b415bbd10c38e743/mptrack/InputHandler.cpp#L37-L42"
+        accessed: "2026-12-29"
+      - url: "https://github.com/OpenMPT/openmpt/blob/e5a6854fd40728a517430372b415bbd10c38e743/mptrack/TrackerSettings.cpp#L330"
+        accessed: "2026-12-29"
+      - url: "https://github.com/OpenMPT/openmpt/blob/e5a6854fd40728a517430372b415bbd10c38e743/mptrack/TrackerSettings.cpp#L1452-L1472"
+        accessed: "2026-12-29"
+
+  - id: steinberg.user-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Steinberg"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Steinberg 音樂軟體設定與預設組合
+        purpose: Steinberg 多款音樂軟體共用的上層資料夾，各軟體與版本在裡面有自己的子資料夾。Cubase 和 Nuendo（錄音、編曲與混音軟體）的偏好設定、快速鍵、鼓組對應表，以及效果與等化器的預設組合都在這裡；樂譜軟體 Dorico 的音訊引擎（負責發出聲音的元件）也有自己的子資料夾。
+        if_deleted: 所有放在這裡的 Steinberg 軟體都會受影響，自訂的偏好設定、快速鍵與預設組合會遺失，需要重新調整。
+        advice: 子資料夾通常以軟體名稱加版本命名，因此可能同時看到好幾個版本。並非所有設定都在這裡，有些會隨專案檔儲存，或放在程式的安裝資料夾。
+      en:
+        name: Steinberg Music Software Settings and Presets
+        purpose: A parent folder shared by several Steinberg music programs, in which each program and version has its own subfolder. Cubase and Nuendo (recording, arranging and mixing software) keep preferences, keyboard shortcuts, drum maps, and effect and equalizer presets here. The audio engine (the component that produces sound) of the notation software Dorico also has its own subfolder.
+        if_deleted: Every Steinberg program that keeps data here is affected. Customized preferences, keyboard shortcuts and presets are lost and have to be set up again.
+        advice: Subfolders are usually named after the program and its version, so several versions may appear side by side. Not every setting is here; some are saved with project files or kept in the program's installation folder.
+    sources:
+      - url: "https://helpcenter.steinberg.de/hc/en-us/articles/115000245510-Preferences-of-Cubase-and-Nuendo"
+        accessed: "2026-12-29"
+      - url: "https://steinberg.help/multiuser-guide/configuration-audio-content/"
+        accessed: "2026-12-29"
+
+  - id: slic3r.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Slic3r"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Slic3r 列印參數與印表機設定
+        purpose: 3D 列印切片軟體 Slic3r（把立體模型轉成印表機逐層列印的指令）的設定資料夾。主要設定檔是 slic3r.ini，print、filament 和 printer 三個子資料夾分別存放列印參數、線材與印表機的設定組合。
+        if_deleted: 自行建立或調整過的列印參數、線材與印表機設定會遺失，下次啟動時通常會重新出現初始設定精靈。
+        advice: 啟動 Slic3r 時可以另外指定設定資料夾，這種情況下資料不一定在這裡。
+      en:
+        name: Slic3r Print Profiles and Printer Settings
+        purpose: The settings folder of Slic3r, 3D printing slicer software that turns solid models into layer-by-layer printer instructions. The main settings file is slic3r.ini, and the print, filament and printer subfolders hold presets for print parameters, filaments and printers.
+        if_deleted: Print, filament and printer presets that were created or adjusted by the user are lost, and the initial setup wizard normally appears again at the next start.
+        advice: Slic3r can be started with a different settings folder, in which case the data may not be here.
+    sources:
+      - url: "https://github.com/slic3r/Slic3r/blob/026c1380e0ad12176dd2fc8cdf8f6f181deeb071/lib/Slic3r/GUI.pm#L131-L154"
+        accessed: "2026-12-29"
+      - url: "https://github.com/slic3r/Slic3r/blob/026c1380e0ad12176dd2fc8cdf8f6f181deeb071/lib/Slic3r/GUI.pm#L180-L210"
+        accessed: "2026-12-29"
+      - url: "https://github.com/slic3r/Slic3r/blob/026c1380e0ad12176dd2fc8cdf8f6f181deeb071/lib/Slic3r/GUI.pm#L324-L335"
+        accessed: "2026-12-29"
+      - url: "https://manual.slic3r.org/advanced/command-line"
+        accessed: "2026-12-29"
+
+  - id: fritzing.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Fritzing"
+        - "{RoamingAppData}/Fritzing/Fritzing"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fritzing 草圖備份、歷史版本與本機零件
+        purpose: 電子電路設計軟體 Fritzing 的內部資料夾，實際內容位於 RoamingAppData 底下的 Fritzing/Fritzing 路徑。裡面有未正常關閉時用來救回草圖（電路設計檔）的備份、草圖的歷史版本、隨草圖匯入的零件，以及執行時的暫存檔。
+        if_deleted: 尚未救回的草圖備份與保留的歷史版本會遺失，只存放在這裡的匯入零件也會消失。
+        advice: 使用者的零件箱與自訂零件主要放在「文件」中的 Fritzing 資料夾，不在這裡。2013 年以前的舊版曾把零件和零件箱放在這個位置。
+      en:
+        name: Fritzing Sketch Backups, History and Local Parts
+        purpose: The internal data folder of the electronics design software Fritzing, where the actual contents sit under Fritzing/Fritzing in RoamingAppData. It holds backups used to recover sketches (circuit design files) after an abnormal exit, earlier versions of sketches, parts brought in with sketches, and temporary working files.
+        if_deleted: Sketch backups that have not been recovered yet and the retained earlier versions are lost, as are imported parts stored only here.
+        advice: The user's parts bins and custom parts are mainly in the Fritzing folder in Documents, not here. Versions from before 2013 kept parts and bins in this location.
+    sources:
+      - url: "https://github.com/fritzing/fritzing-app/blob/5aa56a510183c23084990a6b4481708cad24c15b/src/utils/folderutils.cpp#L48-L59"
+        accessed: "2026-12-29"
+      - url: "https://github.com/fritzing/fritzing-app/blob/5aa56a510183c23084990a6b4481708cad24c15b/src/utils/folderutils.cpp#L137-L161"
+        accessed: "2026-12-29"
+      - url: "https://github.com/fritzing/fritzing-app/blob/5aa56a510183c23084990a6b4481708cad24c15b/src/utils/folderutils.cpp#L774-L800"
+        accessed: "2026-12-29"
+      - url: "https://github.com/fritzing/fritzing-app/blob/5aa56a510183c23084990a6b4481708cad24c15b/src/utils/folderutils.cpp#L916-L920"
+        accessed: "2026-12-29"
+      - url: "https://github.com/fritzing/fritzing-app/blob/5aa56a510183c23084990a6b4481708cad24c15b/src/fapplication.cpp#L605-L607"
+        accessed: "2026-12-29"
+      - url: "https://github.com/fritzing/fritzing-app/blob/5aa56a510183c23084990a6b4481708cad24c15b/src/fapplication.cpp#L1984-L1992"
+        accessed: "2026-12-29"
+      - url: "https://github.com/qt/qtbase/blob/2608f5b8c22fee4565a73b90c89930ff1855a352/src/corelib/io/qstandardpaths_win.cpp#L42-L50"
+        accessed: "2026-12-29"
+      - url: "https://github.com/qt/qtbase/blob/2608f5b8c22fee4565a73b90c89930ff1855a352/src/corelib/io/qstandardpaths_win.cpp#L211-L217"
+        accessed: "2026-12-29"
+
+  - id: fritzing.documents
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Fritzing"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fritzing 零件箱、自訂零件與草圖
+        purpose: 電子電路設計軟體 Fritzing 在「文件」中的使用者資料夾。bins 存放零件箱（把常用零件分組的清單），parts 存放自行製作或加入的零件。第一次開啟或儲存草圖（電路設計檔）時，也會預設從這個資料夾開始。
+        if_deleted: 自訂零件與零件箱會遺失，存放在這裡的草圖也會一併消失。用到這些自訂零件的草圖可能無法正確顯示。
+        advice: 草圖可以存到任何位置，因此不一定都在這裡。草圖的自動備份與歷史版本另外放在 AppData\Roaming 中的 Fritzing 資料夾。
+      en:
+        name: Fritzing Parts Bins, Custom Parts and Sketches
+        purpose: The user folder of the electronics design software Fritzing in Documents. The bins folder holds parts bins (lists that group frequently used parts), and the parts folder holds parts the user has made or added. It is also the default starting folder when a sketch (circuit design file) is first opened or saved.
+        if_deleted: Custom parts and parts bins are lost, along with any sketches stored here. Sketches that use those custom parts may not display correctly.
+        advice: Sketches can be saved anywhere, so they are not necessarily all here. Automatic sketch backups and earlier versions are kept separately in the Fritzing folder in AppData\Roaming.
+    sources:
+      - url: "https://github.com/fritzing/fritzing-app/blob/5aa56a510183c23084990a6b4481708cad24c15b/src/utils/folderutils.cpp#L142-L156"
+        accessed: "2026-12-29"
+      - url: "https://github.com/fritzing/fritzing-app/blob/5aa56a510183c23084990a6b4481708cad24c15b/src/utils/folderutils.cpp#L318-L327"
+        accessed: "2026-12-29"
+      - url: "https://github.com/fritzing/fritzing-app/blob/5aa56a510183c23084990a6b4481708cad24c15b/src/utils/folderutils.cpp#L787-L793"
+        accessed: "2026-12-29"
+
+  - id: surge-xt.user-library
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Surge XT"
+        - "{Documents}/Surge Synth Team/Surge XT"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Surge XT 使用者音色與設定
+        purpose: 軟體合成器 Surge XT（用電腦產生樂器聲音的程式）存放個人內容的資料夾，包含自己儲存的音色、波表（合成聲音用的波形素材）、效果與調變預設、MIDI（樂器控制訊號）對應、介面外觀，以及偏好設定和音色資料庫。
+        if_deleted: 自己儲存的音色、預設組合與偏好設定會遺失，使用這些音色檔的作品可能需要重新找回檔案。
+        advice: 若「文件」中已有 Surge XT 資料夾，程式會繼續使用它，否則較新的版本會改用 Surge Synth Team 裡面的 Surge XT。使用可攜模式（程式旁的 SurgeXTUserData 資料夾）或在程式內更改使用者資料夾位置時，資料不在這裡。原廠音色預設放在 ProgramData，也可在安裝時或可攜模式下改到他處。
+      en:
+        name: Surge XT User Patches and Settings
+        purpose: The personal content folder of Surge XT, a software synthesizer (a program that generates instrument sounds on the computer). It holds saved patches (sounds), wavetables (waveform material for synthesis), effect and modulator presets, MIDI (musical instrument control messages) mappings and interface skins, as well as preferences and the patch database.
+        if_deleted: Saved patches, presets and preferences are lost, and projects that rely on these patch files may need the files to be found again.
+        advice: If a Surge XT folder already exists directly in Documents, the program keeps using it; otherwise newer versions use the Surge XT folder inside Surge Synth Team. In portable mode (a SurgeXTUserData folder beside the program) or when moved in settings, the data is kept elsewhere. Factory sounds are normally in ProgramData unless placed elsewhere by a portable or custom setup.
+    sources:
+      - url: "https://surge-synth-team.org/surge-xt/manual/installing-or-building/"
+        accessed: "2026-12-29"
+      - url: "https://github.com/surge-synthesizer/surge/blob/3e06b219456d36783dfb8d9a384735d9a1a2d806/src/common/SurgeStorage.cpp#L362-L383"
+        accessed: "2026-12-29"
+      - url: "https://github.com/surge-synthesizer/surge/blob/3e06b219456d36783dfb8d9a384735d9a1a2d806/src/common/SurgeStorage.cpp#L687-L698"
+        accessed: "2026-12-29"
+      - url: "https://github.com/surge-synthesizer/surge/blob/3e06b219456d36783dfb8d9a384735d9a1a2d806/src/common/SurgeStorage.cpp#L757-L772"
+        accessed: "2026-12-29"
+      - url: "https://github.com/surge-synthesizer/surge/blob/3e06b219456d36783dfb8d9a384735d9a1a2d806/src/common/SurgeStorage.cpp#L387-L391"
+        accessed: "2026-12-29"
+      - url: "https://github.com/surge-synthesizer/surge/blob/3e06b219456d36783dfb8d9a384735d9a1a2d806/src/common/PatchDB.cpp#L418-L424"
+        accessed: "2026-12-29"
+      - url: "https://github.com/surge-synthesizer/sst-plugininfra/blob/df0a1d010bfeca4f1e9c50a10c47ac913dc84904/src/paths_windows.cpp#L118-L125"
+        accessed: "2026-12-29"
+
+  - id: surge-xt.factory-library
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Surge XT"
+    facts:
+      required_by: unknown
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Surge XT 原廠音色庫
+        purpose: 軟體合成器 Surge XT（用電腦產生樂器聲音的程式）的安裝程式放置原廠內容的資料夾，供電腦上所有使用者共用。內容包含原廠與第三方提供的音色、波表（合成聲音用的波形素材）、效果預設、音律與介面外觀，解除安裝用的檔案也在這裡。
+        if_deleted: 可能無法使用放在這裡的原廠音色、波表與外觀，也可能影響正常解除安裝。可透過重新安裝補回原廠內容。
+        advice: 自己儲存的音色放在「文件」資料夾中，不在這裡。重新安裝或更新時，安裝程式會先移除這裡的原廠子資料夾再放入新內容。
+      en:
+        name: Surge XT Factory Library
+        purpose: The folder where the installer of Surge XT, a software synthesizer (a program that generates instrument sounds on the computer), places factory content shared by all users of the computer. It contains factory and third-party patches (sounds), wavetables (waveform material for synthesis), effect presets, tunings and interface skins, and the files used for uninstalling are here too.
+        if_deleted: Factory patches, wavetables and skins kept here may become unavailable, and deleting this folder may affect uninstallation. Factory content can be restored by reinstalling.
+        advice: Patches saved by the user are in the Documents folder, not here. When reinstalling or updating, the installer first removes the factory subfolders here and then adds the new content.
+    sources:
+      - url: "https://github.com/surge-synthesizer/surge/blob/3e06b219456d36783dfb8d9a384735d9a1a2d806/scripts/installer_win/surge64.iss#L45-L68"
+        accessed: "2026-12-29"
+      - url: "https://github.com/surge-synthesizer/surge/blob/3e06b219456d36783dfb8d9a384735d9a1a2d806/scripts/installer_win/surge64.iss#L83-L106"
+        accessed: "2026-12-29"
+      - url: "https://github.com/surge-synthesizer/surge/blob/3e06b219456d36783dfb8d9a384735d9a1a2d806/src/common/SurgeStorage.cpp#L330-L355"
+        accessed: "2026-12-29"
+      - url: "https://github.com/surge-synthesizer/surge/blob/3e06b219456d36783dfb8d9a384735d9a1a2d806/src/common/SurgeStorage.cpp#L1197-L1225"
+        accessed: "2026-12-29"
+      - url: "https://github.com/surge-synthesizer/surge/blob/3e06b219456d36783dfb8d9a384735d9a1a2d806/src/common/SurgeSynthesizer.cpp#L278-L303"
+        accessed: "2026-12-29"
+      - url: "https://github.com/surge-synthesizer/surge/blob/3e06b219456d36783dfb8d9a384735d9a1a2d806/src/surge-xt/gui/SkinSupport.cpp#L186-L207"
+        accessed: "2026-12-29"
+      - url: "https://github.com/surge-synthesizer/sst-plugininfra/blob/df0a1d010bfeca4f1e9c50a10c47ac913dc84904/src/paths_windows.cpp#L127-L136"
+        accessed: "2026-12-29"
+
+  - id: bespoke-synth.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/BespokeSynth"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Bespoke Synth 作品、錄音與設定
+        purpose: 模組化音樂軟體 Bespoke Synth（把各種聲音模組接在一起創作）的使用者資料夾。savestate 存放作品存檔與自動存檔，recordings 存放錄音，另外還有腳本、版面配置、外掛相關資料與偏好設定檔 userprefs.json。
+        if_deleted: 存放在這裡的作品、錄音、自訂腳本與偏好設定會遺失。程式下次啟動時會重新放入內建的範例與預設檔案，但不包含使用者自己的內容。
+        advice: 裡面同時有內建檔案與個人作品。程式更新時可能會覆寫部分內建檔案。
+      en:
+        name: Bespoke Synth Projects, Recordings and Settings
+        purpose: The user folder of Bespoke Synth, modular music software in which sound modules are connected together to create music. The savestate folder holds saved and autosaved projects and the recordings folder holds recordings; there are also scripts, layouts, plug-in data and the preferences file userprefs.json.
+        if_deleted: Projects, recordings, custom scripts and preferences stored here are lost. At the next start the program puts back its bundled examples and default files, but not the user's own content.
+        advice: Bundled files and personal work are kept here together. Program updates may overwrite some of the bundled files.
+    sources:
+      - url: "https://github.com/BespokeSynth/BespokeSynth/blob/f912d058613a3f19308e929c8353af55e7c603a8/Source/OpenFrameworksPort.cpp#L88-L111"
+        accessed: "2026-12-29"
+      - url: "https://github.com/BespokeSynth/BespokeSynth/blob/f912d058613a3f19308e929c8353af55e7c603a8/Source/ModularSynth.cpp#L269-L276"
+        accessed: "2026-12-29"
+      - url: "https://github.com/BespokeSynth/BespokeSynth/blob/f912d058613a3f19308e929c8353af55e7c603a8/Source/ModularSynth.cpp#L333-L349"
+        accessed: "2026-12-29"
+      - url: "https://github.com/BespokeSynth/BespokeSynth/blob/f912d058613a3f19308e929c8353af55e7c603a8/Source/UserData.cpp#L48-L81"
+        accessed: "2026-12-29"
+
+  - id: sonic-pi.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.sonic-pi"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sonic Pi 程式碼、設定與紀錄
+        purpose: 用寫程式的方式創作音樂的軟體 Sonic Pi 的使用者資料夾。編輯區裡的程式碼會自動存到 store 子資料夾並保留修改歷程，config 存放個人設定與啟動時執行的程式碼，log 存放執行紀錄。
+        if_deleted: 編輯區中自動儲存的程式碼與修改歷程會遺失，自訂設定也會消失。另存於其他位置的作品不受影響。
+        advice: 若電腦設定了 SONIC_PI_HOME 環境變數（提供給程式讀取的系統設定值），資料會放在指定位置下的 .sonic-pi 子資料夾。
+      en:
+        name: Sonic Pi Code, Settings and Logs
+        purpose: The user folder of Sonic Pi, software for making music by writing code. Code in the editor buffers is saved automatically to the store subfolder along with its change history, config holds personal settings and code that runs at startup, and log holds activity logs.
+        if_deleted: The automatically saved editor code and its change history are lost, along with custom settings. Work saved separately as files elsewhere is unaffected.
+        advice: If the SONIC_PI_HOME environment variable (a system setting value that programs can read) is set on the computer, the .sonic-pi folder is placed inside the specified directory.
+    sources:
+      - url: "https://github.com/sonic-pi-net/sonic-pi/blob/fcfc44f0955991e38d919e2fcf988af9ab045288/app/server/ruby/paths.rb#L17-L46"
+        accessed: "2026-12-29"
+      - url: "https://github.com/sonic-pi-net/sonic-pi/blob/fcfc44f0955991e38d919e2fcf988af9ab045288/app/server/ruby/paths.rb#L186-L208"
+        accessed: "2026-12-29"
+      - url: "https://github.com/sonic-pi-net/sonic-pi/blob/fcfc44f0955991e38d919e2fcf988af9ab045288/app/server/ruby/lib/sonicpi/runtime.rb#L2082-L2098"
+        accessed: "2026-12-29"
+      - url: "https://github.com/sonic-pi-net/sonic-pi/blob/fcfc44f0955991e38d919e2fcf988af9ab045288/app/gui/mainwindow.cpp#L10466-L10468"
+        accessed: "2026-12-29"
+
+  - id: chainner.app-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/chaiNNer"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: chaiNNer 設定與 Python 執行環境
+        purpose: 影像處理軟體 chaiNNer（把處理步驟連成流程圖，常用於 AI 放大圖片）的資料夾，存放設定檔 settings.json、執行紀錄、後端資料，以及程式自行下載的 Python（執行影像處理功能所需的程式語言環境）。
+        if_deleted: 個人設定會遺失。使用內建 Python 時，需要重新下載 Python 與影像處理所需的套件，下載量可能很大。
+        advice: 可攜版的資料放在程式所在的資料夾，不使用這裡。若設定為使用電腦上原有的 Python，那份 Python 不在這個資料夾中。
+      en:
+        name: chaiNNer Settings and Python Environment
+        purpose: The data folder of chaiNNer, image processing software in which steps are connected into a flowchart, often used for AI image upscaling. It holds the settings file settings.json, logs, backend data, and the copy of Python (the programming language environment that image processing runs on) that the program downloads itself.
+        if_deleted: Personal settings are lost. When the integrated Python is used, Python and the packages needed for image processing have to be downloaded again, which can be a large download.
+        advice: The portable version keeps its data in the program's own folder and does not use this one. If chaiNNer is set to use a copy of Python already on the computer, that copy is not in this folder.
+    sources:
+      - url: "https://github.com/chaiNNer-org/chaiNNer/blob/f223edb6abaef9ba0343e025270c92bca7a5ffdf/src/main/platform.ts#L25-L42"
+        accessed: "2026-12-29"
+      - url: "https://github.com/chaiNNer-org/chaiNNer/blob/f223edb6abaef9ba0343e025270c92bca7a5ffdf/package.json#L2-L3"
+        accessed: "2026-12-29"
+      - url: "https://github.com/chaiNNer-org/chaiNNer/blob/f223edb6abaef9ba0343e025270c92bca7a5ffdf/src/main/setting-storage.ts#L9-L30"
+        accessed: "2026-12-29"
+      - url: "https://github.com/chaiNNer-org/chaiNNer/blob/f223edb6abaef9ba0343e025270c92bca7a5ffdf/src/main/backend/setup.ts#L99-L114"
+        accessed: "2026-12-29"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-29"
+
+  - id: gmic.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/gmic"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: G'MIC 濾鏡收藏與更新檔
+        purpose: 影像濾鏡工具 G'MIC 及其圖形介面外掛（可裝在 GIMP 等繪圖軟體中）共用的資料夾。裡面有使用者收藏的濾鏡、濾鏡的標籤與顯示設定、上次使用的參數，以及從網路下載的濾鏡更新檔。
+        if_deleted: 收藏的濾鏡、標籤與調整過的參數會遺失。濾鏡更新檔可以重新下載，沒有更新檔時會使用程式內建的濾鏡。
+        advice: 使用者自行撰寫的濾鏡檔 user.gmic 預設放在使用者資料夾，不在這裡。若電腦設定了 GMIC_PATH 環境變數（提供給程式讀取的系統設定值），資料會放在指定的位置。
+      en:
+        name: G'MIC Filter Favorites and Updates
+        purpose: The folder shared by the image filter tool G'MIC and its graphical plug-in, which can be installed in painting programs such as GIMP. It holds the user's favorite filters, filter tags and visibility settings, the most recently used parameters, and filter updates downloaded from the internet.
+        if_deleted: Favorite filters, tags and adjusted parameters are lost. Filter updates can be downloaded again, and without them the filters built into the program are used.
+        advice: The file for filters written by the user, user.gmic, is by default in the user's profile folder, not here. If the GMIC_PATH environment variable (a system setting value that programs can read) is set on the computer, the data is kept in the specified location instead.
+    sources:
+      - url: "https://github.com/GreycLab/gmic/blob/02656fd22228b249252d873184510f30a496d2b2/src/gmic.cpp#L2991-L3059"
+        accessed: "2026-12-29"
+      - url: "https://github.com/GreycLab/gmic-qt/blob/791a388a2f0ff2c8655204f9f7acff546d84770a/src/Globals.h#L43-L47"
+        accessed: "2026-12-29"
+      - url: "https://github.com/GreycLab/gmic-qt/blob/791a388a2f0ff2c8655204f9f7acff546d84770a/src/FilterSelector/FavesModelWriter.cpp#L44-L59"
+        accessed: "2026-12-29"
+      - url: "https://github.com/GreycLab/gmic-qt/blob/791a388a2f0ff2c8655204f9f7acff546d84770a/src/GmicStdlib.cpp#L56-L71"
+        accessed: "2026-12-29"
+
+  - id: clementine.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Clementine"
+        - "{LocalAppData}/Clementine/Clementine"
+        - "{LocalAppData}/Clementine/Clementine/Clementine"
+        - "{UserProfile}/.config/Clementine"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Clementine 音樂庫與播放清單
+        purpose: 音樂播放器 Clementine 的資料夾，主要檔案是資料庫 clementine.db，記錄音樂庫內容、播放清單、播放次數與評分。專輯封面、網路快取與當機紀錄也放在這裡。
+        if_deleted: 播放清單、播放次數，以及只記錄在資料庫中的評分會遺失，音樂庫需要重新掃描。音樂檔案通常另存，存放在其他位置的音樂不受影響。
+        advice: 較新的版本使用 AppData\Local，資料可能位於好幾層同名的 Clementine 資料夾內；1.3.1 版則使用使用者資料夾中的 .config。可攜版的資料放在程式所在的資料夾。
+      en:
+        name: Clementine Music Library and Playlists
+        purpose: The data folder of the Clementine music player. Its main file is the database clementine.db, which records the music library, playlists, play counts and ratings. Album covers, network caches and crash reports are kept here too.
+        if_deleted: Playlists, play counts and ratings recorded only in the database are lost, and the music library has to be scanned again. Music files stored elsewhere are unaffected.
+        advice: Newer versions use AppData\Local, where the data may sit inside several nested folders all named Clementine, while version 1.3.1 uses .config in the user's profile folder. The portable version keeps its data in the program's own folder.
+    sources:
+      - url: "https://github.com/clementine-player/Clementine/blob/c730e6c8fdbd693dc7d7a75d8d613b508812818e/src/core/utilities.cpp#L360-L408"
+        accessed: "2026-12-29"
+      - url: "https://github.com/clementine-player/Clementine/blob/c730e6c8fdbd693dc7d7a75d8d613b508812818e/src/core/crashreporting.cpp#L90-L94"
+        accessed: "2026-12-29"
+      - url: "https://github.com/clementine-player/Clementine/blob/c730e6c8fdbd693dc7d7a75d8d613b508812818e/src/main.cpp#L372-L376"
+        accessed: "2026-12-29"
+      - url: "https://github.com/clementine-player/Clementine/blob/c730e6c8fdbd693dc7d7a75d8d613b508812818e/src/core/database.cpp#L49-L70"
+        accessed: "2026-12-29"
+      - url: "https://github.com/clementine-player/Clementine/blob/c730e6c8fdbd693dc7d7a75d8d613b508812818e/src/playlist/playlistbackend.cpp#L345-L364"
+        accessed: "2026-12-29"
+      - url: "https://github.com/clementine-player/Clementine/blob/2418b559a8325f1a27947c679bbd6b6bca395df5/src/core/utilities.cpp#L315-L328"
+        accessed: "2026-12-29"
+      - url: "https://github.com/qt/qtbase/blob/40143c189b7c1bf3c2058b77d00ea5c4e3be8b28/src/corelib/io/qstandardpaths_win.cpp#L77-L85"
+        accessed: "2026-12-29"
+      - url: "https://github.com/qt/qtbase/blob/40143c189b7c1bf3c2058b77d00ea5c4e3be8b28/src/corelib/io/qstandardpaths_win.cpp#L236-L245"
+        accessed: "2026-12-29"
+
+  - id: tuxguitar.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/AppData/Roaming/tuxguitar"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TuxGuitar 設定、快速鍵與範本
+        purpose: 吉他六線譜（標示按弦位置的樂譜）編輯軟體 TuxGuitar 的使用者資料夾。config 子資料夾存放偏好設定、快速鍵、自訂調弦、工具列配置、外掛設定與新樂譜的範本，cache 子資料夾則是程式的快取位置。
+        if_deleted: 個人設定會回到預設值，自訂的快速鍵、調弦、工具列與樂譜範本會遺失。
+        advice: 樂譜檔案由使用者自行選擇存放位置，通常不在這裡。部分版本或自訂設定可能使用其他位置。
+      en:
+        name: TuxGuitar Settings, Shortcuts and Template
+        purpose: The user folder of TuxGuitar, an editor for guitar tablature (sheet music that shows where to press the strings). The config subfolder holds preferences, keyboard shortcuts, custom tunings, toolbar layout, plug-in settings and the template for new scores, while the cache subfolder is the program's cache location.
+        if_deleted: Personal settings return to their defaults, and custom shortcuts, tunings, toolbars and the score template are lost.
+        advice: Score files are saved wherever the user chooses, which is usually not here. Custom settings may direct these files elsewhere.
+    sources:
+      - url: "https://github.com/helge17/tuxguitar/blob/dae3015bd259df6a0bcce4fe3c7a91c194f9e8d5/common/TuxGuitar-lib/src/main/java/app/tuxguitar/util/TGUserFileUtils.java#L45-L134"
+        accessed: "2026-12-29"
+      - url: "https://github.com/helge17/tuxguitar/blob/dae3015bd259df6a0bcce4fe3c7a91c194f9e8d5/common/TuxGuitar-lib/src/main/java/app/tuxguitar/util/TGUserFileUtils.java#L189-L195"
+        accessed: "2026-12-29"
+      - url: "https://github.com/helge17/tuxguitar/blob/dae3015bd259df6a0bcce4fe3c7a91c194f9e8d5/desktop/TuxGuitar/src/app/tuxguitar/app/system/keybindings/KeyBindingActionManager.java#L69"
+        accessed: "2026-12-29"
+
+  - id: makehuman.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/makehuman"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MakeHuman 人物模型與自訂素材
+        purpose: 3D 人物建模軟體 MakeHuman 的使用者資料夾，內容在 v1py3 等以版本區分的子資料夾中。裡面有儲存的人物模型、匯出的檔案、算圖結果、另外下載或加入的素材、外掛與個人設定。
+        if_deleted: 存放在這裡的人物模型、匯出檔案與自訂素材會遺失，個人設定會回到預設值。
+        advice: MakeHuman 可以改用其他位置存放資料，因此內容不一定都在這裡。
+      en:
+        name: MakeHuman Character Models and Custom Assets
+        purpose: The user folder of the 3D character modeling software MakeHuman, with its contents in version-specific subfolders such as v1py3. It holds saved character models, exported files, rendered images, assets that were downloaded or added separately, plug-ins and personal settings.
+        if_deleted: Character models, exported files and custom assets stored here are lost, and personal settings return to their defaults.
+        advice: MakeHuman can be set to keep its data in another location, so not everything is necessarily here.
+    sources:
+      - url: "https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/lib/getpath.py#L127-L211"
+        accessed: "2026-12-29"
+      - url: "https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/apps/gui/guisave.py#L249"
+        accessed: "2026-12-29"
+      - url: "https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/apps/gui/guiexport.py#L53"
+        accessed: "2026-12-29"
+      - url: "https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/download_assets_git.py#L83-L85"
+        accessed: "2026-12-29"
+      - url: "https://github.com/makehumancommunity/makehuman/blob/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/core/mhmain.py#L1016"
+        accessed: "2026-12-29"
+
+  - id: pinta.user-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Pinta"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Pinta 設定、調色盤與擴充功能
+        purpose: 繪圖軟體 Pinta 的使用者資料夾，存放設定檔 settings.xml、自訂調色盤 palette.txt，以及 addins 子資料夾中的擴充功能。
+        if_deleted: 個人設定與自訂調色盤會回到預設值，另外安裝的擴充功能需要重新安裝。
+        advice: 圖片檔案由使用者自行選擇存放位置，通常不在這裡。
+      en:
+        name: Pinta Settings, Palette and Add-ins
+        purpose: The user folder of the painting program Pinta. It holds the settings file settings.xml, the customized color palette palette.txt, and add-ins in the addins subfolder.
+        if_deleted: Personal settings and the customized palette return to their defaults, and separately installed add-ins have to be installed again.
+        advice: Image files are saved wherever the user chooses, which is usually not here.
+    sources:
+      - url: "https://github.com/PintaProject/Pinta/blob/9fedfda29ef9847fa08177ff48e3630bf37f514f/Pinta.Core/Managers/SettingsManager.cs#L134-L144"
+        accessed: "2026-12-29"
+      - url: "https://github.com/PintaProject/Pinta/blob/9fedfda29ef9847fa08177ff48e3630bf37f514f/Pinta.Core/Managers/PaletteManager.cs#L152"
+        accessed: "2026-12-29"
+      - url: "https://github.com/PintaProject/Pinta/blob/9fedfda29ef9847fa08177ff48e3630bf37f514f/Pinta/MainWindow.cs#L87-L88"
+        accessed: "2026-12-29"
+
+  - id: beets.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/beets"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: beets 設定與音樂庫資料庫
+        purpose: 音樂收藏整理工具 beets 的資料夾，存放設定檔 config.yaml。預設情況下，記錄音樂庫內容的資料庫 library.db 也放在設定檔旁邊。
+        if_deleted: 自訂設定會遺失；若音樂庫資料庫也在這裡，beets 會失去原有的音樂庫紀錄，需要重新匯入音樂。音樂檔案存放在設定指定的其他位置。
+        advice: 音樂庫資料庫的位置可以在設定檔中更改，整個資料夾也能用 BEETSDIR 環境變數（提供給程式讀取的系統設定值）改到別處。
+      en:
+        name: beets Settings and Library Database
+        purpose: The folder of beets, a tool for organizing music collections. It holds the settings file config.yaml, and by default the library database library.db, which records the contents of the music library, is kept beside it.
+        if_deleted: Customized settings are lost. If the library database is also here, beets loses its existing library records and the music has to be imported again. The music files are kept in another location specified in the settings.
+        advice: The location of the library database can be changed in the settings file, and the whole folder can be moved elsewhere with the BEETSDIR environment variable (a system setting value that programs can read).
+    sources:
+      - url: "https://github.com/beetbox/beets/blob/a0daf3ff199d293c35e92baee3eae199410e2751/docs/reference/config.rst?plain=1#L4-L18"
+        accessed: "2026-12-29"
+      - url: "https://github.com/beetbox/beets/blob/a0daf3ff199d293c35e92baee3eae199410e2751/docs/reference/config.rst?plain=1#L51-L61"
+        accessed: "2026-12-29"
+      - url: "https://github.com/beetbox/beets/blob/a0daf3ff199d293c35e92baee3eae199410e2751/docs/reference/config.rst?plain=1#L1321-L1335"
+        accessed: "2026-12-29"

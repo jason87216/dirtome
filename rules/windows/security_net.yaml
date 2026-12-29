@@ -1449,3 +1449,594 @@ rules:
         accessed: "2026-12-28"
       - url: "https://github.com/gopasspw/gopass/blob/202af3d30b24fbc59fd303d33691756a321558ee/internal/cache/disk.go#L32"
         accessed: "2026-12-28"
+
+  - id: clash-verge-rev.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/io.github.clash-verge-rev.clash-verge-rev"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Clash Verge Rev 個人資料
+        purpose: Clash Verge Rev（讓網路連線改經由其他伺服器轉送的代理工具）存放個人資料的地方，包含程式設定、訂閱與連線設定檔（profiles 資料夾）、加密用的金鑰檔、執行紀錄，以及程式在本機建立的設定備份。
+        if_deleted: 程式設定、訂閱與自訂的連線規則會消失，存放在同一處的本機備份也會一起消失。訂閱可用原本的訂閱網址重新加入；自行編寫的內容若沒有另外備份，可能無法取回。
+        advice: 訂閱網址與設定檔可能含有帳號或連線憑證，不宜分享給他人。程式內建的備份預設就放在這裡，不能當成這個資料夾本身的備份。
+      en:
+        name: Clash Verge Rev Personal Data
+        purpose: Where Clash Verge Rev, a proxy tool that routes network connections through other servers, keeps personal data. It includes app settings, subscriptions and connection profiles (the profiles folder), an encryption key file, logs and the settings backups the app creates on this computer.
+        if_deleted: App settings, subscriptions and custom connection rules are lost, and so are the local backups kept in the same place. Subscriptions can be added again with their original subscription addresses. Anything you wrote yourself may be unrecoverable without a separate backup.
+        advice: Subscription addresses and profiles may contain account or connection credentials, so they should not be shared. The app's own local backups are kept here by default, so they do not serve as a backup of this folder itself.
+    sources:
+      - url: "https://github.com/clash-verge-rev/clash-verge-rev/blob/709add7ef51585df0e505247296c5ed14d836dcf/src-tauri/src/utils/dirs.rs#L11-L56"
+        accessed: "2026-12-28"
+      - url: "https://github.com/clash-verge-rev/clash-verge-rev/blob/709add7ef51585df0e505247296c5ed14d836dcf/src-tauri/src/utils/dirs.rs#L108-L142"
+        accessed: "2026-12-28"
+      - url: "https://github.com/clash-verge-rev/clash-verge-rev/blob/709add7ef51585df0e505247296c5ed14d836dcf/src-tauri/src/utils/dirs.rs#L186-L200"
+        accessed: "2026-12-28"
+
+  - id: clash-party.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/mihomo-party"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Clash Party 個人資料
+        purpose: Clash Party（舊名 Mihomo Party，讓網路連線改經由其他伺服器轉送的代理工具）存放個人資料的地方，資料夾沿用舊名稱。內容包含程式設定、訂閱與連線設定檔、佈景主題、流量統計、另外下載的核心程式（實際處理連線的元件）和快取。
+        if_deleted: 程式設定、訂閱、自訂規則與流量統計會消失。訂閱可用原本的訂閱網址重新加入；自行編寫的內容若沒有備份，可能無法取回。另外下載的核心程式也需要重新下載。
+        advice: 訂閱網址與設定檔可能含有帳號或連線憑證，不宜分享給他人。可攜版（不需安裝的版本）的資料改放在程式所在位置的 data 資料夾。
+      en:
+        name: Clash Party Personal Data
+        purpose: Where Clash Party (formerly Mihomo Party), a proxy tool that routes network connections through other servers, keeps personal data. The folder still uses the old name. It includes app settings, subscriptions and connection profiles, themes, traffic statistics, separately downloaded cores (the component that actually handles connections) and caches.
+        if_deleted: App settings, subscriptions, custom rules and traffic statistics are lost. Subscriptions can be added again with their original subscription addresses. Anything you wrote yourself may be unrecoverable without a backup. Separately downloaded cores must also be downloaded again.
+        advice: Subscription addresses and profiles may contain account or connection credentials, so they should not be shared. The portable version, which needs no installation, keeps its data in the data folder next to the program instead.
+    sources:
+      - url: "https://github.com/mihomo-party-org/clash-party/blob/7926ddd8bc26e4a13f8657d607f83909bbf142f0/src/main/utils/dirs.ts#L8-L77"
+        accessed: "2026-12-28"
+      - url: "https://github.com/mihomo-party-org/clash-party/blob/7926ddd8bc26e4a13f8657d607f83909bbf142f0/src/main/utils/dirs.ts#L120-L189"
+        accessed: "2026-12-28"
+      - url: "https://github.com/mihomo-party-org/clash-party/blob/7926ddd8bc26e4a13f8657d607f83909bbf142f0/package.json#L2"
+        accessed: "2026-12-28"
+      - url: "https://www.electronjs.org/docs/latest/api/app#appgetpathname"
+        accessed: "2026-12-28"
+
+  - id: clash-nyanpasu.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Clash Nyanpasu"
+        - "{RoamingAppData}/Clash Nyanpasu/config"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Clash Nyanpasu 設定
+        purpose: Clash Nyanpasu（讓網路連線改經由其他伺服器轉送的代理工具）存放設定的地方，實際檔案位於 Clash Nyanpasu 路徑下的 config 資料夾，包含程式設定、訂閱清單和連線設定檔。
+        if_deleted: 程式設定、訂閱與自訂的連線規則會消失。訂閱可用原本的訂閱網址重新加入；自行編寫的內容若沒有備份，可能無法取回。
+        advice: 訂閱網址與設定檔可能含有帳號或連線憑證，不宜分享給他人。資料庫、備份與執行紀錄存放在 LocalAppData 底下的另一個資料夾。程式允許更改存放位置，改過位置時內容可能不在這裡。
+      en:
+        name: Clash Nyanpasu Settings
+        purpose: Where Clash Nyanpasu, a proxy tool that routes network connections through other servers, keeps its settings. The files are in the config folder under Clash Nyanpasu and include app settings, the subscription list and connection profiles.
+        if_deleted: App settings, subscriptions and custom connection rules are lost. Subscriptions can be added again with their original subscription addresses. Anything you wrote yourself may be unrecoverable without a backup.
+        advice: Subscription addresses and profiles may contain account or connection credentials, so they should not be shared. The database, backups and logs are kept in a separate folder under LocalAppData. The app allows the storage location to be changed, in which case the files may not be here.
+    sources:
+      - url: "https://github.com/libnyanpasu/clash-nyanpasu/blob/a80340105b461af118239ec25386aec79dfdc0f0/backend/nyanpasu-paths/src/windows.rs#L10-L60"
+        accessed: "2026-12-28"
+      - url: "https://github.com/libnyanpasu/clash-nyanpasu/blob/a80340105b461af118239ec25386aec79dfdc0f0/backend/nyanpasu-paths/src/lib.rs#L247-L273"
+        accessed: "2026-12-28"
+      - url: "https://github.com/libnyanpasu/clash-nyanpasu/blob/a80340105b461af118239ec25386aec79dfdc0f0/docs/spec/2026-12-02-storage-relocation/design.md?plain=1#L32"
+        accessed: "2026-12-28"
+      - url: "https://github.com/LibNyanpasu/nyanpasu-utils/blob/9bd8475ef23ba3fd6654bae825e462f6afc2390d/src/dirs.rs#L5-L35"
+        accessed: "2026-12-28"
+
+  - id: clash-nyanpasu.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Clash Nyanpasu/data"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Clash Nyanpasu 資料與備份
+        purpose: Clash Nyanpasu（讓網路連線改經由其他伺服器轉送的代理工具）存放運作資料的地方，包含資料庫、程式建立的備份、流量統計、遠端存取用的驗證資料、執行紀錄和快取。
+        if_deleted: 程式的備份、流量統計與執行紀錄會消失，沒有另外複製時可能無法取回。遠端存取功能可能需要重新設定，快取與下載的附屬檔案則可能需要重新取得。
+        advice: 這裡同時有快取和備份，不能只當成暫存資料看待。訂閱與連線設定檔存放在 RoamingAppData 底下的另一個資料夾。遠端存取的驗證資料不宜分享給他人。
+      en:
+        name: Clash Nyanpasu Data & Backups
+        purpose: Where Clash Nyanpasu, a proxy tool that routes network connections through other servers, keeps its working data. It includes a database, backups created by the app, traffic statistics, authentication data for remote access, logs and caches.
+        if_deleted: The app's backups, traffic statistics and logs are lost and may be unrecoverable if they were not copied elsewhere. Remote access may need to be set up again, and caches and downloaded support files may have to be fetched again.
+        advice: This folder holds both caches and backups, so it is more than temporary data. Subscriptions and connection profiles are kept in a separate folder under RoamingAppData. The remote access authentication data should not be shared.
+    sources:
+      - url: "https://github.com/libnyanpasu/clash-nyanpasu/blob/a80340105b461af118239ec25386aec79dfdc0f0/backend/nyanpasu-paths/src/windows.rs#L10-L60"
+        accessed: "2026-12-28"
+      - url: "https://github.com/libnyanpasu/clash-nyanpasu/blob/a80340105b461af118239ec25386aec79dfdc0f0/backend/nyanpasu-paths/src/lib.rs#L275-L392"
+        accessed: "2026-12-28"
+      - url: "https://github.com/libnyanpasu/clash-nyanpasu/blob/a80340105b461af118239ec25386aec79dfdc0f0/docs/spec/2026-12-02-storage-relocation/design.md?plain=1#L32"
+        accessed: "2026-12-28"
+
+  - id: hiddify.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Hiddify"
+        - "{RoamingAppData}/Hiddify/hiddify"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Hiddify 個人資料
+        purpose: Hiddify（讓網路連線改經由其他伺服器轉送的代理工具）存放個人資料的地方，實際檔案位於 Hiddify 底下的 hiddify 資料夾，包含記錄訂閱與設定檔清單的資料庫，以及各份連線設定檔（configs 資料夾）。
+        if_deleted: 已加入的訂閱與連線設定檔會消失。訂閱可用原本的訂閱網址重新加入；手動建立的設定若沒有備份，可能無法取回。
+        advice: 訂閱網址與連線設定檔可能含有帳號或連線憑證，不宜分享給他人。可攜版（不需安裝的版本）通常把資料存放在解壓縮目錄的 data 資料夾，無法寫入時可能改用安裝版位置。
+      en:
+        name: Hiddify Personal Data
+        purpose: Where Hiddify, a proxy tool that routes network connections through other servers, keeps personal data. The files are in the hiddify folder under Hiddify and include a database listing subscriptions and profiles, plus the connection profiles themselves (the configs folder).
+        if_deleted: Added subscriptions and connection profiles are lost. Subscriptions can be added again with their original subscription addresses. Profiles created by hand may be unrecoverable without a backup.
+        advice: Subscription addresses and connection profiles may contain account or connection credentials, so they should not be shared. The portable version, which needs no installation, usually keeps its data in the data folder of its extracted directory, and may fall back to the installed location if that folder is not writable.
+    sources:
+      - url: "https://github.com/hiddify/hiddify-app/blob/91aa31f5cf1f0fa2ccddc81328610c5043661918/lib/core/directories/directories_provider.dart#L33-L82"
+        accessed: "2026-12-28"
+      - url: "https://github.com/hiddify/hiddify-app/blob/91aa31f5cf1f0fa2ccddc81328610c5043661918/lib/core/directories/directories_provider.dart#L79-L98"
+        accessed: "2026-12-28"
+      - url: "https://github.com/hiddify/hiddify-app/blob/91aa31f5cf1f0fa2ccddc81328610c5043661918/windows/runner/Runner.rc#L92-L98"
+        accessed: "2026-12-28"
+      - url: "https://github.com/flutter/packages/blob/186a51f16848c235acb51a1ad8c1552c1435d681/packages/path_provider/path_provider_windows/lib/src/path_provider_windows_real.dart#L117-L250"
+        accessed: "2026-12-28"
+      - url: "https://github.com/hiddify/hiddify-app/blob/91aa31f5cf1f0fa2ccddc81328610c5043661918/lib/core/db/db.dart#L36-L69"
+        accessed: "2026-12-28"
+      - url: "https://github.com/hiddify/hiddify-app/blob/91aa31f5cf1f0fa2ccddc81328610c5043661918/lib/features/profile/data/profile_path_resolver.dart#L6-L10"
+        accessed: "2026-12-28"
+
+  - id: v2rayn.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/v2rayN"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: v2rayN 個人資料
+        purpose: v2rayN（讓網路連線改經由其他伺服器轉送的代理工具）在無法寫入程式資料夾、以 WinGet（Windows 的套件安裝工具）安裝，或設定不要將資料存於程式資料夾（NotStoreConfigHere.txt）時，會改用這裡存放資料。內容包含程式設定、伺服器與訂閱資料庫、備份、執行紀錄，以及核心程式（實際處理連線的元件）。
+        if_deleted: 伺服器清單、訂閱、路由規則（決定哪些連線要轉送）與程式設定會消失，放在這裡的備份也會一起消失。訂閱可用原本的訂閱網址重新加入；手動輸入的內容若沒有另外備份，可能無法取回。核心程式可能需要重新下載。
+        advice: 伺服器與訂閱資料可能含有連線憑證，不宜分享給他人。一般可寫入的程式資料夾若沒有特別設定（NotStoreConfigHere.txt），資料會直接放在程式旁邊，而不在這裡。
+      en:
+        name: v2rayN Personal Data
+        purpose: Used by v2rayN, a proxy tool that routes network connections through other servers, when it cannot write to its program folder, was installed with WinGet (the Windows package installer), or is configured not to store data in the program folder (via NotStoreConfigHere.txt). It holds app settings, the server and subscription database, backups, logs and cores (the component that actually handles connections).
+        if_deleted: The server list, subscriptions, routing rules (which decide what connections are forwarded) and app settings are lost, along with any backups kept here. Subscriptions can be added again with their original subscription addresses. Manually entered items may be unrecoverable without a separate backup. Cores may have to be downloaded again.
+        advice: Server and subscription data may contain connection credentials, so it should not be shared. For a regular writable program folder without the NotStoreConfigHere.txt setting, data is kept next to the program instead of here.
+    sources:
+      - url: "https://github.com/2dust/v2rayN/blob/3b0be5bb358392f300ee1b83ba57f5cf7ab379b3/v2rayN/ServiceLib/Common/Utils.cs#L1098-L1161"
+        accessed: "2026-12-28"
+      - url: "https://github.com/2dust/v2rayN/blob/3b0be5bb358392f300ee1b83ba57f5cf7ab379b3/v2rayN/ServiceLib/Common/Utils.cs#L1181-L1275"
+        accessed: "2026-12-28"
+      - url: "https://github.com/2dust/v2rayN/blob/3b0be5bb358392f300ee1b83ba57f5cf7ab379b3/v2rayN/ServiceLib/Manager/AppManager.cs#L62-L67"
+        accessed: "2026-12-28"
+      - url: "https://github.com/2dust/v2rayN/blob/3b0be5bb358392f300ee1b83ba57f5cf7ab379b3/v2rayN/ServiceLib/Manager/CoreManager.cs#L26-L35"
+        accessed: "2026-12-28"
+      - url: "https://github.com/2dust/v2rayN/blob/3b0be5bb358392f300ee1b83ba57f5cf7ab379b3/v2rayN/ServiceLib/Helper/SqliteHelper.cs#L12-L16"
+        accessed: "2026-12-28"
+
+  - id: netbird.service-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Netbird"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NetBird 連線身分與設定
+        purpose: NetBird（把多台裝置連成同一個私人網路的 VPN 工具）的背景服務存放資料的地方，供整台電腦共用。內容包含連線設定檔、代表這台電腦身分的私密金鑰，以及執行紀錄。
+        if_deleted: 這台電腦原本的連線身分與設定會消失，可能需要重新登入，並以新的身分重新登記到網路；在此之前可能無法連到同一網路內的其他裝置。原本的私密金鑰沒有備份就無法取回。
+        advice: 如果平常透過 NetBird 遠端連到這台電腦，更動後可能需要有人在電腦前重新設定。這裡含有私密金鑰，不宜分享給他人。
+      en:
+        name: NetBird Connection Identity & Settings
+        purpose: Where the background service of NetBird, a VPN tool that joins devices into one private network, keeps its data for the whole computer. It includes connection profiles, the private keys that identify this computer, and logs.
+        if_deleted: This computer's existing connection identity and settings are lost. You may need to sign in again and register the computer on the network under a new identity, and other devices on that network may be unreachable until then. The original private keys cannot be recovered without a backup.
+        advice: If this computer is normally reached remotely through NetBird, someone may need to be at the computer to set it up again after a change. This folder contains private keys, so it should not be shared.
+    sources:
+      - url: "https://github.com/netbirdio/netbird/blob/a6acf5a61bb51d57f364d7cf683b8dc83b3b840c/client/configs/configs.go#L14-L40"
+        accessed: "2026-12-28"
+      - url: "https://github.com/netbirdio/netbird/blob/a6acf5a61bb51d57f364d7cf683b8dc83b3b840c/client/cmd/root.go#L153-L169"
+        accessed: "2026-12-28"
+      - url: "https://github.com/netbirdio/netbird/blob/a6acf5a61bb51d57f364d7cf683b8dc83b3b840c/client/internal/profilemanager/service.go#L102-L124"
+        accessed: "2026-12-28"
+      - url: "https://github.com/netbirdio/netbird/blob/a6acf5a61bb51d57f364d7cf683b8dc83b3b840c/client/internal/profilemanager/config.go#L126-L182"
+        accessed: "2026-12-28"
+      - url: "https://github.com/netbirdio/netbird/blob/a6acf5a61bb51d57f364d7cf683b8dc83b3b840c/client/internal/profilemanager/config.go#L499-L517"
+        accessed: "2026-12-28"
+
+  - id: moonlight.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Moonlight Game Streaming Project/Moonlight/cache"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Moonlight 快取
+        purpose: Moonlight（把另一台電腦上的遊戲畫面串流到這台裝置的程式）存放快取（可重新取得的暫存資料）的地方，包含遊戲封面圖、介面的預先處理檔，以及從網路下載的遊戲手把對應表。
+        if_deleted: Moonlight 之後執行時會重新建立這個資料夾。遊戲封面圖會在連上遊戲主機時重新取得，手把對應表會重新下載；在那之前，封面可能顯示為預設圖片，手把則使用程式內附的對應表。
+        advice: 已配對的電腦與程式設定不在這裡，一般安裝版把它們存放在 Windows 登錄檔（Windows 集中保存設定的地方）。可攜版（不需安裝的版本）的快取放在程式的工作資料夾。
+      en:
+        name: Moonlight Cache
+        purpose: Where Moonlight, an app that streams games from another computer to this device, keeps its cache (temporary data that can be obtained again). It includes game cover images, preprocessed interface files and a game controller mapping list downloaded from the internet.
+        if_deleted: Moonlight creates this folder again when it next runs. Game covers are fetched again when the gaming computer can be reached, and the controller mapping list is downloaded again. Until then, covers may appear as a default image and controllers use the mapping list built into the app.
+        advice: Paired computers and app settings are not kept here. The regular installed version stores them in the Windows registry, the central place where Windows keeps settings. The portable version, which needs no installation, keeps its cache in the program's working folder.
+    sources:
+      - url: "https://github.com/moonlight-stream/moonlight-qt/blob/be0ab23b778afec58953dc7ccdd6d8e4ea09f76b/app/path.cpp#L41-L128"
+        accessed: "2026-12-28"
+      - url: "https://github.com/moonlight-stream/moonlight-qt/blob/be0ab23b778afec58953dc7ccdd6d8e4ea09f76b/app/main.cpp#L472-L495"
+        accessed: "2026-12-28"
+      - url: "https://github.com/moonlight-stream/moonlight-qt/blob/be0ab23b778afec58953dc7ccdd6d8e4ea09f76b/app/main.cpp#L504-L511"
+        accessed: "2026-12-28"
+      - url: "https://github.com/moonlight-stream/moonlight-qt/blob/be0ab23b778afec58953dc7ccdd6d8e4ea09f76b/app/backend/boxartmanager.cpp#L14-L165"
+        accessed: "2026-12-28"
+      - url: "https://github.com/moonlight-stream/moonlight-qt/blob/be0ab23b778afec58953dc7ccdd6d8e4ea09f76b/app/settings/mappingfetcher.cpp#L37-L100"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qt/qtbase/blob/c93d8ea2a83b079d40d58060cb2d85c455ffb217/src/corelib/io/qstandardpaths_win.cpp#L42-L173"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qt/qtbase/blob/c93d8ea2a83b079d40d58060cb2d85c455ffb217/src/corelib/io/qstandardpaths_win.cpp#L163-L205"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qt/qtbase/blob/c93d8ea2a83b079d40d58060cb2d85c455ffb217/src/corelib/io/qsettings.cpp#L2215-L2223"
+        accessed: "2026-12-28"
+
+  - id: electerm.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/electerm"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: electerm 個人資料
+        purpose: electerm（用來連線並操作遠端電腦、傳輸檔案的終端機程式）存放個人資料的地方，包含連線書籤、常用指令、操作紀錄、程式設定，以及用來保護這些資料的金鑰檔。
+        if_deleted: 已儲存的連線書籤、常用指令、操作紀錄與程式設定會消失，程式會像第一次使用一樣重新開始。若沒有匯出、同步或備份，這些內容可能無法取回。
+        advice: 書籤裡可能存有遠端電腦的登入資料，不宜分享給他人。可攜版（不需安裝的版本）的資料改放在程式所在位置的 electerm 資料夾。
+      en:
+        name: electerm Personal Data
+        purpose: Where electerm, a terminal app for connecting to remote computers and transferring files, keeps personal data. It includes connection bookmarks, quick commands, history, app settings and the key file that protects this data.
+        if_deleted: Saved connection bookmarks, quick commands, history and app settings are lost, and the app starts over as if used for the first time. Without an export, sync or backup, this content may be unrecoverable.
+        advice: Bookmarks may contain sign-in details for remote computers, so they should not be shared. The portable version, which needs no installation, keeps its data in the electerm folder next to the program instead.
+    sources:
+      - url: "https://github.com/electerm/electerm/wiki/Troubleshoot"
+        accessed: "2026-12-28"
+      - url: "https://github.com/electerm/electerm/blob/064ef969ec82e1b98bac79e2b04785ac402e9316/src/app/common/app-props.js#L9-L35"
+        accessed: "2026-12-28"
+      - url: "https://github.com/electerm/electerm/blob/064ef969ec82e1b98bac79e2b04785ac402e9316/src/app/lib/sqlite.js#L12-L55"
+        accessed: "2026-12-28"
+      - url: "https://github.com/electerm/electerm/blob/064ef969ec82e1b98bac79e2b04785ac402e9316/src/app/lib/storage-key.js#L8-L40"
+        accessed: "2026-12-28"
+
+  - id: backrest.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/backrest"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Backrest 備份設定與紀錄
+        purpose: Backrest（用網頁介面管理 restic 備份的工具；restic 是會加密內容的備份程式）存放設定與紀錄的地方。設定檔 config.json 記錄備份計畫、備份存放位置和開啟備份所需的密碼，data 資料夾則存放操作歷史與工作紀錄。
+        if_deleted: 備份計畫、排程與操作歷史會消失，需要重新設定才能繼續備份。備份內容存放在另外指定的位置；如果備份密碼只記錄在這裡，遺失後既有的備份可能再也無法還原。
+        advice: 更動前請先確認備份密碼已另外保存在別處。設定檔可能含有備份密碼與儲存服務的登入資料，不宜分享給他人。
+      en:
+        name: Backrest Backup Settings & History
+        purpose: Where Backrest, a web interface for managing restic backups (restic is a backup program that encrypts its contents), keeps settings and records. The config.json file holds backup plans, backup locations and the passwords needed to open the backups. The data folder holds the operation history and task logs.
+        if_deleted: Backup plans, schedules and the operation history are lost, and backups do not continue until they are set up again. The backups themselves are stored in locations chosen separately. If a backup password was recorded only here, existing backups may never be restorable once it is lost.
+        advice: Before changing anything here, make sure the backup passwords are also saved somewhere else. The settings file may contain backup passwords and sign-in details for storage services, so it should not be shared.
+    sources:
+      - url: "https://garethgeorge.github.io/backrest/introduction/getting-started"
+        accessed: "2026-12-28"
+      - url: "https://github.com/garethgeorge/backrest/blob/40f99f4c90d33bfeb549d648cd636da8e90e62a9/internal/env/environment.go#L38-L81"
+        accessed: "2026-12-28"
+      - url: "https://github.com/garethgeorge/backrest/blob/40f99f4c90d33bfeb549d648cd636da8e90e62a9/proto/v1/config.proto#L118-L122"
+        accessed: "2026-12-28"
+      - url: "https://github.com/garethgeorge/backrest/blob/40f99f4c90d33bfeb549d648cd636da8e90e62a9/cmd/backrest/backrest.go#L282-L344"
+        accessed: "2026-12-28"
+
+  - id: box-drive.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Box/Box"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Box Drive 快取與紀錄
+        purpose: Box Drive（把 Box 雲端硬碟的檔案顯示在電腦上的程式）存放本機資料的地方，包含檔案快取（為了加快開啟而保留在電腦上的副本）、設為可離線使用的檔案，以及執行紀錄。
+        if_deleted: 尚未上傳到 Box 的修改可能會遺失，離線檔案也需要重新下載。已經上傳的檔案保存在 Box 雲端。Box 的說明文件提醒，自行更動快取裡的檔案可能造成程式異常。
+        advice: 更動前請先確認所有檔案都已完成同步。登出 Box Drive 時，程式本身會移除快取、離線檔案與執行紀錄。平常看到的 Box 檔案資料夾在使用者資料夾底下，與這裡不同。
+      en:
+        name: Box Drive Cache & Logs
+        purpose: Where Box Drive, an app that shows files from Box cloud storage on the computer, keeps local data. It includes the file cache (copies kept on the computer so files open faster), files marked for offline use and logs.
+        if_deleted: Changes that have not been uploaded to Box yet may be lost, and offline files must be downloaded again. Files already uploaded are kept in the Box cloud. Box's documentation warns that modifying files in the cache may cause the app to behave unexpectedly.
+        advice: Before changing anything here, confirm that all files have finished syncing. Signing out of Box Drive makes the app itself remove the cache, offline files and logs. The Box folder where you normally see your files is in the user's home folder and is separate from this one.
+    sources:
+      - url: "https://docs.box.com/en/box-drive/deploying-and-managing-box-drive/technical-information-for-box-drive-administrators"
+        accessed: "2026-12-28"
+
+  - id: tigervnc.viewer-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/TigerVNC"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TigerVNC 信任的憑證
+        purpose: TigerVNC（遠端操作另一台電腦的程式）檢視器使用的資料夾，存放使用者選擇信任的遠端電腦憑證（用來確認對方身分的檔案）清單，也是程式預設尋找自訂憑證檔的位置。
+        if_deleted: 先前選擇信任的紀錄會消失，之後連線到同一台電腦時，可能需要重新確認對方的憑證。自行放在這裡的憑證檔若沒有備份，需要重新取得。
+        advice: 在 Windows 上，檢視器的連線選項與連線歷史存放在登錄檔（Windows 集中保存設定的地方），不在這裡。重新確認憑證時，請先核對對方是否為原本的電腦。
+      en:
+        name: TigerVNC Trusted Certificates
+        purpose: A folder used by the viewer of TigerVNC, a remote desktop program. It stores the list of remote computer certificates (files that confirm the other side's identity) the user chose to trust, and is the default place the program looks for custom certificate files.
+        if_deleted: Earlier trust decisions are lost, so you may have to confirm the certificate again when connecting to the same computer. Certificate files you placed here yourself must be obtained again if there is no backup.
+        advice: On Windows, the viewer keeps its connection options and connection history in the registry, the central place where Windows keeps settings, not here. When asked to confirm a certificate again, check that the other side is still the original computer.
+    sources:
+      - url: "https://github.com/TigerVNC/tigervnc/blob/79a35c58fb0240c87ba7cca8815659526040cb9d/common/core/xdgdirs.cxx#L81-L130"
+        accessed: "2026-12-28"
+      - url: "https://github.com/TigerVNC/tigervnc/blob/79a35c58fb0240c87ba7cca8815659526040cb9d/vncviewer/CConn.cxx#L498-L507"
+        accessed: "2026-12-28"
+      - url: "https://github.com/TigerVNC/tigervnc/blob/79a35c58fb0240c87ba7cca8815659526040cb9d/common/rfb/CSecurityTLS.cxx#L54-L78"
+        accessed: "2026-12-28"
+      - url: "https://github.com/TigerVNC/tigervnc/blob/79a35c58fb0240c87ba7cca8815659526040cb9d/vncviewer/parameters.cxx#L751-L763"
+        accessed: "2026-12-28"
+      - url: "https://github.com/TigerVNC/tigervnc/blob/79a35c58fb0240c87ba7cca8815659526040cb9d/vncviewer/ServerDialog.cxx#L340-L344"
+        accessed: "2026-12-28"
+
+  - id: tigervnc.legacy-viewer-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/vnc"
+      self_contains: ["x509_known_hosts"]
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TigerVNC 舊版資料夾
+        purpose: TigerVNC（遠端操作另一台電腦的程式）早期使用的資料夾，裡面的 x509_known_hosts 檔案記錄使用者選擇信任的遠端電腦憑證（用來確認對方身分的檔案）。電腦上沒有新的 TigerVNC 資料夾時，程式仍會沿用這裡。
+        if_deleted: 若程式仍在使用這裡，先前選擇信任的紀錄會消失，之後連線到同一台電腦時，可能需要重新確認對方的憑證。自行放在這裡的憑證檔若沒有備份，需要重新取得。
+        advice: 新版改用 RoamingAppData 底下的 TigerVNC 資料夾，兩個資料夾都存在時會使用新的那個。vnc 是常見的簡稱，資料夾裡若還有其他檔案，可能屬於別的程式。
+      en:
+        name: TigerVNC Legacy Folder
+        purpose: A folder used by earlier versions of TigerVNC, a remote desktop program. The x509_known_hosts file inside it records the remote computer certificates (files that confirm the other side's identity) the user chose to trust. The program still uses this folder if the newer TigerVNC folder does not exist.
+        if_deleted: If the program still uses this folder, earlier trust decisions are lost, so you may have to confirm the certificate again when connecting to the same computer. Certificate files you placed here yourself must be obtained again if there is no backup.
+        advice: Newer versions use the TigerVNC folder under RoamingAppData, and that one is used when both folders exist. Because vnc is a common abbreviation, any other files in this folder may belong to a different program.
+    sources:
+      - url: "https://github.com/TigerVNC/tigervnc/blob/79a35c58fb0240c87ba7cca8815659526040cb9d/common/core/xdgdirs.cxx#L81-L130"
+        accessed: "2026-12-28"
+      - url: "https://github.com/TigerVNC/tigervnc/blob/79a35c58fb0240c87ba7cca8815659526040cb9d/vncviewer/vncviewer.cxx#L470-L489"
+        accessed: "2026-12-28"
+      - url: "https://github.com/TigerVNC/tigervnc/blob/79a35c58fb0240c87ba7cca8815659526040cb9d/vncviewer/CConn.cxx#L498-L507"
+        accessed: "2026-12-28"
+
+  - id: freerdp.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/freerdp"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FreeRDP 使用者設定
+        purpose: FreeRDP（使用遠端桌面協定連到其他電腦的開源程式）存放使用者設定的地方，包含已儲存的遠端電腦憑證紀錄（用來確認對方身分），也可能有使用者自訂的設定檔。
+        if_deleted: 已儲存的憑證紀錄會消失，之後連線到同一台電腦時，可能需要重新確認對方的憑證。自行建立的設定檔若沒有備份，可能無法取回。
+        advice: 重新確認憑證時，請先核對對方是否為原本的電腦。使用 FreeRDP 元件的其他程式，或以不同方式建置的版本，可能把資料放在別的資料夾。
+      en:
+        name: FreeRDP User Settings
+        purpose: Where FreeRDP, an open-source program that connects to other computers using the Remote Desktop Protocol, keeps user settings. It includes saved records of remote computer certificates (used to confirm the other side's identity) and may also contain settings files created by the user.
+        if_deleted: Saved certificate records are lost, so you may have to confirm the certificate again when connecting to the same computer. Settings files you created yourself may be unrecoverable without a backup.
+        advice: When asked to confirm a certificate again, check that the other side is still the original computer. Other programs that include FreeRDP components, or versions built differently, may keep their data in another folder.
+    sources:
+      - url: "https://github.com/FreeRDP/FreeRDP/blob/8f9b706b36396b012128da5f82bdd4ef53b8a658/libfreerdp/utils/helpers.c#L200-L299"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FreeRDP/FreeRDP/blob/8f9b706b36396b012128da5f82bdd4ef53b8a658/winpr/libwinpr/path/shell.c#L185-L192"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FreeRDP/FreeRDP/blob/8f9b706b36396b012128da5f82bdd4ef53b8a658/CMakeLists.txt#L38-L46"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FreeRDP/FreeRDP/blob/8f9b706b36396b012128da5f82bdd4ef53b8a658/libfreerdp/crypto/certificate_store.c#L48-L163"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FreeRDP/FreeRDP/blob/8f9b706b36396b012128da5f82bdd4ef53b8a658/client/SDL/common/sdl_prefs.cpp#L249"
+        accessed: "2026-12-28"
+
+  - id: caddy.data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Caddy"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Caddy 憑證與設定
+        purpose: Caddy（能自動處理 HTTPS 加密連線的網站伺服器）存放重要資料的地方，包含網站的加密憑證、私密金鑰，以及最近一次使用的設定。官方文件說明，這裡的憑證資料不是快取。
+        if_deleted: 憑證與私密金鑰會消失，Caddy 需要重新申請憑證，網站在完成之前可能無法正常以加密方式連線。自動保存的最近設定也會消失；若沒有另外保留設定檔，可能需要重新設定。
+        advice: 更動前請先確認是否有網站正在使用這些憑證，以及設定檔是否另有備份。這裡含有私密金鑰，不宜分享給他人。Caddy 以其他 Windows 帳號執行時，資料會放在該帳號的資料夾。
+      en:
+        name: Caddy Certificates & Configuration
+        purpose: Where Caddy, a web server that handles HTTPS encryption automatically, keeps important data. It includes website certificates, private keys and the most recently used configuration. The official documentation states that the certificate data here is not a cache.
+        if_deleted: Certificates and private keys are lost. Caddy must obtain certificates again, and encrypted connections to the websites may not work properly until it does. The automatically saved recent configuration is also lost, and it may have to be set up again if no separate configuration file was kept.
+        advice: Before changing anything here, check whether any website is using these certificates and whether the configuration is backed up. This folder contains private keys, so it should not be shared. When Caddy runs under another Windows account, the data is kept in that account's folder.
+    sources:
+      - url: "https://caddyserver.com/docs/conventions"
+        accessed: "2026-12-28"
+      - url: "https://github.com/caddyserver/caddy/blob/5d7ae8cad6598afddddab8fe68dcae058d67b0d6/storage.go#L79-L160"
+        accessed: "2026-12-28"
+
+  - id: croc.user-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/croc"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: croc 使用者設定
+        purpose: croc（以文字指令在兩台電腦之間加密傳送檔案的工具）存放設定的地方，包含使用者選擇記住的傳送與接收選項、暫存上傳的憑據（用來提前撤回已上傳檔案的紀錄），以及中繼伺服器（協助兩端連線的伺服器）等快取資料。
+        if_deleted: 記住的傳送與接收選項會消失，之後改用預設值。暫存上傳的憑據消失後，可能無法從這台電腦提前撤回尚未到期的上傳檔案。
+        advice: 記住的選項可能包含中繼伺服器的密碼，不宜分享給他人。已經傳送或接收的檔案不會存放在這裡。
+      en:
+        name: croc User Settings
+        purpose: Where croc, a tool that sends encrypted files between two computers using text commands, keeps its settings. It includes send and receive options the user chose to remember, receipts for stored uploads (records used to withdraw an uploaded file early), and cached data such as relay servers (servers that help the two sides connect).
+        if_deleted: Remembered send and receive options are lost, and the defaults are used afterwards. Without the receipts for stored uploads, uploads that have not expired may no longer be withdrawable early from this computer.
+        advice: Remembered options may include a relay server password, so they should not be shared. Files that were sent or received are not kept here.
+    sources:
+      - url: "https://github.com/schollz/croc/blob/e9fd1f82f2adb1cd658cc0126e9d4ed03ffe6842/src/utils/utils.go#L64-L90"
+        accessed: "2026-12-28"
+      - url: "https://github.com/schollz/croc/blob/e9fd1f82f2adb1cd658cc0126e9d4ed03ffe6842/src/cli/cli.go#L382-L415"
+        accessed: "2026-12-28"
+      - url: "https://github.com/schollz/croc/blob/e9fd1f82f2adb1cd658cc0126e9d4ed03ffe6842/src/cli/cli.go#L630-L634"
+        accessed: "2026-12-28"
+      - url: "https://github.com/schollz/croc/blob/e9fd1f82f2adb1cd658cc0126e9d4ed03ffe6842/src/cli/store.go#L35-L48"
+        accessed: "2026-12-28"
+      - url: "https://github.com/schollz/croc/blob/e9fd1f82f2adb1cd658cc0126e9d4ed03ffe6842/src/cli/store.go#L430-L452"
+        accessed: "2026-12-28"
+      - url: "https://github.com/schollz/croc/blob/e9fd1f82f2adb1cd658cc0126e9d4ed03ffe6842/src/publicrelay/directory.go#L51-L57"
+        accessed: "2026-12-28"
+
+  - id: ipfs-kubo.repo
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.ipfs"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: IPFS 節點資料
+        purpose: Kubo（IPFS 的主要程式；IPFS 是由許多電腦共同保存與分享檔案的網路）預設存放節點資料的地方，包含設定檔、代表這個節點身分的私密金鑰、其他金鑰，以及加入或下載過的檔案內容。
+        if_deleted: 節點身分與金鑰會消失，沒有備份就無法取回。只存放在這台電腦的檔案內容也會消失；其他節點仍保存的內容，才有機會從網路重新取得。
+        advice: 更動前請先確認金鑰與重要檔案已另外備份。檔案內容在這裡以分割後的區塊保存，無法從檔名看出原本是什麼。這裡含有私密金鑰，不宜分享給他人。
+      en:
+        name: IPFS Node Data
+        purpose: The default location where Kubo, the main program for IPFS (a network in which many computers store and share files together), keeps its node data. It includes the settings file, the private key that identifies this node, other keys, and the contents of files that were added or downloaded.
+        if_deleted: The node's identity and keys are lost and cannot be recovered without a backup. File contents stored only on this computer are lost as well. Only content still held by other nodes may be obtainable from the network again.
+        advice: Before changing anything here, make sure keys and important files are backed up elsewhere. File contents are stored here as separate blocks, so file names do not show what they originally were. This folder contains private keys, so it should not be shared.
+    sources:
+      - url: "https://github.com/ipfs/kubo/blob/8d5e17c3c12149831a3936ea711a51f54f3afead/config/config.go#L53-L73"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ipfs/kubo/blob/8d5e17c3c12149831a3936ea711a51f54f3afead/docs/config.md?plain=1#L1718-L1723"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ipfs/kubo/blob/8d5e17c3c12149831a3936ea711a51f54f3afead/config/init.go#L180-L205"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ipfs/kubo/blob/8d5e17c3c12149831a3936ea711a51f54f3afead/repo/fsrepo/fsrepo.go#L481-L483"
+        accessed: "2026-12-28"
+
+  - id: motrix.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Motrix"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Motrix 個人資料
+        purpose: Motrix（支援多種下載方式的下載管理程式）存放個人資料的地方，包含程式設定、下載工作與歷史紀錄的資料庫、外掛程式和執行紀錄。
+        if_deleted: 程式設定、下載清單、歷史紀錄與已安裝的外掛程式會消失，尚未完成的下載可能無法接續。沒有備份時，這些紀錄可能無法取回。
+        advice: 下載完成的檔案存放在另外指定的下載位置，通常不在這裡。可攜版（不需安裝的版本）與 Microsoft Store 版的資料存放在其他位置。
+      en:
+        name: Motrix Personal Data
+        purpose: Where Motrix, a download manager that supports several download methods, keeps personal data. It includes app settings, a database of download tasks and history, plugins and logs.
+        if_deleted: App settings, the download list, history and installed plugins are lost, and unfinished downloads may not be able to resume. These records may be unrecoverable without a backup.
+        advice: Finished downloads are saved in a separately chosen download location, usually not here. The portable version, which needs no installation, and the Microsoft Store version keep their data in other locations.
+    sources:
+      - url: "https://github.com/agalwood/Motrix/blob/c96ed0e0d2d16d445268cef91838f86d7e0206ef/package.json#L2-L4"
+        accessed: "2026-12-28"
+      - url: "https://github.com/agalwood/Motrix/blob/c96ed0e0d2d16d445268cef91838f86d7e0206ef/src/main/platform/services.ts#L55-L83"
+        accessed: "2026-12-28"
+      - url: "https://github.com/agalwood/Motrix/blob/c96ed0e0d2d16d445268cef91838f86d7e0206ef/src/main/index.ts#L379"
+        accessed: "2026-12-28"
+      - url: "https://github.com/agalwood/Motrix/blob/c96ed0e0d2d16d445268cef91838f86d7e0206ef/src/main/index.ts#L478-L484"
+        accessed: "2026-12-28"
+      - url: "https://github.com/agalwood/Motrix/blob/c96ed0e0d2d16d445268cef91838f86d7e0206ef/src/main/plugin/plugins-dir.ts#L8-L14"
+        accessed: "2026-12-28"
+      - url: "https://www.electronjs.org/docs/latest/api/app#appgetpathname"
+        accessed: "2026-12-28"

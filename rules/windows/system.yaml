@@ -1765,3 +1765,522 @@ rules:
     sources:
       - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
         accessed: "2026-12-28"
+
+  - id: windows.minidump
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/Minidump"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: impossible
+    text:
+      zh-TW:
+        name: Windows 小型記憶體傾印資料夾（Minidump）
+        purpose: 存放小型記憶體傾印檔（Windows 當機並出現停止畫面時，把當下的錯誤代碼、已載入的驅動程式等資訊存成的檔案）。啟用小型記憶體傾印且成功寫入時，每次當機會產生一個以日期命名的新檔，舊檔會保留。
+        if_deleted: 會失去分析過去當機原因的線索。日後再次當機時產生的檔案，記錄的是另一次事件，無法補回舊紀錄。
+        advice: 反覆當機、需要自行排查或請技術支援協助時，這些檔案是常用的判斷依據。檔案中含有當機當下的部分記憶體內容。
+      en:
+        name: Windows Small Memory Dump Folder (Minidump)
+        purpose: Holds small memory dump files, which record details such as the error code and loaded drivers at the moment Windows crashes with a stop screen. When small memory dumps are enabled and written successfully, each crash creates a new file with the date in its name, and earlier files are kept.
+        if_deleted: Clues for analyzing the cause of past crashes are lost. Files created by a later crash describe a different event and cannot replace the old records.
+        advice: These files are commonly used to find the cause of repeated crashes, whether you investigate yourself or ask technical support. They contain part of the memory contents at the time of the crash.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/read-small-memory-dump-file"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/small-memory-dump"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/configure-system-failure-and-recovery-options"
+        accessed: "2026-12-28"
+
+  - id: windows.panther
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/Panther"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 安裝與升級紀錄資料夾（Panther）
+        purpose: 存放安裝或升級 Windows 時留下的紀錄，例如記錄安裝動作的 setupact.log 與記錄錯誤的 setuperr.log。以自動化方式安裝的電腦，這裡也可能留有回應檔（預先填好安裝選項的設定檔）。
+        if_deleted: 過去安裝與升級的紀錄會遺失，之後排查升級失敗或資料移轉問題時缺少線索。
+        advice: 回應檔可能包含網域密碼或產品金鑰等敏感資料；把這個資料夾的內容提供給他人前，值得先確認裡面有什麼。
+      en:
+        name: Windows Setup and Upgrade Logs (Panther)
+        purpose: Holds records left by installing or upgrading Windows, such as setupact.log for setup actions and setuperr.log for errors. On computers installed through automation, it may also hold an answer file (a settings file with installation choices filled in ahead of time).
+        if_deleted: Records of past installations and upgrades are lost, leaving fewer clues for troubleshooting a failed upgrade or data migration problem.
+        advice: An answer file may contain sensitive data such as domain passwords or product keys, so it is worth checking what is inside before sharing the contents of this folder with others.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/deployment/upgrade/log-files"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-log-files-and-event-logs"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-setup-automation-overview"
+        accessed: "2026-12-28"
+
+  - id: windows.inf
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/INF"
+    facts:
+      required_by: system
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 驅動程式安裝資訊資料夾（INF）
+        purpose: 存放 INF 檔（告訴 Windows 如何安裝某個硬體裝置驅動程式的文字說明檔）。裝置安裝紀錄 setupapi.dev.log 與應用程式安裝紀錄 setupapi.app.log 預設也放在這裡。
+        if_deleted: Windows 安裝或重新設定硬體裝置時可能找不到需要的資訊，導致裝置無法正常安裝；過去的裝置安裝紀錄也會遺失。
+        advice: 這裡的 INF 檔由 Windows 與安裝程式透過系統功能管理，不適合手動增減。硬體安裝失敗時，其中的紀錄檔可協助找出原因。
+      en:
+        name: Windows Driver Setup Information Folder (INF)
+        purpose: Holds INF files, which are text files that tell Windows how to install the driver for a hardware device. The device installation log setupapi.dev.log and the application installation log setupapi.app.log are also stored here by default.
+        if_deleted: Windows may not find the information it needs to install or reconfigure hardware, so devices may fail to install properly. Records of past device installations are also lost.
+        advice: INF files here are managed by Windows and installers through system functions and are not meant to be added or removed by hand. When hardware fails to install, the logs here can help find the cause.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/overview-of-inf-files"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/copying-inf-files"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/api/setupapi/nf-setupapi-setupcopyoeminfa"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/setupapi-text-logs"
+        accessed: "2026-12-28"
+
+  - id: windows.policy-definitions
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/PolicyDefinitions"
+    facts:
+      required_by: system
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 群組原則範本資料夾（PolicyDefinitions）
+        purpose: 存放群組原則（集中設定 Windows 與軟體行為的管理功能）的範本檔。.admx 檔定義有哪些設定項目，各語言子資料夾中的 .adml 檔提供對應的顯示文字。
+        if_deleted: 使用本機範本的群組原則編輯工具可能無法顯示相關設定項目，或在開啟時出現錯誤。
+        advice: Microsoft 不支援直接替換這裡的檔案。公司或學校的電腦可能改用網域伺服器上的範本，也可能由管理員在這裡加入其他軟體的範本。
+      en:
+        name: Windows Group Policy Templates (PolicyDefinitions)
+        purpose: Holds template files for Group Policy, the management feature that centrally configures how Windows and software behave. The .admx files define the available settings, and the .adml files in the language subfolders supply the matching display text.
+        if_deleted: Group Policy editing tools that use the local templates may be unable to show the related settings or may report errors when opened.
+        advice: Microsoft does not support replacing files here directly. Work or school computers may use templates from a domain server instead, and administrators may have added templates for other software here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/group-policy/create-and-manage-central-store"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/group-policy/group-policy-settings-show-as-extra-registry-settings"
+        accessed: "2026-12-28"
+
+  - id: windows.offline-files-cache
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{Windows}/CSC"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 離線檔案快取（CSC）
+        purpose: 存放「離線檔案」功能的本機副本，讓使用者在連不上公司或學校的網路資料夾時，仍可開啟並修改其中的檔案，之後再與伺服器同步。
+        if_deleted: 尚未同步到伺服器的修改會遺失，原本設為可離線使用的檔案也無法再離線開啟。直接更動這裡的內容還可能使離線檔案功能無法運作。
+        advice: 已同步的檔案在伺服器上通常另有一份，但尚未同步的修改可能只存在這裡。這個資料夾預設隱藏，檔案的增減由離線檔案功能管理。
+      en:
+        name: Windows Offline Files Cache (CSC)
+        purpose: Holds local copies for the Offline Files feature, which lets users open and edit files from a work or school network folder while disconnected and synchronize them with the server later.
+        if_deleted: Changes not yet synchronized to the server are lost, and files marked for offline use can no longer be opened offline. Altering the contents directly may also stop the Offline Files feature from working.
+        advice: Synchronized files usually have another copy on the server, but changes not yet synchronized may exist only here. The folder is hidden by default, and the Offline Files feature manages what it contains.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/move-client-side-caching-folder"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/re-initialize-offline-files-cache-database"
+        accessed: "2026-12-28"
+
+  - id: windows.debug-logs
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/Debug"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 偵錯紀錄資料夾（Debug）
+        purpose: 存放部分 Windows 元件的偵錯紀錄（供排查問題用的詳細活動紀錄）。例如 NetSetup.log 記錄電腦加入網域（公司或學校集中管理電腦的網路）的過程，netlogon.log 記錄網域登入服務的活動。
+        if_deleted: 過去的紀錄會遺失，之後排查加入網域或網域登入問題時缺少線索。
+        advice: 不同電腦的內容可能不同；沒有加入公司或學校網域的電腦，這裡的紀錄可能很少。
+      en:
+        name: Windows Debug Logs (Debug)
+        purpose: Holds debug logs (detailed activity records used for troubleshooting) from some Windows components. For example, NetSetup.log records how the computer joined a domain (a network where a company or school manages computers centrally), and netlogon.log records activity of the domain sign-in service.
+        if_deleted: Past records are lost, leaving fewer clues for troubleshooting problems with joining or signing in to a domain.
+        advice: Contents can differ between computers. A computer that has not joined a work or school domain may have few records here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/domain-join-networking-errors"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-client/windows-security/enable-debug-logging-netlogon-service"
+        accessed: "2026-12-28"
+
+  - id: windows.dotnet-framework
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/Microsoft.NET"
+    facts:
+      required_by: system
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: .NET Framework 執行環境（Microsoft.NET）
+        purpose: 存放 Windows 內建的 .NET Framework（許多 Windows 程式執行時需要的共用元件）。Framework 與 Framework64 子資料夾依版本存放執行檔與全機設定，assembly 子資料夾存放第 4 版起多個程式共用的元件。
+        if_deleted: 依賴 .NET Framework 的程式與 Windows 功能可能無法啟動或運作異常。
+        advice: 版本號碼較舊的子資料夾不代表已經沒有程式使用。部分子資料夾另有用途，例如 Temporary ASP.NET Files 存放網站程式編譯後的檔案，性質與執行環境本體不同。
+      en:
+        name: .NET Framework Runtime (Microsoft.NET)
+        purpose: Holds the .NET Framework included with Windows, a set of shared components that many Windows programs need to run. The Framework and Framework64 subfolders store program files and computer-wide settings by version, and the assembly subfolder stores components shared by multiple programs from version 4 onward.
+        if_deleted: Programs and Windows features that depend on the .NET Framework may fail to start or behave incorrectly.
+        advice: A subfolder with an older version number may still be used by programs. Some subfolders serve other purposes. For example, Temporary ASP.NET Files holds compiled website code and differs in nature from the runtime itself.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dotnet/framework/install/on-windows-and-server"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/dotnet/framework/app-domains/gac"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/dotnet/framework/network-programming/how-to-configure-network-tracing"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/previous-versions/aspnet/ms366723(v=vs.100)"
+        accessed: "2026-12-28"
+
+  - id: windows.dotnet-legacy-gac
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/assembly"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 舊版 .NET Framework 共用元件資料夾（assembly）
+        purpose: 第 4 版之前的 .NET Framework 使用的全域組件快取（GAC，讓同一台電腦上多個程式共用元件的存放區）。名稱雖有「快取」，存放的卻是程式執行時需要的元件，不是暫存檔。
+        if_deleted: 使用舊版 .NET Framework 共用元件的程式可能無法啟動或運作異常。
+        advice: 這裡的元件通常由各軟體的安裝程式加入與移除。第 4 版起的共用元件改放在 Windows 資料夾的 Microsoft.NET\assembly。
+      en:
+        name: Legacy .NET Framework Shared Components (assembly)
+        purpose: The Global Assembly Cache (GAC) used by .NET Framework versions before 4, where components are stored so that multiple programs on the same computer can share them. Despite the word "cache", it holds components that programs need to run, not temporary files.
+        if_deleted: Programs that use shared components from older .NET Framework versions may fail to start or behave incorrectly.
+        advice: Components here are normally added and removed by software installers. From version 4 onward, shared components are stored in Microsoft.NET\assembly inside the Windows folder instead.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dotnet/framework/app-domains/gac"
+        accessed: "2026-12-28"
+
+  - id: windows.theme-resources
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}/Resources"
+    facts:
+      required_by: system
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 佈景主題資源資料夾（Resources）
+        purpose: 存放 Windows 內建的佈景主題（桌面背景、色彩、視窗外觀等設定的組合）。Themes 子資料夾包含系統預設佈景主題，以及決定視窗與按鈕外觀的視覺樣式檔。
+        if_deleted: 系統預設佈景主題可能無法使用，視窗與桌面外觀可能顯示異常。
+        advice: Windows 啟動時會從這裡找出可用的佈景主題。個人儲存或下載的佈景主題另外放在使用者自己的資料夾中。
+      en:
+        name: Windows Theme Resources (Resources)
+        purpose: Holds the themes built into Windows, which combine settings such as the desktop background, colors, and window appearance. The Themes subfolder contains the system default themes and the visual style files that determine how windows and buttons look.
+        if_deleted: The system default themes may become unavailable, and windows and the desktop may not display correctly.
+        advice: Windows looks here for available themes when it starts. Themes a person saves or downloads are kept separately in that user's own folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/controls/themesfileformat-overview"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-28"
+
+  - id: windows.user-themes
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Microsoft/Windows/Themes"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 個人 Windows 佈景主題資料夾（Themes）
+        purpose: 存放目前帳號的佈景主題檔（.theme，記錄桌面背景、色彩、游標與音效等外觀設定），例如自行調整後儲存的佈景主題。
+        if_deleted: 自行儲存或另外安裝的佈景主題可能從個人化設定中消失，沒有備份的自訂組合可能需要重新調整。
+        advice: 佈景主題檔可能只記錄圖片與音效的位置，不一定包含這些檔案本身。Windows 內建的佈景主題存放在 Windows 資料夾的 Resources\Themes。
+      en:
+        name: Personal Windows Themes (Themes)
+        purpose: Holds theme files for the current account (.theme files that record appearance settings such as the desktop background, colors, cursors, and sounds), including themes saved after personal adjustments.
+        if_deleted: Themes you saved or installed separately may disappear from the personalization settings, and custom combinations without a backup may have to be set up again.
+        advice: A theme file may record only where pictures and sounds are located and does not necessarily include those files. Themes built into Windows are stored in Resources\Themes inside the Windows folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/controls/themesfileformat-overview"
+        accessed: "2026-12-28"
+
+  - id: windows.windowsapps
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{ProgramFiles}/WindowsApps"
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 應用程式安裝區（WindowsApps）
+        purpose: 以 MSIX 等封裝格式（把程式檔案包成一個套件，由 Windows 統一安裝與移除）發佈的應用程式，預設安裝在這裡，例如來自 Microsoft Store 的應用程式。每個套件各有一個子資料夾。
+        if_deleted: 相關應用程式可能無法啟動。這些檔案若遭到更動，Windows 也會阻止該應用程式執行。
+        advice: 這個資料夾受 Windows 嚴格保護，一般情況下可能無法直接開啟。解除安裝應用程式時，Windows 會移除對應的套件資料夾；應用程式也可能安裝在其他磁碟。
+      en:
+        name: Windows App Installation Folder (WindowsApps)
+        purpose: The default installation location for apps distributed in package formats such as MSIX, where program files are bundled into one package that Windows installs and removes as a unit. Apps from the Microsoft Store are one example. Each package has its own subfolder.
+        if_deleted: The related apps may fail to start. Windows also prevents an app from running if these files have been altered.
+        advice: Windows protects this folder heavily, so you may be unable to open it directly. When an app is uninstalled, Windows removes the matching package folder. Apps may also be installed on other drives.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/msix/desktop/desktop-to-uwp-behind-the-scenes"
+        accessed: "2026-12-28"
+
+  - id: windows.common-program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Common Files"
+        - "{ProgramFilesX86}/Common Files"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 應用程式共用元件資料夾（Common Files）
+        purpose: 存放多個應用程式共用的元件。64 位元 Windows 通常有兩個，Program Files 中的供 64 位元程式使用，Program Files (x86) 中的供 32 位元程式使用。
+        if_deleted: 依賴這些共用元件的程式可能無法啟動或缺少功能，受影響的可能不只一個軟體。
+        advice: 各子資料夾通常屬於不同廠商或軟體，用途與重要性不一，無法只憑這個上層資料夾判斷。解除安裝某個軟體後，其他軟體仍可能使用同一份元件。
+      en:
+        name: Shared Application Components (Common Files)
+        purpose: Holds components shared by multiple applications. 64-bit Windows usually has two of these folders, with the one in Program Files serving 64-bit programs and the one in Program Files (x86) serving 32-bit programs.
+        if_deleted: Programs that depend on these shared components may fail to start or lose features, and more than one piece of software may be affected.
+        advice: Subfolders usually belong to different vendors or programs and vary in purpose and importance, so they cannot be judged by this parent folder alone. After one program is uninstalled, others may still use the same components.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-28"
+
+  - id: windows.device-metadata-store
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Microsoft/Windows/DeviceMetadataStore"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 裝置說明資料存放區（DeviceMetadataStore）
+        purpose: 存放硬體裝置的中繼資料套件（由廠商提供、描述裝置型號、製造商、功能與圖示的小型檔案），供 Windows 的「裝置和印表機」畫面顯示。
+        if_deleted: 「裝置和印表機」中的部分裝置可能失去專屬圖示或詳細說明。
+        advice: 這裡存放的是裝置的顯示資訊，不是驅動程式本身。Microsoft 已宣布淘汰這項功能，未來的 Windows 版本將會移除。
+      en:
+        name: Windows Device Description Store (DeviceMetadataStore)
+        purpose: Holds device metadata packages, which are small files supplied by manufacturers that describe a device's model, maker, functions, and icon. Windows uses them in the Devices and Printers view.
+        if_deleted: Some devices in Devices and Printers may lose their custom icons or detailed descriptions.
+        advice: This folder holds display information about devices, not the drivers themselves. Microsoft has deprecated the feature and will remove it in a future release of Windows.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/manually-adding-device-metadata-packages"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/overview-of-device-metadata-packages"
+        accessed: "2026-12-28"
+
+  - id: windows.provisioning-packages
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Microsoft/Provisioning"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 佈建套件資料夾（Provisioning）
+        purpose: 保存已套用到這台電腦的佈建套件（.ppkg，把多項 Windows 設定包成一個檔案，方便公司或學校快速設定電腦）。
+        if_deleted: 已套用套件的留存副本可能遺失，之後可能難以查看或管理這些套件；對已生效設定的影響，官方文件沒有說明。
+        advice: 已套用的佈建套件由管理員在 Windows 設定的「存取公司或學校資源」頁面管理。套件內容可能包含組織的設定資料。
+      en:
+        name: Windows Provisioning Packages (Provisioning)
+        purpose: Keeps provisioning packages that have been applied to this computer. A provisioning package (.ppkg) bundles multiple Windows settings into one file so that a company or school can set up computers quickly.
+        if_deleted: Retained copies of applied packages may be lost, which may make those packages harder to view or manage later. Official documentation does not describe the effect on settings already in force.
+        advice: Administrators manage applied provisioning packages on the "Access work or school" page in Windows Settings. Packages may contain an organization's configuration data.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/configuration/provisioning-packages/provisioning-how-it-works"
+        accessed: "2026-12-28"
+
+  - id: windows.intune-management-extension
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}/Microsoft/IntuneManagementExtension"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft Intune 管理擴充功能資料夾（IntuneManagementExtension）
+        purpose: 公司或學校以 Microsoft Intune（遠端管理電腦的雲端服務）管理這台電腦時，協助安裝應用程式與執行指令碼的元件所用的資料夾。Logs 子資料夾存放它的活動紀錄。
+        if_deleted: 過去的應用程式部署與指令碼執行紀錄會遺失，IT 人員排查安裝失敗等問題時缺少線索；對管理功能本身的影響，官方文件沒有說明。
+        advice: 出現這個資料夾通常代表電腦目前或曾經由組織管理。相關問題適合向公司或學校的 IT 人員確認。
+      en:
+        name: Microsoft Intune Management Extension Folder (IntuneManagementExtension)
+        purpose: Used by a component that helps install apps and run scripts when a company or school manages this computer with Microsoft Intune, a cloud service for managing computers remotely. The Logs subfolder holds its activity records.
+        if_deleted: Records of past app deployments and script runs are lost, leaving IT staff fewer clues for problems such as failed installations. Official documentation does not describe the effect on the management feature itself.
+        advice: This folder usually means the computer is or was managed by an organization. Questions about it are best directed to that organization's IT staff.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/intune/device-management/tools/management-extension-windows"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/intune/app-management/deployment/troubleshoot-win32"
+        accessed: "2026-12-28"
+
+  - id: windows.account-pictures
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/Windows/AccountPictures"
+        - "{SystemDrive}/Users/Public/AccountPictures"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 帳戶圖片資料夾（AccountPictures）
+        purpose: Windows 為使用者帳戶圖片（登入畫面等處顯示的大頭貼）預設的存放位置，包含使用者選用或拍攝的近期帳戶照片。一個在個人帳號的應用程式資料中，另一個在所有帳號共用的「公用」資料夾中。
+        if_deleted: 帳戶圖片可能無法正常顯示，或需要重新設定。若當初選用或拍攝的原始照片沒有另外保存，不一定能從其他地方找回。
+        advice: 這裡的圖片可能是個人照片。公用位置的內容可能涉及這台電腦上的其他帳號。
+      en:
+        name: Windows Account Pictures (AccountPictures)
+        purpose: Default Windows locations for user account pictures, the profile images shown in places such as the sign-in screen, including recent photos selected or taken by the user. One is in the individual account's app data, and the other is in the Public folder shared by all accounts.
+        if_deleted: Account pictures may not display correctly or may need to be set again. If the original photo selected or taken was not saved elsewhere, it may not be recoverable.
+        advice: Images here may be personal photos. The contents of the Public location may involve other accounts on this computer.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-28"
+      - url: "https://support.microsoft.com/en-us/windows/security/identity-signin/change-your-account-picture-in-windows"
+        accessed: "2026-12-28"
+
+  - id: windows.libraries
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Microsoft/Windows/Libraries"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 媒體櫃定義資料夾（Libraries）
+        purpose: 存放檔案總管「媒體櫃」的定義檔（.library-ms）。媒體櫃把分散在不同位置的資料夾集中顯示，定義檔記錄包含哪些資料夾、預設儲存位置等設定。
+        if_deleted: 自行建立的媒體櫃與加入的資料夾清單可能消失，需要重新設定。文件、圖片等實際檔案存放在原本的資料夾，不在這裡。
+        advice: 文件、音樂、圖片、影片等預設媒體櫃若不存在，部分程式會重新建立，但不代表自訂內容也會恢復。在媒體櫃畫面中刪除檔案，刪除的是實際檔案，與刪除這裡的定義檔不同。
+      en:
+        name: Windows Library Definitions (Libraries)
+        purpose: Holds the definition files (.library-ms) for libraries in File Explorer. A library shows folders from different locations in one view, and its definition file records settings such as which folders are included and the default save location.
+        if_deleted: Libraries you created and the lists of folders you added may disappear and need to be set up again. The actual documents, pictures, and other files are stored in their original folders, not here.
+        advice: If default libraries such as Documents, Music, Pictures, or Videos are missing, some programs re-create them, but that does not mean your customizations return. Deleting a file while viewing a library deletes the actual file, which is different from deleting a definition file here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/client-management/client-tools/windows-libraries"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/schema-librarydescription"
+        accessed: "2026-12-28"
+
+  - id: windows.pictures-special-folders
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{UserProfile}/Pictures/Screenshots"
+        - "{UserProfile}/Pictures/Camera Roll"
+        - "{UserProfile}/Pictures/Saved Pictures"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 螢幕截圖、相機照片與已儲存的圖片（Screenshots／Camera Roll／Saved Pictures）
+        purpose: Windows 在「圖片」資料夾中預設的個人圖片位置。Screenshots 存放剪取工具等自動儲存的螢幕截圖，Camera Roll 存放相機應用程式拍攝的相片與影片，Saved Pictures 供應用程式存放已儲存的圖片。
+        if_deleted: 其中的截圖、相片與影片會遺失，沒有其他備份時可能無法找回。缺少 Camera Roll 時，相機應用程式拍攝時也可能出現錯誤。
+        advice: 若「圖片」資料夾由 OneDrive 備份，這些資料夾可能改放在 OneDrive 的「圖片」中。截圖與相片可能包含私人資訊。
+      en:
+        name: Screenshots, Camera Roll, and Saved Pictures
+        purpose: Default Windows locations for personal images inside the Pictures folder. Screenshots holds screen captures saved automatically by tools such as Snipping Tool, Camera Roll holds photos and videos taken with the Camera app, and Saved Pictures is where apps can keep saved images.
+        if_deleted: The screenshots, photos, and videos inside are lost and may not be recoverable without another backup. If Camera Roll is missing, the Camera app may also show an error when taking photos or videos.
+        advice: If OneDrive backs up the Pictures folder, these folders may be located in Pictures inside OneDrive instead. Screenshots and photos may contain private information.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-28"
+      - url: "https://support.microsoft.com/en-us/windows/apps/use-snipping-tool-to-capture-screenshots"
+        accessed: "2026-12-28"
+      - url: "https://support.microsoft.com/en-us/windows/hardware/camera/fix-a-missing-camera-roll-in-windows"
+        accessed: "2026-12-28"

@@ -1854,3 +1854,749 @@ rules:
         accessed: "2026-12-24"
       - url: "https://github.com/ziglang/zig/blob/18ce961fca33704095d3d09ddbc34703164812d0/lib/compiler/Maker/Fetch.zig#L422-L425"
         accessed: "2026-12-24"
+
+  - id: nim.nimble
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.nimble"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nim 套件與工具（.nimble）
+        purpose: Nimble（Nim 程式語言的套件管理工具，套件是可重複使用的程式碼）的預設資料夾，存放已安裝的套件、隨套件安裝的命令列工具，以及 Nimble 自行下載的 Nim 編譯器（把程式碼轉成可執行程式的工具）。如果曾用 Nimble 發布套件，GitHub 存取權杖（代替密碼的登入憑證）也可能存在這裡。
+        if_deleted: 用到這些套件的 Nim 專案無法建置，安裝在這裡的工具也無法執行，直到重新安裝為止。存在這裡的存取權杖會遺失，需要重新產生。
+        advice: Nimble 的資料夾位置可在設定中更改，因此也可能不在這裡。已從網路下架的套件不一定能重新取得。
+      en:
+        name: Nim Packages and Tools (.nimble)
+        purpose: The default folder of Nimble, the package manager for the Nim programming language (packages are reusable code). It stores installed packages, command-line tools installed with them, and Nim compilers (tools that turn code into runnable programs) downloaded by Nimble. If Nimble has been used to publish packages, a GitHub access token (a sign-in credential used instead of a password) may also be stored here.
+        if_deleted: Nim projects that use these packages cannot be built, and tools installed here cannot run, until they are installed again. An access token stored here is lost and has to be generated again.
+        advice: The Nimble folder location can be changed in its settings, so it may be elsewhere. Packages withdrawn from the internet may not be available again.
+    sources:
+      - url: "https://github.com/nim-lang/nimble/blob/c6c3607cf1c2fd8bfad175d489360d31cd684b73/src/nimblepkg/config.nim#L20-L21"
+        accessed: "2026-12-29"
+      - url: "https://github.com/nim-lang/nimble/blob/c6c3607cf1c2fd8bfad175d489360d31cd684b73/src/nimblepkg/options.nim#L527-L531"
+        accessed: "2026-12-29"
+      - url: "https://github.com/nim-lang/nimble/blob/c6c3607cf1c2fd8bfad175d489360d31cd684b73/src/nimblepkg/options.nim#L1078"
+        accessed: "2026-12-29"
+      - url: "https://github.com/nim-lang/nimble/blob/c6c3607cf1c2fd8bfad175d489360d31cd684b73/src/nimblepkg/publish.nim#L95-L99"
+        accessed: "2026-12-29"
+
+  - id: vlang.modules
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.vmodules"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: V 語言共用模組（.vmodules）
+        purpose: V（一種程式語言）的預設共用模組資料夾。用 V 的套件工具安裝的模組（可重複使用的程式碼）會放在這裡，供不同專案引用。其中的 .cache 子資料夾則是建置時產生的快取與套件操作紀錄。
+        if_deleted: 引用這些模組的 V 專案無法編譯（把程式碼轉成可執行程式），直到重新安裝所需模組為止。在這裡自行修改或未另存的本機變更無法靠重新下載恢復。
+        advice: 使用者也可能直接在這裡修改模組或放入自己的模組，這些內容無法靠重新安裝取回。位置可用 VMODULES 環境變數（影響程式預設位置的系統設定）更改。
+      en:
+        name: V Shared Modules (.vmodules)
+        purpose: The default shared module folder of V, a programming language. Modules (reusable code) installed with V's package tool are kept here for different projects to use. Its .cache subfolder holds build cache files and package operation logs.
+        if_deleted: V projects that use these modules cannot be compiled (turned from code into runnable programs) until the needed modules are installed again. Local edits or unsaved changes made here cannot be recovered by downloading the modules again.
+        advice: Users may also edit modules here or add their own, and reinstalling does not bring such content back. The location can be changed with the VMODULES environment variable (a system setting that affects default program locations).
+    sources:
+      - url: "https://github.com/vlang/v/blob/26255d7c78bfab406141f1cef9186dc4a41dca97/doc/docs.md?plain=1#L9248-L9249"
+        accessed: "2026-12-29"
+      - url: "https://github.com/vlang/v/blob/26255d7c78bfab406141f1cef9186dc4a41dca97/vlib/os/os.v#L1644-L1658"
+        accessed: "2026-12-29"
+      - url: "https://github.com/vlang/v/blob/26255d7c78bfab406141f1cef9186dc4a41dca97/cmd/tools/vpm/install.v#L497-L527"
+        accessed: "2026-12-29"
+
+  - id: vlang.build-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.vmodules/.cache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: impossible
+    text:
+      zh-TW:
+        name: V 語言建置快取與套件操作紀錄
+        purpose: V（一種程式語言）預設的建置快取與紀錄資料夾，存放先前編譯（把程式碼轉成可執行程式）產生、可重複使用的中間檔，以及 V 套件工具寫入的歷史操作紀錄（vpm.log）。
+        if_deleted: 建置快取會在下次編譯時重新產生，使那次建置比較久；但先前的套件操作紀錄會永久消失，無法靠重新編譯還原。
+        advice: 已安裝的模組放在上一層的 .vmodules 資料夾，不在這裡。建置快取位置可用 VCACHE 環境變數（影響程式預設位置的系統設定）更改。
+      en:
+        name: V Build Cache and Package Operation Logs
+        purpose: The default build cache and log folder of V, a programming language. It stores reusable intermediate files from earlier compilation (turning code into runnable programs), as well as package operation logs (vpm.log) written by V's package manager.
+        if_deleted: Build cache files are recreated on the next build, making that build take longer, but earlier package operation logs are permanently lost and cannot be restored by rebuilding.
+        advice: Installed modules are in the parent .vmodules folder, not here. The build cache location can be changed with the VCACHE environment variable (a system setting that affects default program locations).
+    sources:
+      - url: "https://github.com/vlang/v/blob/26255d7c78bfab406141f1cef9186dc4a41dca97/doc/docs.md?plain=1#L68-L74"
+        accessed: "2026-12-29"
+      - url: "https://github.com/vlang/v/blob/26255d7c78bfab406141f1cef9186dc4a41dca97/doc/docs.md?plain=1#L248-L251"
+        accessed: "2026-12-29"
+      - url: "https://github.com/vlang/v/blob/26255d7c78bfab406141f1cef9186dc4a41dca97/cmd/tools/vpm/settings.v#L90-L95"
+        accessed: "2026-12-29"
+      - url: "https://github.com/vlang/v/blob/26255d7c78bfab406141f1cef9186dc4a41dca97/cmd/tools/vpm/vpm.v#L31-L46"
+        accessed: "2026-12-29"
+
+  - id: dlang.dub-local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/dub"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DUB 套件與本機登錄（D 語言）
+        purpose: DUB（D 程式語言的套件管理與建置工具）的本機資料，包含下載的套件（可重複使用的程式碼）、建置快取，以及使用者手動登錄的本機套件位置與版本替代設定。
+        if_deleted: D 專案下次建置時需要重新下載套件並重新編譯（把程式碼轉成可執行程式）。手動登錄的本機套件位置與替代設定會遺失，需要自行重新加入。
+        advice: 登錄的只是位置，本機套件的原始碼通常放在別處。DUB 的使用者設定檔另外放在漫遊應用程式資料夾。
+      en:
+        name: DUB Packages and Local Registrations (D Language)
+        purpose: Local data of DUB, the package manager and build tool for the D programming language. It includes downloaded packages (reusable code), the build cache, and local package locations and version overrides registered by the user.
+        if_deleted: D projects have to download packages and compile (turn code into runnable programs) again on the next build. Manually registered local package locations and overrides are lost and have to be added again.
+        advice: Registrations only record locations, and the source code of local packages is usually kept elsewhere. DUB user settings are stored separately in the roaming application data folder.
+    sources:
+      - url: "https://github.com/dlang/dub/blob/0453d026e8d8813156e94c4c0fff7c687681f02d/source/dub/dub.d#L2136-L2149"
+        accessed: "2026-12-29"
+      - url: "https://github.com/dlang/dub/blob/0453d026e8d8813156e94c4c0fff7c687681f02d/source/dub/packagemanager.d#L1483-L1492"
+        accessed: "2026-12-29"
+
+  - id: dlang.dub-build-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/dub/cache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: DUB 建置快取（D 語言）
+        purpose: DUB（D 程式語言的套件管理與建置工具）存放建置結果的地方，讓沒有變動的程式碼不必每次重新編譯（把程式碼轉成可執行程式）。
+        if_deleted: 下次建置時會重新編譯並產生這裡的內容，因此那次建置會比較久。
+        advice: 建置完成的檔案另有一份複製到專案自己的輸出位置。少數其他建置工具會讀取這裡的紀錄來尋找建置結果，需先由 DUB 重新建置。
+      en:
+        name: DUB Build Cache (D Language)
+        purpose: Where DUB, the package manager and build tool for the D programming language, keeps build results so that unchanged code does not have to be compiled (turned into runnable programs) every time.
+        if_deleted: The next build compiles the code and creates this content again, so that build takes longer.
+        advice: Finished files are also copied to the project's own output location. A few other build tools read the records here to find build results, and they need DUB to build again first.
+    sources:
+      - url: "https://github.com/dlang/dub/blob/0453d026e8d8813156e94c4c0fff7c687681f02d/source/dub/dub.d#L2105-L2122"
+        accessed: "2026-12-29"
+      - url: "https://github.com/dlang/dub/blob/0453d026e8d8813156e94c4c0fff7c687681f02d/source/dub/dub.d#L911-L918"
+        accessed: "2026-12-29"
+      - url: "https://github.com/dlang/dub/blob/0453d026e8d8813156e94c4c0fff7c687681f02d/source/dub/generators/build.d#L311-L363"
+        accessed: "2026-12-29"
+
+  - id: dlang.dub-settings
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/dub"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DUB 使用者設定（D 語言）
+        purpose: DUB（D 程式語言的套件管理與建置工具）的使用者設定資料夾，設定檔 settings.json 可記錄套件來源、預設編譯器（把程式碼轉成可執行程式的工具）等偏好。
+        if_deleted: 自訂的 DUB 設定會遺失，之後改用其他層級的設定或預設值。需要特定套件來源的專案可能無法取得套件。
+        advice: 下載的套件與建置快取放在本機應用程式資料夾，不在這裡。各專案也可以有自己的設定檔。
+      en:
+        name: DUB User Settings (D Language)
+        purpose: The user settings folder of DUB, the package manager and build tool for the D programming language. Its settings.json file can record preferences such as package sources and the default compiler (the tool that turns code into runnable programs).
+        if_deleted: Custom DUB settings are lost, and settings from other levels or the defaults are used instead. Projects that need a particular package source may be unable to get their packages.
+        advice: Downloaded packages and the build cache are in the local application data folder, not here. Each project can also have its own settings file.
+    sources:
+      - url: "https://dub.pm/dub-reference/settings/"
+        accessed: "2026-12-29"
+      - url: "https://github.com/dlang/dub/blob/0453d026e8d8813156e94c4c0fff7c687681f02d/source/dub/dub.d#L2136-L2141"
+        accessed: "2026-12-29"
+
+  - id: pyinstaller.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/pyinstaller"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: PyInstaller 打包快取
+        purpose: PyInstaller（把 Python 程式打包成可直接執行檔案的工具）的快取，存放打包時經過壓縮等處理的程式元件，方便下次打包重複使用。
+        if_deleted: 下次打包時若需要這些元件，會重新處理並產生，因此可能比較久。
+        advice: 打包完成的程式和專案的打包設定檔不在這裡，預設放在執行打包時所在的資料夾。快取位置可用 PYINSTALLER_CONFIG_DIR 環境變數（影響程式預設位置的系統設定）更改。
+      en:
+        name: PyInstaller Build Cache
+        purpose: The cache of PyInstaller, a tool that packages Python programs into files that can be run directly. It stores program components that were compressed or otherwise processed during packaging so they can be reused.
+        if_deleted: Components needed by the next packaging run are processed and created again, so that run may take longer.
+        advice: Finished programs and project packaging settings are not here. By default they are placed in the folder where packaging is run. The cache location can be changed with the PYINSTALLER_CONFIG_DIR environment variable (a system setting that affects default program locations).
+    sources:
+      - url: "https://github.com/pyinstaller/pyinstaller/blob/fc9324166217cead9dffd714ea73a5b8584ee8c7/PyInstaller/configure.py#L53-L80"
+        accessed: "2026-12-29"
+      - url: "https://github.com/pyinstaller/pyinstaller/blob/fc9324166217cead9dffd714ea73a5b8584ee8c7/PyInstaller/building/utils.py#L169-L214"
+        accessed: "2026-12-29"
+      - url: "https://github.com/pyinstaller/pyinstaller/blob/fc9324166217cead9dffd714ea73a5b8584ee8c7/PyInstaller/building/build_main.py#L1178-L1189"
+        accessed: "2026-12-29"
+      - url: "https://pyinstaller.org/en/stable/usage.html"
+        accessed: "2026-12-29"
+
+  - id: nuitka.cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Nuitka/Nuitka/Cache"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Nuitka 編譯快取與下載工具
+        purpose: Nuitka（把 Python 程式編譯成可執行程式的工具）的快取，存放可重複使用的編譯結果，以及經使用者同意後下載的輔助工具，例如 C 編譯器（把 C 程式碼轉成可執行程式的工具）。
+        if_deleted: 編譯結果會在下次使用時重新產生，因此比較久。需要的輔助工具必須重新下載，Nuitka 預設會先詢問是否同意，也需要網路連線。
+        advice: 編譯完成的程式不在這裡。在無人操作的自動化環境中，若未事先允許下載，缺少輔助工具可能使編譯停止。快取位置可用 NUITKA_CACHE_DIR 環境變數（影響程式預設位置的系統設定）更改。
+      en:
+        name: Nuitka Build Cache and Downloaded Tools
+        purpose: The cache of Nuitka, a tool that compiles Python programs into runnable programs. It stores reusable compilation results and helper tools downloaded with the user's consent, such as a C compiler (a tool that turns C code into runnable programs).
+        if_deleted: Compilation results are created again when next needed, which takes longer. Required helper tools must be downloaded again. Nuitka asks for consent first by default, and a network connection is needed.
+        advice: Finished programs are not here. In unattended automated environments, compilation may stop if a helper tool is missing and downloads were not allowed in advance. The cache location can be changed with the NUITKA_CACHE_DIR environment variable (a system setting that affects default program locations).
+    sources:
+      - url: "https://github.com/Nuitka/Nuitka/blob/1a5e3728046f209ef9a2245dc3906efd0b04d97b/nuitka/utils/AppDirs.py#L47-L62"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Nuitka/Nuitka/blob/1a5e3728046f209ef9a2245dc3906efd0b04d97b/nuitka/build/inline_copy/appdirs/appdirs.py#L290-L300"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Nuitka/Nuitka/blob/1a5e3728046f209ef9a2245dc3906efd0b04d97b/nuitka/utils/Download.py#L68-L109"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Nuitka/Nuitka/blob/1a5e3728046f209ef9a2245dc3906efd0b04d97b/nuitka/utils/Download.py#L365-L392"
+        accessed: "2026-12-29"
+
+  - id: python.rye
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.rye"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Rye Python 工具鏈與設定
+        purpose: Rye（管理 Python 版本、專案與套件的工具）的主資料夾，存放設定檔、下載的 Python、Rye 自己使用的執行環境、已安裝的工具，以及讓命令列找到這些程式的轉接檔。發布套件用的登入憑證也可能存在這裡。
+        if_deleted: Rye 與透過它執行的 Python、工具無法使用，需重新安裝。自訂設定與存在這裡的登入憑證會遺失。
+        advice: 用這裡的 Python 建立的專案執行環境也可能失效，需要重新建立。資料夾位置可用 RYE_HOME 環境變數（影響程式預設位置的系統設定）更改。
+      en:
+        name: Rye Python Toolchains and Settings
+        purpose: The home folder of Rye, a tool that manages Python versions, projects, and packages. It stores the settings file, downloaded Python versions, the environment Rye uses for itself, installed tools, and the shims (small forwarding programs) that let the command line find them. Sign-in credentials for publishing packages may also be here.
+        if_deleted: Rye and the Python versions and tools run through it stop working and have to be installed again. Custom settings and sign-in credentials stored here are lost.
+        advice: Project environments created with a Python version from here may also stop working and need to be created again. The location can be changed with the RYE_HOME environment variable (a system setting that affects default program locations).
+    sources:
+      - url: "https://rye.astral.sh/guide/config/"
+        accessed: "2026-12-29"
+      - url: "https://github.com/astral-sh/rye/blob/62ec9edbe471958a05a70418b19f3acd54f0484d/rye/src/platform.rs#L15-L23"
+        accessed: "2026-12-29"
+      - url: "https://github.com/astral-sh/rye/blob/62ec9edbe471958a05a70418b19f3acd54f0484d/rye/src/platform.rs#L285-L293"
+        accessed: "2026-12-29"
+
+  - id: clojure.leiningen-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.lein"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Leiningen 程式與個人設定（.lein）
+        purpose: Leiningen（Clojure 程式語言的專案建置工具）的主資料夾，存放工具本身的執行檔案、適用於所有專案的個人設定（如 profiles.clj），也可能有加密的登入憑證檔。
+        if_deleted: Leiningen 需要重新下載自身的執行檔案才能使用。個人設定與登入憑證檔會遺失，依賴這些設定的專案可能無法照原本方式建置。
+        advice: 專案下載的套件（可重複使用的程式碼）通常放在使用者資料夾的 .m2，不在這裡。
+      en:
+        name: Leiningen Program and User Settings (.lein)
+        purpose: The home folder of Leiningen, a project build tool for the Clojure programming language. It stores the program file of the tool itself and personal settings that apply to all projects (such as profiles.clj), and may contain an encrypted file of sign-in credentials.
+        if_deleted: Leiningen has to download its own program file again before it can be used. Personal settings and the credentials file are lost, and projects that rely on those settings may not build as before.
+        advice: Packages (reusable code) downloaded for projects are usually in the .m2 folder in the user folder, not here.
+    sources:
+      - url: "https://github.com/technomancy/leiningen/blob/d35aef298829ef8191331ed8f9dc3c2d3aef77de/bin/lein.ps1#L41-L42"
+        accessed: "2026-12-29"
+      - url: "https://github.com/technomancy/leiningen/blob/d35aef298829ef8191331ed8f9dc3c2d3aef77de/doc/PROFILES.md?plain=1#L54-L68"
+        accessed: "2026-12-29"
+      - url: "https://github.com/technomancy/leiningen/blob/d35aef298829ef8191331ed8f9dc3c2d3aef77de/leiningen-core/src/leiningen/core/user.clj#L153-L157"
+        accessed: "2026-12-29"
+
+  - id: erlang.rebar3-config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.config/rebar3"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Rebar3 全域設定（Erlang）
+        purpose: Rebar3（Erlang 程式語言的專案建置工具）的全域設定，包含適用於所有專案的設定檔、自訂的專案範本，也可能有登入 Hex（Erlang 與 Elixir 的套件網站）用的金鑰。
+        if_deleted: 自訂設定、全域外掛（擴充功能）清單與自訂範本會遺失。需要登入才能進行的套件發布或私人套件下載，要重新登入。
+        advice: 下載的套件和外掛放在使用者資料夾的 .cache/rebar3，不在這裡。
+      en:
+        name: Rebar3 Global Settings (Erlang)
+        purpose: Global settings of Rebar3, a project build tool for the Erlang programming language. They include the settings file that applies to all projects and custom project templates, and may include keys for signing in to Hex (the package site for Erlang and Elixir).
+        if_deleted: Custom settings, the list of global plugins (added features), and custom templates are lost. Publishing packages or downloading private packages requires signing in again.
+        advice: Downloaded packages and plugins are in .cache/rebar3 in the user folder, not here.
+    sources:
+      - url: "https://rebar3.org/docs/configuration/configuration/"
+        accessed: "2026-12-29"
+      - url: "https://github.com/erlang/rebar3/blob/db3bb9f63e67b2a2c6ec1da29a14e13f6388071f/apps/rebar/src/rebar_dir.erl#L139-L166"
+        accessed: "2026-12-29"
+      - url: "https://github.com/erlang/rebar3/blob/db3bb9f63e67b2a2c6ec1da29a14e13f6388071f/apps/rebar/src/rebar_dir.erl#L191-L199"
+        accessed: "2026-12-29"
+      - url: "https://github.com/erlang/otp/blob/601a012837ea0a5c8095bf24223132824177124d/erts/etc/common/erlexec.c#L1623-L1646"
+        accessed: "2026-12-29"
+
+  - id: erlang.rebar3-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cache/rebar3"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Rebar3 套件與全域外掛快取（Erlang）
+        purpose: Rebar3（Erlang 程式語言的專案建置工具）的全域快取，存放下載的套件（可重複使用的程式碼）、套件索引與全域外掛（擴充功能）。
+        if_deleted: 套件與全域外掛需要重新下載與建置，建置會比較久並需要網路連線。
+        advice: 全域設定與登入金鑰放在使用者資料夾的 .config/rebar3，不在這裡。
+      en:
+        name: Rebar3 Package and Global Plugin Cache (Erlang)
+        purpose: The global cache of Rebar3, a project build tool for the Erlang programming language. It stores downloaded packages (reusable code), the package index, and global plugins (added features).
+        if_deleted: Packages and global plugins have to be downloaded and built again, so builds take longer and need a network connection.
+        advice: Global settings and sign-in keys are in .config/rebar3 in the user folder, not here.
+    sources:
+      - url: "https://github.com/erlang/rebar3/blob/db3bb9f63e67b2a2c6ec1da29a14e13f6388071f/apps/rebar/src/rebar_dir.erl#L168-L172"
+        accessed: "2026-12-29"
+      - url: "https://github.com/erlang/rebar3/blob/db3bb9f63e67b2a2c6ec1da29a14e13f6388071f/apps/rebar/src/rebar_packages.erl#L158-L175"
+        accessed: "2026-12-29"
+      - url: "https://github.com/erlang/rebar3/blob/db3bb9f63e67b2a2c6ec1da29a14e13f6388071f/apps/rebar/src/rebar_prv_local_install.erl#L42-L56"
+        accessed: "2026-12-29"
+      - url: "https://github.com/erlang/rebar3/blob/db3bb9f63e67b2a2c6ec1da29a14e13f6388071f/apps/rebar/src/rebar3.erl#L454-L475"
+        accessed: "2026-12-29"
+      - url: "https://github.com/erlang/rebar3/blob/db3bb9f63e67b2a2c6ec1da29a14e13f6388071f/apps/rebar/src/rebar_plugins.erl#L119-L150"
+        accessed: "2026-12-29"
+      - url: "https://github.com/erlang/rebar3/blob/db3bb9f63e67b2a2c6ec1da29a14e13f6388071f/apps/rebar/src/rebar_prv_plugins.erl#L39-L41"
+        accessed: "2026-12-29"
+
+  - id: ocaml.opam-root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/opam"
+        - "{UserProfile}/.opam"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: opam 根目錄（OCaml）
+        purpose: opam（OCaml 程式語言的套件管理工具）存放所有資料的地方，包含設定、套件來源清單，以及一組或多組獨立的 OCaml 環境。每組環境各有自己的編譯器（把程式碼轉成可執行程式的工具）與套件。
+        if_deleted: 這裡的 OCaml 環境、編譯器與套件全部無法使用，需重新初始化 opam 並重新安裝。沒有另外記錄的環境組成與自訂設定會遺失。
+        advice: Windows 版 opam 若發現使用者資料夾已有 .opam 就會沿用，否則使用本機應用程式資料夾的 opam。直接建立在專案資料夾內的環境（_opam）不在這裡，但仍依賴這裡的資料運作。
+      en:
+        name: opam Root (OCaml)
+        purpose: Where opam, the package manager for the OCaml programming language, keeps all its data. This includes settings, the list of package sources, and one or more separate OCaml environments, each with its own compiler (the tool that turns code into runnable programs) and packages.
+        if_deleted: All OCaml environments, compilers, and packages here stop working. opam has to be initialized and everything installed again. Custom settings and the makeup of environments not recorded elsewhere are lost.
+        advice: On Windows, opam keeps using .opam in the user folder if it already exists, and otherwise uses opam in the local application data folder. Environments created directly inside a project folder (_opam) are not here, but they still depend on the data here.
+    sources:
+      - url: "https://github.com/ocaml/opam/blob/c7b38a1a893cdfa461dbdb6f0fc1314a8199da2f/src/state/opamStateConfig.ml#L83-L97"
+        accessed: "2026-12-29"
+      - url: "https://opam.ocaml.org/doc/Manual.html"
+        accessed: "2026-12-29"
+
+  - id: racket.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Racket"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Racket 使用者設定與套件
+        purpose: Racket（一種程式語言與其開發工具）的使用者資料夾，存放偏好設定，以及只為目前使用者安裝的套件（可重複使用的程式碼）與擴充功能。
+        if_deleted: 個人偏好設定會遺失，用到這些套件的 Racket 程式要等套件重新安裝後才能執行。
+        advice: 安裝給所有使用者的套件和 Racket 程式本身通常在其他位置。套件資料夾可用 PLTADDONDIR 環境變數（影響程式預設位置的系統設定）更改。
+      en:
+        name: Racket User Settings and Packages
+        purpose: The user folder of Racket, a programming language and its development tools. It stores preferences, along with packages (reusable code) and extensions installed only for the current user.
+        if_deleted: Personal preferences are lost, and Racket programs that use these packages cannot run until the packages are installed again.
+        advice: Packages installed for all users and the Racket program itself are usually elsewhere. The package folder can be changed with the PLTADDONDIR environment variable (a system setting that affects default program locations).
+    sources:
+      - url: "https://docs.racket-lang.org/reference/Filesystem.html"
+        accessed: "2026-12-29"
+      - url: "https://github.com/racket/racket/blob/8a086c84dd33ff45cd891168d87b6749433e9dfa/pkgs/racket-doc/scribblings/reference/filesystem.scrbl#L55-L73"
+        accessed: "2026-12-29"
+      - url: "https://github.com/racket/racket/blob/8a086c84dd33ff45cd891168d87b6749433e9dfa/pkgs/racket-doc/scribblings/reference/filesystem.scrbl#L142-L159"
+        accessed: "2026-12-29"
+
+  - id: thonny.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Thonny"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Thonny 設定、外掛與紀錄
+        purpose: Thonny（適合初學者的 Python 程式編輯器）的使用者資料夾，存放偏好設定、另外安裝的外掛（擴充功能）、程式紀錄，也可能有操作歷程與存取服務用的機密資料。
+        if_deleted: Thonny 會回到預設狀態，外掛需要重新安裝。原有的紀錄、操作歷程與機密資料會遺失。
+        advice: 使用者自己寫的 Python 程式存在當初選擇的位置，通常不在這裡。可攜版（不需安裝、可放在隨身碟執行的版本）把資料放在程式旁邊。
+      en:
+        name: Thonny Settings, Plugins, and Logs
+        purpose: The user folder of Thonny, a Python code editor suited to beginners. It stores preferences, separately installed plugins (added features), and program logs. It may also contain activity history and secrets used to access services.
+        if_deleted: Thonny returns to its default state, and plugins have to be installed again. Existing logs, activity history, and secrets are lost.
+        advice: Python programs written by the user are saved where the user chose and are usually not here. The portable version (one that runs without installation, for example from a USB drive) keeps its data next to the program.
+    sources:
+      - url: "https://github.com/thonny/thonny/blob/65ce73cf4a9f50dc77491e7e261f9d478568cd00/thonny/__init__.py#L332-L359"
+        accessed: "2026-12-29"
+      - url: "https://github.com/thonny/thonny/blob/65ce73cf4a9f50dc77491e7e261f9d478568cd00/thonny/__init__.py#L204-L209"
+        accessed: "2026-12-29"
+      - url: "https://github.com/thonny/thonny/blob/65ce73cf4a9f50dc77491e7e261f9d478568cd00/thonny/__init__.py#L310-L311"
+        accessed: "2026-12-29"
+      - url: "https://github.com/thonny/thonny/blob/65ce73cf4a9f50dc77491e7e261f9d478568cd00/thonny/workbench.py#L407-L408"
+        accessed: "2026-12-29"
+      - url: "https://github.com/thonny/thonny/blob/65ce73cf4a9f50dc77491e7e261f9d478568cd00/thonny/plugins/event_logging.py#L264"
+        accessed: "2026-12-29"
+
+  - id: luarocks.user-tree
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/luarocks"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LuaRocks 使用者套件與設定
+        purpose: LuaRocks（Lua 程式語言的套件管理工具）的使用者資料夾，存放只為目前使用者安裝的套件（可重複使用的程式碼）與工具，以及個人設定檔。如果曾用它發布套件，上傳用的設定與金鑰也可能在這裡。
+        if_deleted: 用到這些套件的 Lua 程式與工具無法執行，直到重新安裝為止。個人設定與上傳用的金鑰會遺失。
+        advice: 安裝給所有使用者的套件放在其他位置。需要編譯（把程式碼轉成可執行程式）的套件，重新安裝時可能還要準備編譯工具。
+      en:
+        name: LuaRocks User Packages and Settings
+        purpose: The user folder of LuaRocks, the package manager for the Lua programming language. It stores packages (reusable code) and tools installed only for the current user, along with the personal settings file. If it has been used to publish packages, upload settings and keys may also be here.
+        if_deleted: Lua programs and tools that use these packages cannot run until the packages are installed again. Personal settings and upload keys are lost.
+        advice: Packages installed for all users are elsewhere. Packages that need compiling (turning code into runnable programs) may also require build tools when they are installed again.
+    sources:
+      - url: "https://github.com/luarocks/luarocks/blob/85bfe36c812465b2f377877939d884a4db829a25/src/luarocks/core/cfg.lua#L721-L724"
+        accessed: "2026-12-29"
+      - url: "https://github.com/luarocks/luarocks/blob/85bfe36c812465b2f377877939d884a4db829a25/src/luarocks/core/cfg.lua#L774-L778"
+        accessed: "2026-12-29"
+      - url: "https://github.com/luarocks/luarocks/blob/85bfe36c812465b2f377877939d884a4db829a25/src/luarocks/core/cfg.lua#L817-L820"
+        accessed: "2026-12-29"
+      - url: "https://github.com/luarocks/luarocks/blob/85bfe36c812465b2f377877939d884a4db829a25/src/luarocks/upload/api.lua#L42-L54"
+        accessed: "2026-12-29"
+
+  - id: processing.sketchbook
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Processing"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Processing 作品與函式庫
+        purpose: Processing（以程式創作圖像、動畫與互動作品的開發工具）的預設作品資料夾，存放使用者撰寫的程式作品。另外安裝的函式庫（可重複使用的程式碼）、工具、模式與範例也放在這裡的子資料夾。
+        if_deleted: 只存在這裡的作品會遺失。用到這些函式庫的作品，要等函式庫重新安裝後才能執行。
+        advice: 作品資料夾的位置可以在 Processing 的偏好設定中更改，因此作品也可能在別處。自行修改或手動放入的函式庫不一定能重新取得。
+      en:
+        name: Processing Sketches and Libraries
+        purpose: The default sketchbook folder of Processing, a development tool for creating images, animations, and interactive works with code. It stores sketches (programs) written by the user. Additional libraries (reusable code), tools, modes, and examples are also installed in its subfolders.
+        if_deleted: Sketches stored only here are lost. Sketches that use these libraries cannot run until the libraries are installed again.
+        advice: The sketchbook location can be changed in the Processing preferences, so sketches may also be elsewhere. Libraries that were modified or added by hand may not be available again.
+    sources:
+      - url: "https://github.com/processing/processing4/blob/60b5ec530ead2ea63bcfb7b3ca67ef46a2c7f65d/app/src/processing/app/platform/WindowsPlatform.java#L371-L382"
+        accessed: "2026-12-29"
+      - url: "https://github.com/processing/processing4/blob/60b5ec530ead2ea63bcfb7b3ca67ef46a2c7f65d/app/src/processing/app/Base.java#L2298-L2336"
+        accessed: "2026-12-29"
+
+  - id: vfox.user-home
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.vfox"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: vfox 語言版本與設定
+        purpose: vfox（管理多種程式語言與開發工具版本的工具）的使用者資料夾，存放已安裝的各版本開發工具、外掛（擴充功能）、版本選擇與個人設定。
+        if_deleted: 透過 vfox 安裝的語言與工具無法使用，外掛和各版本需要重新安裝。個人設定與全域版本選擇會遺失。
+        advice: 已安裝的版本預設放在 cache 子資料夾，雖然名稱是快取，實際上是正在使用的開發工具。舊版曾使用 .version-fox，若其中已有 vfox 資料時新版仍會沿用。安裝位置可以在設定中更改。
+      en:
+        name: vfox Language Versions and Settings
+        purpose: The user folder of vfox, a tool that manages versions of many programming languages and development tools. It stores the installed versions, plugins (added features), version choices, and personal settings.
+        if_deleted: Languages and tools installed through vfox stop working, and plugins and versions have to be installed again. Personal settings and global version choices are lost.
+        advice: Installed versions are in the cache subfolder by default. Despite its name, it holds the development tools in use. Older releases used .version-fox, which newer versions still keep using when it contains vfox data. The install location can be changed in the settings.
+    sources:
+      - url: "https://github.com/version-fox/vfox/blob/2ef97fd4337eccadcee7ba2d0acc94bbbf3040f0/internal/pathmeta/path_meta.go#L76-L83"
+        accessed: "2026-12-29"
+      - url: "https://github.com/version-fox/vfox/blob/2ef97fd4337eccadcee7ba2d0acc94bbbf3040f0/internal/pathmeta/path_meta.go#L124-L151"
+        accessed: "2026-12-29"
+      - url: "https://github.com/version-fox/vfox/blob/2ef97fd4337eccadcee7ba2d0acc94bbbf3040f0/internal/pathmeta/path_meta.go#L169-L195"
+        accessed: "2026-12-29"
+      - url: "https://vfox.dev/guides/configuration.html"
+        accessed: "2026-12-29"
+
+  - id: nodejs.yarn-berry-global
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Yarn/Berry"
+    facts:
+      required_by: program
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 新版 Yarn 共用快取（Berry）
+        purpose: 新版 Yarn（JavaScript 套件管理工具，第 2 版以後）的共用資料夾，存放各專案共用的已下載套件（可重複使用的程式碼）、套件資訊快取，以及使用統計與提示紀錄（telemetry.json）。
+        if_deleted: 採用 Plug'n'Play（不建立 node_modules、直接從快取讀取套件的安裝方式）的專案可能無法執行，直到在該專案重新安裝套件為止。其他專案下次安裝時需要重新下載，會比較久並需要網路連線；使用統計紀錄也會消失。
+        advice: 即使專案有自己的快取資料夾，在預設開啟全域鏡像（enableMirror）時仍可能在這裡保留副本。已從網路下架的套件不一定能重新取得。
+      en:
+        name: Modern Yarn Shared Cache (Berry)
+        purpose: The shared folder of modern Yarn (a JavaScript package manager, version 2 onward). It stores downloaded packages (reusable code) shared by different projects, cached package information, and usage telemetry records (telemetry.json).
+        if_deleted: Projects that use Plug'n'Play (an install method that reads packages directly from the cache instead of creating node_modules) may fail to run until packages are installed again in that project. Other projects have to download packages again on the next install, which takes longer and needs a network connection, and telemetry records are lost.
+        advice: Even when a project keeps its own cache folder, copies may still be stored here by default when global mirroring (enableMirror) is enabled. Packages withdrawn from the internet may not be available again.
+    sources:
+      - url: "https://github.com/yarnpkg/berry/blob/195744d1cae6ff97a12374f0d8c1694f6b7ef8a5/packages/yarnpkg-core/sources/folderUtils.ts#L4-L8"
+        accessed: "2026-12-29"
+      - url: "https://github.com/yarnpkg/berry/blob/195744d1cae6ff97a12374f0d8c1694f6b7ef8a5/packages/yarnpkg-core/sources/Configuration.ts#L405-L409"
+        accessed: "2026-12-29"
+      - url: "https://github.com/yarnpkg/berry/blob/195744d1cae6ff97a12374f0d8c1694f6b7ef8a5/packages/yarnpkg-core/sources/Configuration.ts#L1416-L1417"
+        accessed: "2026-12-29"
+      - url: "https://github.com/yarnpkg/berry/blob/195744d1cae6ff97a12374f0d8c1694f6b7ef8a5/packages/plugin-pnp/sources/PnpLinker.ts#L166-L175"
+        accessed: "2026-12-29"
+      - url: "https://github.com/yarnpkg/berry/blob/195744d1cae6ff97a12374f0d8c1694f6b7ef8a5/packages/yarnpkg-pnp/sources/loader/makeApi.ts#L841-L862"
+        accessed: "2026-12-29"
+      - url: "https://github.com/yarnpkg/berry/blob/195744d1cae6ff97a12374f0d8c1694f6b7ef8a5/packages/yarnpkg-core/sources/TelemetryManager.ts#L209-L247"
+        accessed: "2026-12-29"
+      - url: "https://github.com/yarnpkg/berry/blob/195744d1cae6ff97a12374f0d8c1694f6b7ef8a5/packages/plugin-npm/sources/npmHttpUtils.ts#L328"
+        accessed: "2026-12-29"
+      - url: "https://yarnpkg.com/features/pnp"
+        accessed: "2026-12-29"
+      - url: "https://yarnpkg.com/features/caching"
+        accessed: "2026-12-29"
+
+  - id: perl.cpanminus-work
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/.cpanm"
+    facts:
+      required_by: none
+      user_data: false
+      recovery: impossible
+    text:
+      zh-TW:
+        name: cpanminus 工作區與安裝紀錄（.cpanm）
+        purpose: cpanminus（安裝 Perl 程式語言模組的工具，模組是可重複使用的程式碼）的工作資料夾，存放安裝時解開並建置的暫時內容、下載的模組原始檔與安裝紀錄。
+        if_deleted: 先前的安裝紀錄會遺失，無法重新產生，之後較難查出過去安裝失敗的原因。下次安裝模組時會建立新的工作內容。
+        advice: 已安裝完成的 Perl 模組在其他位置。cpanminus 預設會在執行後移除超過 7 天的工作內容。安裝進行中時，這裡的檔案正在使用。
+      en:
+        name: cpanminus Work Area and Install Logs (.cpanm)
+        purpose: The work folder of cpanminus, a tool that installs modules (reusable code) for the Perl programming language. It stores temporary content unpacked and built during installation, downloaded module source files, and install logs.
+        if_deleted: Earlier install logs are lost and cannot be produced again, making it harder to find out why a past installation failed. New work content is created the next time a module is installed.
+        advice: Perl modules that finished installing are elsewhere. By default, cpanminus removes work content older than 7 days after it runs. Files here are in use while an installation is in progress.
+    sources:
+      - url: "https://github.com/miyagawa/cpanminus/blob/4980ecd647bf21ab6c3fafc2c4bae29000d6c19b/Menlo-Legacy/lib/Menlo/CLI/Compat.pm#L32-L45"
+        accessed: "2026-12-29"
+      - url: "https://github.com/miyagawa/cpanminus/blob/4980ecd647bf21ab6c3fafc2c4bae29000d6c19b/Menlo-Legacy/lib/Menlo/CLI/Compat.pm#L86"
+        accessed: "2026-12-29"
+      - url: "https://github.com/miyagawa/cpanminus/blob/4980ecd647bf21ab6c3fafc2c4bae29000d6c19b/Menlo-Legacy/lib/Menlo/CLI/Compat.pm#L381-L415"
+        accessed: "2026-12-29"
+      - url: "https://github.com/miyagawa/cpanminus/blob/4980ecd647bf21ab6c3fafc2c4bae29000d6c19b/Menlo-Legacy/lib/Menlo/CLI/Compat.pm#L543-L551"
+        accessed: "2026-12-29"
+      - url: "https://github.com/miyagawa/cpanminus/blob/4980ecd647bf21ab6c3fafc2c4bae29000d6c19b/Menlo-Legacy/lib/Menlo/CLI/Compat.pm#L2579-L2600"
+        accessed: "2026-12-29"
+
+  - id: mypy.project-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.mypy_cache"
+      exclude_paths:
+        - "{Windows}/.mypy_cache"
+        - "{Windows}/*/.mypy_cache"
+        - "{Windows}/*/*/.mypy_cache"
+        - "{Windows}/*/*/*/.mypy_cache"
+        - "{Windows}/*/*/*/*/.mypy_cache"
+        - "{ProgramFiles}/.mypy_cache"
+        - "{ProgramFiles}/*/.mypy_cache"
+        - "{ProgramFiles}/*/*/.mypy_cache"
+        - "{ProgramFiles}/*/*/*/.mypy_cache"
+        - "{ProgramFiles}/*/*/*/*/.mypy_cache"
+        - "{ProgramFilesX86}/.mypy_cache"
+        - "{ProgramFilesX86}/*/.mypy_cache"
+        - "{ProgramFilesX86}/*/*/.mypy_cache"
+        - "{ProgramFilesX86}/*/*/*/.mypy_cache"
+        - "{ProgramFilesX86}/*/*/*/*/.mypy_cache"
+        - "{ProgramData}/.mypy_cache"
+        - "{ProgramData}/*/.mypy_cache"
+        - "{ProgramData}/*/*/.mypy_cache"
+        - "{ProgramData}/*/*/*/.mypy_cache"
+        - "{ProgramData}/*/*/*/*/.mypy_cache"
+      self_contains: ["CACHEDIR.TAG"]
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: mypy 檢查快取（.mypy_cache）
+        purpose: mypy（檢查 Python 程式碼中資料型別是否用錯的工具）自動產生的快取，保存先前的分析結果，讓下次只需重新檢查有變動的部分。
+        if_deleted: 下次執行 mypy 時會重新產生，那次檢查可能比較久。
+        advice: Python 原始碼和 mypy 設定檔不在這裡。快取位置可以更改，因此專案中不一定有這個資料夾。
+      en:
+        name: mypy Check Cache (.mypy_cache)
+        purpose: A cache created automatically by mypy, a tool that checks Python code for misused data types. It keeps earlier analysis results so that the next run only has to recheck what changed.
+        if_deleted: It is created again the next time mypy runs, and that check may take longer.
+        advice: Python source code and mypy settings files are not here. The cache location can be changed, so a project may not have this folder.
+    sources:
+      - url: "https://mypy.readthedocs.io/en/stable/command_line.html"
+        accessed: "2026-12-29"
+      - url: "https://github.com/python/mypy/blob/557171cc82f67a3c6d4d4ebecfbdc74ff9122f34/mypy/build.py#L580-L582"
+        accessed: "2026-12-29"
+      - url: "https://github.com/python/mypy/blob/557171cc82f67a3c6d4d4ebecfbdc74ff9122f34/mypy/build.py#L2072-L2085"
+        accessed: "2026-12-29"
+
+  - id: pytest.project-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "**/.pytest_cache"
+      exclude_paths:
+        - "{Windows}/.pytest_cache"
+        - "{Windows}/*/.pytest_cache"
+        - "{Windows}/*/*/.pytest_cache"
+        - "{Windows}/*/*/*/.pytest_cache"
+        - "{Windows}/*/*/*/*/.pytest_cache"
+        - "{ProgramFiles}/.pytest_cache"
+        - "{ProgramFiles}/*/.pytest_cache"
+        - "{ProgramFiles}/*/*/.pytest_cache"
+        - "{ProgramFiles}/*/*/*/.pytest_cache"
+        - "{ProgramFiles}/*/*/*/*/.pytest_cache"
+        - "{ProgramFilesX86}/.pytest_cache"
+        - "{ProgramFilesX86}/*/.pytest_cache"
+        - "{ProgramFilesX86}/*/*/.pytest_cache"
+        - "{ProgramFilesX86}/*/*/*/.pytest_cache"
+        - "{ProgramFilesX86}/*/*/*/*/.pytest_cache"
+        - "{ProgramData}/.pytest_cache"
+        - "{ProgramData}/*/.pytest_cache"
+        - "{ProgramData}/*/*/.pytest_cache"
+        - "{ProgramData}/*/*/*/.pytest_cache"
+        - "{ProgramData}/*/*/*/*/.pytest_cache"
+      self_contains: ["CACHEDIR.TAG"]
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: pytest 測試快取（.pytest_cache）
+        purpose: pytest（執行 Python 自動化測試的工具）自動產生的快取，記錄上次哪些測試失敗等狀態，方便下次優先或只重跑那些測試。pytest 的外掛（擴充功能）也可能在這裡跨次保存資料。
+        if_deleted: 下次執行 pytest 時會建立新的快取；先前失敗的測試清單以及外掛保存在這裡的資料不一定能恢復。
+        advice: 測試程式碼和 pytest 設定檔不在這裡。快取位置可以更改，因此專案中不一定有這個資料夾。
+      en:
+        name: pytest Test Cache (.pytest_cache)
+        purpose: A cache created automatically by pytest, a tool that runs automated Python tests. It records states such as which tests failed last time, so that the next run can start with or be limited to those tests. pytest plugins (added features) may also persist data here across runs.
+        if_deleted: The next pytest run creates a new cache, while the previous failed-test list and any data stored here by plugins may not be recoverable.
+        advice: Test code and pytest settings files are not here. The cache location can be changed, so a project may not have this folder.
+    sources:
+      - url: "https://docs.pytest.org/en/stable/how-to/cache.html"
+        accessed: "2026-12-29"
+      - url: "https://github.com/pytest-dev/pytest/blob/4d8466c895b2fb71976c5b3c263d0bdc64fdb3e2/src/_pytest/cacheprovider.py#L38-L56"
+        accessed: "2026-12-29"
+      - url: "https://github.com/pytest-dev/pytest/blob/4d8466c895b2fb71976c5b3c263d0bdc64fdb3e2/src/_pytest/cacheprovider.py#L195-L213"
+        accessed: "2026-12-29"
+      - url: "https://github.com/pytest-dev/pytest/blob/4d8466c895b2fb71976c5b3c263d0bdc64fdb3e2/src/_pytest/cacheprovider.py#L267-L276"
+        accessed: "2026-12-29"
+      - url: "https://github.com/pytest-dev/pytest/blob/4d8466c895b2fb71976c5b3c263d0bdc64fdb3e2/src/_pytest/cacheprovider.py#L453-L462"
+        accessed: "2026-12-29"

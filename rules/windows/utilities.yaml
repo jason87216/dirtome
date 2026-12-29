@@ -1426,3 +1426,665 @@ rules:
         accessed: "2026-12-23"
       - url: "https://github.com/ramensoftware/windhawk/blob/929b711c063b7b976b3e1727bde30dd34823e68c/src/windhawk/app/storage_manager.cpp#L162-L172"
         accessed: "2026-12-23"
+
+  - id: nvda.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/nvda"
+        - "{LocalAppData}/nvda"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NVDA 螢幕閱讀器設定與附加元件
+        purpose: 螢幕閱讀器 NVDA（把畫面內容唸出來或轉成點字的無障礙工具）安裝版的使用者資料夾，存放個人設定、不同情境的設定組、自訂的發音字典與按鍵操作，以及已安裝的附加元件。
+        if_deleted: 語音、點字與鍵盤操作等個人設定，以及自訂字典和附加元件會遺失，沒有備份時需要重新設定與安裝。
+        advice: 依靠 NVDA 操作電腦的人，可能會因設定改變而一時難以使用電腦。預設位置在漫遊資料夾，系統管理者可以改成放在本機資料夾。免安裝版把設定放在自己的程式資料夾。
+      en:
+        name: NVDA Screen Reader Settings & Add-ons
+        purpose: The user folder for the installed version of NVDA, a screen reader (an accessibility tool that reads the screen aloud or sends it to a braille display). It holds personal settings, sets of settings for different situations, custom pronunciation dictionaries and key assignments, and installed add-ons.
+        if_deleted: Personal settings for speech, braille and keyboard use are lost, along with custom dictionaries and add-ons. Without a backup they have to be set up and installed again.
+        advice: People who rely on NVDA to use the computer may find it hard to operate for a while after the settings change. The default location is the roaming folder, and a system administrator can switch it to the local folder. Portable copies keep their settings in their own program folder.
+    sources:
+      - url: "https://github.com/nvaccess/nvda/blob/546abb2e154f94c2fdba4d543a3896417cfe0646/user_docs/en/userGuide.md?plain=1#L6561"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nvaccess/nvda/blob/546abb2e154f94c2fdba4d543a3896417cfe0646/user_docs/en/userGuide.md?plain=1#L6682"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nvaccess/nvda/blob/546abb2e154f94c2fdba4d543a3896417cfe0646/source/NVDAState.py#L22-L103"
+        accessed: "2026-12-28"
+      - url: "https://github.com/nvaccess/nvda/blob/546abb2e154f94c2fdba4d543a3896417cfe0646/source/config/__init__.py#L174-L208"
+        accessed: "2026-12-28"
+
+  - id: screentogif.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/ScreenToGif"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ScreenToGif 錄影工具設定
+        purpose: 螢幕錄影與動畫編輯工具 ScreenToGif 的設定資料夾，偏好設定存放在其中的 Settings.xaml 檔案。
+        if_deleted: 放在這裡的個人偏好設定會遺失。若這裡與程式所在資料夾都沒有設定檔，程式下次啟動時會建立空白的設定檔並使用預設值；若程式旁邊另有一份設定檔，仍可使用那一份設定。
+        advice: 如果程式所在的資料夾裡另有一份設定檔，ScreenToGif 也會讀取那一份。錄影暫存檔的預設位置在系統暫存資料夾，不在這裡。
+      en:
+        name: ScreenToGif Recorder Settings
+        purpose: The settings folder for ScreenToGif, a screen recorder and animation editor. Preferences are kept in the Settings.xaml file inside it.
+        if_deleted: Personal preferences kept here are lost. If neither this folder nor the program folder has a settings file, the program creates an empty settings file the next time it starts and uses default values. If a settings file exists next to the program, those settings can still be used.
+        advice: If there is another settings file in the folder that holds the program, ScreenToGif reads that one too. Temporary recording files are kept in the system temporary folder by default, not here.
+    sources:
+      - url: "https://github.com/NickeManarin/ScreenToGif/blob/a4d0a67c2131cd048ceec86cd40afc2f1a06f2fd/ScreenToGif.Util/Settings/UserSettings.cs#L50-L96"
+        accessed: "2026-12-28"
+      - url: "https://github.com/NickeManarin/ScreenToGif/blob/a4d0a67c2131cd048ceec86cd40afc2f1a06f2fd/ScreenToGif.Util/Settings/UserSettings.cs#L1451-L1472"
+        accessed: "2026-12-28"
+
+  - id: picgo.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/picgo"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PicGo 圖片上傳設定與相簿
+        purpose: 圖片上傳工具 PicGo 的資料夾，存放設定檔、圖床（存放圖片並提供網址的服務）的帳號設定、已上傳圖片的相簿紀錄，以及已安裝的外掛。
+        if_deleted: 圖床帳號設定、相簿紀錄與外掛會遺失，沒有備份時需要重新設定與安裝。相簿紀錄不一定能取回。
+        advice: 設定檔可能含有圖床服務的金鑰或密碼，分享或備份時需要留意。設定檔的存放位置可以更改，更改後的資料不在這個資料夾。
+      en:
+        name: PicGo Image Upload Settings & Album
+        purpose: The data folder for PicGo, an image upload tool. It holds the settings file, account settings for image hosts (services that store pictures and give them a web address), album records of uploaded pictures, and installed plugins.
+        if_deleted: Image host account settings, album records and plugins are lost. Without a backup the settings and plugins have to be set up and installed again, and the album records may not be recoverable.
+        advice: The settings file may contain keys or passwords for image hosts, so take care when sharing or backing it up. The location of the settings file can be changed, in which case the data is not in this folder.
+    sources:
+      - url: "https://docs.picgo.app/gui/guide/config"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Molunerfinn/PicGo/blob/cca0abea616c201ca37af6d5789b65ba85b01166/src/main/utils/env.ts#L34-L36"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Molunerfinn/PicGo/blob/cca0abea616c201ca37af6d5789b65ba85b01166/src/main/apis/core/datastore/dbChecker.ts#L124-L132"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Molunerfinn/PicGo/blob/cca0abea616c201ca37af6d5789b65ba85b01166/src/main/events/picgoCoreIPC.ts#L83"
+        accessed: "2026-12-28"
+
+  - id: piclist.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/piclist"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PicList 圖片上傳設定與圖庫
+        purpose: 圖片上傳與雲端檔案管理工具 PicList 安裝版的資料夾，存放上傳設定、雲端管理設定，以及記錄本機上傳歷史的圖庫資料庫。
+        if_deleted: 各服務的帳號設定與本機的上傳紀錄會遺失，沒有備份時需要重新設定，上傳紀錄不一定能取回。
+        advice: 設定檔可能含有存取金鑰、密碼與同步用的登入資料，分享或備份時需要留意。設定位置可以更改，免安裝版則把資料放在程式旁的 data 資料夾。
+      en:
+        name: PicList Image Upload Settings & Gallery
+        purpose: The data folder for the installed version of PicList, an image upload and cloud file management tool. It holds upload settings, cloud management settings and the gallery database that records uploads made from this computer.
+        if_deleted: Account settings for each service and the local upload records are lost. Without a backup the settings have to be entered again, and the upload records may not be recoverable.
+        advice: The settings files may contain access keys, passwords and sign-in details for syncing, so take care when sharing or backing them up. The settings location can be changed, and portable copies keep their data in a data folder next to the program.
+    sources:
+      - url: "https://piclist.cn/en/configure.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/Kuingsmile/PicList/blob/60b10d88b9d832f539bad4a6d6344bce5a3552bb/src/main/apis/core/datastore/dirs.ts#L46-L91"
+        accessed: "2026-12-28"
+
+  - id: barrier.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Barrier"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Barrier 鍵盤滑鼠共用設定與憑證
+        purpose: 用一組鍵盤滑鼠操作多台電腦的工具 Barrier 的使用者資料夾，存放加密連線用的憑證（證明電腦身分的檔案）與已信任電腦的指紋（辨識憑證的代碼），也是使用者設定檔 barrier.sgc 的預設尋找位置。
+        if_deleted: 放在這裡的設定檔、憑證與已信任的電腦清單會遺失。憑證重新產生後指紋會不同，其他電腦可能需要重新確認信任才能連線。
+        advice: 所有使用者共用的設定檔放在另一個系統共用資料夾。啟動時也可以指定其他資料夾，這種情況下資料不在這裡。
+      en:
+        name: Barrier Keyboard & Mouse Sharing Settings
+        purpose: The user folder for Barrier, a tool that controls several computers with one keyboard and mouse. It holds the certificate for encrypted connections (a file that proves the identity of a computer) and the fingerprints of trusted computers (codes that identify certificates). It is also the default place Barrier looks for the user settings file barrier.sgc.
+        if_deleted: Any settings file kept here, the certificate and the list of trusted computers are lost. A newly generated certificate has a different fingerprint, so other computers may need to confirm trust again before connecting.
+        advice: The settings file shared by all users is kept in a separate system-wide folder. Another folder can also be chosen at startup, in which case the data is not here.
+    sources:
+      - url: "https://github.com/debauchee/barrier/wiki/Command-Line"
+        accessed: "2026-12-28"
+      - url: "https://github.com/debauchee/barrier/blob/653e4badeb88f61de901581667d4465d7b1e2d52/src/lib/common/win32/DataDirectories.cpp#L37-L42"
+        accessed: "2026-12-28"
+      - url: "https://github.com/debauchee/barrier/blob/653e4badeb88f61de901581667d4465d7b1e2d52/src/lib/common/DataDirectories_static.cpp#L31-L54"
+        accessed: "2026-12-28"
+      - url: "https://github.com/debauchee/barrier/blob/653e4badeb88f61de901581667d4465d7b1e2d52/src/gui/src/SslCertificate.cpp#L39-L80"
+        accessed: "2026-12-28"
+
+  - id: wiztree.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/WizTree3"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WizTree 磁碟分析工具設定
+        purpose: 磁碟空間分析工具 WizTree 安裝版的設定資料夾，設定存放在其中的 WizTree3.ini 檔案。
+        if_deleted: 個人設定會遺失，沒有備份時需要重新調整。單獨刪除這個資料夾後程式如何處理，尚未查得官方說明。
+        advice: 免安裝版把設定檔放在 WizTree 程式所在的資料夾，不使用這個位置。
+      en:
+        name: WizTree Disk Analyzer Settings
+        purpose: The settings folder for the installed version of WizTree, a disk space analysis tool. Settings are kept in the WizTree3.ini file inside it.
+        if_deleted: Personal settings are lost and have to be adjusted again without a backup. No official description was found of how the program behaves after only this folder is deleted.
+        advice: Portable copies keep the settings file in the folder that holds WizTree and do not use this location.
+    sources:
+      - url: "https://diskanalyzer.com/faq"
+        accessed: "2026-12-28"
+
+  - id: onecommander.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/OneCommander"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OneCommander 檔案管理員設定
+        purpose: 檔案管理員 OneCommander 以安裝程式（MSI）安裝的版本所用的資料夾，其中的 Settings 子資料夾存放主要設定，以及分頁、我的最愛、標籤與視窗配置等這台電腦專屬的資料。
+        if_deleted: 主要設定、分頁、我的最愛與標籤等資料會遺失，沒有備份時需要重新設定。
+        advice: 免安裝版把設定放在程式資料夾內，Microsoft Store 版則放在使用者資料夾下的 OneCommander 資料夾。
+      en:
+        name: OneCommander File Manager Settings
+        purpose: The folder used by the version of the OneCommander file manager installed with the MSI installer. Its Settings subfolder holds the main settings along with data specific to this computer, such as tabs, favorites, tags and window layout.
+        if_deleted: The main settings, tabs, favorites, tags and similar data are lost. Without a backup they have to be set up again.
+        advice: Portable copies keep their settings in the program folder. The Microsoft Store version uses a OneCommander folder in the user folder.
+    sources:
+      - url: "https://onecommander.com/help2/Migratingsettings.html"
+        accessed: "2026-12-28"
+
+  - id: far-manager.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Far Manager"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Far Manager 檔案管理員設定
+        purpose: 文字介面檔案管理員 Far Manager 的設定資料夾，存放一般設定、顏色、檔案關聯（各類檔案用什麼開啟）與外掛設定，也可能有個人安裝的外掛。
+        if_deleted: 個人設定會遺失，放在這裡的個人外掛也會一併消失，沒有備份時需要重新設定與安裝。
+        advice: 操作歷史、資料夾捷徑與快取預設放在本機資料夾下的同名資料夾。設定位置可以更改，免安裝使用時也可能放在程式資料夾內。
+      en:
+        name: Far Manager File Manager Settings
+        purpose: The settings folder for Far Manager, a text-based file manager. It holds general settings, colors, file associations (which program opens each type of file) and plugin settings, and may also hold plugins you installed for yourself.
+        if_deleted: Personal settings are lost, along with any personal plugins kept here. Without a backup they have to be set up and installed again.
+        advice: Command history, folder shortcuts and caches are kept by default in a folder of the same name under the local data folder. The settings location can be changed, and portable setups may keep it inside the program folder.
+    sources:
+      - url: "https://github.com/FarGroup/FarManager/blob/db96cc9c890083b1188f2999be4d2b48a996b070/far/Far.exe.example.ini#L7-L25"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FarGroup/FarManager/blob/db96cc9c890083b1188f2999be4d2b48a996b070/far/main.cpp#L371-L403"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FarGroup/FarManager/blob/db96cc9c890083b1188f2999be4d2b48a996b070/far/configdb.cpp#L2827-L2839"
+        accessed: "2026-12-28"
+
+  - id: far-manager.local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Far Manager"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Far Manager 歷史紀錄與捷徑
+        purpose: 文字介面檔案管理員 Far Manager 的本機資料夾，存放操作歷史、資料夾捷徑、這台電腦專屬的設定，以及外掛快取（為加快載入而保存的資料）。
+        if_deleted: 操作歷史、資料夾捷徑與這台電腦專屬的設定會遺失，沒有備份時不一定能取回。
+        advice: 這裡不只有快取，也有自己建立的資料夾捷徑。一般設定預設放在漫遊資料夾下的同名資料夾。
+      en:
+        name: Far Manager History & Shortcuts
+        purpose: The local data folder for Far Manager, a text-based file manager. It holds command history, folder shortcuts, settings specific to this computer and the plugin cache (data saved to speed up loading).
+        if_deleted: Command history, folder shortcuts and settings specific to this computer are lost and may not be recoverable without a backup.
+        advice: This folder holds more than caches, because folder shortcuts you created are kept here too. General settings are kept by default in a folder of the same name under the roaming data folder.
+    sources:
+      - url: "https://github.com/FarGroup/FarManager/blob/db96cc9c890083b1188f2999be4d2b48a996b070/far/Far.exe.example.ini#L7-L14"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FarGroup/FarManager/blob/db96cc9c890083b1188f2999be4d2b48a996b070/far/main.cpp#L383-L386"
+        accessed: "2026-12-28"
+      - url: "https://github.com/FarGroup/FarManager/blob/db96cc9c890083b1188f2999be4d2b48a996b070/far/configdb.cpp#L2801-L2839"
+        accessed: "2026-12-28"
+
+  - id: krokiet.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Qarmin/Krokiet"
+        - "{RoamingAppData}/Qarmin/Czkawka"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Krokiet／Czkawka 重複檔案工具設定
+        purpose: 重複檔案尋找工具 Krokiet 與它的舊版介面 Czkawka 的設定資料夾，存放介面設定與掃描設定。Krokiet 的多組掃描設定（例如要掃描的資料夾與篩選條件）及自訂選取規則存放在 Qarmin/Krokiet/config，舊版 Czkawka 介面設定則存放在 Qarmin/Czkawka/config。
+        if_deleted: 介面設定、掃描設定與自訂選取規則會遺失，沒有備份時需要重新設定。
+        advice: 掃描快取與日誌放在本機資料夾下的另一個位置，不在這裡。設定位置可以更改，更改後的資料不在這個資料夾。
+      en:
+        name: Krokiet / Czkawka Duplicate Finder Settings
+        purpose: The settings folder for Krokiet, a duplicate file finder, and for Czkawka, its older interface. It holds interface settings and scan settings. Krokiet keeps its scan presets (such as folders to scan and filters) and custom selection rules under Qarmin/Krokiet/config, while legacy Czkawka GUI settings are kept under Qarmin/Czkawka/config.
+        if_deleted: Interface settings, scan settings and custom selection rules are lost. Without a backup they have to be set up again.
+        advice: The scan cache and logs are kept in a separate place under the local data folder, not here. The settings location can be changed, in which case the data is not in this folder.
+    sources:
+      - url: "https://github.com/qarmin/czkawka/blob/b56755077ff886e968db99aa3f5a89a1361529f9/instructions/FAQ.md?plain=1#L196-L209"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qarmin/czkawka/blob/b56755077ff886e968db99aa3f5a89a1361529f9/instructions/INSTRUCTION.md?plain=1#L56-L66"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qarmin/czkawka/blob/b56755077ff886e968db99aa3f5a89a1361529f9/czkawka_gui/src/main.rs#L87"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qarmin/czkawka/blob/b56755077ff886e968db99aa3f5a89a1361529f9/czkawka_gui/src/saving_loading.rs#L95-L101"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qarmin/czkawka/blob/b56755077ff886e968db99aa3f5a89a1361529f9/czkawka_core/src/common/config_cache_path.rs#L121-L140"
+        accessed: "2026-12-28"
+
+  - id: czkawka.local-cache
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Qarmin/Czkawka/cache"
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Czkawka／Krokiet 掃描快取與日誌
+        purpose: 重複檔案尋找工具 Czkawka 與 Krokiet 共用的快取與執行日誌資料夾。除了掃描時算出的雜湊值（用來比對檔案內容是否相同的代碼）、縮圖與檔案資訊外，也預設將輪替保存的執行日誌（如 krokiet.log、czkawka_gui.log）與部分介面提示紀錄存在這裡。
+        if_deleted: 掃描快取會在下次掃描時從頭重新計算，使掃描時間變長；但放在同一處的歷史執行日誌會遺失，無法靠重新掃描復原。
+        advice: 這裡存放的是掃描快取與執行日誌，不是被掃描的檔案本身。介面與掃描設定放在漫遊資料夾，不在這裡。
+      en:
+        name: Czkawka / Krokiet Scan Cache & Logs
+        purpose: A folder shared by the duplicate file finders Czkawka and Krokiet for caches and runtime logs. Besides hashes worked out during scans (codes used to compare whether file contents match), thumbnails and file details, it also stores rotating log files (such as krokiet.log and czkawka_gui.log) and minor interface prompt state here by default.
+        if_deleted: The scan cache is recalculated from the beginning on the next scan, which makes it take longer. Historical log files kept in the same folder are lost and cannot be restored by rescanning.
+        advice: This folder holds scan caches and runtime logs, not the scanned files themselves. Interface and scan settings are kept in the roaming data folder, not here.
+    sources:
+      - url: "https://github.com/qarmin/czkawka/blob/b56755077ff886e968db99aa3f5a89a1361529f9/instructions/FAQ.md?plain=1#L196-L220"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qarmin/czkawka/blob/b56755077ff886e968db99aa3f5a89a1361529f9/instructions/INSTRUCTION.md?plain=1#L26-L60"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qarmin/czkawka/blob/b56755077ff886e968db99aa3f5a89a1361529f9/czkawka_core/src/common/logger.rs#L20-L66"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qarmin/czkawka/blob/b56755077ff886e968db99aa3f5a89a1361529f9/krokiet/src/main.rs#L143-L158"
+        accessed: "2026-12-28"
+      - url: "https://github.com/qarmin/czkawka/blob/b56755077ff886e968db99aa3f5a89a1361529f9/czkawka_gui/src/main.rs#L87-L128"
+        accessed: "2026-12-28"
+
+  - id: activitywatch.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/activitywatch"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ActivityWatch 使用時間紀錄
+        purpose: 自動記錄電腦使用時間的工具 ActivityWatch 的資料夾，存放歷來的活動紀錄資料庫、各元件的設定、執行紀錄與快取。
+        if_deleted: 累積的使用時間紀錄與設定會遺失，沒有備份時不一定能取回。
+        advice: 活動紀錄可能包含使用過的程式與視窗標題等個人資訊。0.14.0 版曾把部分資料誤存到漫遊資料夾下，後續版本會嘗試移回，因此漫遊資料夾中也可能留有紀錄。
+      en:
+        name: ActivityWatch Time Tracking Records
+        purpose: The data folder for ActivityWatch, a tool that automatically records how a computer is used. It holds the database of past activity, settings for each component, log files and caches.
+        if_deleted: The accumulated activity records and settings are lost and may not be recoverable without a backup.
+        advice: Activity records may include personal information such as the programs used and window titles. Version 0.14.0 mistakenly kept some data under the roaming data folder. Later versions try to move it back, so some records may still be there.
+    sources:
+      - url: "https://docs.activitywatch.net/en/latest/directories.html"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ActivityWatch/aw-core/blob/36491d46dbf3a488127497d2920e43ea56f0bb1f/aw_datastore/storages/peewee.py#L224"
+        accessed: "2026-12-28"
+
+  - id: super-productivity.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/superProductivity"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Super Productivity 待辦與工時資料
+        purpose: 待辦事項與工時管理工具 Super Productivity 的資料夾，存放任務、設定、自訂外觀，以及程式自動建立的備份。
+        if_deleted: 本機的任務、工時紀錄與設定會遺失。自動備份預設也在這個資料夾內，會一併消失。
+        advice: 另外匯出的備份或已設定的同步服務，可能是取回資料的途徑。Microsoft Store 版可能使用不同的位置。
+      en:
+        name: Super Productivity Tasks & Time Records
+        purpose: The data folder for Super Productivity, a to-do and time tracking tool. It holds tasks, settings, a custom theme and the backups the program creates automatically.
+        if_deleted: Tasks, time records and settings on this computer are lost. Automatic backups are also kept in this folder by default, so they are lost with it.
+        advice: A backup exported elsewhere or a sync service you set up may be a way to get the data back. The Microsoft Store version may use a different location.
+    sources:
+      - url: "https://github.com/johannesjo/super-productivity/blob/ba2e1dbcba93d3192a746656177fca0f7d3f9322/docs/wiki/3.06-User-Data.md?plain=1#L27-L80"
+        accessed: "2026-12-28"
+      - url: "https://github.com/johannesjo/super-productivity/blob/ba2e1dbcba93d3192a746656177fca0f7d3f9322/electron/backup.ts#L27"
+        accessed: "2026-12-28"
+
+  - id: stretchly.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Stretchly"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Stretchly 休息提醒設定
+        purpose: 定時休息提醒工具 Stretchly 的資料夾，存放提醒時間等偏好設定，以及自己放入的圖片與音效。
+        if_deleted: 偏好設定與自己放入的圖片、音效會遺失。程式會重新建立所需的資料夾並使用預設值，但不會帶回原本的內容。
+        advice: 免安裝版把資料放在程式旁的 Data 資料夾，Microsoft Store 版則使用 Windows 套件專屬的位置。
+      en:
+        name: Stretchly Break Reminder Settings
+        purpose: The data folder for Stretchly, a tool that reminds you to take breaks. It holds preferences such as reminder times, along with images and sounds you added yourself.
+        if_deleted: Preferences and any images and sounds you added are lost. The program creates the folders it needs again and uses default values, but it does not bring back the previous content.
+        advice: Portable copies keep their data in a Data folder next to the program, and the Microsoft Store version uses a location specific to its Windows package.
+    sources:
+      - url: "https://github.com/hovancik/stretchly/blob/7b93fcdc3cb31ad947cfc61de3a3dda28f77a081/package.json#L2"
+        accessed: "2026-12-28"
+      - url: "https://github.com/hovancik/stretchly/blob/7b93fcdc3cb31ad947cfc61de3a3dda28f77a081/app/main.js#L99-L105"
+        accessed: "2026-12-28"
+      - url: "https://github.com/hovancik/stretchly/blob/7b93fcdc3cb31ad947cfc61de3a3dda28f77a081/app/main.js#L285-L287"
+        accessed: "2026-12-28"
+      - url: "https://github.com/hovancik/stretchly/blob/7b93fcdc3cb31ad947cfc61de3a3dda28f77a081/app/main.js#L526-L542"
+        accessed: "2026-12-28"
+      - url: "https://github.com/hovancik/stretchly/blob/7b93fcdc3cb31ad947cfc61de3a3dda28f77a081/app/main.js#L1828-L1836"
+        accessed: "2026-12-28"
+      - url: "https://github.com/hovancik/stretchly/blob/7b93fcdc3cb31ad947cfc61de3a3dda28f77a081/README.md?plain=1#L281-L323"
+        accessed: "2026-12-28"
+
+  - id: pdf-arranger.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/pdfarranger"
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PDF Arranger 頁面整理工具設定
+        purpose: PDF 頁面合併與重新排序工具 PDF Arranger 安裝版的設定資料夾，config.ini 檔案記錄視窗大小、語言、佈景主題、列印選項與自訂快速鍵等偏好。
+        if_deleted: 個人偏好與自訂快速鍵會遺失。程式會重新建立資料夾並使用預設值，但不會帶回原本的設定。
+        advice: 這個設定檔記錄的是偏好，編輯後的 PDF 文件存放在使用者自己選擇的位置。
+      en:
+        name: PDF Arranger Page Tool Settings
+        purpose: The settings folder for the installed version of PDF Arranger, a tool for merging and reordering PDF pages. Its config.ini file records preferences such as window size, language, theme, print options and custom keyboard shortcuts.
+        if_deleted: Personal preferences and custom keyboard shortcuts are lost. The program creates the folder again and uses default values, but it does not bring back the previous settings.
+        advice: This settings file records preferences. PDF documents you edit are saved wherever you choose.
+    sources:
+      - url: "https://github.com/pdfarranger/pdfarranger/wiki/User-Manual"
+        accessed: "2026-12-28"
+      - url: "https://github.com/pdfarranger/pdfarranger/blob/086de613894ad0ba34826719e4c6f8493f9b90df/pdfarranger/config.py#L135-L172"
+        accessed: "2026-12-28"
+
+  - id: actual-budget.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Actual"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Actual Budget 記帳軟體程式資料
+        purpose: 記帳與預算軟體 Actual Budget 桌面版的程式資料夾，存放整體設定。使用內建的同步伺服器（讓多台裝置共用帳本的服務）時，伺服器資料與帳本檔案預設也放在這裡。
+        if_deleted: 程式設定會遺失。如果用這台電腦當同步伺服器，存放在這裡的伺服器資料與帳本檔案也會遺失。
+        advice: 桌面版的本機帳本預設放在「文件」資料夾下的 Actual 資料夾，與這裡是不同的位置。
+      en:
+        name: Actual Budget Program Data
+        purpose: The program data folder for the desktop version of Actual Budget, a personal finance and budgeting app. It holds overall settings. If the built-in sync server (a service that shares budgets between devices) is used, the server data and budget files are kept here by default too.
+        if_deleted: Program settings are lost. If this computer acts as the sync server, the server data and budget files kept here are lost as well.
+        advice: Local budgets for the desktop version are kept by default in the Actual folder under Documents, which is a different location.
+    sources:
+      - url: "https://github.com/actualbudget/actual/blob/b0ce4120ab3ffdd8c50d4d4de9d15eea4e2ddbe9/packages/desktop-electron/package.json#L140"
+        accessed: "2026-12-28"
+      - url: "https://github.com/actualbudget/actual/blob/b0ce4120ab3ffdd8c50d4d4de9d15eea4e2ddbe9/packages/desktop-electron/index.ts#L78-L84"
+        accessed: "2026-12-28"
+      - url: "https://github.com/actualbudget/actual/blob/b0ce4120ab3ffdd8c50d4d4de9d15eea4e2ddbe9/packages/desktop-electron/index.ts#L171-L172"
+        accessed: "2026-12-28"
+      - url: "https://github.com/actualbudget/actual/blob/b0ce4120ab3ffdd8c50d4d4de9d15eea4e2ddbe9/packages/desktop-electron/index.ts#L408-L427"
+        accessed: "2026-12-28"
+
+  - id: actual-budget.local-budgets
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/Actual/*"
+      self_contains:
+        - "db.sqlite"
+        - "metadata.json"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Actual Budget 本機帳本
+        purpose: 記帳與預算軟體 Actual Budget 桌面版在「文件」資料夾下的 Actual 內建立的單一帳本資料夾，存放該帳本的資料庫（db.sqlite）與帳本中繼資訊（metadata.json）。
+        if_deleted: 這台電腦上的該本帳本資料會遺失。如果帳本曾同步到伺服器，可能可以重新下載；沒有同步也沒有備份時，不一定能取回。
+        advice: 帳本存放位置可以更改，更改後的資料不在這裡。建議透過軟體匯出備份或確認同步狀態後再做異動。
+      en:
+        name: Actual Budget Local Budget
+        purpose: An individual budget folder created by the desktop version of Actual Budget, a personal finance and budgeting app, inside the Actual folder under Documents. It holds that budget's database (db.sqlite) and metadata file (metadata.json).
+        if_deleted: That budget's data on this computer is lost. A budget that was synced to a server may be available to download again. Without syncing or a backup, it may not be recoverable.
+        advice: The budget location can be changed, in which case the data is not here. Export a backup or confirm sync status before making changes.
+    sources:
+      - url: "https://github.com/actualbudget/actual/blob/b0ce4120ab3ffdd8c50d4d4de9d15eea4e2ddbe9/packages/desktop-electron/index.ts#L78-L80"
+        accessed: "2026-12-28"
+      - url: "https://github.com/actualbudget/actual/blob/b0ce4120ab3ffdd8c50d4d4de9d15eea4e2ddbe9/packages/loot-core/src/server/main.ts#L160-L198"
+        accessed: "2026-12-28"
+      - url: "https://github.com/actualbudget/actual/blob/b0ce4120ab3ffdd8c50d4d4de9d15eea4e2ddbe9/packages/loot-core/src/platform/server/fs/shared.ts#L13-L32"
+        accessed: "2026-12-28"
+      - url: "https://github.com/actualbudget/actual/blob/b0ce4120ab3ffdd8c50d4d4de9d15eea4e2ddbe9/packages/docs/docs/getting-started/sync.md?plain=1#L7-L15"
+        accessed: "2026-12-28"
+      - url: "https://github.com/actualbudget/actual/blob/b0ce4120ab3ffdd8c50d4d4de9d15eea4e2ddbe9/packages/loot-core/src/server/budgetfiles/app.ts#L138-L151"
+        accessed: "2026-12-28"
+      - url: "https://github.com/actualbudget/actual/blob/b0ce4120ab3ffdd8c50d4d4de9d15eea4e2ddbe9/packages/loot-core/src/server/cloud-storage.ts#L263-L298"
+        accessed: "2026-12-28"
+
+  - id: money-manager-ex.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/MoneyManagerEx"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Money Manager Ex 記帳軟體設定
+        purpose: 個人財務軟體 Money Manager Ex 的使用者資料夾，程式設定存放在其中的 mmexini.db3 檔案，也可能有自訂的佈景主題，或依設定存放在這裡的交易附件。
+        if_deleted: 程式設定會遺失，沒有備份時需要重新調整。放在這裡的自訂主題與交易附件也會一併消失。
+        advice: 帳本是另一個檔案，存放在使用者自己選擇的位置。免安裝使用時，設定檔會放在程式資料夾內。
+      en:
+        name: Money Manager Ex Finance App Settings
+        purpose: The user folder for Money Manager Ex, a personal finance app. Program settings are kept in the mmexini.db3 file inside it. It may also hold custom themes, or transaction attachments if the app is set to keep them here.
+        if_deleted: Program settings are lost and have to be adjusted again without a backup. Any custom themes and transaction attachments kept here are lost as well.
+        advice: The account database is a separate file kept wherever you chose to save it. Portable setups keep the settings file in the program folder.
+    sources:
+      - url: "https://github.com/moneymanagerex/moneymanagerex/blob/85e19743d8065830a527eca6f80b14cb487de62b/docs/en_US/index.html#L3211-L3230"
+        accessed: "2026-12-28"
+      - url: "https://github.com/moneymanagerex/moneymanagerex/blob/85e19743d8065830a527eca6f80b14cb487de62b/src/util/mmPath.cpp#L45-L72"
+        accessed: "2026-12-28"
+      - url: "https://github.com/moneymanagerex/moneymanagerex/blob/85e19743d8065830a527eca6f80b14cb487de62b/src/util/mmPath.cpp#L195-L255"
+        accessed: "2026-12-28"
+
+  - id: nanazip.package-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Packages/40174MouriNaruto.NanaZip_gnj4mf6z9tkrc"
+        - "{LocalAppData}/Packages/40174MouriNaruto.NanaZipPreview_gnj4mf6z9tkrc"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NanaZip 壓縮工具套件資料
+        purpose: 壓縮與解壓縮工具 NanaZip 正式版與預覽版的 Windows 套件（由系統統一安裝與管理的程式格式）資料夾，系統依套件名稱為每個程式分開保存資料。
+        if_deleted: 確切影響尚未查得官方說明。NanaZip 的語言與操作偏好可能受到影響，需要重新設定。
+        advice: 用 NanaZip 建立或解開的檔案，存放在使用者自己選擇的位置，不在這裡。
+      en:
+        name: NanaZip Archiver Package Data
+        purpose: The Windows package (an app format installed and managed by the system) data folder for the release and preview versions of NanaZip, a file compression tool. The system keeps data separately for each app, based on the package name.
+        if_deleted: No official description of the exact effect was found. NanaZip language and behavior preferences may be affected and need to be set again.
+        advice: Files you compress or extract with NanaZip are saved wherever you choose, not here.
+    sources:
+      - url: "https://github.com/M2Team/NanaZip/blob/5b52e10eb0c0353c20877d34e64eeec4154e7fc0/NanaZipPackage/Package.appxmanifest#L21-L24"
+        accessed: "2026-12-28"
+      - url: "https://github.com/M2Team/NanaZip/blob/4dde0560f9926016248a9c7fdc23709f0a99b15e/NanaZipPackage/Package.appxmanifest#L21-L36"
+        accessed: "2026-12-28"
+      - url: "https://github.com/M2Team/NanaZip/releases/download/7.0.1935.0/NanaZip_7.0.1935.0.xml"
+        accessed: "2026-12-28"
+      - url: "https://github.com/M2Team/NanaZip/blob/4dde0560f9926016248a9c7fdc23709f0a99b15e/NanaZip.UI.Modern/SevenZip/CPP/7zip/UI/FileManager/RegistryUtils.cpp#L43-L80"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/apps/desktop/modernize/package-identity-overview"
+        accessed: "2026-12-28"
+      - url: "https://learn.microsoft.com/en-us/windows/msix/desktop/flexible-virtualization"
+        accessed: "2026-12-28"
+
+  - id: proton-pass.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Proton Pass"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Proton Pass 密碼管理工具資料
+        purpose: 密碼管理工具 Proton Pass 桌面版的資料夾，存放程式設定、這台電腦的登入狀態，以及介面使用的本機資料。
+        if_deleted: 這台電腦的程式設定與登入狀態會遺失，需要重新登入。尚未同步到帳號的變更是否能取回，尚未查得官方說明。
+        advice: 重新登入需要 Proton 帳號的密碼，以及已啟用的其他驗證方式。
+      en:
+        name: Proton Pass Password Manager Data
+        purpose: The data folder for the desktop version of Proton Pass, a password manager. It holds program settings, the sign-in state on this computer and local data used by the interface.
+        if_deleted: Program settings and the sign-in state on this computer are lost, and you need to sign in again. No official description was found of whether changes not yet synced to the account can be recovered.
+        advice: Signing in again requires the Proton account password and any other verification methods you turned on.
+    sources:
+      - url: "https://github.com/ProtonMail/WebClients/blob/321ec53056fdbc409cdcb03358eb3f0ecf9df04e/applications/pass-desktop/package.json#L94"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ProtonMail/WebClients/blob/321ec53056fdbc409cdcb03358eb3f0ecf9df04e/applications/pass-desktop/src/store.ts#L11-L21"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ProtonMail/WebClients/blob/321ec53056fdbc409cdcb03358eb3f0ecf9df04e/applications/pass-desktop/src/main.ts#L36-L38"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ProtonMail/WebClients/blob/321ec53056fdbc409cdcb03358eb3f0ecf9df04e/applications/pass-desktop/src/uninstallers/windows/squirrel.ts#L34"
+        accessed: "2026-12-28"
+
+  - id: ente-auth.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Ente Technologies, Inc/Ente Auth"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Ente Auth 雙重驗證碼資料
+        purpose: 雙重驗證碼工具 Ente Auth（產生登入用一次性驗證碼的程式）的資料夾，存放這台電腦上的驗證碼資料庫與執行紀錄。
+        if_deleted: 這台電腦上的驗證碼資料會遺失。登入 Ente 帳號並完成同步的驗證碼，可能可以在重新登入後取回；未登入帳號、只存在本機的驗證碼，沒有匯出備份時不一定能取回。
+        advice: 遺失驗證碼可能導致無法登入其他網站的帳號，各網站提供的復原碼是另外的登入途徑。
+      en:
+        name: Ente Auth Two-Factor Code Data
+        purpose: The data folder for Ente Auth, a two-factor authentication app (a program that generates one-time codes for signing in). It holds the database of codes on this computer and log files.
+        if_deleted: The code data on this computer is lost. Codes synced to an Ente account may come back after signing in again. Codes kept only on this computer without an account may not be recoverable without an exported backup.
+        advice: Losing the codes can lock you out of accounts on other websites. Recovery codes provided by those websites are a separate way to sign in.
+    sources:
+      - url: "https://github.com/ente-io/ente/blob/f85bca53071c7b7f2f547952af8276ab66c4471b/mobile/apps/auth/windows/runner/Runner.rc#L92-L98"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ente-io/ente/blob/f85bca53071c7b7f2f547952af8276ab66c4471b/mobile/apps/auth/lib/main.dart#L204-L213"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ente-io/ente/blob/f85bca53071c7b7f2f547952af8276ab66c4471b/mobile/apps/auth/lib/utils/directory_utils.dart#L13-L19"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ente-io/ente/blob/f85bca53071c7b7f2f547952af8276ab66c4471b/mobile/apps/auth/lib/store/offline_authenticator_db.dart#L28-L38"
+        accessed: "2026-12-28"
+      - url: "https://github.com/ente-io/ente/blob/f85bca53071c7b7f2f547952af8276ab66c4471b/mobile/apps/auth/README.md?plain=1#L3"
+        accessed: "2026-12-28"
+      - url: "https://github.com/flutter/packages/blob/24a3833ea0c602a64154e99d4f1ee9b420c9c714/packages/path_provider/path_provider_windows/lib/src/path_provider_windows_real.dart#L117-L119"
+        accessed: "2026-12-28"
+      - url: "https://github.com/flutter/packages/blob/24a3833ea0c602a64154e99d4f1ee9b420c9c714/packages/path_provider/path_provider_windows/lib/src/path_provider_windows_real.dart#L198-L262"
+        accessed: "2026-12-28"

@@ -2223,3 +2223,612 @@ rules:
         accessed: "2026-12-28"
       - url: "https://github.com/ppy/osu-framework/blob/5b63f685ccf45aaecb2bbd89d49f702ac2ffe022/osu.Framework/Platform/Windows/WindowsGameHost.cs#L31-L33"
         accessed: "2026-12-28"
+
+  - id: 86box.virtual-machines
+    platform: [windows]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{UserProfile}/86Box VMs"
+    stop_descend: true
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 86Box 模擬電腦與虛擬硬碟
+        purpose: 86Box 是在現代電腦上模擬舊式個人電腦的程式。這裡是 Windows 版存放模擬電腦的預設位置，每台模擬電腦有自己的子資料夾，內含硬體設定檔 86box.cfg、BIOS 設定紀錄，以及擷取的畫面；建立在這裡的硬碟映像檔（以檔案模擬的硬碟）也會放在一起。
+        if_deleted: 存在這裡的模擬電腦會從 86Box 的清單消失。只存在硬碟映像檔裡的舊系統、程式與檔案會一起遺失，沒有另外備份就無法取回。
+        advice: 這個位置可以在 86Box 的偏好設定裡更改，硬碟映像檔也可以放在別處。使用可攜模式（資料跟著程式資料夾走）時，模擬電腦會放在程式旁的 Virtual Machines。
+      en:
+        name: 86Box Emulated Machines and Virtual Disks
+        purpose: 86Box is a program that emulates old personal computers on a modern one. This is the default place where the Windows version keeps emulated machines. Each machine has its own subfolder with its hardware settings file 86box.cfg, saved BIOS settings and screenshots, and hard disk images (files that act as hard drives) created here are kept alongside them.
+        if_deleted: Emulated machines stored here disappear from the 86Box list. Old systems, programs and files that exist only in the disk images are lost with them and cannot be recovered without a separate backup.
+        advice: This location can be changed in the 86Box preferences, and disk images can be kept elsewhere. In portable mode (data stays with the program folder), machines are kept in Virtual Machines next to the program.
+    sources:
+      - url: "https://github.com/86Box/86box.github.io/blob/d7dc95b02ff14d91c204eec433328a4fc72d7517/_posts/2025-08-24-86box-v5-0.md?plain=1#L23-L27"
+        accessed: "2026-12-29"
+      - url: "https://86box.readthedocs.io/en/latest/usage/manager.html"
+        accessed: "2026-12-29"
+      - url: "https://github.com/86Box/86Box/blob/68acefb6269dff5fa76343672229e250a4c9ac1f/src/include/86box/86box.h#L46-L48"
+        accessed: "2026-12-29"
+      - url: "https://github.com/86Box/86Box/blob/68acefb6269dff5fa76343672229e250a4c9ac1f/src/qt/qt_platform.cpp#L1285-L1302"
+        accessed: "2026-12-29"
+
+  - id: vintage-story.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/VintagestoryData"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vintage Story 世界存檔、模組與設定
+        purpose: Vintage Story 是以荒野求生為主題的方塊沙盒遊戲。這裡是遊戲預設的資料位置，Saves 子資料夾放世界存檔，BackupSaves 和 Backups 放備份，Mods 放使用者安裝的模組（玩家製作的擴充內容），ModConfig 放模組設定，另外還有遊戲設定、巨集、執行紀錄和快取（方便下次讀取的副本）。
+        if_deleted: 存在這裡的世界存檔和同一處的備份會一起消失，遊戲設定與模組設定也會消失，模組需要重新安裝。
+        advice: 截圖和錄影分別放在「圖片」和「影片」的 Vintagestory 資料夾，不在這裡。
+      en:
+        name: Vintage Story Worlds, Mods and Settings
+        purpose: Vintage Story is a block-based sandbox game about wilderness survival. This is the default data location of the game. Saves holds world saves, BackupSaves and Backups hold backups, Mods holds mods (add-on content made by players) installed by the user, and ModConfig holds mod settings. Game settings, macros, run logs and a cache (copies kept for faster loading) are here too.
+        if_deleted: World saves stored here are lost together with the backups kept in the same place. Game settings and mod settings are lost as well, and mods must be installed again.
+        advice: Screenshots and recordings are kept in Vintagestory folders under Pictures and Videos, not here.
+    sources:
+      - url: "https://github.com/anegostudios/vsapi/blob/b6c1ae0200e9d569724a3ebd83200c7734629895/Config/GamePaths.cs#L16-L54"
+        accessed: "2026-12-29"
+
+  - id: mindustry.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Mindustry"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mindustry 存檔、藍圖與模組
+        purpose: Mindustry 是結合工廠建造與塔防的開源遊戲。這裡保存 saves 子資料夾裡的遊戲存檔、schematics 裡的藍圖（可重複使用的建築配置）、maps 裡的自訂地圖、mods 裡的模組（玩家製作的擴充內容）和 screenshots 裡的截圖，遊戲設定與設定備份也在這裡。
+        if_deleted: 存在這裡的遊戲進度、藍圖、自訂地圖、截圖和設定會消失，設定的備份也在同一處，會一起消失。模組需要重新安裝。
+        advice: Steam 版把資料放在遊戲安裝位置的 saves 資料夾，不在這裡。
+      en:
+        name: Mindustry Saves, Schematics and Mods
+        purpose: Mindustry is an open-source game that combines factory building and tower defense. This folder keeps game saves in the saves subfolder, schematics (reusable building layouts) in schematics, custom maps in maps, mods (add-on content made by players) in mods and screenshots in screenshots. Game settings and their backups are here too.
+        if_deleted: Game progress, schematics, custom maps, screenshots and settings stored here are lost. Settings backups are in the same place and are lost with them. Mods must be installed again.
+        advice: The Steam version keeps its data in a saves folder where the game is installed, not here.
+    sources:
+      - url: "https://github.com/Anuken/Mindustry/blob/40da0047a1b78bd11d384ca5ea82e5722b84e0b5/core/src/mindustry/Vars.java#L337-L347"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Anuken/Mindustry/blob/40da0047a1b78bd11d384ca5ea82e5722b84e0b5/core/src/mindustry/Vars.java#L493-L497"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Anuken/Arc/blob/2eacaa10ac33e075950b750bb670775d22618749/arc-core/src/arc/Settings.java#L273-L289"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Anuken/Arc/blob/2eacaa10ac33e075950b750bb670775d22618749/arc-core/src/arc/util/OS.java#L60-L62"
+        accessed: "2026-12-29"
+
+  - id: wesnoth.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/My Games/Wesnoth1.*"
+      self_contains:
+        - "data"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Battle for Wesnoth 存檔、附加內容與設定
+        purpose: Battle for Wesnoth（韋諾之戰）是開源的回合制戰棋遊戲。每個版本系列各用一個資料夾，名稱是 Wesnoth 接上版本號的前兩段，例如 Wesnoth1.18。裡面保存遊戲存檔、下載的附加內容（玩家製作的戰役與地圖等）、地圖編輯器做的地圖、截圖、偏好設定、記住的登入資料，以及執行紀錄和快取（方便下次讀取的副本）。
+        if_deleted: 該版本系列的遊戲進度、自製地圖、截圖和偏好設定會消失，附加內容需要重新下載。
+        advice: 不同版本系列的資料分開存放。啟動遊戲時可以指定其他資料位置，這時內容不在這裡。若曾選擇記住登入資訊，這裡可能含有帳號資料，分享內容時請留意。
+      en:
+        name: Battle for Wesnoth Saves, Add-ons and Settings
+        purpose: Battle for Wesnoth is an open-source turn-based strategy game. Each version series uses its own folder, named Wesnoth followed by the first two parts of the version number, such as Wesnoth1.18. It keeps game saves, downloaded add-ons (campaigns, maps and other content made by players), maps made in the map editor, screenshots, preferences, remembered sign-in data, run logs and a cache (copies kept for faster loading).
+        if_deleted: Game progress, self-made maps, screenshots and preferences for that version series are lost, and add-ons must be downloaded again.
+        advice: Data for different version series is kept separately. Another data location can be chosen when starting the game, in which case the contents are not here. If you chose to remember sign-in details, this folder may contain saved sign-in information, so take care before sharing its contents.
+    sources:
+      - url: "https://github.com/wesnoth/wesnoth/blob/6616e04fc0f25351c44fe3c43ac23dae18d5d753/src/filesystem.cpp#L629-L634"
+        accessed: "2026-12-29"
+      - url: "https://github.com/wesnoth/wesnoth/blob/6616e04fc0f25351c44fe3c43ac23dae18d5d753/src/filesystem.cpp#L680-L734"
+        accessed: "2026-12-29"
+      - url: "https://github.com/wesnoth/wesnoth/blob/6616e04fc0f25351c44fe3c43ac23dae18d5d753/src/filesystem.cpp#L746-L804"
+        accessed: "2026-12-29"
+      - url: "https://github.com/wesnoth/wesnoth/blob/6616e04fc0f25351c44fe3c43ac23dae18d5d753/src/filesystem_common.cpp#L154-L250"
+        accessed: "2026-12-29"
+
+  - id: warzone-2100.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Warzone 2100 Project"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Warzone 2100 存檔、地圖與模組
+        purpose: Warzone 2100 是開源的即時戰略遊戲。這裡依遊戲版本分成名稱以 Warzone 2100 開頭的子資料夾，保存遊戲存檔和設定；使用者自行加入的地圖與模組（玩家製作的擴充內容）也放在裡面。
+        if_deleted: 各版本存在這裡的遊戲進度、設定，以及自行加入的地圖和模組會一起消失。設定檔會在下次啟動時以預設值重新建立，存檔不會。
+        advice: 可攜版（資料跟著程式資料夾走）把資料放在程式所在位置，不在這裡。
+      en:
+        name: Warzone 2100 Saves, Maps and Mods
+        purpose: Warzone 2100 is an open-source real-time strategy game. This folder has subfolders for each game version, with names starting with Warzone 2100, that keep game saves and settings. Maps and mods (add-on content made by players) added by the user are placed there too.
+        if_deleted: Game progress, settings, and added maps and mods stored here for every version are lost together. The settings file is created again with default values at the next start, but saves are not.
+        advice: The portable version (data stays with the program folder) keeps its data where the program is located, not here.
+    sources:
+      - url: "https://github.com/Warzone2100/warzone2100/blob/cf7bfd648b465aadcd958c691f0110a90e14545e/doc/ConfigDir.md?plain=1#L3-L42"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Warzone2100/warzone2100/blob/cf7bfd648b465aadcd958c691f0110a90e14545e/doc/ConfigDir.md?plain=1#L51-L59"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Warzone2100/warzone2100/blob/cf7bfd648b465aadcd958c691f0110a90e14545e/src/main.cpp#L397-L430"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Warzone2100/warzone2100/blob/cf7bfd648b465aadcd958c691f0110a90e14545e/src/main.cpp#L481-L501"
+        accessed: "2026-12-29"
+
+  - id: openra.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/OpenRA"
+        - "{Documents}/OpenRA"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenRA 存檔、地圖與重播
+        purpose: OpenRA 是重製《紅色警戒》等經典即時戰略遊戲的開源專案。這裡保存遊戲存檔、對戰重播、自訂或下載的地圖、截圖和遊戲設定，也放執行所需的原版遊戲素材。較新版本使用漫遊應用程式資料夾；如果那裡還沒有資料，而「文件」裡已有舊版留下的 OpenRA 資料夾，就會繼續使用舊位置。
+        if_deleted: 存在這裡的遊戲進度、重播、地圖、截圖和設定會消失，原版遊戲素材需要重新下載或重新匯入。
+        advice: 兩個位置同時存在時，遊戲使用漫遊應用程式資料夾的那一個，「文件」裡的可能仍留有舊版的存檔與重播。程式資料夾內若有 Support 資料夾，資料會改放在那裡。
+      en:
+        name: OpenRA Saves, Maps and Replays
+        purpose: OpenRA is an open-source project that recreates classic real-time strategy games such as Red Alert. This folder keeps game saves, match replays, custom or downloaded maps, screenshots and game settings, along with the original game assets needed to play. Newer versions use the roaming application data folder; if nothing exists there but an OpenRA folder from an older version is already in Documents, the old location stays in use.
+        if_deleted: Game progress, replays, maps, screenshots and settings stored here are lost, and the original game assets must be downloaded or imported again.
+        advice: If both locations exist, the game uses the one in the roaming application data folder, and the one in Documents may still hold saves and replays from an older version. If the program folder contains a Support folder, data is kept there instead.
+    sources:
+      - url: "https://github.com/OpenRA/OpenRA/blob/858393b16c9510b799ed183bdbea8d15aadd420f/OpenRA.Game/Platform.cs#L133-L162"
+        accessed: "2026-12-29"
+      - url: "https://github.com/OpenRA/OpenRA/blob/858393b16c9510b799ed183bdbea8d15aadd420f/OpenRA.Game/Platform.cs#L198-L207"
+        accessed: "2026-12-29"
+      - url: "https://github.com/OpenRA/OpenRA/blob/858393b16c9510b799ed183bdbea8d15aadd420f/OpenRA.Game/Network/ReplayRecorder.cs#L47-L48"
+        accessed: "2026-12-29"
+      - url: "https://github.com/OpenRA/OpenRA/blob/858393b16c9510b799ed183bdbea8d15aadd420f/OpenRA.Mods.Common/Widgets/Logic/GameSaveBrowserLogic.cs#L125"
+        accessed: "2026-12-29"
+      - url: "https://github.com/OpenRA/OpenRA/blob/858393b16c9510b799ed183bdbea8d15aadd420f/OpenRA.Game/Game.cs#L332"
+        accessed: "2026-12-29"
+      - url: "https://github.com/OpenRA/OpenRA/blob/858393b16c9510b799ed183bdbea8d15aadd420f/OpenRA.Game/Game.cs#L613"
+        accessed: "2026-12-29"
+      - url: "https://github.com/OpenRA/OpenRA/blob/858393b16c9510b799ed183bdbea8d15aadd420f/mods/cnc/mod.yaml#L15-L42"
+        accessed: "2026-12-29"
+
+  - id: luanti.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Minetest"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Luanti（原名 Minetest）世界與設定
+        purpose: Luanti 是開源的方塊沙盒遊戲平台，原名 Minetest。以安裝程式安裝的 Windows 版把使用者資料放在這裡，改名後資料夾仍沿用 Minetest 這個舊名稱。worlds 子資料夾裡每個資料夾是一個遊戲世界，minetest.conf 是設定檔，cache 則是快取（方便下次讀取的副本）。
+        if_deleted: 存在這裡的遊戲世界和設定會消失，沒有另外備份就無法取回。
+        advice: 下載 ZIP 壓縮檔解開使用的版本，資料放在解開的程式資料夾裡，不在這裡。資料位置也可以用環境變數（Windows 提供給程式讀取的設定值）改到別處。
+      en:
+        name: Luanti (formerly Minetest) Worlds and Settings
+        purpose: Luanti is an open-source platform for block-based sandbox games, formerly named Minetest. The Windows version set up with an installer keeps user data here, and the folder still uses the old name Minetest after the rename. Each folder inside the worlds subfolder is one game world, minetest.conf is the settings file, and cache is a cache (copies kept for faster loading).
+        if_deleted: Game worlds and settings stored here are lost and cannot be recovered without a separate backup.
+        advice: The version unpacked from a ZIP archive keeps its data inside the unpacked program folder, not here. The data location can also be changed with an environment variable (a value Windows provides for programs to read).
+    sources:
+      - url: "https://github.com/luanti-org/luanti/blob/81b84b8e8a5e17c09e56dbb14dd3090b2a87f2ba/README.md?plain=1#L78-L110"
+        accessed: "2026-12-29"
+      - url: "https://github.com/luanti-org/luanti/blob/81b84b8e8a5e17c09e56dbb14dd3090b2a87f2ba/src/porting.cpp#L505-L524"
+        accessed: "2026-12-29"
+      - url: "https://github.com/luanti-org/luanti/blob/81b84b8e8a5e17c09e56dbb14dd3090b2a87f2ba/src/porting.cpp#L733-L734"
+        accessed: "2026-12-29"
+
+  - id: cataclysm-dda.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/cataclysm-dda"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cataclysm Dark Days Ahead 存檔與設定
+        purpose: Cataclysm Dark Days Ahead（簡稱 CDDA）是以末日求生為主題的開源回合制遊戲。特別設定為使用個人資料夾的 Windows 版本會把資料放在這裡，save 子資料夾放世界存檔，memorial 放角色死亡後的紀錄，achievements 放成就紀錄，另外還有遊戲設定。
+        if_deleted: 存在這裡的世界存檔、角色紀錄、成就紀錄和設定會消失，沒有另外備份就無法取回。
+        advice: 專案發布的 Windows 壓縮檔預設把這些資料放在遊戲自己的資料夾，不會用到這個位置。啟動時也可以指定其他資料位置。
+      en:
+        name: Cataclysm Dark Days Ahead Saves and Settings
+        purpose: Cataclysm Dark Days Ahead (CDDA for short) is an open-source turn-based game about surviving after the apocalypse. Windows versions built to use the user profile folder keep their data here. The save subfolder holds world saves, memorial holds records of characters that died, achievements holds achievement records, and game settings are here too.
+        if_deleted: World saves, character records, achievement records and settings stored here are lost and cannot be recovered without a separate backup.
+        advice: The Windows archives released by the project keep this data in the game folder itself by default and do not use this location. Another data location can also be chosen at startup.
+    sources:
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/859d2966e0f1ad128be66c0ce8b8aedb7f1bf54f/src/path_info.cpp#L81-L105"
+        accessed: "2026-12-29"
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/859d2966e0f1ad128be66c0ce8b8aedb7f1bf54f/src/path_info.cpp#L144-L150"
+        accessed: "2026-12-29"
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/859d2966e0f1ad128be66c0ce8b8aedb7f1bf54f/src/main.cpp#L672-L681"
+        accessed: "2026-12-29"
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/859d2966e0f1ad128be66c0ce8b8aedb7f1bf54f/CMakeLists.txt#L30-L31"
+        accessed: "2026-12-29"
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/859d2966e0f1ad128be66c0ce8b8aedb7f1bf54f/.github/workflows/release.yml#L516-L525"
+        accessed: "2026-12-29"
+
+  - id: xonotic.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SavedGames}/xonotic"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Xonotic 設定、地圖與統計識別檔
+        purpose: Xonotic 是開源的第一人稱射擊遊戲。這裡的 data 子資料夾保存遊戲設定和使用者自行加入的地圖，其中 dlcache 放連線到伺服器時下載的地圖。key_0.d0si 是代表玩家身分的識別檔，用來延續線上統計紀錄。
+        if_deleted: 調整過的設定和自行加入的地圖會消失。key_0.d0si 若沒有備份，之後的對戰會無法接續原本的統計紀錄。伺服器地圖在需要時可能重新下載。
+        advice: 遊戲程式放在使用者解壓縮的位置，不在這裡。key_0.d0si 等同玩家身分，交給別人可能讓對方冒用統計帳號。
+      en:
+        name: Xonotic Settings, Maps and Stats Identity
+        purpose: Xonotic is an open-source first-person shooter. The data subfolder here keeps game settings and maps added by the user, and dlcache inside it holds maps downloaded while connecting to servers. The file key_0.d0si identifies the player and is used to continue online statistics.
+        if_deleted: Changed settings and added maps are lost. Without a backup of key_0.d0si, later matches cannot continue the original statistics record. Server maps may be downloaded again when needed.
+        advice: The game program is wherever the user unpacked it, not here. The file key_0.d0si acts as the player identity, so giving it to others may let them misuse the statistics profile.
+    sources:
+      - url: "https://xonotic.org/faq/"
+        accessed: "2026-12-29"
+      - url: "https://github.com/xonotic/darkplaces/blob/d93f9c4292039354a2b8d40d11bc386891e55fe5/fs.c#L2008-L2036"
+        accessed: "2026-12-29"
+      - url: "https://github.com/xonotic/darkplaces/blob/d93f9c4292039354a2b8d40d11bc386891e55fe5/fs.c#L2224-L2262"
+        accessed: "2026-12-29"
+      - url: "https://github.com/xonotic/darkplaces/blob/d93f9c4292039354a2b8d40d11bc386891e55fe5/com_game.c#L60"
+        accessed: "2026-12-29"
+
+  - id: airshipper.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/airshipper"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Airshipper（Veloren 啟動器）遊戲與單人世界
+        purpose: Airshipper 是開源角色扮演遊戲 Veloren 的官方啟動器。這裡的 profiles 子資料夾存放下載的遊戲本體，並在 userdata 裡保存遊戲設定、執行紀錄、單人模式的世界與角色，screenshots 則放截圖。啟動器自己的狀態和紀錄檔也在這裡。
+        if_deleted: 單人模式的世界與角色、截圖和遊戲設定會消失，遊戲本體需要由啟動器重新下載。
+        advice: 多人伺服器上的角色由伺服器保存，不在這個資料夾。資料位置可以用環境變數（Windows 提供給程式讀取的設定值）改到別處。
+      en:
+        name: Airshipper (Veloren Launcher) Game and Singleplayer Worlds
+        purpose: Airshipper is the official launcher for the open-source role-playing game Veloren. The profiles subfolder here holds the downloaded game itself, with game settings, run logs, and singleplayer worlds and characters in userdata, and screenshots in screenshots. The launcher keeps its own state and log file here too.
+        if_deleted: Singleplayer worlds and characters, screenshots and game settings are lost, and the launcher must download the game again.
+        advice: Characters on multiplayer servers are kept by the server, not in this folder. The data location can be changed with an environment variable (a value Windows provides for programs to read).
+    sources:
+      - url: "https://github.com/veloren/airshipper/blob/aedaff908a63840961899a86f457ba8e904d597c/client/src/io/fs.rs#L15-L33"
+        accessed: "2026-12-29"
+      - url: "https://github.com/veloren/airshipper/blob/aedaff908a63840961899a86f457ba8e904d597c/client/src/io/fs.rs#L84-L99"
+        accessed: "2026-12-29"
+      - url: "https://github.com/veloren/airshipper/blob/aedaff908a63840961899a86f457ba8e904d597c/client/src/profiles.rs#L265-L273"
+        accessed: "2026-12-29"
+      - url: "https://github.com/veloren/airshipper/blob/aedaff908a63840961899a86f457ba8e904d597c/client/src/profiles.rs#L320-L345"
+        accessed: "2026-12-29"
+      - url: "https://github.com/veloren/veloren/blob/4acea7df9376ddce08b64bffa5fe93857fbcfaab/voxygen/src/singleplayer/mod.rs#L63-L125"
+        accessed: "2026-12-29"
+
+  - id: shadps4.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/shadPS4"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: shadPS4 模擬器存檔、獎盃與設定
+        purpose: shadPS4 是在電腦上模擬 PlayStation 4 的開源程式。這裡預設由 home 子資料夾依使用者保存遊戲存檔、獎盃進度和按鍵設定，另外還有各遊戲的個別設定、修補檔、金手指、截圖、使用者放入的系統模組（主機的系統程式檔），以及著色器資料、快取和執行紀錄。著色器是讓顯示卡繪製畫面的小程式。
+        if_deleted: 存在這裡的遊戲存檔、獎盃進度、截圖和個別設定會消失，系統模組與修補檔需要重新放入。快取和紀錄檔的資料夾會在下次啟動時重新建立。
+        advice: 執行位置若有名為 user 的資料夾，模擬器會改用那個資料夾，不使用這裡。若曾更改存檔或系統模組位置，相關資料可能另存於他處。
+      en:
+        name: shadPS4 Emulator Saves, Trophies and Settings
+        purpose: shadPS4 is an open-source program that emulates the PlayStation 4 on a computer. By default the home subfolder here keeps game saves, trophy progress and input settings for each user. Per-game settings, patches, cheats, screenshots, system modules (system program files of the console) added by the user, shader data, a cache and run logs are here too. Shaders are small programs that let the graphics card draw the picture.
+        if_deleted: Game saves, trophy progress, screenshots and per-game settings stored here are lost, and system modules and patches must be added again. The cache and log folders are created again at the next start.
+        advice: If a folder named user exists where the emulator is run, the emulator uses that folder instead of this one. The home and system module folders can be redirected separately.
+    sources:
+      - url: "https://github.com/shadps4-emu/shadPS4/blob/d4d90f3e2d2ae4fe396c881f36c6590278020256/src/common/path_util.cpp#L88-L138"
+        accessed: "2026-12-29"
+      - url: "https://github.com/shadps4-emu/shadPS4/blob/d4d90f3e2d2ae4fe396c881f36c6590278020256/src/common/path_util.h#L12-L58"
+        accessed: "2026-12-29"
+      - url: "https://github.com/shadps4-emu/shadPS4/blob/d4d90f3e2d2ae4fe396c881f36c6590278020256/src/core/emulator_settings.cpp#L179-L209"
+        accessed: "2026-12-29"
+      - url: "https://github.com/shadps4-emu/shadPS4/blob/d4d90f3e2d2ae4fe396c881f36c6590278020256/src/core/libraries/save_data/save_instance.cpp#L49-L58"
+        accessed: "2026-12-29"
+      - url: "https://github.com/shadps4-emu/shadPS4/blob/d4d90f3e2d2ae4fe396c881f36c6590278020256/src/core/user_manager.cpp#L25-L33"
+        accessed: "2026-12-29"
+
+  - id: technic-launcher.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/.technic"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Technic Launcher 模組包、世界存檔與帳號
+        purpose: Technic Launcher 是 Minecraft 的第三方啟動器，用來安裝模組包（整套搭配好的模組）。這裡預設在 modpacks 子資料夾存放各個模組包，每個模組包的世界存檔也在自己的 saves 裡。帳號清單、啟動器設定、下載的遊戲檔案、Java（執行遊戲所需的軟體）、快取和執行紀錄也放在這裡。
+        if_deleted: 安裝在這裡的模組包會連同世界存檔一起消失，啟動器也會失去帳號清單和設定，並需要重新下載遊戲檔案。
+        advice: 安裝位置可以在啟動器裡更改，模組包也可以個別放在別處。可攜版（資料跟著程式資料夾走）的資料放在程式旁邊。這裡含有帳號資料，分享內容可能洩漏帳號資訊。
+      en:
+        name: Technic Launcher Modpacks, Worlds and Accounts
+        purpose: Technic Launcher is a third-party launcher for Minecraft that installs modpacks (sets of mods put together to work as one). By default modpacks are kept in the modpacks subfolder here, and each has its world saves in its own saves folder. The account list, launcher settings, downloaded game files, Java (software needed to run the game), a cache and run logs are here too.
+        if_deleted: Modpacks installed here are lost together with their world saves. The launcher also loses its account list and settings and must download game files again.
+        advice: The install location can be changed in the launcher, and individual modpacks can be placed elsewhere. The portable version (data stays with the program folder) keeps its data next to the program. Account data is stored here, so sharing the contents may expose account information.
+    sources:
+      - url: "https://github.com/TechnicPack/LauncherV3/blob/da8a0102f6abc133da8eea379586729d1a2a7473/src/main/java/net/technicpack/utilslib/OperatingSystem.java#L76-L87"
+        accessed: "2026-12-29"
+      - url: "https://github.com/TechnicPack/LauncherV3/blob/da8a0102f6abc133da8eea379586729d1a2a7473/src/main/java/net/technicpack/launcher/io/LauncherFileSystem.java#L37-L48"
+        accessed: "2026-12-29"
+      - url: "https://github.com/TechnicPack/LauncherV3/blob/da8a0102f6abc133da8eea379586729d1a2a7473/src/main/java/net/technicpack/launcher/io/LauncherFileSystem.java#L102-L144"
+        accessed: "2026-12-29"
+      - url: "https://github.com/TechnicPack/LauncherV3/blob/da8a0102f6abc133da8eea379586729d1a2a7473/src/main/java/net/technicpack/launchercore/modpacks/ModpackModel.java#L391-L397"
+        accessed: "2026-12-29"
+      - url: "https://github.com/TechnicPack/LauncherV3/blob/da8a0102f6abc133da8eea379586729d1a2a7473/src/main/java/net/technicpack/launcher/LauncherMain.java#L719"
+        accessed: "2026-12-29"
+      - url: "https://github.com/TechnicPack/LauncherV3/blob/da8a0102f6abc133da8eea379586729d1a2a7473/src/main/java/net/technicpack/launcher/settings/TechnicSettings.java#L303-L309"
+        accessed: "2026-12-29"
+
+  - id: gdlauncher.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/gdlauncher_next"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GDLauncher（舊版）實例與世界存檔
+        purpose: GDLauncher 是 Minecraft 的第三方啟動器，這裡是已停止維護的舊版所用的資料夾。instances 子資料夾存放各個實例（各自獨立的遊戲安裝，包含世界存檔與模組），datastore 存放共用的遊戲檔案，java 存放執行遊戲所需的 Java 軟體，temp 是暫存資料。
+        if_deleted: 存在這裡的實例會連同世界存檔與模組一起消失，共用的遊戲檔案和 Java 需要重新下載。
+        advice: 實際資料可能已依使用者設定改放到別處，可攜版的資料則放在程式旁邊。後續改寫的新版名為 GDLauncher Carbon，是另一個程式。
+      en:
+        name: GDLauncher (Legacy) Instances and Worlds
+        purpose: GDLauncher is a third-party launcher for Minecraft, and this folder belongs to the legacy version that is no longer maintained. The instances subfolder keeps instances (separate game setups, including world saves and mods), datastore keeps shared game files, java keeps the Java software needed to run the game, and temp holds temporary data.
+        if_deleted: Instances stored here are lost together with their world saves and mods. Shared game files and Java must be downloaded again.
+        advice: The actual data may have been moved elsewhere by a user setting, and the portable version keeps its data next to the program. The rewritten successor is a separate program named GDLauncher Carbon.
+    sources:
+      - url: "https://github.com/gorilla-devs/GDLauncher/blob/7e5346be21bb67b2b3ebac7103ef3e76e02a558c/public/electron.js#L171-L211"
+        accessed: "2026-12-29"
+      - url: "https://github.com/gorilla-devs/GDLauncher/blob/7e5346be21bb67b2b3ebac7103ef3e76e02a558c/src/common/utils/selectors.js#L84-L108"
+        accessed: "2026-12-29"
+      - url: "https://github.com/gorilla-devs/GDLauncher/blob/7e5346be21bb67b2b3ebac7103ef3e76e02a558c/src/app/desktop/utils/index.js#L555-L556"
+        accessed: "2026-12-29"
+      - url: "https://github.com/gorilla-devs/GDLauncher/blob/7e5346be21bb67b2b3ebac7103ef3e76e02a558c/README.md?plain=1#L1-L2"
+        accessed: "2026-12-29"
+
+  - id: gale.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/com.kesomannen.gale"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Gale 模組設定檔與資料庫
+        purpose: Gale 是從 Thunderstore 網站替多款遊戲安裝模組（玩家製作的擴充內容）的管理程式。這裡預設在各遊戲子資料夾下的 profiles 存放各組模組設定檔（一套模組與其設定的組合）；資料根目錄下的 cache 存放下載過的模組副本；預設資料根目錄的 data.sqlite3 則是記錄設定與模組清單的資料庫。
+        if_deleted: 建立的模組設定檔、安裝在其中的模組、調整過的模組設定和程式偏好設定會消失，需要重新建立。
+        advice: 模組資料可以在設定裡改放到其他位置，但資料庫和紀錄檔仍留在這裡。資料庫不見時，程式會失去各組模組設定檔的紀錄。
+      en:
+        name: Gale Mod Profiles and Database
+        purpose: Gale is a manager that installs mods (add-on content made by players) from the Thunderstore website for many games. By default, each game subfolder has a profiles folder holding mod profiles (sets of mods with their settings), the data root's cache folder holds copies of downloaded mods, and data.sqlite3 in the default data root is a database recording settings and mod lists.
+        if_deleted: Mod profiles, the mods installed in them, changed mod settings and program preferences are lost and must be set up again.
+        advice: Mod data can be moved to another location in the settings, but the database and log file still remain here. Without the database, the program loses its record of the mod profiles.
+    sources:
+      - url: "https://github.com/Kesomannen/gale/blob/570d5217f532f2abfeeeb640f57793b4715eb902/src-tauri/src/util/path.rs#L3-L21"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Kesomannen/gale/blob/570d5217f532f2abfeeeb640f57793b4715eb902/src-tauri/src/prefs/mod.rs#L240-L243"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Kesomannen/gale/blob/570d5217f532f2abfeeeb640f57793b4715eb902/src-tauri/src/prefs/mod.rs#L262-L305"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Kesomannen/gale/blob/570d5217f532f2abfeeeb640f57793b4715eb902/src-tauri/src/prefs/mod.rs#L365-L367"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Kesomannen/gale/blob/570d5217f532f2abfeeeb640f57793b4715eb902/src-tauri/src/db/mod.rs#L24-L32"
+        accessed: "2026-12-29"
+
+  - id: reloaded-ii.config
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Reloaded-Mod-Loader-II"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Reloaded-II 設定與執行紀錄
+        purpose: Reloaded-II 是替多款電腦遊戲載入模組（玩家製作的擴充內容）的工具。這裡的 ReloadedII.json 保存主要設定，包括啟動器、模組和遊戲清單各放在哪個位置；Logs 是執行紀錄，CrashDumps 和 LauncherErrors 則是當機或出錯時留下的資料。
+        if_deleted: 調整過的設定會消失，過去的執行與當機紀錄也會消失。模組若放在自行指定的位置，之後需要重新指定。
+        advice: 模組、遊戲清單和各模組的使用者設定預設放在 Reloaded-II 的程式資料夾，不在這裡。
+      en:
+        name: Reloaded-II Settings and Logs
+        purpose: Reloaded-II is a tool that loads mods (add-on content made by players) into many PC games. ReloadedII.json here keeps the main settings, including where the launcher, mods and game list are located. Logs holds run logs, while CrashDumps and LauncherErrors hold data left after crashes or errors.
+        if_deleted: Changed settings are lost, along with past run and crash records. If mods are kept in a location the user chose, it must be set again.
+        advice: Mods, the game list and user settings for each mod are kept in the Reloaded-II program folder by default, not here.
+    sources:
+      - url: "https://github.com/Reloaded-Project/Reloaded-II/blob/e4284a779548e7f34d1589442013702e5401bf12/source/Reloaded.Mod.Loader.IO/Paths.cs#L23-L51"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Reloaded-Project/Reloaded-II/blob/e4284a779548e7f34d1589442013702e5401bf12/source/Reloaded.Mod.Loader.IO/Config/LoaderConfig.cs#L8-L12"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Reloaded-Project/Reloaded-II/blob/e4284a779548e7f34d1589442013702e5401bf12/source/Reloaded.Mod.Loader.IO/Config/LoaderConfig.cs#L217-L221"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Reloaded-Project/Reloaded-II/blob/e4284a779548e7f34d1589442013702e5401bf12/source/Reloaded.Mod.Loader.IO/Config/LoaderConfig.cs#L273-L298"
+        accessed: "2026-12-29"
+      - url: "https://github.com/Reloaded-Project/Reloaded-II/blob/e4284a779548e7f34d1589442013702e5401bf12/docs/Troubleshooting.md?plain=1#L42-L43"
+        accessed: "2026-12-29"
+
+  - id: special-k.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/My Mods/SpecialK"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Special K 舊版安裝位置與遊戲設定檔
+        purpose: Special K 是調整電腦遊戲畫面的工具，例如替遊戲加入 HDR（更大的明暗範圍）。這裡是較早版本的安裝位置，可能放有程式本身；較新版本在無法寫入自己的安裝資料夾時，也會把資料改存到這裡。集中存放的各遊戲設定位於 Profiles 子資料夾。
+        if_deleted: 存在這裡的各遊戲設定會消失。如果 Special K 就安裝在這裡，程式也會無法使用，需要重新安裝。
+        advice: 較新版本預設安裝在本機應用程式資料夾的 Programs 或 Program Files 裡，設定也可能存在那邊或遊戲自己的資料夾。
+      en:
+        name: Special K Older Install Location and Game Profiles
+        purpose: Special K is a tool that adjusts the picture of PC games, for example by adding HDR (a wider range of brightness) to a game. This is the install location of older versions and may contain the program itself. Newer versions also store data here when they cannot write to their own install folder. Centrally stored settings for each game are in the Profiles subfolder.
+        if_deleted: Settings for each game stored here are lost. If Special K is installed here, the program also stops working and must be installed again.
+        advice: Newer versions are installed by default under Programs in the local application data folder or in Program Files, and settings may be there or in the game folder instead.
+    sources:
+      - url: "https://wiki.special-k.info/SpecialK/Global"
+        accessed: "2026-12-29"
+      - url: "https://github.com/SpecialKO/SpecialK/blob/d64794241e1483f0643eed3fa49696f0b3f36f02/src/core.cpp#L1820-L1848"
+        accessed: "2026-12-29"
+      - url: "https://github.com/SpecialKO/SKIF/blob/e6aefc7f7625c4f6d010a032dc0cfe26974bdad4/src/SKIF.cpp#L2016-L2063"
+        accessed: "2026-12-29"
+      - url: "https://github.com/SpecialKO/SKIF/blob/e6aefc7f7625c4f6d010a032dc0cfe26974bdad4/src/SKIF.cpp#L2137-L2140"
+        accessed: "2026-12-29"
+
+  - id: terraria.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/My Games/Terraria"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Terraria 角色、世界與設定
+        purpose: Terraria 是橫向捲軸的沙盒冒險遊戲。這裡的 Players 子資料夾保存角色，Worlds 保存遊戲世界，config.json 是遊戲設定。較新版本的 tModLoader（Terraria 的模組載入工具）預設也會把資料放在這裡名稱以 tModLoader 開頭的子資料夾（1.3 舊版則曾使用 ModLoader）。
+        if_deleted: 存在這裡的角色、世界和設定會消失，放在此處的 tModLoader 子資料夾裡的角色、世界與模組也會一起消失。
+        advice: 設為存放在 Steam 雲端的角色與世界另由 Steam 保存，不一定出現在這裡。tModLoader 也可透過參數另行指定存檔位置。
+      en:
+        name: Terraria Characters, Worlds and Settings
+        purpose: Terraria is a side-scrolling sandbox adventure game. The Players subfolder here keeps characters, Worlds keeps game worlds, and config.json holds game settings. Recent tModLoader versions (a tool that loads mods into Terraria) normally use subfolders starting with tModLoader here too (older 1.3 versions used ModLoader).
+        if_deleted: Characters, worlds and settings stored here are lost, together with any characters, worlds and mods kept in tModLoader subfolders here.
+        advice: Characters and worlds set to be stored in Steam Cloud are kept by Steam separately and may not appear here. tModLoader can also be pointed to a different save directory.
+    sources:
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/Main.cs.patch#L861-L868"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/release_extras/serverconfig.txt#L38-L39"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/release_extras/serverconfig.txt#L65-L66"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/GameContent/UI/States/UICharacterSelect.TML.cs#L216-L218"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/Program.TML.cs#L298-L313"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide"
+        accessed: "2026-12-29"
+
+  - id: tmodloader.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/My Games/Terraria/tModLoader"
+        - "{Documents}/My Games/Terraria/tModLoader-preview"
+        - "{Documents}/My Games/Terraria/tModLoader-dev"
+        - "{Documents}/My Games/Terraria/tModLoader-1.4.3"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: tModLoader 角色、世界與模組
+        purpose: tModLoader 是替 Terraria 載入模組（玩家製作的擴充內容）的工具，角色和世界與原版 Terraria 分開保存。這裡的 Players 是角色，Worlds 是世界，兩者各有 Backups 子資料夾存放自動備份；Mods 是手動安裝的模組與啟用清單，ModConfigs 是模組設定。模組作者的原始碼通常集中在正式版的 ModSources 資料夾，各版本可能共用。名稱帶有 preview、dev 或版本號的資料夾屬於對應的測試版或舊版。
+        if_deleted: 該版本的角色、世界和同一處的備份會一起消失，模組設定也會消失。若刪除的是正式版資料夾，自己撰寫且只存在 ModSources 裡的模組原始碼同樣無法取回。
+        advice: 從 Steam 工作坊訂閱的模組由 Steam 另外存放，不在這裡。原版 Terraria 的角色與世界在上一層資料夾。
+      en:
+        name: tModLoader Characters, Worlds and Mods
+        purpose: tModLoader is a tool that loads mods (add-on content made by players) into Terraria, and it keeps characters and worlds separate from the original Terraria. Players here holds characters and Worlds holds worlds, each with a Backups subfolder for automatic backups. Mods holds manually installed mods and the list of enabled ones, and ModConfigs holds mod settings. Mod source files are normally shared through the stable tModLoader folder in ModSources. Folders with preview, dev or a version number in the name belong to that test or older version.
+        if_deleted: Characters and worlds for that version are lost together with the backups kept in the same place, and mod settings are lost too. If this is the stable folder, mod source code written by the user and kept only in ModSources cannot be recovered either.
+        advice: Mods subscribed to on the Steam Workshop are stored separately by Steam, not here. Characters and worlds of the original Terraria are in the parent folder.
+    sources:
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/Program.TML.cs#L47-L53"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/Program.TML.cs#L271-L317"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/ModLoader/IO/BackupIO.cs#L147-L169"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/ModLoader/Core/ModOrganizer.cs#L38"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/ModLoader/Core/ModOrganizer.cs#L206-L209"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/ModLoader/Config/ConfigManager.cs#L61-L62"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/ModLoader/Core/ModCompile.cs#L55"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/blob/c4c4f7be785c8621455f360fb341dc3d729c10a7/patches/tModLoader/Terraria/release_extras/serverconfig.txt#L89-L90"
+        accessed: "2026-12-29"
+      - url: "https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Usage-Guide"
+        accessed: "2026-12-29"
