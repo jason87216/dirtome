@@ -2564,3 +2564,31 @@ rules:
         accessed: "2026-12-29"
       - url: "https://learn.microsoft.com/en-us/windows/win32/api/thumbcache/nn-thumbcache-ithumbnailcache"
         accessed: "2026-12-29"
+
+  - id: windows.application-history
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/ApplicationHistory"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ApplicationHistory 資料夾
+        purpose: 從名稱與檔案形態判斷，可能是 .NET Framework（許多 Windows 程式執行時需要的共用元件）留下的應用程式歷程紀錄。微軟文件提到 .NET Framework 有應用程式歷程資料夾，並用歷程檔記錄程式載入了哪些元件，但沒有寫出這個資料夾名稱。在一台 Windows 11 電腦上，唯讀觀察只看到以程式名稱命名的 .ini 檔。
+        if_deleted: 這裡原有的檔案會消失。微軟文件記載，.NET Framework 1.1 及更早版本的應用程式還原工具會使用歷程檔，但尚未確認此資料夾是否與該功能有關，也不清楚刪除後是否會重新建立。
+        advice: 檔名可能包含曾在這台電腦執行過的程式名稱，分享畫面或清單時可留意。
+      en:
+        name: ApplicationHistory Folder
+        purpose: Judging by its name and file pattern, this may hold application history records left by the .NET Framework (shared components many Windows programs need to run). Microsoft's documentation mentions an application history directory for the .NET Framework and a history file recording which components a program loaded, but does not give this folder name. On one Windows 11 computer, read-only observation found only an .ini file named after a program.
+        if_deleted: Existing files in this folder are removed. Microsoft documents the use of history files by the application restore tool in .NET Framework 1.1 and earlier. Whether this folder is related to that feature or will be recreated after deletion is unconfirmed.
+        advice: File names may include the names of programs that have been run on this computer, which is worth noting when sharing screenshots or file lists.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dotnet/framework/unmanaged-api/fusion/gethistoryfiledirectory-function"
+        accessed: "2026-12-29"
+      - url: "https://learn.microsoft.com/en-us/previous-versions/dotnet/netframework-4.0/0dc3609b(v=vs.100)"
+        accessed: "2026-12-29"

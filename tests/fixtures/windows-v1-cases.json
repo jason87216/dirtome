@@ -14478,6 +14478,90 @@
       "expected_light": "white",
       "expected_rule_id": null,
       "expected_reason_code": "NO_RULE"
+    },
+    {
+      "name": "google_antigravity_cli_program_positive",
+      "path": "C:/Users/TestUser/AppData/Local/agy",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "google-antigravity.cli-program"
+    },
+    {
+      "name": "google_antigravity_cli_program_negative",
+      "path": "C:/Users/TestUser/AppData/Local/agy_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "google_antigravity_install_staging_positive",
+      "path": "C:/Users/TestUser/AppData/Local/antigravity",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "google-antigravity.install-staging"
+    },
+    {
+      "name": "google_antigravity_install_staging_negative",
+      "path": "C:/Users/TestUser/AppData/Local/antigravity_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "claude_desktop_local_data_positive",
+      "path": "C:/Users/TestUser/AppData/Local/Claude-Data",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "claude.desktop-local-data"
+    },
+    {
+      "name": "claude_desktop_local_data_negative",
+      "path": "C:/Users/TestUser/AppData/Local/Claude-Data_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "google_gemini_local_data_positive",
+      "path": "C:/Users/TestUser/AppData/Local/Gemini",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "google.gemini-local-data"
+    },
+    {
+      "name": "google_gemini_local_data_negative",
+      "path": "C:/Users/TestUser/AppData/Local/Gemini_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "google_gemini_roaming_data_positive",
+      "path": "C:/Users/TestUser/AppData/Roaming/gemini",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "google.gemini-roaming-data"
+    },
+    {
+      "name": "google_gemini_roaming_data_negative",
+      "path": "C:/Users/TestUser/AppData/Roaming/gemini_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_application_history_positive",
+      "path": "C:/Users/TestUser/AppData/Local/ApplicationHistory",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "windows.application-history"
+    },
+    {
+      "name": "windows_application_history_negative",
+      "path": "C:/Users/TestUser/AppData/Local/ApplicationHistory_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
     }
   ],
   "fail_closed_cases": [

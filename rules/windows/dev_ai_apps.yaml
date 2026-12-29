@@ -1208,3 +1208,147 @@ rules:
         accessed: "2026-12-29"
       - url: "https://github.com/pingdotgg/t3code/blob/416f703e8b4e54bf97ba7e1d5430cf94991e8a07/apps/server/src/serviceLauncher.ts#L210-L216"
         accessed: "2026-12-29"
+
+  - id: google-antigravity.cli-program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/agy"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Antigravity 命令列工具程式（agy）
+        purpose: Google Antigravity 命令列工具（在文字視窗輸入指令來使用 AI 代理的程式）在 Windows 上的預設安裝位置，主程式 agy.exe 放在 bin 子資料夾。
+        if_deleted: 如果 agy 使用這裡的主程式，刪除後該指令將無法使用，需要重新安裝。官方文件把個人設定檔記載在使用者資料夾的 .gemini，不在這裡，但沒有說明此處是否還有其他資料。
+        advice: 安裝時可以指定其他位置，因此不一定每台電腦都有這個資料夾。工具會在背景自動更新，更新時也需要能寫入 bin 子資料夾。
+      en:
+        name: Antigravity Command-Line Tool Program (agy)
+        purpose: The default Windows install location for the Google Antigravity command-line tool (a program for using AI agents by typing commands in a text window). The main program, agy.exe, is in the bin subfolder.
+        if_deleted: If agy uses the executable installed here, deleting this folder prevents that command from working until the tool is reinstalled. Official documentation places the personal settings file in .gemini under the user folder, not here, but does not say whether other data is kept in this folder.
+        advice: A different location can be chosen during installation, so not every computer has this folder. The tool updates itself in the background and needs to be able to write to the bin subfolder to do so.
+    sources:
+      - url: "https://antigravity.google/docs/getting-started/"
+        accessed: "2026-12-29"
+      - url: "https://antigravity.google/docs/cli/troubleshooting/"
+        accessed: "2026-12-29"
+      - url: "https://antigravity.google/docs/settings/"
+        accessed: "2026-12-29"
+      - url: "https://antigravity.google/cli/install.ps1"
+        accessed: "2026-12-29"
+
+  - id: google-antigravity.install-staging
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/antigravity"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Antigravity 本機資料夾（含安裝暫存區）
+        purpose: Google Antigravity 命令列工具的官方安裝程式會使用其中的 staging 子資料夾，暫時放置下載的程式檔，檢查無誤後再複製到正式位置。在一台 Windows 11 電腦上，唯讀觀察只看到 staging 這一個子資料夾。
+        if_deleted: 官方安裝程式進入下載階段時，如果 staging 不存在會重新建立。其他 Antigravity 元件是否也使用這個資料夾，以及刪除整個資料夾的影響，目前都沒有找到官方說明。
+        advice: 安裝進行時，staging 子資料夾可能有正在使用的檔案。命令列工具的正式程式預設安裝在另一個資料夾 AppData/Local/agy。
+      en:
+        name: Antigravity Local Folder (Includes Installation Staging)
+        purpose: The official installer for the Google Antigravity command-line tool uses the staging subfolder here to hold the downloaded program file temporarily, then copies it to its final location after checking it. On one Windows 11 computer, read-only observation found only the staging subfolder.
+        if_deleted: When the official installer enters its download step, it creates staging again if missing. No official information was found on whether other Antigravity components use this folder or on the effects of deleting all of it.
+        advice: Files in the staging subfolder may be in use during installation. The command-line tool is installed in a separate folder, AppData/Local/agy, by default.
+    sources:
+      - url: "https://antigravity.google/cli/install.ps1"
+        accessed: "2026-12-29"
+      - url: "https://antigravity.google/cli/install.cmd"
+        accessed: "2026-12-29"
+
+  - id: claude.desktop-local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Claude-Data"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Claude 桌面版使用者資料（Claude-Data）
+        purpose: 部分 Windows 版本的 Claude 桌面版會在這裡保存使用者資料。較新的版本會將原本存放在應用程式套件內的資料移到這裡。
+        if_deleted: 只存放在這裡的資料會遺失。官方文件指出，未保留桌面版的本機資料可能需要重新登入、重新加入遠端連線，並失去工作階段清單。單獨刪除此資料夾的確切影響尚未確認。
+        advice: 資料位置會因安裝方式與版本而異。Microsoft Store 版本與部分企業部署的資料位置可能不同，內容也可能包含私人資訊。
+      en:
+        name: Claude Desktop User Data (Claude-Data)
+        purpose: Some Windows installations of Claude Desktop keep user data here. Newer versions may move data previously stored inside the app package to this folder.
+        if_deleted: Data stored only here is lost. Official documentation indicates that losing Desktop's local data may require signing in again and re-adding remote connections, and may result in losing the session list. The exact effects of deleting this folder alone are unconfirmed.
+        advice: Data locations vary by version and installation method. Microsoft Store and some enterprise deployments may use different locations. Contents may include private information.
+    sources:
+      - url: "https://code.claude.com/docs/en/desktop"
+        accessed: "2026-12-29"
+      - url: "https://claude.com/docs/cowork/changelog"
+        accessed: "2026-12-29"
+      - url: "https://claude.com/docs/third-party/claude-desktop/move-to-claude-enterprise"
+        accessed: "2026-12-29"
+
+  - id: google.gemini-local-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Gemini"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Gemini 本機資料夾（Local）
+        purpose: 名稱為 Gemini 的本機資料夾。在一台裝有 Google Gemini 桌面版的 Windows 11 電腦上，唯讀觀察看到 connected_folders.json 與 connector.log 等檔案，從檔名判斷可能與桌面版連接本機資料夾的功能有關。
+        if_deleted: 這裡原有的檔案會消失。如果其中保存了資料夾連接設定，可能需要重新連接。實際影響尚未確認。
+        advice: 這裡的說明來自單一電腦的觀察與檔名判斷，沒有確認檔案由哪個程式建立。檔案內可能記有本機資料夾的位置。Gemini CLI（在文字視窗輸入指令使用的工具）的資料預設在使用者資料夾的 .gemini，是另一個位置。
+      en:
+        name: Gemini Local Folder (Local)
+        purpose: A local folder named Gemini. On one Windows 11 computer with the Google Gemini desktop app installed, read-only observation found files such as connected_folders.json and connector.log, whose names suggest a link to the desktop app's feature for connecting local folders.
+        if_deleted: Existing files in this folder are removed. If they contain folder connection settings, folders may need to be connected again. The actual effects are unconfirmed.
+        advice: This description comes from observing a single computer and from file names, and which program created the files was not confirmed. The files may record the locations of local folders. Data for Gemini CLI (a tool operated by typing commands in a text window) is stored in .gemini under the user folder by default, which is a separate location.
+    sources:
+      - url: "https://gemini.google/desktop/?hl=en"
+        accessed: "2026-12-29"
+
+  - id: google.gemini-roaming-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/gemini"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: gemini 應用程式資料夾（Roaming）
+        purpose: 名稱為 gemini 的程式資料夾。在一台裝有 Google Gemini 桌面版的 Windows 11 電腦上，唯讀觀察看到 Cache、Local Storage、Preferences 與 settings.json 等項目，這種排列常見於以 Electron（用網頁技術製作桌面程式的工具）製作的軟體。
+        if_deleted: 這裡原有的檔案會消失。如果其中保存了程式設定或登入狀態，可能需要重新設定或登入。實際影響尚未確認。
+        advice: 這裡的說明來自單一電腦的觀察，與 Google Gemini 桌面版的關聯是依名稱判斷，其他同名軟體也可能使用相同位置。Gemini CLI（在文字視窗輸入指令使用的工具）的資料預設在使用者資料夾的 .gemini，不在這裡。
+      en:
+        name: gemini Application Data Folder (Roaming)
+        purpose: A program data folder named gemini. On one Windows 11 computer with the Google Gemini desktop app installed, read-only observation found items such as Cache, Local Storage, Preferences and settings.json, a layout common in software built with Electron (a tool for making desktop programs with web technology).
+        if_deleted: Existing files in this folder are removed. If they contain application settings or sign-in state, configuration or sign-in may be required again. The actual effects are unconfirmed.
+        advice: This description comes from observing a single computer. The link to the Google Gemini desktop app is inferred from the name, and other software with the same name could use the same location. Data for Gemini CLI (a tool operated by typing commands in a text window) is stored in .gemini under the user folder by default, not here.
+    sources:
+      - url: "https://gemini.google/desktop/?hl=en"
+        accessed: "2026-12-29"
+      - url: "https://www.electronjs.org/docs/latest/api/app"
+        accessed: "2026-12-29"
