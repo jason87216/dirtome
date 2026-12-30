@@ -15934,6 +15934,132 @@
       "expected_light": "white",
       "expected_reason_code": "INSUFFICIENT_FACTS",
       "expected_rule_id": "windows.cryptnet-url-cache"
+    },
+    {
+      "name": "windows_appdata_local_positive",
+      "path": "C:/Users/TestUser/AppData/Local",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "windows.appdata-local"
+    },
+    {
+      "name": "windows_appdata_local_negative",
+      "path": "C:/Users/TestUser/AppData/Local_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_appdata_locallow_positive",
+      "path": "C:/Users/TestUser/AppData/LocalLow",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "windows.appdata-locallow"
+    },
+    {
+      "name": "windows_appdata_locallow_negative",
+      "path": "C:/Users/TestUser/AppData/LocalLow_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_appdata_roaming_positive",
+      "path": "C:/Users/TestUser/AppData/Roaming",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "windows.appdata-roaming"
+    },
+    {
+      "name": "windows_appdata_roaming_negative",
+      "path": "C:/Users/TestUser/AppData/Roaming_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_windows_root_positive",
+      "path": "C:/Windows",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED",
+      "expected_rule_id": "windows.windows-root"
+    },
+    {
+      "name": "windows_windows_root_negative",
+      "path": "C:/Windows_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_program_files_root_positive",
+      "path": "C:/Program Files",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED",
+      "expected_rule_id": "windows.program-files-root"
+    },
+    {
+      "name": "windows_program_files_root_negative",
+      "path": "C:/Program Files_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_program_files_x86_root_positive",
+      "path": "C:/Program Files (x86)",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED",
+      "expected_rule_id": "windows.program-files-x86-root"
+    },
+    {
+      "name": "windows_program_files_x86_root_negative",
+      "path": "C:/Program Files (x86)_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_program_data_root_positive",
+      "path": "C:/ProgramData",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED",
+      "expected_rule_id": "windows.program-data-root"
+    },
+    {
+      "name": "windows_program_data_root_negative",
+      "path": "C:/ProgramData_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_users_root_positive",
+      "path": "C:/Users",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED",
+      "expected_rule_id": "windows.users-root"
+    },
+    {
+      "name": "windows_users_root_negative",
+      "path": "C:/Users_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_user_profile_root_positive",
+      "path": "C:/Users/TestUser",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED",
+      "expected_rule_id": "windows.user-profile-root"
+    },
+    {
+      "name": "windows_user_profile_root_negative",
+      "path": "C:/Users/TestUser_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
     }
   ],
   "fail_closed_cases": [

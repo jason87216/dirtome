@@ -94,7 +94,7 @@
    - 權限不足無法讀取 `parent_contains` / `self_contains` 時，該條以 **⚪ (`CONDITION_UNREADABLE`)** 參與裁決。
    - 同燈號時主說明取「有錨點優於 `**/` → 固定段數多 → 萬用字元少 → `id` 序數（Ordinal／UTF-8 code point，如 C# `StringComparer.Ordinal`）字典序」。
 5. **完整評估順序與父子關係**：
-   - 單一路徑的評估順序固定為：**路徑正規化 → 本層為 ReparsePoint（⚪ `REPARSE_SKIPPED`）→ 硬保護根（🔴 `HARD_PROTECTED`，含磁碟根、`{Windows}`、`{UserProfile}`、`{ProgramFiles}`、`{ProgramFilesX86}`、`{ProgramData}`、`{LocalAppData}`、`{RoamingAppData}`）→ 本層直接 🔴 → 最近紅燈 `subtree` 祖先（🔴 `INHERITED_RED_SUBTREE`）→ 本層直接 ⚪／🟡／🟢 → ⚪ `NO_RULE`（可附父層提示）**。
+   - 單一路徑的評估順序固定為：**路徑正規化 → 本層為 ReparsePoint（⚪ `REPARSE_SKIPPED`）→ 硬保護根（🔴 `HARD_PROTECTED`，含磁碟根、`{Windows}`、`{UserProfile}`、`{ProgramFiles}`、`{ProgramFilesX86}`、`{ProgramData}` 及其祖先目錄；`{LocalAppData}`、`{LocalAppDataLow}`、`{RoamingAppData}` 則透過規則層標為 🔴 並建議客戶端於刪除防護層另行阻擋）→ 本層直接 🔴 → 最近紅燈 `subtree` 祖先（🔴 `INHERITED_RED_SUBTREE`）→ 本層直接 ⚪／🟡／🟢 → ⚪ `NO_RULE`（可附父層提示）**。
    - 預設不繼承父層燈號；只有正常啟用且推導為 🔴 的 `applies_to == "subtree"` 規則能讓子孫路徑繼承 🔴。
    - 本層依第 4 點裁決後若直接命中 🔴，保留本層的主規則與原因碼（`inherited_from` 為 `null`）。
    - 本層無直接匹配，或直接匹配結果為 🟢、🟡、⚪ 時，從父層向上尋找**最近一層**命中 🔴 `subtree` 規則的祖先。同層有多條符合的規則時，僅在這些 🔴 `subtree` 規則間依第 4 點的特異度排序。

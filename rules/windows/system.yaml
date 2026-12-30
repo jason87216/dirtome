@@ -3192,3 +3192,265 @@ rules:
         accessed: "2026-12-30"
       - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/certificates-and-public-key-infrastructure-pki/event-id-4107-or-event-id-11-is-logged"
         accessed: "2026-12-30"
+
+  - id: windows.appdata-local
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 本機應用程式資料（AppData\Local）
+        purpose: Windows 供程式保存僅限這台電腦使用、不隨網域帳號漫遊的個人設定、資料庫、快取與暫存檔的標準目錄。
+        if_deleted: 許多程式的本機資料、設定與狀態可能遺失，部分安裝在目前帳號下的程式可能無法正常啟動。
+        advice: 底下各子資料夾由不同軟體各自管理，需依個別資料夾用途分別判斷。
+      en:
+        name: Local Application Data (AppData\Local)
+        purpose: Standard Windows folder where applications store machine-specific, non-roaming settings, databases, caches, and temporary files.
+        if_deleted: Local data, settings, and state for many applications may be lost, and some programs installed for the current account may fail to start properly.
+        advice: Each subfolder is managed by a different application; check individual subfolders separately.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/dotnet/api/system.environment.specialfolder"
+        accessed: "2026-12-30"
+
+  - id: windows.appdata-locallow
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppDataLow}"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 低權限本機應用程式資料（AppData\LocalLow）
+        purpose: Windows 在建立使用者設定檔時預先配置為低權限層級的本機資料夾，專門供受安全限制的低權限程式寫入資料；此外，許多使用 Unity 等引擎製作的遊戲與程式也會把持久化資料與存檔放在這裡。
+        if_deleted: 實際存放在此處的遊戲存檔、應用程式資料與低權限元件資料可能遺失，仰賴低權限資料夾的元件可能運作異常。
+        advice: 底下各子資料夾由不同軟體各自管理，需依個別資料夾用途分別判斷。
+      en:
+        name: Low-Integrity Local Application Data (AppData\LocalLow)
+        purpose: Local Windows folder assigned a low integrity level when a user profile is initialized so restricted, low-integrity programs can write to it; many games and applications built with engines such as Unity also store persistent data and saves here.
+        if_deleted: Game saves, application data, and low-integrity component data stored here may be lost, and components relying on a low-integrity folder may malfunction.
+        advice: Each subfolder is managed by a different application; check individual subfolders separately.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/previous-versions/dotnet/articles/bb625963(v=msdn.10)"
+        accessed: "2026-12-30"
+      - url: "https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/application/persistentdatapath"
+        accessed: "2026-12-30"
+
+  - id: windows.appdata-roaming
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 漫遊應用程式設定資料（AppData\Roaming）
+        purpose: Windows 供程式保存個人設定、偏好檔與帳號資料的標準目錄；在企業網域啟用漫遊設定檔時，此目錄的資料可隨使用者帳號在不同電腦間同步。
+        if_deleted: 許多軟體的個人設定、外掛、設定檔與資料可能遺失，部分程式可能回復預設值或無法正常啟動。
+        advice: 底下各子資料夾由不同軟體各自管理，需依個別資料夾用途分別判斷。
+      en:
+        name: Roaming Application Data (AppData\Roaming)
+        purpose: Standard Windows folder where applications store personal settings, preferences, and profile data that can roam with the user account across networked computers when roaming profiles are enabled.
+        if_deleted: Personal settings, add-ons, profiles, and data for many applications may be lost, and some programs may reset to defaults or fail to start.
+        advice: Each subfolder is managed by a different application; check individual subfolders separately.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/dotnet/api/system.environment.specialfolder"
+        accessed: "2026-12-30"
+
+  - id: windows.windows-root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Windows}"
+    facts:
+      required_by: system
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 作業系統根目錄（Windows）
+        purpose: Windows 作業系統的主目錄（即 %windir%／%SystemRoot%），存放系統核心檔案、驅動程式、系統字型與更新記錄。
+        if_deleted: 可能造成 Windows 嚴重損毀或無法開機。
+        advice: 屬於系統核心根目錄，底下僅少數特定子資料夾有個別用途說明。
+      en:
+        name: Windows Operating System Root (Windows)
+        purpose: Main Windows operating system directory (%windir% / %SystemRoot%), containing core system files, drivers, system fonts, and update logs.
+        if_deleted: Removing files here may severely damage Windows or prevent it from booting.
+        advice: Core OS root directory; only specific subfolders inside have separate rules.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-30"
+
+  - id: windows.program-files-root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 應用程式安裝目錄（Program Files）
+        purpose: Windows 預設存放已安裝應用程式主程式（64 位元 Windows 上主要為 64 位元程式）與部分內建元件的根目錄。
+        if_deleted: 安裝於此處的軟體與部分內建元件可能無法啟動或運作異常。
+        advice: 屬於全機程式安裝根目錄，如需移除個別軟體應透過其解除安裝程式處理。
+      en:
+        name: Installed Applications Directory (Program Files)
+        purpose: Default Windows root directory for installed application binaries (primarily 64-bit applications on 64-bit Windows) and some built-in components.
+        if_deleted: Applications installed here and some built-in components may fail to launch or work properly.
+        advice: Machine-wide program root; remove individual software through its uninstaller rather than modifying this root folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-30"
+
+  - id: windows.program-files-x86-root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFilesX86}"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 32 位元應用程式安裝目錄（Program Files (x86)）
+        purpose: 64 位元 Windows 預設存放 32 位元應用程式主程式與部分內建元件的根目錄。
+        if_deleted: 安裝於此處的 32 位元軟體與部分內建元件可能無法啟動或運作異常。
+        advice: 屬於全機 32 位元程式安裝根目錄，如需移除個別軟體應透過其解除安裝程式處理。
+      en:
+        name: 32-Bit Applications Directory (Program Files (x86))
+        purpose: Default root directory on 64-bit Windows for installed 32-bit application binaries and some built-in components.
+        if_deleted: 32-bit software installed here and some built-in components may fail to launch or work properly.
+        advice: Machine-wide 32-bit program root; remove individual software through its uninstaller rather than modifying this root folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-30"
+
+  - id: windows.program-data-root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramData}"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 全機共用應用程式資料（ProgramData）
+        purpose: Windows 供應用程式保存全電腦所有使用者共用、非特定帳號專屬資料的隱藏目錄。
+        if_deleted: 依賴此目錄存放共用資料的軟體與服務可能遺失設定或無法正常運作。
+        advice: 底下各子資料夾由不同元件與軟體各自管理，需依個別子資料夾用途分別判斷。
+      en:
+        name: All-Users Application Data (ProgramData)
+        purpose: Hidden Windows directory where applications store shared, non-user-specific data used by all users on the computer.
+        if_deleted: Software and services that rely on shared data stored here may lose settings or fail to work properly.
+        advice: Each subfolder is managed by a different component or application; check individual subfolders separately.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/dotnet/api/system.environment.specialfolder"
+        accessed: "2026-12-30"
+
+  - id: windows.users-root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SystemDrive}/Users"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 使用者帳戶資料夾總目錄（Users）
+        purpose: 預設情況下，Windows 集中存放本機各使用者設定檔資料夾、公用資料夾（Public）與新帳號預設範本（Default）的目錄。
+        if_deleted: 預設存放於此處的各帳號個人檔案、個人設定與軟體資料可能遺失，受影響的帳號可能無法正常登入 Windows。
+        advice: 內部依各使用者帳號分開存放資料，請針對底下個別子資料夾分別判斷。
+      en:
+        name: User Profiles Root Directory (Users)
+        purpose: By default, the Windows directory containing local user profile folders, the Public shared folder, and the Default profile template.
+        if_deleted: Personal files, preferences, and application data stored here for local accounts may be lost, and affected accounts may fail to sign in normally.
+        advice: Each account's data is kept in its own subfolder; check individual subfolders separately.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/user-profiles"
+        accessed: "2026-12-30"
+
+  - id: windows.user-profile-root
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 目前使用者個人資料夾（UserProfile）
+        purpose: 目前登入帳號的個人設定檔主目錄，預設包含桌面、文件、下載、圖片、AppData 與個人設定資料。
+        if_deleted: 實際保存在此處的個人檔案、個人化設定與應用程式資料可能遺失，並可能影響該帳號的正常登入。
+        advice: 屬於系統硬保護根目錄，請針對底下個別子資料夾查看用途說明。
+      en:
+        name: Current User Profile Folder (UserProfile)
+        purpose: Main profile directory for the signed-in account, by default containing Desktop, Documents, Downloads, Pictures, AppData, and personal profile settings.
+        if_deleted: Personal files, preferences, and application data actually stored here may be lost, and signing into the account may be affected.
+        advice: Hard-protected root directory; check individual subfolders inside for their specific purposes.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/csidl"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/user-profiles"
+        accessed: "2026-12-30"

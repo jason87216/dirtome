@@ -1,6 +1,6 @@
 # 待收集資料夾清單（Windows）
 
-建立日期：2026-12-22（最後更新：2026-12-30）。Wave 1–10 全部可查證快道、瀏覽器補證與實機高頻補漏（含 `Program Files`／`Program Files (x86)`／`C:\`／`LocalAppDataLow`）項目皆已完成收錄與跨模型獨立審查（目前全庫 **1,136 條**有效 Windows 規則）；下方保留尚待無封鎖網路查證與乾淨虛擬機 E3 實測項目及後續細化追蹤清單。
+建立日期：2026-12-22（最後更新：2026-12-30）。Wave 1–10B 全部可查證快道、瀏覽器補證與實機高頻補漏（含 `Program Files`／`Program Files (x86)`／`C:\`／`AppData` 核心根目錄）項目皆已完成收錄與跨模型獨立審查（目前全庫 **1,145 條**有效 Windows 規則）；下方保留尚待無封鎖網路查證與乾淨虛擬機 E3 實測項目及後續細化追蹤清單。
 
 > 未標記 ✅ 的路徑與來源方向都是**選題假設，尚未查證**。收錄時依 [WORKFLOW.md](WORKFLOW.md) 逐欄查證，查無實證的欄位填 `unknown`。部分項目位於現有總目錄規則底下（如 `{RoamingAppData}/Microsoft`），目的是補上更精確的子資料夾說明。
 
@@ -134,6 +134,7 @@
 - **Wave 8B 穩定名稱 AI 輔助與系統夾補齊（2026-12-29，已完成 ✅）**：從真機未命中清單挑出 6 個名稱固定、具跨機器識別價值的資料夾，經 Claude Opus 5.6 查證撰寫與 Codex `gpt-6.3-astra` 跨模型獨立審查，新增 **6 條**有效規則（`dev_ai_apps.yaml` 5 條：`google-antigravity.cli-program` 🔴、`google-antigravity.install-staging` ⚪、`claude.desktop-local-data` 🔴、`google.gemini-local-data` ⚪、`google.gemini-roaming-data` ⚪；`system.yaml` 1 條：`windows.application-history` ⚪），另增 4 份無個資 `evidence/*.md` 與 12 條契約測試案例（累計 **2,228 條** `match_cases`），全庫達 **`1,056` 條**（🔴 833｜🟡 27｜🟢 53｜⚪ 143）。
 - **Wave 9 Steam 熱門遊戲首批補齊（2026-12-30，已完成 ✅）**：針對米哈遊與 Steam 熱門遊戲執行雙組官方來源偵察，確認本機公司網路防火牆於 TLS SNI 層封鎖多數遊戲商支援站（詳見下方「待無封鎖網路補證之熱門遊戲清單」），先將 9 款官方一手頁實測 HTTP 200 的 Steam 熱門遊戲由 Claude Opus 5.6 撰寫並經 Codex `gpt-6.3-astra` 跨模型獨立審查，新增 **11 條**有效規則於 `gaming_media.yaml`（`hollow-knight.user-data` 🔴、`hollow-knight-silksong.user-data` 🔴、`valheim.user-data` 🔴、`project-zomboid.user-data` 🔴、`helldivers-2.user-data` 🔴、`baldurs-gate-3.user-data` 🔴、`beamng-drive.user-data` 🔴、`beamng-drive.legacy-user-data` 🔴、`farming-simulator.user-data` ⚪、`assetto-corsa-evo.user-data` 🔴、`assetto-corsa-evo.legacy-user-data` 🔴）；同步補齊 **26 條**契約測試案例（累計 **2,254 條** `match_cases`），全庫達 **`1,067` 條**（🔴 843｜🟡 27｜🟢 53｜⚪ 144）。
 - **Wave 10 Program Files／系統碟根目錄／LocalAppDataLow 覆蓋補齊（2026-12-30，已完成 ✅）**：針對全機十區覆蓋率掃描發現的 `Program Files`（原 8.7%）、`Program Files (x86)`（原 4.2%）、`LocalAppDataLow`（原 0%）與 `C:\` 根目錄盲區，以 3 組 Claude Opus 5.6 平行查證撰寫並由 2 組 **Codex (`gpt-6.3-astra`) 跨模型獨立審查**全數 69 條規則與 6 份零個資觀察紀錄，套用全部 33 項複核修訂，共新增 **69 條**有效規則（覆蓋 **99** 條具體路徑；🔴 61｜⚪ 8：`system.yaml` 20 條、新檔 `program_files_dev_sys.yaml` 27 條、新檔 `program_files_apps_media.yaml` 22 條）與 **6 份**零個資 `evidence/*.md`（累計 **25 份**）；僅 WinRAR 安裝夾因官方無明文預設安裝路徑而略過。已補齊 **170 條**契約測試案例（含全數 99 路徑正例、69 反例與 2 組父子共存驗證，累計 **2,424 條** `match_cases`）並完成 `revision 10`（含雙語中文別名包）本機打包，全庫達 **`1,136` 條**（🔴 904｜🟡 27｜🟢 53｜⚪ 152）。
+- **Wave 10B `AppData` 三子目錄與 Windows 核心根目錄規則補齊（2026-12-30，已完成 ✅）**：補齊 `AppData` 下 `Local`、`LocalLow`、`Roaming` 三個核心資料夾（原無規則說明）及 5 個明列硬保護系統根目錄（`Windows`、`Program Files`、`Program Files (x86)`、`ProgramData`、`UserProfile`）與預設設定檔上層 `Users` 共 **9 條** E1 規則於 `system.yaml`（經 Codex `gpt-6.3-astra` 跨模型獨立審查並完成事實收斂、Unity `persistentDataPath` 補證與雙語修訂），同步將 [CONTRACT.md](CONTRACT.md) 硬保護根清單對齊 Python／C# 雙端實作，並預期細化子目錄未命中時的最近父層提示（`parent_hint`）。新增 18 條契約測試案例（累計 **2,442 條** `match_cases`），全庫達 **`1,145` 條**（🔴 913｜🟡 27｜🟢 53｜⚪ 152）。
 
 ### 待無封鎖網路或乾淨 VM 補證之熱門遊戲（Wave 9 偵察留檔）
 
