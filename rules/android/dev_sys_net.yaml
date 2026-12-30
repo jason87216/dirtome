@@ -1,0 +1,1061 @@
+schema: 1
+rules:
+  - id: android.aria2app.profile-exports
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.gianlu.aria2app/files/Download"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aria2App 連線設定匯出
+        purpose: 下載管理工具 Aria2App 匯出連線設定檔時的存放位置，檔名以 aria2app-profiles 開頭，記錄使用者連到各台 aria2（在背景執行下載工作的程式）的設定。
+        if_deleted: 已匯出的設定檔會消失。程式內的設定仍在時可以再匯出一份；程式已移除或手機已重設時，就少了這份可供匯入的備份。
+        advice: 設定檔可能包含伺服器位址與登入資訊，分享前需要留意。直接下載的檔案預設放在公用的 Download 資料夾，不在這裡。
+      en:
+        name: Aria2App Profile Exports
+        purpose: Where the download manager Aria2App saves exported connection profiles. File names start with aria2app-profiles and hold the settings used to reach each aria2 server (a program that runs downloads in the background).
+        if_deleted: Exported profile files would be lost. A new export can be made while the settings still exist in the app, but if the app was removed or the phone was reset, this copy is no longer available for import.
+        advice: Profiles may contain server addresses and sign-in details, so take care before sharing them. Direct downloads go to the public Download folder by default, not here.
+    sources:
+      - url: "https://github.com/devgianlu/Aria2App/blob/dd6cbc9e7b17559e59d9bc41a3fd8c0468e088d7/app/src/main/java/com/gianlu/aria2app/PreferenceActivity.java#L228-L242"
+        accessed: "2026-12-30"
+      - url: "https://github.com/devgianlu/Aria2App/blob/dd6cbc9e7b17559e59d9bc41a3fd8c0468e088d7/app/src/main/java/com/gianlu/aria2app/PK.java#L18"
+        accessed: "2026-12-30"
+      - url: "https://github.com/devgianlu/Aria2App/blob/dd6cbc9e7b17559e59d9bc41a3fd8c0468e088d7/app/build.gradle#L17"
+        accessed: "2026-12-30"
+
+  - id: android.libretorrent.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.proninyaroslav.libretorrent"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LibreTorrent 專屬資料夾
+        purpose: BT 下載工具 LibreTorrent 在共享儲存空間的專屬資料夾，存放下載引擎的連線狀態檔（session）與處理種子檔時的暫存檔。
+        if_deleted: 連線狀態檔與暫存檔會消失；目前沒有足夠的公開資料確認程式會受到多少影響。
+        advice: 下載完成的檔案預設放在公用的 Download 資料夾，不在這裡。解除安裝時，Android 會一併移除這個資料夾。
+      en:
+        name: LibreTorrent App Folder
+        purpose: The LibreTorrent BitTorrent client's own folder in shared storage. It holds the download engine's connection state file (session) and temporary files used while processing torrents.
+        if_deleted: The connection state file and temporary files would be gone. There is not enough public information to confirm how much this affects the app.
+        advice: Finished downloads go to the public Download folder by default, not here. Android removes this folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/proninyaroslav/libretorrent/blob/223f12af030bab070182ab4d833699890838ede2/app/src/main/java/org/proninyaroslav/libretorrent/core/storage/TorrentRepositoryImpl.java#L100-L128"
+        accessed: "2026-12-30"
+      - url: "https://github.com/proninyaroslav/libretorrent/blob/223f12af030bab070182ab4d833699890838ede2/app/src/main/java/org/proninyaroslav/libretorrent/core/system/FileSystemFacadeImpl.java#L82"
+        accessed: "2026-12-30"
+      - url: "https://github.com/proninyaroslav/libretorrent/blob/223f12af030bab070182ab4d833699890838ede2/app/src/main/java/org/proninyaroslav/libretorrent/core/system/FileSystemFacadeImpl.java#L285-L309"
+        accessed: "2026-12-30"
+      - url: "https://github.com/proninyaroslav/libretorrent/blob/223f12af030bab070182ab4d833699890838ede2/app/build.gradle#L18"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.libretorrent.temp
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.proninyaroslav.libretorrent/files/temp"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: LibreTorrent 種子暫存
+        purpose: LibreTorrent 從網址或訂閱來源取得種子檔（記錄下載內容與來源的小檔案）時使用的暫存位置，程式停止下載引擎時會自行清空。
+        if_deleted: 暫存的種子檔會消失，程式下次需要時會重新建立這個資料夾。若剛好正在新增下載任務，該次新增可能失敗，需要重新加入。
+        advice: 這裡放的是種子檔的暫存副本，不是下載完成的影片、音樂或文件。
+      en:
+        name: LibreTorrent Torrent Temp Files
+        purpose: A temporary location LibreTorrent uses when it fetches torrent files (small files describing what to download and from where) from a web address or feed. The app empties it when its download engine stops.
+        if_deleted: Temporary torrent files would be gone, and the app recreates the folder the next time it is needed. If a download was being added at that moment, adding it may fail and need to be repeated.
+        advice: This holds temporary copies of torrent files, not finished videos, music, or documents.
+    sources:
+      - url: "https://github.com/proninyaroslav/libretorrent/blob/223f12af030bab070182ab4d833699890838ede2/app/src/main/java/org/proninyaroslav/libretorrent/core/system/FileSystemFacadeImpl.java#L285-L309"
+        accessed: "2026-12-30"
+      - url: "https://github.com/proninyaroslav/libretorrent/blob/223f12af030bab070182ab4d833699890838ede2/app/src/main/java/org/proninyaroslav/libretorrent/core/model/TorrentEngine.java#L293-L302"
+        accessed: "2026-12-30"
+      - url: "https://github.com/proninyaroslav/libretorrent/blob/223f12af030bab070182ab4d833699890838ede2/app/src/main/java/org/proninyaroslav/libretorrent/service/FeedDownloaderWorker.java#L157-L170"
+        accessed: "2026-12-30"
+      - url: "https://github.com/proninyaroslav/libretorrent/blob/223f12af030bab070182ab4d833699890838ede2/app/build.gradle#L18"
+        accessed: "2026-12-30"
+
+  - id: android.biglybt.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/BiglyBT"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: BiglyBT 下載檔案
+        purpose: BT 下載工具 BiglyBT 在手機上執行下載時的預設存放位置，裡面是使用者下載的檔案，也可能有尚未完成的部分。
+        if_deleted: 已下載與下載到一半的檔案會消失。能否重新取得，取決於原本的種子是否還有人分享。
+        advice: 儲存位置可以在程式內更改，所以下載的檔案也可能在別處。仍在下載或分享中的任務可能因為找不到檔案而出錯。
+      en:
+        name: BiglyBT Downloads
+        purpose: The default save location when the BiglyBT BitTorrent client runs downloads on the phone. It contains files the user downloaded and possibly unfinished pieces.
+        if_deleted: Finished and partially downloaded files would be lost. Whether they can be obtained again depends on whether others still share the original torrent.
+        advice: The save location can be changed in the app, so downloads may also be elsewhere. Tasks that are still downloading or sharing may report errors when their files are missing.
+    sources:
+      - url: "https://github.com/BiglySoftware/BiglyBT/blob/2270620e97d4cff327f0e9f62672e02b8989a6a5/core/src/com/biglybt/core/config/impl/ConfigurationDefaults.java#L329-L346"
+        accessed: "2026-12-30"
+      - url: "https://github.com/BiglySoftware/BiglyBT-Android/blob/a55edc3d540d11386825e16aa2ae9d0269244da1/app/src/coreFlavor/java/com/biglybt/android/core/az/PlatformManagerImpl.java#L105-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/BiglySoftware/BiglyBT-Android/blob/a55edc3d540d11386825e16aa2ae9d0269244da1/app/src/main/java/com/biglybt/android/client/dialog/DialogFragmentAbstractLocationPicker.java#L588-L596"
+        accessed: "2026-12-30"
+      - url: "https://github.com/BiglySoftware/BiglyBT-Android/blob/a55edc3d540d11386825e16aa2ae9d0269244da1/app/build.gradle#L7"
+        accessed: "2026-12-30"
+
+  - id: android.neo-store.download-cache
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.machiav3lli.fdroid/cache/partial"
+        - "{InternalStorage}/Android/data/com.machiav3lli.fdroid/cache/releases"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Neo Store 安裝檔快取
+        purpose: 開源應用程式商店 Neo Store 下載安裝檔時的暫存位置：partial 是下載到一半的檔案，releases 是下載完成、準備安裝的檔案。程式會依保留時間自行清除過期檔案。
+        if_deleted: 暫存的安裝檔會消失，需要時會重新下載並重建資料夾。正在進行的下載或安裝可能中斷，需要重新開始。
+        advice: 已經安裝好的應用程式不存放在這裡。重新下載需要網路連線。
+      en:
+        name: Neo Store Installer Cache
+        purpose: Temporary storage used by the open-source app store Neo Store when downloading installers. The partial folder holds unfinished downloads and releases holds completed files ready to install. The app removes expired files based on its retention setting.
+        if_deleted: Cached installers would be gone. They are downloaded again and the folders recreated when needed. A download or installation in progress may be interrupted and need to be restarted.
+        advice: Apps that are already installed are not stored here. Downloading again requires a network connection.
+    sources:
+      - url: "https://github.com/NeoApplications/Neo-Store/blob/1eda32476b9b45ec6f3a7dddca76146abe31358a/src/main/kotlin/com/machiav3lli/fdroid/data/content/Cache.kt#L31-L63"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NeoApplications/Neo-Store/blob/1eda32476b9b45ec6f3a7dddca76146abe31358a/src/main/kotlin/com/machiav3lli/fdroid/data/content/Cache.kt#L99-L104"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NeoApplications/Neo-Store/blob/1eda32476b9b45ec6f3a7dddca76146abe31358a/build.gradle.kts#L34"
+        accessed: "2026-12-30"
+
+  - id: android.neo-store.repository-index
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.machiav3lli.fdroid/files/index"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: Neo Store 軟體目錄索引
+        purpose: Neo Store 從各軟體來源下載的應用程式目錄，保留下來讓下次更新只需下載有變動的部分。
+        if_deleted: 目錄索引會消失。下次更新軟體來源時，程式找不到舊索引，就會改為下載完整目錄。
+        advice: 重新下載完整目錄需要網路連線，流量可能比平常的更新多。已安裝的應用程式不存放在這裡。
+      en:
+        name: Neo Store Repository Index
+        purpose: App catalogs that Neo Store downloaded from each software source, kept so later updates only need to download what changed.
+        if_deleted: The catalog index would be gone. At the next source update, the app finds no earlier index and downloads the full catalog instead.
+        advice: Downloading the full catalog needs a network connection and may use more data than a normal update. Installed apps are not stored here.
+    sources:
+      - url: "https://github.com/NeoApplications/Neo-Store/blob/1eda32476b9b45ec6f3a7dddca76146abe31358a/src/main/kotlin/com/machiav3lli/fdroid/data/content/Cache.kt#L78-L80"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NeoApplications/Neo-Store/blob/1eda32476b9b45ec6f3a7dddca76146abe31358a/src/main/kotlin/com/machiav3lli/fdroid/data/index/RepositoryUpdater.kt#L177-L208"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NeoApplications/Neo-Store/blob/1eda32476b9b45ec6f3a7dddca76146abe31358a/src/main/kotlin/com/machiav3lli/fdroid/data/index/RepositoryUpdater.kt#L824-L835"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NeoApplications/Neo-Store/blob/1eda32476b9b45ec6f3a7dddca76146abe31358a/build.gradle.kts#L34"
+        accessed: "2026-12-30"
+
+  - id: android.aurora-store.legacy-downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.aurora.store/files/Downloads"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Aurora Store 舊版下載位置
+        purpose: 應用程式商店 Aurora Store 在 4.4.2 版以前存放安裝檔的位置。新版改用程式內部空間，並會主動移除這個舊資料夾。
+        if_deleted: 留在這裡的舊安裝檔會消失。若還需要同一個應用程式，可以從商店重新下載，但不一定能取得相同的舊版本。
+        advice: 新版程式不再把下載檔案放在這裡。已經安裝好的應用程式不存放在這裡。
+      en:
+        name: Aurora Store Legacy Downloads
+        purpose: Where the Aurora Store app store kept installers up to version 4.4.2. Newer versions use the app's internal space and remove this old folder themselves.
+        if_deleted: Old installers left here would be gone. The same app can be downloaded from the store again if needed, although the exact older version may not be available.
+        advice: Newer versions no longer place downloads here. Apps that are already installed are not stored here.
+    sources:
+      - url: "https://github.com/whyorean/AuroraStore/blob/f8ec352a15eb4884dee54705a4744c2ce6fd4a49/app/src/main/java/com/aurora/store/util/PathUtil.kt#L24-L29"
+        accessed: "2026-12-30"
+      - url: "https://github.com/whyorean/AuroraStore/blob/f8ec352a15eb4884dee54705a4744c2ce6fd4a49/app/src/main/java/com/aurora/store/data/work/CacheWorker.kt#L91-L95"
+        accessed: "2026-12-30"
+      - url: "https://github.com/whyorean/AuroraStore/blob/f8ec352a15eb4884dee54705a4744c2ce6fd4a49/app/build.gradle.kts#L95"
+        accessed: "2026-12-30"
+
+  - id: android.shizuku.starter-files
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/moe.shizuku.privileged.api"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Shizuku 啟動檔資料夾
+        purpose: Shizuku（讓其他應用程式取得進階系統權限的工具）的專屬資料夾。13.5.4 等舊版會在這裡放置 start.sh 與 starter，供使用者從電腦下指令啟動服務。
+        if_deleted: 舊版的啟動檔會消失，從電腦啟動服務的指令可能因此找不到檔案；舊版程式在產生啟動指令時會再寫入一次。
+        advice: 13.6.0 版的原始碼已不再把啟動檔寫到這裡，所以使用新版時可能沒有這個資料夾，或只剩舊檔案。
+      en:
+        name: Shizuku Starter Files
+        purpose: The app folder of Shizuku, a tool that lets other apps use advanced system permissions. Older versions such as 13.5.4 place start.sh and starter here so the service can be started with a command from a computer.
+        if_deleted: The older versions' starter files would be gone, and the command run from a computer may fail to find them. Those versions write the files again when they prepare the start command.
+        advice: The source code of version 13.6.0 no longer writes starter files here, so with newer versions this folder may be absent or contain only old files.
+    sources:
+      - url: "https://github.com/RikkaApps/Shizuku/blob/0e53409bca51eab06fdc73104ac28afe7a7de0d4/manager/src/main/java/moe/shizuku/manager/starter/Starter.kt#L24-L45"
+        accessed: "2026-12-30"
+      - url: "https://github.com/RikkaApps/Shizuku/blob/2650830c5b099ae0dd34fedf614d4f592ca05d65/manager/src/main/java/moe/shizuku/manager/starter/Starter.kt"
+        accessed: "2026-12-30"
+      - url: "https://github.com/RikkaApps/Shizuku/blob/0e53409bca51eab06fdc73104ac28afe7a7de0d4/manager/build.gradle#L14"
+        accessed: "2026-12-30"
+
+  - id: android.app-manager.root
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/AppManager"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: App Manager 資料夾
+        purpose: 應用程式管理工具 App Manager 的預設存放位置，包含應用程式備份、另存的安裝檔與記錄檔，也會放置程式自己使用的輔助元件。
+        if_deleted: 存放在這裡的應用程式備份、安裝檔與記錄檔會一併消失，之後無法再用這些備份還原。
+        advice: 備份位置可以在程式設定中更改，所以備份也可能在別處。舊格式的備份會直接以應用程式的套件名稱建立子資料夾。
+      en:
+        name: App Manager Folder
+        purpose: The default storage location of the App Manager tool. It contains app backups, saved installers, and log files, along with helper components used by the app itself.
+        if_deleted: App backups, installers, and logs stored here would be lost, and those backups could no longer be used for restoring.
+        advice: The backup location can be changed in the app's settings, so backups may also be elsewhere. Backups in the older format create subfolders named directly after each app's package name.
+    sources:
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/settings/Prefs.java#L783-L793"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/utils/AppPref.java#L475-L477"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/backup/BackupItems.java#L37-L83"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/servermanager/ServerConfig.java#L59-L80"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/build.gradle#L14"
+        accessed: "2026-12-30"
+
+  - id: android.app-manager.backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/AppManager/backups"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: App Manager 應用程式備份
+        purpose: App Manager 較新備份格式的存放位置，每份備份各有一個以隨機代碼命名的子資料夾，內容可能包含應用程式本身與它的資料。
+        if_deleted: 備份會消失，之後無法用它們還原應用程式或當時的資料。
+        advice: 子資料夾名稱是隨機代碼，從名稱看不出屬於哪個應用程式，需要在 App Manager 內查看。
+      en:
+        name: App Manager App Backups
+        purpose: Where App Manager stores backups in its newer format. Each backup has its own subfolder named with a random identifier and may contain both the app and its data.
+        if_deleted: The backups would be lost and could no longer be used to restore apps or their data from that time.
+        advice: Subfolder names are random identifiers that do not reveal which app they belong to. App Manager itself shows that information.
+    sources:
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/backup/BackupItems.java#L37-L83"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/settings/Prefs.java#L783-L793"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/utils/AppPref.java#L475-L477"
+        accessed: "2026-12-30"
+
+  - id: android.app-manager.saved-apks
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/AppManager/apks"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: App Manager 另存的安裝檔
+        purpose: 使用者在 App Manager 選擇儲存安裝檔時的存放位置，內容是從手機上已安裝的應用程式複製出來的 APK 或 APKS 檔（Android 安裝檔）。
+        if_deleted: 另存的安裝檔會消失。應用程式若仍安裝在手機上，可以再儲存一次；已經移除或更新過的版本不一定能重新取得。
+        advice: 這裡只有安裝檔，不包含應用程式內的個人資料；手機上已安裝的應用程式也不是從這裡執行。
+      en:
+        name: App Manager Saved Installers
+        purpose: Where App Manager places installers the user chooses to save. They are APK or APKS files (Android installers) copied from apps installed on the phone.
+        if_deleted: Saved installers would be lost. If the app is still installed, it can be saved again, but versions that were removed or updated may not be obtainable.
+        advice: This contains only installers, not personal data from inside the apps. Installed apps do not run from here.
+    sources:
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/apk/ApkUtils.java#L97-L124"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/backup/BackupItems.java#L38-L39"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/settings/Prefs.java#L783-L793"
+        accessed: "2026-12-30"
+
+  - id: android.app-manager.saved-logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/AppManager/saved_logs"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: App Manager 另存的記錄檔
+        purpose: 使用者在 App Manager 的記錄檢視器中儲存系統記錄（手機與應用程式運作時留下的訊息）時的存放位置。
+        if_deleted: 已儲存的記錄會消失，當時的內容不一定能重新產生。
+        advice: 記錄中可能出現帳號、網址或應用程式使用情形，傳給他人協助排查問題前需要留意。
+      en:
+        name: App Manager Saved Logs
+        purpose: Where App Manager stores system logs (messages left by the phone and its apps while running) that the user saves from its log viewer.
+        if_deleted: Saved logs would be lost, and the content from that time may not be possible to produce again.
+        advice: Logs may include account names, web addresses, or app usage, so take care before sending them to others for troubleshooting.
+    sources:
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/logcat/helper/SaveLogHelper.java#L163-L170"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/logcat/helper/SaveLogHelper.java#L47"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MuntashirAkon/AppManager/blob/dc4154f4c04399602895f31f9390bb66b25ea8a0/app/src/main/java/io/github/muntashirakon/AppManager/settings/Prefs.java#L783-L793"
+        accessed: "2026-12-30"
+
+  - id: android.cryptomator.office-copies
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/org.cryptomator/decrypted"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cryptomator 編輯用解密副本
+        purpose: 檔案加密工具 Cryptomator 在使用者以 Microsoft 應用程式編輯加密保險庫內的文件時，暫時放置解密副本的位置。這項相容功能由程式設定控制。
+        if_deleted: 正在編輯、還沒有存回保險庫的修改可能消失。保險庫中的加密原檔存放在別處。
+        advice: 這裡的檔案沒有加密，其他有檔案存取權限的程式可能讀得到。程式會自行清除超過 5 小時沒有變動的副本。
+      en:
+        name: Cryptomator Decrypted Editing Copies
+        purpose: Where the file encryption tool Cryptomator temporarily places decrypted copies while a document from an encrypted vault is edited in a Microsoft app. This compatibility feature is controlled by an app setting.
+        if_deleted: Changes that are being edited and not yet saved back to the vault may be lost. The encrypted originals are stored in the vault elsewhere.
+        advice: Files here are not encrypted, and other apps with file access may be able to read them. The app removes copies that have not changed for more than 5 hours.
+    sources:
+      - url: "https://github.com/cryptomator/android/blob/c1a43ff16589af346f2495df6aae8ff25266ccc4/presentation/src/main/java/org/cryptomator/presentation/util/FileUtil.kt#L91-L107"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cryptomator/android/blob/c1a43ff16589af346f2495df6aae8ff25266ccc4/presentation/src/main/java/org/cryptomator/presentation/util/FileUtil.kt#L27-L59"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cryptomator/android/blob/c1a43ff16589af346f2495df6aae8ff25266ccc4/presentation/src/main/java/org/cryptomator/presentation/util/FileUtil.kt#L267"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cryptomator/android/blob/c1a43ff16589af346f2495df6aae8ff25266ccc4/presentation/src/main/java/org/cryptomator/presentation/presenter/BrowseFilesPresenter.kt#L891-L895"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cryptomator/android/blob/c1a43ff16589af346f2495df6aae8ff25266ccc4/build.gradle#L34"
+        accessed: "2026-12-30"
+
+  - id: android.rustdesk.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.carriez.flutter_hbb"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RustDesk 專屬資料夾
+        purpose: 遠端桌面工具 RustDesk 在手機上的檔案工作區。與其他裝置互傳檔案時會使用這裡，遠端畫面錄影也預設放在其中。
+        if_deleted: 透過 RustDesk 收到但還沒移到別處的檔案，以及存放在這裡的錄影會消失。
+        advice: 解除安裝 RustDesk 時，Android 會一併移除這個資料夾，需要保留的檔案要先另外存放。
+      en:
+        name: RustDesk App Folder
+        purpose: The remote desktop tool RustDesk's file workspace on the phone. It is used when files are transferred with other devices, and session recordings are also stored inside it by default.
+        if_deleted: Files received through RustDesk that were not moved elsewhere, as well as recordings stored here, would be lost.
+        advice: Android removes this folder when RustDesk is uninstalled, so files worth keeping need to be stored elsewhere first.
+    sources:
+      - url: "https://github.com/rustdesk/rustdesk/blob/3d0d3fe01808a65e66735f472365967d047827c7/flutter/lib/models/native_model.dart#L174-L179"
+        accessed: "2026-12-30"
+      - url: "https://github.com/rustdesk/rustdesk/blob/3d0d3fe01808a65e66735f472365967d047827c7/flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/MainService.kt#L254-L259"
+        accessed: "2026-12-30"
+      - url: "https://github.com/rustdesk/rustdesk/blob/3d0d3fe01808a65e66735f472365967d047827c7/src/ui_interface.rs#L1041-L1049"
+        accessed: "2026-12-30"
+      - url: "https://github.com/rustdesk/rustdesk/blob/3d0d3fe01808a65e66735f472365967d047827c7/flutter/android/app/build.gradle#L102"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.rustdesk.recordings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.carriez.flutter_hbb/files/RustDesk/ScreenRecord"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RustDesk 遠端畫面錄影
+        purpose: RustDesk 錄下遠端連線畫面時的預設存放位置。
+        if_deleted: 已錄下的影片會消失，過去的連線畫面無法重新錄製。
+        advice: 錄影可能拍到對方或自己裝置上的私人內容，分享前需要留意。
+      en:
+        name: RustDesk Session Recordings
+        purpose: The default location where RustDesk stores recordings of remote sessions.
+        if_deleted: Recorded videos would be lost, and past sessions cannot be recorded again.
+        advice: Recordings may show private content from either device, so take care before sharing them.
+    sources:
+      - url: "https://github.com/rustdesk/rustdesk/blob/3d0d3fe01808a65e66735f472365967d047827c7/src/ui_interface.rs#L1036-L1049"
+        accessed: "2026-12-30"
+      - url: "https://github.com/rustdesk/rustdesk/blob/3d0d3fe01808a65e66735f472365967d047827c7/src/common.rs#L1236-L1243"
+        accessed: "2026-12-30"
+      - url: "https://github.com/rustdesk/rustdesk/blob/3d0d3fe01808a65e66735f472365967d047827c7/flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/MainService.kt#L254-L259"
+        accessed: "2026-12-30"
+      - url: "https://github.com/rustdesk/rustdesk/blob/3d0d3fe01808a65e66735f472365967d047827c7/flutter/android/app/build.gradle#L102"
+        accessed: "2026-12-30"
+
+  - id: android.pcapdroid.captures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/PCAPdroid"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PCAPdroid 網路擷取檔
+        purpose: 網路流量檢視工具 PCAPdroid 儲存擷取結果的位置，內容是使用者錄下的手機連線記錄。
+        if_deleted: 已儲存的連線記錄會消失。過去的網路流量無法重新擷取。
+        advice: 擷取檔可能包含造訪過的網站、連線對象與未加密的內容，分享前需要留意。
+      en:
+        name: PCAPdroid Network Captures
+        purpose: Where the network traffic viewer PCAPdroid saves its captures. The files are records of the phone's connections made by the user.
+        if_deleted: Saved connection records would be lost. Past network traffic cannot be captured again.
+        advice: Captures may reveal visited sites, connection partners, and unencrypted content, so take care before sharing them.
+    sources:
+      - url: "https://github.com/emanuele-f/PCAPdroid/blob/bbbc522313541f16e56ff8a0f71fb7e5689207f7/app/src/main/java/com/emanuelef/remote_capture/Utils.java#L1001-L1073"
+        accessed: "2026-12-30"
+      - url: "https://github.com/emanuele-f/PCAPdroid/blob/bbbc522313541f16e56ff8a0f71fb7e5689207f7/app/src/main/java/com/emanuelef/remote_capture/Utils.java#L176"
+        accessed: "2026-12-30"
+      - url: "https://github.com/emanuele-f/PCAPdroid/blob/bbbc522313541f16e56ff8a0f71fb7e5689207f7/app/build.gradle#L7"
+        accessed: "2026-12-30"
+
+  - id: android.rethink-dns.backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.celzero.bravedns/files/backup"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Rethink 設定備份
+        purpose: 網路防火牆與 DNS（把網址轉成連線位址的服務）工具 Rethink 的設定備份。手機沒有檔案選擇器可用時，程式會改把備份存在這裡。
+        if_deleted: 存放在這裡的設定備份會消失，之後無法用它還原。程式內目前使用的設定存放在別處。
+        advice: 解除安裝 Rethink 時，Android 會一併移除這個資料夾，因此只留在這裡的備份無法用來在重新安裝後還原。
+      en:
+        name: Rethink Settings Backups
+        purpose: Settings backups from Rethink, a network firewall and DNS (the service that turns web addresses into connection addresses) tool. The app saves backups here when the phone has no file picker available.
+        if_deleted: Settings backups stored here would be lost and could no longer be used for restoring. The settings currently in use are kept elsewhere.
+        advice: Android removes this folder when Rethink is uninstalled, so a backup kept only here cannot be used to restore after reinstalling.
+    sources:
+      - url: "https://github.com/celzero/rethink-app/blob/56a8d28a393ab9aaac76433d9b4cecad248631be/app/src/main/java/com/celzero/bravedns/backup/BackupHelper.kt#L171-L175"
+        accessed: "2026-12-30"
+      - url: "https://github.com/celzero/rethink-app/blob/56a8d28a393ab9aaac76433d9b4cecad248631be/app/src/main/java/com/celzero/bravedns/backup/BackupHelper.kt#L79"
+        accessed: "2026-12-30"
+      - url: "https://github.com/celzero/rethink-app/blob/56a8d28a393ab9aaac76433d9b4cecad248631be/app/src/main/java/com/celzero/bravedns/ui/bottomsheet/BackupRestoreBottomSheet.kt#L243-L267"
+        accessed: "2026-12-30"
+      - url: "https://github.com/celzero/rethink-app/blob/56a8d28a393ab9aaac76433d9b4cecad248631be/app/build.gradle.kts#L138"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.rethink-dns.captures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.celzero.bravedns/files/Rethink"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Rethink 網路擷取檔
+        purpose: Rethink 將網路流量存成檔案時的存放位置，檔名以 rethink_pcap 開頭，屬於選用功能產生的檔案。
+        if_deleted: 已儲存的連線記錄會消失。過去的網路流量無法重新擷取。
+        advice: 擷取檔可能包含連線對象與未加密的內容，分享前需要留意。
+      en:
+        name: Rethink Network Captures
+        purpose: Where Rethink stores network traffic saved to files. File names start with rethink_pcap and come from an optional feature.
+        if_deleted: Saved connection records would be lost. Past network traffic cannot be captured again.
+        advice: Captures may reveal connection partners and unencrypted content, so take care before sharing them.
+    sources:
+      - url: "https://github.com/celzero/rethink-app/blob/56a8d28a393ab9aaac76433d9b4cecad248631be/app/src/main/java/com/celzero/bravedns/ui/activity/MiscSettingsActivity.kt#L385-L435"
+        accessed: "2026-12-30"
+      - url: "https://github.com/celzero/rethink-app/blob/56a8d28a393ab9aaac76433d9b4cecad248631be/app/src/main/java/com/celzero/bravedns/util/Constants.kt#L349"
+        accessed: "2026-12-30"
+      - url: "https://github.com/celzero/rethink-app/blob/56a8d28a393ab9aaac76433d9b4cecad248631be/app/build.gradle.kts#L138"
+        accessed: "2026-12-30"
+
+  - id: android.rethink-dns.blocklist-downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.celzero.bravedns/files/downloads"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: Rethink 封鎖清單下載暫存
+        purpose: Rethink 下載封鎖清單（列出要阻擋的廣告或追蹤網址）時的中途存放位置。下載完成後，程式會把清單複製到內部空間，再移除這裡的檔案。
+        if_deleted: 尚未處理完的下載會失敗，需要在程式內重新下載清單。已經套用的清單存放在程式內部空間。
+        advice: 平常這裡可能是空的，下載中斷時才可能留下檔案。
+      en:
+        name: Rethink Blocklist Download Staging
+        purpose: An intermediate location Rethink uses when downloading blocklists (lists of ad or tracker addresses to block). After a download finishes, the app copies the lists to its internal space and removes the files here.
+        if_deleted: A download that is still being processed would fail and the lists would have to be downloaded again in the app. Lists already in use are kept in the app's internal space.
+        advice: This may normally be empty, with files possibly left behind when a download was interrupted.
+    sources:
+      - url: "https://github.com/celzero/rethink-app/blob/56a8d28a393ab9aaac76433d9b4cecad248631be/app/src/main/java/com/celzero/bravedns/download/AppDownloadManager.kt#L625-L643"
+        accessed: "2026-12-30"
+      - url: "https://github.com/celzero/rethink-app/blob/56a8d28a393ab9aaac76433d9b4cecad248631be/app/src/main/java/com/celzero/bravedns/download/FileHandleWorker.kt#L108-L166"
+        accessed: "2026-12-30"
+      - url: "https://github.com/celzero/rethink-app/blob/56a8d28a393ab9aaac76433d9b4cecad248631be/app/src/main/java/com/celzero/bravedns/download/BlocklistDownloadHelper.kt#L137-L150"
+        accessed: "2026-12-30"
+      - url: "https://github.com/celzero/rethink-app/blob/56a8d28a393ab9aaac76433d9b4cecad248631be/app/src/main/java/com/celzero/bravedns/util/Constants.kt#L25"
+        accessed: "2026-12-30"
+      - url: "https://github.com/celzero/rethink-app/blob/56a8d28a393ab9aaac76433d9b4cecad248631be/app/build.gradle.kts#L138"
+        accessed: "2026-12-30"
+
+  - id: android.waterfox.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/net.waterfox.android.release"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Waterfox 專屬資料夾
+        purpose: Waterfox 瀏覽器在共享儲存空間的專屬資料夾。瀏覽器啟動時會準備這個位置，供核心元件使用。
+        if_deleted: 裡面的檔案會消失，實際影響取決於當時存放的內容，目前沒有足夠的公開資料可以確認。
+        advice: 一般下載的檔案預設放在公用的 Download 資料夾，不在這裡。
+      en:
+        name: Waterfox App Folder
+        purpose: The Waterfox browser's own folder in shared storage. The browser prepares this location at startup for its core components.
+        if_deleted: Files inside would be gone. The actual effect depends on what is stored at the time, and there is not enough public information to confirm it.
+        advice: Regular downloads go to the public Download folder by default, not here.
+    sources:
+      - url: "https://github.com/BrowserWorks/waterfox-android/blob/19ca658b76bb7c6025d3926a55bbe7a0a9a98fe4/mobile/android/geckoview/src/main/java/org/mozilla/gecko/mozglue/GeckoLoader.java#L44-L60"
+        accessed: "2026-12-30"
+      - url: "https://github.com/BrowserWorks/waterfox-android/blob/19ca658b76bb7c6025d3926a55bbe7a0a9a98fe4/mobile/android/geckoview/src/main/java/org/mozilla/gecko/mozglue/GeckoLoader.java#L150-L155"
+        accessed: "2026-12-30"
+      - url: "https://github.com/BrowserWorks/waterfox-android/blob/19ca658b76bb7c6025d3926a55bbe7a0a9a98fe4/mobile/android/fenix/app/build.gradle#L51"
+        accessed: "2026-12-30"
+      - url: "https://github.com/BrowserWorks/waterfox-android/blob/19ca658b76bb7c6025d3926a55bbe7a0a9a98fe4/mobile/android/fenix/app/build.gradle#L167"
+        accessed: "2026-12-30"
+
+  - id: android.acode.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.foxdebug.acode"
+        - "{InternalStorage}/Android/data/com.foxdebug.acodefree"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Acode 專屬資料夾
+        purpose: 程式碼編輯器 Acode 的主要資料位置，存放編輯器設定、自訂快速鍵、已安裝的外掛與字型，以及開啟中檔案的暫存內容。付費版與免費版各有自己的資料夾。
+        if_deleted: 編輯器設定、快速鍵與外掛會消失，尚未存檔的編輯內容也可能一併遺失。
+        advice: 使用者自行開啟的專案可能存放在別處。解除安裝 Acode 時，Android 會一併移除這個資料夾。
+      en:
+        name: Acode App Folder
+        purpose: The main data location of the code editor Acode. It stores editor settings, custom keyboard shortcuts, installed plugins and fonts, and cached content of open files. The paid and free editions each have their own folder.
+        if_deleted: Editor settings, shortcuts, and plugins would be lost, and edits that were not saved yet may be lost as well.
+        advice: Projects opened by the user may be stored elsewhere. Android removes this folder when Acode is uninstalled.
+    sources:
+      - url: "https://github.com/Acode-Foundation/Acode/blob/b943a28d317301cbf0913d1e10eb623afe3235fd/src/main.js#L179-L202"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Acode-Foundation/Acode/blob/b943a28d317301cbf0913d1e10eb623afe3235fd/src/lib/settings.js#L246-L262"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Acode-Foundation/Acode/blob/b943a28d317301cbf0913d1e10eb623afe3235fd/src/lib/fonts.js#L240-L247"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Acode-Foundation/Acode/blob/b943a28d317301cbf0913d1e10eb623afe3235fd/src/lib/editorFile.js#L1253-L1275"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Acode-Foundation/Acode/blob/b943a28d317301cbf0913d1e10eb623afe3235fd/platforms/android/app/build.gradle.kts#L28-L36"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.acode.plugins
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.foxdebug.acode/files/plugins"
+        - "{InternalStorage}/Android/data/com.foxdebug.acodefree/files/plugins"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Acode 外掛
+        purpose: 程式碼編輯器 Acode 安裝外掛（替編輯器增加功能的小程式）的位置，每個外掛有自己的子資料夾。
+        if_deleted: 已安裝的外掛會消失，相關功能無法使用，需要重新安裝。外掛自己存放的資料是否也在這裡，會因外掛而異。
+        advice: 自行開發或從檔案安裝的外掛，需要另有來源才能重新安裝。
+      en:
+        name: Acode Plugins
+        purpose: Where the code editor Acode installs plugins (small programs that add features to the editor). Each plugin has its own subfolder.
+        if_deleted: Installed plugins would be gone and their features unavailable until they are installed again. Whether a plugin also keeps its own data here varies by plugin.
+        advice: Plugins the user developed or installed from a file need another source before they can be installed again.
+    sources:
+      - url: "https://github.com/Acode-Foundation/Acode/blob/b943a28d317301cbf0913d1e10eb623afe3235fd/src/main.js#L179-L202"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Acode-Foundation/Acode/blob/b943a28d317301cbf0913d1e10eb623afe3235fd/src/lib/installPlugin.js#L73-L89"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Acode-Foundation/Acode/blob/b943a28d317301cbf0913d1e10eb623afe3235fd/platforms/android/app/build.gradle.kts#L28-L36"
+        accessed: "2026-12-30"
+
+  - id: android.acode.editor-cache
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.foxdebug.acode/cache"
+        - "{InternalStorage}/Android/data/com.foxdebug.acodefree/cache"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Acode 編輯暫存
+        purpose: 程式碼編輯器 Acode 的暫存位置，保存開啟中檔案的目前內容，供程式之後恢復編輯。雖然名稱是快取，裡面可能有還沒存檔的修改。
+        if_deleted: 尚未存檔的編輯內容可能遺失；已經存回原始檔案的內容則保留在原始檔案中。
+        advice: 帳號頭像等可以重新取得的暫存也放在這裡，與編輯內容混在一起。
+      en:
+        name: Acode Editor Cache
+        purpose: Temporary storage of the code editor Acode. It keeps the current content of open files so the app can restore editing later. Despite the name, it may contain changes that were not saved yet.
+        if_deleted: Edits that were not saved may be lost. Content already saved back to the original files remains in those files.
+        advice: Temporary items that can be fetched again, such as the account picture, are mixed in with the editing content.
+    sources:
+      - url: "https://github.com/Acode-Foundation/Acode/blob/b943a28d317301cbf0913d1e10eb623afe3235fd/src/main.js#L179-L199"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Acode-Foundation/Acode/blob/b943a28d317301cbf0913d1e10eb623afe3235fd/src/lib/editorFile.js#L1211-L1275"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Acode-Foundation/Acode/blob/b943a28d317301cbf0913d1e10eb623afe3235fd/src/components/sidebar/index.js#L270-L283"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Acode-Foundation/Acode/blob/b943a28d317301cbf0913d1e10eb623afe3235fd/platforms/android/app/build.gradle.kts#L28-L36"
+        accessed: "2026-12-30"
+
+  - id: android.androidide.projects
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/AndroidIDEProjects"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AndroidIDE 專案
+        purpose: 手機上的 Android 程式開發工具 AndroidIDE 預設的專案資料夾，存放使用者建立或下載的程式專案與原始碼。
+        if_deleted: 專案原始碼會消失。沒有另外備份或上傳到程式碼代管服務的修改無法復原。
+        advice: 建立專案時可以選擇其他位置，所以專案也可能在別處。開發工具本身的元件存放在程式內部空間。
+      en:
+        name: AndroidIDE Projects
+        purpose: The default project folder of AndroidIDE, a tool for developing Android apps on the phone. It contains program projects and source code the user created or downloaded.
+        if_deleted: Project source code would be lost. Changes that were not backed up or uploaded to a code hosting service cannot be recovered.
+        advice: Another location can be chosen when creating a project, so projects may also be elsewhere. The development tools themselves are kept in the app's internal space.
+    sources:
+      - url: "https://github.com/AndroidIDEOfficial/AndroidIDE/blob/77ee1a315f34b9ed74a9da94f94a0dc276f72ff6/core/common/src/main/java/com/itsaky/androidide/utils/Environment.java#L36-L73"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AndroidIDEOfficial/AndroidIDE/blob/77ee1a315f34b9ed74a9da94f94a0dc276f72ff6/core/common/src/main/java/com/itsaky/androidide/utils/FileUtil.java#L305-L307"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AndroidIDEOfficial/AndroidIDE/blob/77ee1a315f34b9ed74a9da94f94a0dc276f72ff6/utilities/templates-api/src/main/java/com/itsaky/androidide/templates/base/base.kt#L80-L84"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AndroidIDEOfficial/AndroidIDE/blob/77ee1a315f34b9ed74a9da94f94a0dc276f72ff6/composite-builds/build-logic/common/src/main/java/com/itsaky/androidide/build/config/BuildConfig.kt#L28"
+        accessed: "2026-12-30"
+
+  - id: android.mgit.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.manichord.mgit"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MGit 專屬資料夾
+        purpose: Git（記錄檔案修改歷史的版本管理工具）用戶端 MGit 的專屬資料夾，預設把使用者下載或建立的版本庫放在這裡。
+        if_deleted: 版本庫與其中的檔案會消失，尚未推送到遠端伺服器的修改無法從伺服器取回。
+        advice: 解除安裝 MGit 時，Android 會一併移除這個資料夾。版本庫位置可以在設定中更改。
+      en:
+        name: MGit App Folder
+        purpose: The app folder of MGit, a client for Git (a tool that tracks the history of file changes). Repositories the user downloads or creates are stored here by default.
+        if_deleted: Repositories and the files in them would be lost. Changes not yet pushed to a remote server cannot be fetched back from it.
+        advice: Android removes this folder when MGit is uninstalled. The repository location can be changed in the settings.
+    sources:
+      - url: "https://github.com/maks/MGit/blob/f1fb01f8c8af1d2a2696802319ee46ec02565c89/app/src/main/java/me/sheimi/sgit/database/models/Repo.java#L500-L514"
+        accessed: "2026-12-30"
+      - url: "https://github.com/maks/MGit/blob/f1fb01f8c8af1d2a2696802319ee46ec02565c89/app/src/main/java/me/sheimi/android/utils/FsUtils.java#L78-L99"
+        accessed: "2026-12-30"
+      - url: "https://github.com/maks/MGit/blob/f1fb01f8c8af1d2a2696802319ee46ec02565c89/app/build.gradle.kts#L21"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.mgit.repositories
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.manichord.mgit/files/repo"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MGit 版本庫
+        purpose: MGit 預設存放版本庫（包含檔案與修改歷史的專案資料夾）的位置，每個版本庫有自己的子資料夾。
+        if_deleted: 版本庫會消失。已推送到遠端伺服器的內容可以重新下載，只存在手機上的修改則無法復原。
+        advice: 使用者可以在設定中改用其他位置，所以版本庫也可能在別處。
+      en:
+        name: MGit Repositories
+        purpose: The default location where MGit stores repositories (project folders containing files and their change history). Each repository has its own subfolder.
+        if_deleted: The repositories would be lost. Content already pushed to a remote server can be downloaded again, while changes that exist only on the phone cannot be recovered.
+        advice: The user can choose another location in the settings, so repositories may also be elsewhere.
+    sources:
+      - url: "https://github.com/maks/MGit/blob/f1fb01f8c8af1d2a2696802319ee46ec02565c89/app/src/main/java/me/sheimi/sgit/database/models/Repo.java#L77"
+        accessed: "2026-12-30"
+      - url: "https://github.com/maks/MGit/blob/f1fb01f8c8af1d2a2696802319ee46ec02565c89/app/src/main/java/me/sheimi/sgit/database/models/Repo.java#L500-L514"
+        accessed: "2026-12-30"
+      - url: "https://github.com/maks/MGit/blob/f1fb01f8c8af1d2a2696802319ee46ec02565c89/app/src/main/java/me/sheimi/android/utils/FsUtils.java#L78-L99"
+        accessed: "2026-12-30"
+      - url: "https://github.com/maks/MGit/blob/f1fb01f8c8af1d2a2696802319ee46ec02565c89/app/build.gradle.kts#L21"
+        accessed: "2026-12-30"
+
+  - id: android.mgit.shared-diffs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.manichord.mgit/files/diff"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: MGit 分享用差異檔
+        purpose: MGit 分享兩個版本之間的差異時產生的檔案，內容是從版本庫比對出來的修改清單。
+        if_deleted: 已產生的差異檔會消失。只要原本的版本庫還在，可以在程式內再分享一次來重新產生。
+        advice: 差異檔會包含程式碼片段，分享前需要留意內容。
+      en:
+        name: MGit Shared Diff Files
+        purpose: Files MGit creates when the differences between two versions are shared. Their content is a list of changes compared from the repository.
+        if_deleted: The generated diff files would be gone. As long as the original repository still exists, they can be produced again by sharing from the app once more.
+        advice: Diff files contain pieces of source code, so check the content before sharing.
+    sources:
+      - url: "https://github.com/maks/MGit/blob/f1fb01f8c8af1d2a2696802319ee46ec02565c89/app/src/main/java/me/sheimi/sgit/activities/CommitDiffActivity.java#L104-L123"
+        accessed: "2026-12-30"
+      - url: "https://github.com/maks/MGit/blob/f1fb01f8c8af1d2a2696802319ee46ec02565c89/app/src/main/java/me/sheimi/sgit/activities/CommitDiffActivity.java#L158-L164"
+        accessed: "2026-12-30"
+      - url: "https://github.com/maks/MGit/blob/f1fb01f8c8af1d2a2696802319ee46ec02565c89/app/src/main/java/me/sheimi/android/utils/FsUtils.java#L67-L95"
+        accessed: "2026-12-30"
+      - url: "https://github.com/maks/MGit/blob/f1fb01f8c8af1d2a2696802319ee46ec02565c89/app/build.gradle.kts#L21"
+        accessed: "2026-12-30"
+
+  - id: android.gpslogger.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.mendhak.gpslogger"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GPSLogger 軌跡與設定檔
+        purpose: 定位記錄工具 GPSLogger 的預設存放位置，包含使用者錄下的移動軌跡（例如 GPX 檔）、設定檔與除錯記錄。
+        if_deleted: 存放在這裡的軌跡與設定檔會消失。已上傳或複製到其他地方的軌跡仍保留在那些位置，過去的行程無法重新錄製。
+        advice: 軌跡會透露去過的地點與時間，分享前需要留意。儲存位置可以更改；解除安裝程式時，Android 會移除這個預設資料夾。
+      en:
+        name: GPSLogger Tracks and Profiles
+        purpose: The default storage location of the location recording tool GPSLogger. It contains movement tracks recorded by the user (such as GPX files), profile settings, and debug logs.
+        if_deleted: Tracks and profile settings stored here would be lost. Tracks uploaded or copied elsewhere remain in those places, and past trips cannot be recorded again.
+        advice: Tracks reveal visited places and times, so take care before sharing them. The storage location can be changed, and Android removes this default folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/mendhak/gpslogger/blob/d6cb89e710e8fa579b770aa623c6a3a91ac3394e/assets/text/faq/faq06-where-are-gps-files.md#L3-L17"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mendhak/gpslogger/blob/d6cb89e710e8fa579b770aa623c6a3a91ac3394e/gpslogger/src/main/java/com/mendhak/gpslogger/loggers/Files.java#L119-L125"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mendhak/gpslogger/blob/d6cb89e710e8fa579b770aa623c6a3a91ac3394e/gpslogger/src/main/java/com/mendhak/gpslogger/common/PreferenceHelper.java#L322-L328"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mendhak/gpslogger/blob/d6cb89e710e8fa579b770aa623c6a3a91ac3394e/gpslogger/build.gradle#L48"
+        accessed: "2026-12-30"
+
+  - id: android.home-assistant.shared-logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/io.homeassistant.companion.android/cache/logs"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Home Assistant 分享用記錄檔
+        purpose: 智慧家庭程式 Home Assistant 分享程式記錄（運作時留下的訊息）時產生的檔案。每次分享前，程式會先移除舊檔再建立新的。
+        if_deleted: 先前產生的記錄檔會消失。再次分享時會產生新檔，但內容是當時的記錄，不一定包含舊訊息。
+        advice: 記錄可能包含伺服器位址等資訊，傳給他人前需要留意。
+      en:
+        name: Home Assistant Shared Logs
+        purpose: Files the smart home app Home Assistant creates when its logs (messages left while running) are shared. Before each share, the app removes the old file and creates a new one.
+        if_deleted: Previously created log files would be gone. Sharing again creates a new file, but it reflects the log at that time and may not include older messages.
+        advice: Logs may include details such as server addresses, so take care before sending them to others.
+    sources:
+      - url: "https://github.com/home-assistant/android/blob/24fdbe83f84614ffd219cdf8a586eae5b033eaf7/app/src/main/kotlin/io/homeassistant/companion/android/settings/log/LogFragment.kt#L168-L190"
+        accessed: "2026-12-30"
+      - url: "https://github.com/home-assistant/android/blob/24fdbe83f84614ffd219cdf8a586eae5b033eaf7/build-logic/convention/src/main/kotlin/AndroidApplicationConventionPlugin.kt#L11"
+        accessed: "2026-12-30"
+
+  - id: android.home-assistant.notification-images
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/io.homeassistant.companion.android/cache/animated_notification_image"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Home Assistant 通知動畫圖片
+        purpose: Home Assistant 顯示含有動畫圖片的通知時，暫時存放 GIF 圖檔的位置。收到新的動畫通知時，程式會移除超過兩天的舊圖。
+        if_deleted: 暫存的圖片會消失，還留在通知列上的舊通知可能無法顯示動畫。收到新的動畫通知時，程式會再建立這個資料夾。
+        advice: 圖片可能來自家中攝影機等裝置，內容取決於使用者設定的通知。
+      en:
+        name: Home Assistant Notification Images
+        purpose: Where Home Assistant temporarily stores GIF files for notifications that contain animated images. When a new animated notification arrives, the app removes images older than two days.
+        if_deleted: Temporary images would be gone, and older notifications still on display may no longer show their animation. The app creates the folder again when a new animated notification arrives.
+        advice: Images may come from devices such as home cameras, depending on the notifications the user set up.
+    sources:
+      - url: "https://github.com/home-assistant/android/blob/24fdbe83f84614ffd219cdf8a586eae5b033eaf7/app/src/main/kotlin/io/homeassistant/companion/android/notifications/MessagingManager.kt#L343-L344"
+        accessed: "2026-12-30"
+      - url: "https://github.com/home-assistant/android/blob/24fdbe83f84614ffd219cdf8a586eae5b033eaf7/app/src/main/kotlin/io/homeassistant/companion/android/notifications/MessagingManager.kt#L1741-L1771"
+        accessed: "2026-12-30"
+      - url: "https://github.com/home-assistant/android/blob/24fdbe83f84614ffd219cdf8a586eae5b033eaf7/build-logic/convention/src/main/kotlin/AndroidApplicationConventionPlugin.kt#L11"
+        accessed: "2026-12-30"
+
+  - id: android.rclone-explorer.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/de.felixnuesse.extract"
+        - "{InternalStorage}/Android/data/io.github.x0b.rcx"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Round Sync／RCX 專屬資料夾
+        purpose: 雲端檔案管理工具 Round Sync 與它的前身 RCX 的專屬資料夾。在 Android 11 以上，程式中的「本機」儲存位置會指向這裡，因此可能有使用者複製或同步進來的檔案，另外也存放記錄檔。
+        if_deleted: 使用者放在本機儲存位置的檔案會消失。已同步到雲端的版本仍在雲端，但若之後同步的方向是由手機到雲端，缺少的檔案也可能反映到雲端。
+        advice: 解除安裝程式時，Android 會一併移除這個資料夾。
+      en:
+        name: Round Sync / RCX App Folder
+        purpose: The app folder of the cloud file manager Round Sync and its predecessor RCX. On Android 11 and later, a "local" storage location in the app points here, so it may contain files the user copied or synced, along with log files.
+        if_deleted: Files the user placed in the local storage location would be lost. Versions already synced to the cloud remain there, but if a later sync runs from the phone to the cloud, the missing files may be reflected in the cloud too.
+        advice: Android removes this folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/newhinton/Round-Sync/blob/bda00f8d0162acb30a343982c54e3426d2824c15/app/src/main/java/ca/pkay/rcloneexplorer/Rclone.java#L1495-L1521"
+        accessed: "2026-12-30"
+      - url: "https://github.com/x0b/rcx/blob/d98c4d6f0a69c83c92475053bd8b7cd8d13d6b4b/app/src/main/java/ca/pkay/rcloneexplorer/Rclone.java#L1219-L1245"
+        accessed: "2026-12-30"
+      - url: "https://github.com/newhinton/Round-Sync/blob/bda00f8d0162acb30a343982c54e3426d2824c15/app/build.gradle#L16"
+        accessed: "2026-12-30"
+      - url: "https://github.com/x0b/rcx/blob/d98c4d6f0a69c83c92475053bd8b7cd8d13d6b4b/app/build.gradle#L12"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.rclone-explorer.logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/de.felixnuesse.extract/files/logs"
+        - "{InternalStorage}/Android/data/io.github.x0b.rcx/files/logs"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Round Sync／RCX 記錄檔
+        purpose: Round Sync 與 RCX 存放運作記錄的位置，包含一般記錄、檔案分享服務與背景工作的記錄檔。
+        if_deleted: 過去的記錄會消失，之後若再發生問題，就少了可供排查的線索。程式寫入新記錄時會再建立檔案。
+        advice: 記錄可能包含檔案名稱與連線資訊，傳給他人前需要留意。
+      en:
+        name: Round Sync / RCX Logs
+        purpose: Where Round Sync and RCX keep activity logs, including general logs and those of the file serving and background job services.
+        if_deleted: Past logs would be lost, leaving fewer clues for troubleshooting. The app creates the files again when it writes new log entries.
+        advice: Logs may include file names and connection details, so take care before sending them to others.
+    sources:
+      - url: "https://github.com/newhinton/Round-Sync/blob/bda00f8d0162acb30a343982c54e3426d2824c15/app/src/main/java/ca/pkay/rcloneexplorer/Log2File.java#L23-L36"
+        accessed: "2026-12-30"
+      - url: "https://github.com/newhinton/Round-Sync/blob/bda00f8d0162acb30a343982c54e3426d2824c15/app/src/main/java/ca/pkay/rcloneexplorer/Rclone.java#L652"
+        accessed: "2026-12-30"
+      - url: "https://github.com/newhinton/Round-Sync/blob/bda00f8d0162acb30a343982c54e3426d2824c15/app/src/main/java/ca/pkay/rcloneexplorer/RcloneRcd.java#L120"
+        accessed: "2026-12-30"
+      - url: "https://github.com/x0b/rcx/blob/d98c4d6f0a69c83c92475053bd8b7cd8d13d6b4b/app/src/main/java/ca/pkay/rcloneexplorer/Log2File.java#L23-L25"
+        accessed: "2026-12-30"
+      - url: "https://github.com/x0b/rcx/blob/d98c4d6f0a69c83c92475053bd8b7cd8d13d6b4b/app/src/main/java/ca/pkay/rcloneexplorer/RcloneRcd.java#L120"
+        accessed: "2026-12-30"
+      - url: "https://github.com/newhinton/Round-Sync/blob/bda00f8d0162acb30a343982c54e3426d2824c15/app/build.gradle#L16"
+        accessed: "2026-12-30"
+      - url: "https://github.com/x0b/rcx/blob/d98c4d6f0a69c83c92475053bd8b7cd8d13d6b4b/app/build.gradle#L12"
+        accessed: "2026-12-30"

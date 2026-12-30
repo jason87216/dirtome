@@ -1,0 +1,1230 @@
+schema: 1
+rules:
+  - id: android.ytdlnis.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/YTDLnis"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: YTDLnis 下載資料夾
+        purpose: 影音下載程式 YTDLnis 的預設資料夾，裡面依用途分成影片、聲音、圖片、備份等子資料夾，匯出的記錄與登入資訊檔也可能放在這裡。
+        if_deleted: 使用者下載的影音與程式備份會一起消失；原始內容若已下架，可能無法再次下載。
+        advice: 使用者可以在程式內為各類檔案改用其他位置，因此檔案不一定都在這裡。若曾匯出 Cookie（網站用來記住登入狀態的資料），檔案內可能含有帳號登入資訊，不適合分享給別人。
+      en:
+        name: YTDLnis Downloads Folder
+        purpose: The default folder of the media downloader YTDLnis, with subfolders for videos, audio, images, and backups. Exported logs and sign-in data may also be placed here.
+        if_deleted: Downloaded media and app backups disappear together, and content that has been taken down at its source may not be downloadable again.
+        advice: Other locations can be chosen in the app for each kind of file, so not everything is necessarily here. If cookies (data websites use to remember a sign-in) were ever exported, that file may contain account sign-in information and is not suitable for sharing.
+    sources:
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/build.gradle#L48"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/src/main/java/com/deniscerri/ytdl/util/FileUtil.kt#L486"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/src/main/java/com/deniscerri/ytdl/database/viewmodel/CookieViewModel.kt#L256"
+        accessed: "2026-12-30"
+
+  - id: android.ytdlnis.media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/YTDLnis/Audio"
+        - "{InternalStorage}/Download/YTDLnis/Video"
+        - "{InternalStorage}/Download/YTDLnis/Gallery"
+        - "{InternalStorage}/Download/YTDLnis/Command"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: YTDLnis 下載的影音與圖片
+        purpose: YTDLnis 預設存放下載成品的子資料夾：Audio 放聲音、Video 放影片、Gallery 放圖片，Command 放以自訂指令下載的檔案。
+        if_deleted: 使用者下載的檔案會消失；原始內容若已下架或改為不公開，可能無法再次下載。
+        advice: 各類檔案的存放位置可以在程式內分別更改。
+      en:
+        name: YTDLnis Downloaded Media
+        purpose: The subfolders where YTDLnis saves finished downloads by default. Audio holds sound files, Video holds videos, Gallery holds images, and Command holds files downloaded with custom commands.
+        if_deleted: Downloaded files disappear, and content that has been taken down or made private at its source may not be downloadable again.
+        advice: The location for each kind of file can be changed separately in the app.
+    sources:
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/build.gradle#L48"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/src/main/java/com/deniscerri/ytdl/util/FileUtil.kt#L461-L475"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/src/main/java/com/deniscerri/ytdl/util/FileUtil.kt#L486"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/src/main/java/com/deniscerri/ytdl/database/viewmodel/DownloadViewModel.kt#L321-L324"
+        accessed: "2026-12-30"
+
+  - id: android.ytdlnis.backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/YTDLnis/Backups"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: YTDLnis 備份
+        purpose: YTDLnis 預設存放備份檔的資料夾，備份可包含程式設定、下載紀錄、指令範本、搜尋紀錄與登入資訊。
+        if_deleted: 先前建立的備份會消失，之後無法用它們還原設定與紀錄。
+        advice: 備份可能含有網站的登入資訊，不適合分享給別人。這裡放的是備份資料，不是下載的影音。
+      en:
+        name: YTDLnis Backups
+        purpose: The default folder for YTDLnis backup files, which can include app settings, download history, command templates, search history, and sign-in data.
+        if_deleted: Earlier backups disappear and can no longer be used to restore settings and history.
+        advice: Backups may contain website sign-in information and are not suitable for sharing. This folder holds backup data, not downloaded media.
+    sources:
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/build.gradle#L48"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/src/main/java/com/deniscerri/ytdl/util/FileUtil.kt#L408-L416"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/src/main/java/com/deniscerri/ytdl/database/viewmodel/SettingsViewModel.kt#L89-L126"
+        accessed: "2026-12-30"
+
+  - id: android.ytdlnis.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.deniscerri.ytdl"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: YTDLnis 外部專屬資料
+        purpose: YTDLnis 在共享儲存空間的專屬資料夾，預設放下載過程的暫存檔，以及記錄哪些內容已下載過的清單。
+        if_deleted: 進行中的下載可能需要重新開始，已下載清單也可能消失，程式之後可能不再認得先前下載過的內容。
+        advice: 下載完成的影音預設另外放在 Download 裡的 YTDLnis 資料夾。解除安裝程式時，系統會一併移除這個專屬資料夾。
+      en:
+        name: YTDLnis External App Data
+        purpose: The app-specific folder of YTDLnis in shared storage. By default it holds temporary files from downloads in progress and a list of what has already been downloaded.
+        if_deleted: Downloads in progress may have to start over. The list of past downloads may also be lost, so the app may no longer recognize earlier items.
+        advice: Finished media goes to the YTDLnis folder inside Download by default. The system also removes this app-specific folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/build.gradle#L48"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/src/main/java/com/deniscerri/ytdl/util/FileUtil.kt#L418-L430"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/src/main/java/com/deniscerri/ytdl/util/FileUtil.kt#L489-L508"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.ytdlnis.download-cache
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.deniscerri.ytdl/files/ytdlnis_cache"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: YTDLnis 下載暫存區
+        purpose: YTDLnis 預設用來放下載過程暫存檔與影片資訊檔的資料夾。
+        if_deleted: 進行中或中斷的下載可能需要重新開始；已完成的影音預設存放在其他位置。
+        advice: 使用者可以在程式內改用其他暫存位置，因此這個資料夾不一定存在。
+      en:
+        name: YTDLnis Download Cache
+        purpose: The default folder where YTDLnis keeps temporary files and video information files while downloading.
+        if_deleted: Downloads that are in progress or interrupted may have to start over. Finished media is stored elsewhere by default.
+        advice: A different temporary location can be chosen in the app, so this folder may not exist.
+    sources:
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/build.gradle#L48"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/src/main/java/com/deniscerri/ytdl/util/FileUtil.kt#L418-L442"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deniscerri/ytdlnis/blob/1903dfd5e1dcb694b82b0623fc9d1ed6ae68bea3/app/src/main/java/com/deniscerri/ytdl/database/repository/DownloadRepository.kt#L96-L101"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.pipepipe.movies
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Movies/PipePipe"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PipePipe 下載的影片
+        purpose: PipePipe（由 NewPipe 衍生的影音播放程式）的影片下載資料夾。在 Android 9 及更早版本，若沒有使用系統的資料夾選擇功能，影片預設存到這裡。
+        if_deleted: 使用者下載的影片會消失；原始影片若已下架或改為不公開，可能無法再次下載。
+        advice: Android 10 起一般由使用者自行選擇下載位置，因此影片也可能存在別處。
+      en:
+        name: PipePipe Downloaded Videos
+        purpose: A video download folder of PipePipe, a media player derived from NewPipe. On Android 9 and earlier, videos are saved here by default when the system folder picker is not used.
+        if_deleted: Downloaded videos disappear, and videos that have been taken down or made private at their source may not be downloadable again.
+        advice: From Android 10 on, users generally choose the download location themselves, so videos may also be elsewhere.
+    sources:
+      - url: "https://github.com/InfinityLoop1308/PipePipeClient/blob/61f7579300cf128c16c1fa48c8ce32a8065cf6f1/app/build.gradle#L23"
+        accessed: "2026-12-30"
+      - url: "https://github.com/InfinityLoop1308/PipePipeClient/blob/61f7579300cf128c16c1fa48c8ce32a8065cf6f1/app/src/main/java/org/schabi/newpipe/settings/NewPipeSettings.java#L92-L140"
+        accessed: "2026-12-30"
+      - url: "https://github.com/InfinityLoop1308/PipePipeClient/blob/61f7579300cf128c16c1fa48c8ce32a8065cf6f1/app/src/main/java/org/schabi/newpipe/settings/NewPipeSettings.java#L124"
+        accessed: "2026-12-30"
+
+  - id: android.pipepipe.music
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Music/PipePipe"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PipePipe 下載的音訊
+        purpose: PipePipe 的音訊下載資料夾，存放只下載聲音的檔案。在 Android 9 及更早版本，若沒有使用系統的資料夾選擇功能，音訊預設存到這裡。
+        if_deleted: 使用者下載的音訊會消失；原始內容若已下架或改為不公開，可能無法再次下載。
+        advice: Android 10 起一般由使用者自行選擇下載位置，因此音訊也可能存在別處。
+      en:
+        name: PipePipe Downloaded Audio
+        purpose: An audio download folder of PipePipe, holding files downloaded as sound only. On Android 9 and earlier, audio is saved here by default when the system folder picker is not used.
+        if_deleted: Downloaded audio disappears, and content that has been taken down or made private at its source may not be downloadable again.
+        advice: From Android 10 on, users generally choose the download location themselves, so audio may also be elsewhere.
+    sources:
+      - url: "https://github.com/InfinityLoop1308/PipePipeClient/blob/61f7579300cf128c16c1fa48c8ce32a8065cf6f1/app/build.gradle#L23"
+        accessed: "2026-12-30"
+      - url: "https://github.com/InfinityLoop1308/PipePipeClient/blob/61f7579300cf128c16c1fa48c8ce32a8065cf6f1/app/src/main/java/org/schabi/newpipe/settings/NewPipeSettings.java#L92-L140"
+        accessed: "2026-12-30"
+      - url: "https://github.com/InfinityLoop1308/PipePipeClient/blob/61f7579300cf128c16c1fa48c8ce32a8065cf6f1/app/src/main/java/org/schabi/newpipe/settings/NewPipeSettings.java#L124"
+        accessed: "2026-12-30"
+
+  - id: android.pipepipe.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/InfinityLoop1309.NewPipeEnhanced"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PipePipe 外部專屬資料
+        purpose: PipePipe 在共享儲存空間的專屬資料夾，會放尚未完成的下載工作紀錄，也可能有處理影音時的暫存檔。
+        if_deleted: 尚未完成的下載可能無法接續，需要重新開始；其他內容是否能補回，現有資料不足以判斷。
+        advice: 下載完成的影音放在使用者選擇的下載位置，不在這裡。解除安裝程式時，系統會一併移除這個專屬資料夾。
+      en:
+        name: PipePipe External App Data
+        purpose: The app-specific folder of PipePipe in shared storage. It holds records of unfinished downloads and possibly temporary files created while processing media.
+        if_deleted: Unfinished downloads may not be able to resume and may have to start over. Available information does not establish whether other contents can be restored.
+        advice: Finished downloads are saved in the location the user chose, not here. The system also removes this app-specific folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/InfinityLoop1308/PipePipeClient/blob/61f7579300cf128c16c1fa48c8ce32a8065cf6f1/app/build.gradle#L23"
+        accessed: "2026-12-30"
+      - url: "https://github.com/InfinityLoop1308/PipePipeClient/blob/61f7579300cf128c16c1fa48c8ce32a8065cf6f1/app/src/main/java/us/shandian/giga/service/DownloadManager.java#L38"
+        accessed: "2026-12-30"
+      - url: "https://github.com/InfinityLoop1308/PipePipeClient/blob/61f7579300cf128c16c1fa48c8ce32a8065cf6f1/app/src/main/java/us/shandian/giga/service/DownloadManager.java#L79-L87"
+        accessed: "2026-12-30"
+      - url: "https://github.com/InfinityLoop1308/PipePipeClient/blob/61f7579300cf128c16c1fa48c8ce32a8065cf6f1/app/src/main/java/us/shandian/giga/service/DownloadManager.java#L561-L563"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.tubular.movies
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Movies/Tubular"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tubular 下載的影片
+        purpose: Tubular（由 NewPipe 衍生的影音播放程式）的影片下載資料夾。在 Android 9 及更早版本，若沒有使用系統的資料夾選擇功能，影片預設存到這裡。
+        if_deleted: 使用者下載的影片會消失；原始影片若已下架或改為不公開，可能無法再次下載。
+        advice: Android 10 起一般由使用者自行選擇下載位置，因此影片也可能存在別處。
+      en:
+        name: Tubular Downloaded Videos
+        purpose: A video download folder of Tubular, a media player derived from NewPipe. On Android 9 and earlier, videos are saved here by default when the system folder picker is not used.
+        if_deleted: Downloaded videos disappear, and videos that have been taken down or made private at their source may not be downloadable again.
+        advice: From Android 10 on, users generally choose the download location themselves, so videos may also be elsewhere.
+    sources:
+      - url: "https://github.com/polymorphicshade/Tubular/blob/e2ca29fa3da00375f7b64891c1aa976a98e8e9f1/app/build.gradle.kts#L42"
+        accessed: "2026-12-30"
+      - url: "https://github.com/polymorphicshade/Tubular/blob/e2ca29fa3da00375f7b64891c1aa976a98e8e9f1/app/src/main/java/org/schabi/newpipe/settings/NewPipeSettings.java#L73-L121"
+        accessed: "2026-12-30"
+      - url: "https://github.com/polymorphicshade/Tubular/blob/e2ca29fa3da00375f7b64891c1aa976a98e8e9f1/app/src/main/java/org/schabi/newpipe/settings/NewPipeSettings.java#L105"
+        accessed: "2026-12-30"
+
+  - id: android.tubular.music
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Music/Tubular"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tubular 下載的音訊
+        purpose: Tubular 的音訊下載資料夾，存放只下載聲音的檔案。在 Android 9 及更早版本，若沒有使用系統的資料夾選擇功能，音訊預設存到這裡。
+        if_deleted: 使用者下載的音訊會消失；原始內容若已下架或改為不公開，可能無法再次下載。
+        advice: Android 10 起一般由使用者自行選擇下載位置，因此音訊也可能存在別處。
+      en:
+        name: Tubular Downloaded Audio
+        purpose: An audio download folder of Tubular, holding files downloaded as sound only. On Android 9 and earlier, audio is saved here by default when the system folder picker is not used.
+        if_deleted: Downloaded audio disappears, and content that has been taken down or made private at its source may not be downloadable again.
+        advice: From Android 10 on, users generally choose the download location themselves, so audio may also be elsewhere.
+    sources:
+      - url: "https://github.com/polymorphicshade/Tubular/blob/e2ca29fa3da00375f7b64891c1aa976a98e8e9f1/app/build.gradle.kts#L42"
+        accessed: "2026-12-30"
+      - url: "https://github.com/polymorphicshade/Tubular/blob/e2ca29fa3da00375f7b64891c1aa976a98e8e9f1/app/src/main/java/org/schabi/newpipe/settings/NewPipeSettings.java#L73-L121"
+        accessed: "2026-12-30"
+      - url: "https://github.com/polymorphicshade/Tubular/blob/e2ca29fa3da00375f7b64891c1aa976a98e8e9f1/app/src/main/java/org/schabi/newpipe/settings/NewPipeSettings.java#L105"
+        accessed: "2026-12-30"
+
+  - id: android.tubular.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.polymorphicshade.tubular"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tubular 外部專屬資料
+        purpose: Tubular 在共享儲存空間的專屬資料夾，會放尚未完成的下載工作紀錄，也可能有處理影音時的暫存檔。
+        if_deleted: 尚未完成的下載可能無法接續，需要重新開始；其他內容是否能補回，現有資料不足以判斷。
+        advice: 下載完成的影音放在使用者選擇的下載位置，不在這裡。解除安裝程式時，系統會一併移除這個專屬資料夾。
+      en:
+        name: Tubular External App Data
+        purpose: The app-specific folder of Tubular in shared storage. It holds records of unfinished downloads and possibly temporary files created while processing media.
+        if_deleted: Unfinished downloads may not be able to resume and may have to start over. Available information does not establish whether other contents can be restored.
+        advice: Finished downloads are saved in the location the user chose, not here. The system also removes this app-specific folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/polymorphicshade/Tubular/blob/e2ca29fa3da00375f7b64891c1aa976a98e8e9f1/app/build.gradle.kts#L42"
+        accessed: "2026-12-30"
+      - url: "https://github.com/polymorphicshade/Tubular/blob/e2ca29fa3da00375f7b64891c1aa976a98e8e9f1/app/src/main/java/us/shandian/giga/service/DownloadManager.java#L41"
+        accessed: "2026-12-30"
+      - url: "https://github.com/polymorphicshade/Tubular/blob/e2ca29fa3da00375f7b64891c1aa976a98e8e9f1/app/src/main/java/us/shandian/giga/service/DownloadManager.java#L82-L90"
+        accessed: "2026-12-30"
+      - url: "https://github.com/polymorphicshade/Tubular/blob/e2ca29fa3da00375f7b64891c1aa976a98e8e9f1/app/src/main/java/us/shandian/giga/service/DownloadManager.java#L565-L567"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.libretube.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.github.libretube/files/video"
+        - "{InternalStorage}/Android/data/com.github.libretube/files/audio"
+        - "{InternalStorage}/Android/data/com.github.libretube/files/subtitle"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LibreTube 下載的影音
+        purpose: 影音播放程式 LibreTube 存放離線內容的資料夾：video 放影片、audio 放聲音、subtitle 放字幕。
+        if_deleted: 供離線觀看的影音與字幕會消失；原始影片若已下架或改為不公開，可能無法再次下載。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: LibreTube Downloads
+        purpose: The folders where the media player LibreTube keeps offline content. The video folder holds videos, audio holds sound files, and subtitle holds subtitles.
+        if_deleted: Media and subtitles saved for offline viewing disappear, and videos that have been taken down or made private at their source may not be downloadable again.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/libre-tube/LibreTube/blob/e8b832c9a3d10c0a5e15019be934fb16d2326d23/app/build.gradle.kts#L34"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libre-tube/LibreTube/blob/e8b832c9a3d10c0a5e15019be934fb16d2326d23/app/src/main/java/com/github/libretube/helpers/DownloadHelper.kt#L35-L39"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libre-tube/LibreTube/blob/e8b832c9a3d10c0a5e15019be934fb16d2326d23/app/src/main/java/com/github/libretube/helpers/DownloadHelper.kt#L45-L53"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libre-tube/LibreTube/blob/e8b832c9a3d10c0a5e15019be934fb16d2326d23/app/src/main/java/com/github/libretube/services/DownloadService.kt#L405-L407"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.libretube.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.github.libretube"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LibreTube 外部專屬資料
+        purpose: LibreTube 在共享儲存空間的專屬資料夾，存放使用者下載的影片、聲音、字幕與預覽圖。
+        if_deleted: 已下載的離線內容會一起消失；原始影片若已下架，可能無法再次下載。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: LibreTube External App Data
+        purpose: The app-specific folder of LibreTube in shared storage, holding downloaded videos, audio, subtitles, and thumbnails.
+        if_deleted: Downloaded offline content disappears together, and videos that have been taken down at their source may not be downloadable again.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/libre-tube/LibreTube/blob/e8b832c9a3d10c0a5e15019be934fb16d2326d23/app/build.gradle.kts#L34"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libre-tube/LibreTube/blob/e8b832c9a3d10c0a5e15019be934fb16d2326d23/app/src/main/java/com/github/libretube/helpers/DownloadHelper.kt#L35-L39"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libre-tube/LibreTube/blob/e8b832c9a3d10c0a5e15019be934fb16d2326d23/app/src/main/java/com/github/libretube/helpers/DownloadHelper.kt#L45-L53"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.rimusic.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/it.fast4x.rimusic/files/downloads"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RiMusic 離線歌曲
+        purpose: 音樂播放程式 RiMusic 存放離線歌曲的資料夾，內容由程式自行管理，不是一般可直接播放的音樂檔。
+        if_deleted: 供離線收聽的歌曲會消失；來源仍提供時可再次下載，已下架的歌曲則可能無法取得。
+        advice: 這裡的檔案需要透過 RiMusic 播放，單獨複製出去不一定能使用。
+      en:
+        name: RiMusic Offline Songs
+        purpose: The folder where the music player RiMusic keeps songs for offline listening. The app manages the contents itself, so they are not ordinary music files that can be played directly.
+        if_deleted: Songs saved for offline listening disappear. They can be downloaded again while the source still offers them, but songs that have been taken down may be unavailable.
+        advice: These files are meant to be played through RiMusic and may not work if copied elsewhere on their own.
+    sources:
+      - url: "https://github.com/fast4x/RiMusic/blob/9d1fdbfc115021c0555c4c1b8a2d7f06faad846f/composeApp/build.gradle.kts#L135"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fast4x/RiMusic/blob/9d1fdbfc115021c0555c4c1b8a2d7f06faad846f/composeApp/src/androidMain/kotlin/it/fast4x/rimusic/service/MyDownloadHelper.kt#L69"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fast4x/RiMusic/blob/9d1fdbfc115021c0555c4c1b8a2d7f06faad846f/composeApp/src/androidMain/kotlin/it/fast4x/rimusic/service/MyDownloadHelper.kt#L125-L136"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fast4x/RiMusic/blob/9d1fdbfc115021c0555c4c1b8a2d7f06faad846f/composeApp/src/androidMain/kotlin/it/fast4x/rimusic/service/MyDownloadHelper.kt#L202-L212"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.rimusic.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/it.fast4x.rimusic"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RiMusic 外部專屬資料
+        purpose: RiMusic 在共享儲存空間的專屬資料夾，主要可看到存放離線歌曲的 downloads 子資料夾。
+        if_deleted: 離線歌曲會消失，需要重新下載；其他內容是否能補回，現有資料不足以判斷。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾。
+      en:
+        name: RiMusic External App Data
+        purpose: The app-specific folder of RiMusic in shared storage. Its main known content is the downloads subfolder, which holds offline songs.
+        if_deleted: Offline songs disappear and have to be downloaded again. Available information does not establish whether other contents can be restored.
+        advice: The system also removes this app-specific folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/fast4x/RiMusic/blob/9d1fdbfc115021c0555c4c1b8a2d7f06faad846f/composeApp/build.gradle.kts#L135"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fast4x/RiMusic/blob/9d1fdbfc115021c0555c4c1b8a2d7f06faad846f/composeApp/src/androidMain/kotlin/it/fast4x/rimusic/service/MyDownloadHelper.kt#L69"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fast4x/RiMusic/blob/9d1fdbfc115021c0555c4c1b8a2d7f06faad846f/composeApp/src/androidMain/kotlin/it/fast4x/rimusic/service/MyDownloadHelper.kt#L202-L212"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.harmony-music.playlist-exports
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/HarmonyMusic"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Harmony Music 匯出的播放清單
+        purpose: 音樂播放程式 Harmony Music 匯出播放清單時使用的資料夾。
+        if_deleted: 先前匯出的播放清單檔會消失；若程式內已沒有同一份清單，可能無法找回。
+        advice: 這裡放的是歌曲清單，不是音樂檔案。
+      en:
+        name: Harmony Music Exported Playlists
+        purpose: The folder the music player Harmony Music uses when exporting playlists.
+        if_deleted: Previously exported playlist files disappear, and they may not be recoverable if the same playlist no longer exists in the app.
+        advice: This folder holds song lists, not music files.
+    sources:
+      - url: "https://github.com/anandnet/Harmony-Music/blob/99d750fd521ded1f0555468fa8686ca6ef0466d1/android/app/build.gradle#L45"
+        accessed: "2026-12-30"
+      - url: "https://github.com/anandnet/Harmony-Music/blob/99d750fd521ded1f0555468fa8686ca6ef0466d1/lib/ui/screens/Playlist/playlist_screen_controller.dart#L301-L321"
+        accessed: "2026-12-30"
+      - url: "https://github.com/anandnet/Harmony-Music/blob/99d750fd521ded1f0555468fa8686ca6ef0466d1/lib/ui/screens/Playlist/playlist_screen_controller.dart#L558-L587"
+        accessed: "2026-12-30"
+
+  - id: android.finamp.offline-listens
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.unicornsonlsd.finamp/files/Documents"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Finamp 離線播放紀錄
+        purpose: Finamp（播放 Jellyfin 個人媒體伺服器音樂的程式）用來記錄離線收聽歷程的資料夾，檔名為 listens.json。
+        if_deleted: 離線期間或回報伺服器失敗時留下的播放紀錄會消失，這些收聽紀錄可能無法補登。
+        advice: 這裡是播放紀錄，不是音樂檔案。
+      en:
+        name: Finamp Offline Listening History
+        purpose: The folder where Finamp, a music player for the personal media server Jellyfin, records offline listening in a file named listens.json.
+        if_deleted: Playback records kept while offline or after a failed report to the server disappear, and those plays may not be possible to add later.
+        advice: This folder holds playback records, not music files.
+    sources:
+      - url: "https://github.com/UnicornsOnLSD/finamp/blob/b5747c28f88ec0e296e3e1c5675239858469696e/android/app/build.gradle#L38"
+        accessed: "2026-12-30"
+      - url: "https://github.com/UnicornsOnLSD/finamp/blob/b5747c28f88ec0e296e3e1c5675239858469696e/lib/services/offline_listen_helper.dart#L20-L32"
+        accessed: "2026-12-30"
+      - url: "https://github.com/UnicornsOnLSD/finamp/blob/b5747c28f88ec0e296e3e1c5675239858469696e/lib/services/offline_listen_helper.dart#L36-L53"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.finamp.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.unicornsonlsd.finamp"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Finamp 外部專屬資料
+        purpose: Finamp 在共享儲存空間的專屬資料夾，存放離線播放紀錄；使用者若把下載位置設為這裡，也會有下載的歌曲。
+        if_deleted: 離線播放紀錄會消失；放在這裡的歌曲需要從 Jellyfin 伺服器重新下載，伺服器上已移除的歌曲則可能無法取得。
+        advice: 歌曲預設存放在程式的內部空間，不一定在這裡。解除安裝程式時，系統會一併移除這個專屬資料夾。
+      en:
+        name: Finamp External App Data
+        purpose: The app-specific folder of Finamp in shared storage. It holds offline playback records, and downloaded songs if the user chose it as a download location.
+        if_deleted: Offline playback records disappear. Songs kept here have to be downloaded again from the Jellyfin server, and songs no longer on the server may be unavailable.
+        advice: Songs are stored in the internal storage of the app by default, so they are not necessarily here. The system also removes this app-specific folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/UnicornsOnLSD/finamp/blob/b5747c28f88ec0e296e3e1c5675239858469696e/android/app/build.gradle#L38"
+        accessed: "2026-12-30"
+      - url: "https://github.com/UnicornsOnLSD/finamp/blob/b5747c28f88ec0e296e3e1c5675239858469696e/lib/services/offline_listen_helper.dart#L20-L32"
+        accessed: "2026-12-30"
+      - url: "https://github.com/UnicornsOnLSD/finamp/blob/b5747c28f88ec0e296e3e1c5675239858469696e/lib/components/AddDownloadLocationScreen/app_directory_location_form.dart#L26"
+        accessed: "2026-12-30"
+      - url: "https://github.com/UnicornsOnLSD/finamp/blob/b5747c28f88ec0e296e3e1c5675239858469696e/lib/models/finamp_models.dart#L2687-L2688"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.vanilla-music.playlists
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Playlists"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 播放清單資料夾
+        purpose: 音樂播放程式 Vanilla Music 開啟播放清單匯出功能後，預設用來存放播放清單檔的資料夾。
+        if_deleted: 裡面的播放清單檔會消失；若清單是使用者自行放入或由其他程式建立，沒有備份時可能無法找回。
+        advice: 這項功能預設關閉，位置也可以更改。資料夾名稱很常見，裡面的檔案也可能來自其他音樂程式。
+      en:
+        name: Playlists Folder
+        purpose: The default folder where the music player Vanilla Music keeps playlist files once playlist exporting is turned on.
+        if_deleted: Playlist files inside disappear. Playlists placed here by the user or created by another app may not be recoverable without a backup.
+        advice: The feature is off by default and the location can be changed. The folder name is common, so files inside may also come from other music apps.
+    sources:
+      - url: "https://github.com/vanilla-music/vanilla/blob/38e1761320cd22faa4533d69b0bb3fa9f4f0b20d/app/build.gradle#L12"
+        accessed: "2026-12-30"
+      - url: "https://github.com/vanilla-music/vanilla/blob/38e1761320cd22faa4533d69b0bb3fa9f4f0b20d/app/src/main/java/ch/blinkenlights/android/vanilla/PrefDefaults.java#L80-L81"
+        accessed: "2026-12-30"
+      - url: "https://github.com/vanilla-music/vanilla/blob/38e1761320cd22faa4533d69b0bb3fa9f4f0b20d/app/src/main/java/ch/blinkenlights/android/vanilla/PlaylistObserver.java#L127-L135"
+        accessed: "2026-12-30"
+
+  - id: android.phonograph-plus.artist-images
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/player.phonograph.plus/files/custom_artist_images"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Phonograph Plus 自訂歌手圖片
+        purpose: 音樂播放程式 Phonograph Plus 存放使用者替歌手指定的圖片。
+        if_deleted: 自訂的歌手圖片會消失，需要重新指定；若原始圖片已不在手邊，可能無法找回。
+        advice: 這裡是程式另外存的圖片副本，不是音樂檔案。
+      en:
+        name: Phonograph Plus Custom Artist Images
+        purpose: Where the music player Phonograph Plus keeps images the user has chosen for artists.
+        if_deleted: Custom artist images disappear and have to be chosen again. They may not be recoverable if the original pictures are no longer available.
+        advice: These are image copies saved by the app, not music files.
+    sources:
+      - url: "https://github.com/chr56/Phonograph_Plus/blob/fb4ae88e75b8f707a6650b72259289abe9fb8306/app/build.gradle.kts#L38"
+        accessed: "2026-12-30"
+      - url: "https://github.com/chr56/Phonograph_Plus/blob/fb4ae88e75b8f707a6650b72259289abe9fb8306/app/src/main/java/player/phonograph/mechanism/coil/CustomArtistImageStore.kt#L38-L41"
+        accessed: "2026-12-30"
+      - url: "https://github.com/chr56/Phonograph_Plus/blob/fb4ae88e75b8f707a6650b72259289abe9fb8306/app/src/main/java/player/phonograph/mechanism/coil/CustomArtistImageStore.kt#L111-L116"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.phonograph-plus.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/player.phonograph.plus"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Phonograph Plus 外部專屬資料
+        purpose: Phonograph Plus 在共享儲存空間的專屬資料夾，存放自訂歌手圖片，程式改版轉換資料時也可能在這裡留下舊資料庫的備份。
+        if_deleted: 自訂歌手圖片與留在這裡的舊資料備份會消失，沒有另外保存的部分可能無法找回。
+        advice: 音樂檔案通常放在 Music 等共用資料夾，不在這裡。解除安裝程式時，系統會一併移除這個專屬資料夾。
+      en:
+        name: Phonograph Plus External App Data
+        purpose: The app-specific folder of Phonograph Plus in shared storage. It holds custom artist images, and backups of old databases may be left here when an app update converts its data.
+        if_deleted: Custom artist images and any old data backups kept here disappear, and anything not saved elsewhere may not be recoverable.
+        advice: Music files are usually in shared folders such as Music, not here. The system also removes this app-specific folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/chr56/Phonograph_Plus/blob/fb4ae88e75b8f707a6650b72259289abe9fb8306/app/build.gradle.kts#L38"
+        accessed: "2026-12-30"
+      - url: "https://github.com/chr56/Phonograph_Plus/blob/fb4ae88e75b8f707a6650b72259289abe9fb8306/app/src/main/java/player/phonograph/mechanism/coil/CustomArtistImageStore.kt#L38-L41"
+        accessed: "2026-12-30"
+      - url: "https://github.com/chr56/Phonograph_Plus/blob/fb4ae88e75b8f707a6650b72259289abe9fb8306/app/src/main/java/player/phonograph/mechanism/migrate/UserDataMigrationRules.kt#L184-L196"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.pocket-casts.storage
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/au.com.shiftyjelly.pocketcasts/files/PocketCasts"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Pocket Casts 節目與檔案
+        purpose: 播客程式 Pocket Casts（訂閱與收聽網路廣播節目）預設的檔案存放位置，內有已下載的節目、節目圖片，以及使用者個人雲端檔案的本機副本。
+        if_deleted: 已下載的節目與檔案會消失；來源或雲端仍保留時可再次下載，已下架的集數則可能無法取得。
+        advice: 使用者可以在程式內改用其他存放位置，因此節目不一定都在這裡。
+      en:
+        name: Pocket Casts Episodes and Files
+        purpose: The default file location of the podcast app Pocket Casts, used to subscribe to and play online shows. It holds downloaded episodes, podcast artwork, and local copies of files from the personal cloud space of the user.
+        if_deleted: Downloaded episodes and files disappear. They can be downloaded again while the source or cloud still has them, but episodes that have been taken down may be unavailable.
+        advice: A different storage location can be chosen in the app, so episodes are not necessarily here.
+    sources:
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/dependencies.gradle.kts#L62"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/file/StorageOptions.kt#L17"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/app/src/main/java/au/com/shiftyjelly/pocketcasts/PocketCastsApplication.kt#L300-L305"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/file/FileStorage.kt#L74-L78"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/file/FileStorage.kt#L303-L309"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.pocket-casts.episodes
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/au.com.shiftyjelly.pocketcasts/files/PocketCasts/podcasts"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Pocket Casts 已下載的節目
+        purpose: Pocket Casts 預設存放已下載播客節目檔案的資料夾。
+        if_deleted: 離線收聽的節目會消失；節目來源仍提供檔案時可再次下載，已下架的集數則可能無法取得。
+        advice: 檔名由程式編號產生，不容易直接看出是哪一集。
+      en:
+        name: Pocket Casts Downloaded Episodes
+        purpose: The default folder where Pocket Casts keeps downloaded podcast episodes.
+        if_deleted: Episodes saved for offline listening disappear. They can be downloaded again while the source still offers them, but episodes that have been taken down may be unavailable.
+        advice: File names are generated from internal identifiers, so it is hard to tell which episode a file belongs to.
+    sources:
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/dependencies.gradle.kts#L62"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/file/StorageOptions.kt#L17"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/file/FileStorage.kt#L28-L33"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/file/FileStorage.kt#L74-L78"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/file/FileStorage.kt#L303-L309"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.pocket-casts.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/au.com.shiftyjelly.pocketcasts"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Pocket Casts 外部專屬資料
+        purpose: Pocket Casts 在共享儲存空間的專屬資料夾，預設存放已下載的節目與相關圖片。
+        if_deleted: 已下載的節目會消失，需要重新下載；其他內容是否能補回，現有資料不足以判斷。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾。
+      en:
+        name: Pocket Casts External App Data
+        purpose: The app-specific folder of Pocket Casts in shared storage. By default it holds downloaded episodes and related artwork.
+        if_deleted: Downloaded episodes disappear and have to be downloaded again. Available information does not establish whether other contents can be restored.
+        advice: The system also removes this app-specific folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/dependencies.gradle.kts#L62"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/file/StorageOptions.kt#L17"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/app/src/main/java/au/com/shiftyjelly/pocketcasts/PocketCastsApplication.kt#L300-L305"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Automattic/pocket-casts-android/blob/bc5a3eeb0ce35a9fdcccfeaf54fc66cbbf70e862/modules/services/repositories/src/main/java/au/com/shiftyjelly/pocketcasts/repositories/file/FileStorage.kt#L74-L78"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.lineageos-recorder.recordings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Recordings/Sound records"
+        - "{InternalStorage}/Music/Sound records"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LineageOS 錄音機的錄音
+        purpose: LineageOS（以 Android 為基礎的開源手機系統）內建錄音機存放錄音的資料夾。Android 12 起放在 Recordings，較舊版本放在 Music。
+        if_deleted: 錄音檔會消失，沒有備份的錄音可能無法找回。
+        advice: 系統升級後，新舊錄音可能分別留在 Recordings 與 Music 兩處。
+      en:
+        name: LineageOS Recorder Recordings
+        purpose: Where the built-in recorder of LineageOS, an open-source phone system based on Android, keeps recordings. They are under Recordings from Android 12 on and under Music on earlier versions.
+        if_deleted: Recordings disappear, and those without a backup may not be recoverable.
+        advice: After a system upgrade, newer and older recordings may be split between Recordings and Music.
+    sources:
+      - url: "https://github.com/LineageOS/android_packages_apps_Recorder/blob/28c19e7e57839cb28c924b2bea9f34846966e6ca/app/build.gradle.kts#L21"
+        accessed: "2026-12-30"
+      - url: "https://github.com/LineageOS/android_packages_apps_Recorder/blob/28c19e7e57839cb28c924b2bea9f34846966e6ca/app/src/main/java/org/lineageos/recorder/repository/RecordingsRepository.kt#L25-L28"
+        accessed: "2026-12-30"
+      - url: "https://github.com/LineageOS/android_packages_apps_Recorder/blob/28c19e7e57839cb28c924b2bea9f34846966e6ca/app/src/main/java/org/lineageos/recorder/repository/RecordingsRepository.kt#L84-L89"
+        accessed: "2026-12-30"
+
+  - id: android.lineageos-recorder.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.lineageos.recorder"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LineageOS 錄音機外部專屬資料
+        purpose: LineageOS 錄音機的專屬資料夾，錄音進行中的檔案會先放在這裡，完成後再移到共用的錄音資料夾。
+        if_deleted: 正在進行或尚未成功移出的錄音可能遺失，沒有其他副本時可能無法找回。
+        advice: 已完成的錄音一般存放在 Recordings 或 Music 裡的 Sound records 資料夾。
+      en:
+        name: LineageOS Recorder External App Data
+        purpose: The app-specific folder of the LineageOS recorder. A recording in progress is written here first and moved to the shared recordings folder when finished.
+        if_deleted: Recordings that are in progress or were not moved out successfully may be lost, and may not be recoverable without another copy.
+        advice: Finished recordings are generally in the Sound records folder inside Recordings or Music.
+    sources:
+      - url: "https://github.com/LineageOS/android_packages_apps_Recorder/blob/28c19e7e57839cb28c924b2bea9f34846966e6ca/app/build.gradle.kts#L21"
+        accessed: "2026-12-30"
+      - url: "https://github.com/LineageOS/android_packages_apps_Recorder/blob/28c19e7e57839cb28c924b2bea9f34846966e6ca/app/src/main/java/org/lineageos/recorder/service/SoundRecorderService.kt#L298-L320"
+        accessed: "2026-12-30"
+      - url: "https://github.com/LineageOS/android_packages_apps_Recorder/blob/28c19e7e57839cb28c924b2bea9f34846966e6ca/app/src/main/java/org/lineageos/recorder/repository/RecordingsRepository.kt#L32-L72"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.freedcam.photos
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DCIM/FreeDcam"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FreeDcam 拍攝的相片與影片
+        purpose: 相機程式 FreeDcam 存放拍攝成果的資料夾，可能包含一般相片、影片，以及保留較多原始影像資料的 DNG 檔。
+        if_deleted: 拍攝的相片與影片會消失，沒有備份的內容可能無法找回。
+        advice: DNG 檔通常比一般相片大，有些相簿程式可能無法直接顯示。
+      en:
+        name: FreeDcam Photos and Videos
+        purpose: Where the camera app FreeDcam saves what it captures. It may contain ordinary photos, videos, and DNG files, which retain more of the original image data.
+        if_deleted: Captured photos and videos disappear, and anything without a backup may not be recoverable.
+        advice: DNG files are usually larger than ordinary photos, and some gallery apps may not display them.
+    sources:
+      - url: "https://github.com/KillerInk/FreeDcam/blob/7886b218876f7510e89b26388fc88009cf0ddc2b/app/build.gradle#L28"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KillerInk/FreeDcam/blob/7886b218876f7510e89b26388fc88009cf0ddc2b/app/src/main/java/freed/file/MediaStoreController.java#L54"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KillerInk/FreeDcam/blob/7886b218876f7510e89b26388fc88009cf0ddc2b/app/src/main/java/freed/file/MediaStoreController.java#L79"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KillerInk/FreeDcam/blob/7886b218876f7510e89b26388fc88009cf0ddc2b/app/src/main/java/freed/utils/StorageFileManager.java#L85-L101"
+        accessed: "2026-12-30"
+
+  - id: android.freedcam.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/troop.com.freedcam"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FreeDcam 外部專屬資料
+        purpose: FreeDcam 在共享儲存空間的專屬資料夾，存放相機設定與錄影規格資料，也可能有程式記錄檔。
+        if_deleted: 調整過的相機設定可能消失；程式能否重新產生全部內容，現有資料不足以判斷。
+        advice: 拍攝的相片與影片存放在 DCIM 裡的 FreeDcam 資料夾，不在這裡。
+      en:
+        name: FreeDcam External App Data
+        purpose: The app-specific folder of FreeDcam in shared storage. It holds camera settings and video profile data, and possibly app logs.
+        if_deleted: Adjusted camera settings may be lost. Available information does not establish whether the app can recreate everything here.
+        advice: Captured photos and videos are in the FreeDcam folder inside DCIM, not here.
+    sources:
+      - url: "https://github.com/KillerInk/FreeDcam/blob/7886b218876f7510e89b26388fc88009cf0ddc2b/app/build.gradle#L28"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KillerInk/FreeDcam/blob/7886b218876f7510e89b26388fc88009cf0ddc2b/app/src/main/java/freed/settings/SettingsManager.java#L139-L143"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KillerInk/FreeDcam/blob/7886b218876f7510e89b26388fc88009cf0ddc2b/app/src/main/java/freed/settings/SettingsStorage.java#L76-L86"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.image-toolbox.saved-files
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Documents/ImageToolbox"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Image Toolbox 處理後的檔案
+        purpose: 圖片編輯工具 Image Toolbox 預設存放處理結果的資料夾，例如調整大小、轉換格式或編輯後的圖片。
+        if_deleted: 處理後的檔案會消失；若原始圖片仍在，可能需要重新處理一次。
+        advice: 使用者可以在程式內改用其他資料夾，成品不一定都在這裡。
+      en:
+        name: Image Toolbox Saved Files
+        purpose: The default folder where the image editing app Image Toolbox saves its results, such as resized, converted, or edited pictures.
+        if_deleted: Processed files disappear. If the original pictures still exist, the work may have to be done again.
+        advice: A different folder can be chosen in the app, so results are not necessarily all here.
+    sources:
+      - url: "https://github.com/T8RIN/ImageToolbox/blob/dd183a0f1e7e018423390c5d846fbfa2d1acd910/app/build.gradle.kts#L38"
+        accessed: "2026-12-30"
+      - url: "https://github.com/T8RIN/ImageToolbox/blob/dd183a0f1e7e018423390c5d846fbfa2d1acd910/core/data/src/main/java/com/t8rin/imagetoolbox/core/data/saving/SavingFolder.kt#L234-L238"
+        accessed: "2026-12-30"
+      - url: "https://github.com/T8RIN/ImageToolbox/blob/dd183a0f1e7e018423390c5d846fbfa2d1acd910/core/data/src/main/java/com/t8rin/imagetoolbox/core/data/saving/SavingFolder.kt#L309-L321"
+        accessed: "2026-12-30"
+
+  - id: android.imagepipe.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Imagepipe"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Imagepipe 處理後的圖片
+        purpose: Imagepipe（分享前縮小圖片並移除隱藏資訊的程式）預設存放處理後圖片的資料夾。
+        if_deleted: 處理後的圖片會消失；若原始圖片仍在，可能需要重新處理一次。
+        advice: 使用者可以更改資料夾名稱，部分語言介面的預設名稱也不同，因此圖片不一定都在這裡。
+      en:
+        name: Imagepipe Processed Pictures
+        purpose: The default folder for pictures processed by Imagepipe, an app that shrinks images and removes hidden information before sharing.
+        if_deleted: Processed pictures disappear. If the originals still exist, they may have to be processed again.
+        advice: The folder name can be changed, and some interface languages use a different default name, so pictures are not necessarily all here.
+    sources:
+      - url: "https://codeberg.org/Starfish/Imagepipe/src/commit/9266e5dacc23296d7a8ecc0c8f19431ce3518097/app/src/main/AndroidManifest.xml#L25"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/Starfish/Imagepipe/src/commit/9266e5dacc23296d7a8ecc0c8f19431ce3518097/app/src/main/res/values/strings.xml#L23"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/Starfish/Imagepipe/src/commit/9266e5dacc23296d7a8ecc0c8f19431ce3518097/app/src/main/java/de/kaffeemitkoffein/imagepipe/ImageWriter.java#L348-L359"
+        accessed: "2026-12-30"
+
+  - id: android.immich.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DCIM/Immich"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Immich 下載的相片與影片
+        purpose: Immich（自行架設的相片備份服務）手機程式把伺服器上的相片或影片下載到手機時使用的資料夾。
+        if_deleted: 手機上的下載副本會消失；伺服器仍保留原檔時可再次下載，否則可能無法找回。
+        advice: 相機原本拍攝的相片通常放在其他資料夾，不在這裡。
+      en:
+        name: Immich Downloaded Photos and Videos
+        purpose: The folder the mobile app of Immich, a self-hosted photo backup service, uses when downloading photos or videos from the server to the phone.
+        if_deleted: The downloaded copies on the phone disappear. They can be downloaded again if the server still has the originals; otherwise they may not be recoverable.
+        advice: Photos originally taken with the camera are usually in other folders, not here.
+    sources:
+      - url: "https://github.com/immich-app/immich/blob/9fb8ce76f51f86d7d84e876dc7628e8fc3f00278/mobile/android/app/build.gradle#L40"
+        accessed: "2026-12-30"
+      - url: "https://github.com/immich-app/immich/blob/9fb8ce76f51f86d7d84e876dc7628e8fc3f00278/mobile/lib/services/download.service.dart#L79-L88"
+        accessed: "2026-12-30"
+      - url: "https://github.com/immich-app/immich/blob/9fb8ce76f51f86d7d84e876dc7628e8fc3f00278/mobile/lib/services/download.service.dart#L100-L106"
+        accessed: "2026-12-30"
+
+  - id: android.next-player.vault
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/dev.anilbeesetti.nextplayer/files/vault"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Next Player 隱藏的影片
+        purpose: 影片播放程式 Next Player 的隱藏影片存放處。使用者選擇隱藏的影片會移到這裡，並改用隨機檔名。
+        if_deleted: 隱藏的影片本身會消失，沒有備份的影片可能無法找回。
+        advice: 影片是移到這裡，不是另外複製一份，因此原本的資料夾裡通常已沒有同一支影片。解除安裝程式時，系統會一併移除這個專屬資料夾。
+      en:
+        name: Next Player Hidden Videos
+        purpose: Where the video player Next Player keeps hidden videos. Videos the user chooses to hide are moved here and given random file names.
+        if_deleted: The hidden videos themselves disappear, and those without a backup may not be recoverable.
+        advice: Videos are moved here rather than copied, so the original folder usually no longer has them. The system also removes this app-specific folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/anilbeesetti/nextplayer/blob/d8ebea1330ee97e73215f0d7ab1a27355406ee78/app/build.gradle.kts#L17"
+        accessed: "2026-12-30"
+      - url: "https://github.com/anilbeesetti/nextplayer/blob/d8ebea1330ee97e73215f0d7ab1a27355406ee78/core/data/src/main/java/dev/anilbeesetti/nextplayer/core/data/repository/LocalVaultRepository.kt#L50-L56"
+        accessed: "2026-12-30"
+      - url: "https://github.com/anilbeesetti/nextplayer/blob/d8ebea1330ee97e73215f0d7ab1a27355406ee78/core/data/src/main/java/dev/anilbeesetti/nextplayer/core/data/repository/LocalVaultRepository.kt#L417"
+        accessed: "2026-12-30"
+      - url: "https://github.com/anilbeesetti/nextplayer/blob/d8ebea1330ee97e73215f0d7ab1a27355406ee78/core/data/src/main/java/dev/anilbeesetti/nextplayer/core/data/repository/LocalVaultRepository.kt#L70-L84"
+        accessed: "2026-12-30"
+      - url: "https://github.com/anilbeesetti/nextplayer/blob/d8ebea1330ee97e73215f0d7ab1a27355406ee78/core/data/src/main/java/dev/anilbeesetti/nextplayer/core/data/repository/LocalVaultRepository.kt#L137-L147"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.next-player.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/dev.anilbeesetti.nextplayer"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Next Player 外部專屬資料
+        purpose: Next Player 在共享儲存空間的專屬資料夾，裡面的 vault 子資料夾存放使用者隱藏的影片。
+        if_deleted: 隱藏的影片會一起消失，沒有備份的影片可能無法找回。
+        advice: 影片是移到這裡，不是另外複製一份，因此原本的資料夾裡通常已沒有同一支影片。解除安裝程式時，系統會一併移除這個專屬資料夾。
+      en:
+        name: Next Player External App Data
+        purpose: The app-specific folder of Next Player in shared storage. Its vault subfolder holds videos the user has hidden.
+        if_deleted: Hidden videos disappear together, and those without a backup may not be recoverable.
+        advice: Videos are moved here rather than copied, so the original folder usually no longer has them. The system also removes this app-specific folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/anilbeesetti/nextplayer/blob/d8ebea1330ee97e73215f0d7ab1a27355406ee78/app/build.gradle.kts#L17"
+        accessed: "2026-12-30"
+      - url: "https://github.com/anilbeesetti/nextplayer/blob/d8ebea1330ee97e73215f0d7ab1a27355406ee78/core/data/src/main/java/dev/anilbeesetti/nextplayer/core/data/repository/LocalVaultRepository.kt#L50-L56"
+        accessed: "2026-12-30"
+      - url: "https://github.com/anilbeesetti/nextplayer/blob/d8ebea1330ee97e73215f0d7ab1a27355406ee78/core/data/src/main/java/dev/anilbeesetti/nextplayer/core/data/repository/LocalVaultRepository.kt#L417"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.nova-video-player.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.courville.nova"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nova Video Player 外部專屬資料
+        purpose: 影片播放程式 Nova Video Player 的專屬資料夾，可能有使用者匯出的媒體庫備份（backup.zip）、下載的字幕與程式記錄檔。
+        if_deleted: 留在這裡的媒體庫備份會消失，之後無法用它還原；字幕可能需要重新下載。
+        advice: 備份內可能含有網路硬碟的登入資訊，不適合分享給別人。解除安裝程式時，系統會一併移除這個專屬資料夾。
+      en:
+        name: Nova Video Player External App Data
+        purpose: The app-specific folder of the video player Nova Video Player. It may hold a media library backup exported by the user (backup.zip), downloaded subtitles, and app logs.
+        if_deleted: A library backup kept here disappears and can no longer be used for restoring. Subtitles may have to be downloaded again.
+        advice: The backup may contain sign-in information for network drives and is not suitable for sharing. The system also removes this app-specific folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/nova-video-player/aos-Video/blob/6641499263e8dad45eb0d60c8e2096f51b2f7c5b/build.gradle#L154"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nova-video-player/aos-Video/blob/6641499263e8dad45eb0d60c8e2096f51b2f7c5b/src/main/java/com/archos/mediacenter/video/utils/MediaLibraryBackupService.java#L71"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nova-video-player/aos-Video/blob/6641499263e8dad45eb0d60c8e2096f51b2f7c5b/src/main/java/com/archos/mediacenter/video/utils/MediaLibraryBackupService.java#L183-L228"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nova-video-player/aos-MediaLib/blob/daf72b2ec91132e00c94cce7ee8a13e79ef73fa2/src/com/archos/mediacenter/utils/MediaUtils.java#L201-L215"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.nova-video-player.subtitles
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.courville.nova/cache/subtitles"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nova Video Player 字幕暫存
+        purpose: Nova Video Player 存放下載字幕，以及從網路位置複製過來的字幕檔的資料夾。
+        if_deleted: 已取得的字幕會消失，相關影片播放時可能暫時沒有字幕；能否再次取得，取決於原本的來源是否仍有檔案。
+        advice: 這裡是字幕檔的存放處，影片本身不在這裡。
+      en:
+        name: Nova Video Player Subtitle Cache
+        purpose: The folder where Nova Video Player keeps downloaded subtitles and subtitle files copied from network locations.
+        if_deleted: Subtitles already obtained disappear, so related videos may temporarily play without them. Whether they can be obtained again depends on whether the original source still has them.
+        advice: This is where subtitle files are kept. The videos themselves are not here.
+    sources:
+      - url: "https://github.com/nova-video-player/aos-Video/blob/6641499263e8dad45eb0d60c8e2096f51b2f7c5b/build.gradle#L154"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nova-video-player/aos-MediaLib/blob/daf72b2ec91132e00c94cce7ee8a13e79ef73fa2/src/com/archos/mediacenter/utils/MediaUtils.java#L201-L215"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nova-video-player/aos-Video/blob/6641499263e8dad45eb0d60c8e2096f51b2f7c5b/src/main/java/com/archos/mediacenter/video/utils/PlayUtils.java#L243"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalCacheDir()"
+        accessed: "2026-12-30"
+
+  - id: android.screencam.recordings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/screenrecorder"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ScreenCam 螢幕錄影
+        purpose: 螢幕錄影程式 ScreenCam 預設存放錄影檔的資料夾，位在內部儲存空間最上層。
+        if_deleted: 錄下的螢幕影片會消失，沒有備份的內容可能無法找回。
+        advice: 使用者可以更改存放位置。螢幕錄影可能拍到訊息或帳號等私人畫面，分享前應先確認內容。
+      en:
+        name: ScreenCam Screen Recordings
+        purpose: The default folder for videos recorded by the screen recorder ScreenCam, located at the top level of internal storage.
+        if_deleted: Recorded screen videos disappear, and anything without a backup may not be recoverable.
+        advice: The save location can be changed. Screen recordings may show private content such as messages or accounts, so check them before sharing.
+    sources:
+      - url: "https://gitlab.com/vijai/screenrecorder/-/blob/efa3a29c5bc35f5648576a1ce1eb8a7405685fc5/app/build.gradle#L24"
+        accessed: "2026-12-30"
+      - url: "https://gitlab.com/vijai/screenrecorder/-/blob/efa3a29c5bc35f5648576a1ce1eb8a7405685fc5/app/src/main/java/com/orpheusdroid/screenrecorder/Const.java#L55"
+        accessed: "2026-12-30"
+      - url: "https://gitlab.com/vijai/screenrecorder/-/blob/efa3a29c5bc35f5648576a1ce1eb8a7405685fc5/app/src/main/java/com/orpheusdroid/screenrecorder/services/RecorderService.java#L651-656"
+        accessed: "2026-12-30"
+
+  - id: android.spotube.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/Spotube"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Spotube 下載的音樂
+        purpose: 音樂播放程式 Spotube 預設存放下載歌曲的資料夾，新舊版本都使用這個位置。
+        if_deleted: 使用者下載的歌曲會消失；來源若已不再提供，可能無法再次下載。
+        advice: 使用者可以在程式內改用其他位置，歌曲不一定都在這裡。
+      en:
+        name: Spotube Downloaded Music
+        purpose: The default folder where the music player Spotube saves downloaded songs. Both older and newer versions use this location.
+        if_deleted: Downloaded songs disappear, and songs no longer offered by their source may not be downloadable again.
+        advice: A different location can be chosen in the app, so songs are not necessarily all here.
+    sources:
+      - url: "https://github.com/KRTirtho/spotube/blob/4f6b0c433c02f4423675760f90a76acf75ff488b/composeApp/build.gradle.kts#L48"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KRTirtho/spotube/blob/4f6b0c433c02f4423675760f90a76acf75ff488b/composeApp/src/androidMain/kotlin/org/spotube/spotube/core/paths/Paths.android.kt#L35-L37"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KRTirtho/spotube/blob/4f6b0c433c02f4423675760f90a76acf75ff488b/composeApp/src/commonMain/kotlin/org/spotube/spotube/modules/settings/SettingsModels.kt#L168-L173"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KRTirtho/spotube/blob/a8f70f201e23edb8f3d27a60722e4af43b0842fc/android/app/build.gradle#L63"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KRTirtho/spotube/blob/a8f70f201e23edb8f3d27a60722e4af43b0842fc/lib/provider/user_preferences/user_preferences_provider.dart#L70-L71"
+        accessed: "2026-12-30"

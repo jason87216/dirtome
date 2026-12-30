@@ -1,0 +1,1752 @@
+schema: 1
+rules:
+  - id: android.vita3k.virtual-storage
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.vita3k.emulator/files/vita"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vita3K 模擬主機儲存空間（vita）
+        purpose: PlayStation Vita 模擬器 Vita3K 用來模擬主機內部儲存空間的資料夾，裡面有已安裝的遊戲與各使用者的遊戲存檔（ux0/user 底下的 savedata）。
+        if_deleted: 已安裝的遊戲與遊戲存檔會一起遺失；遊戲需要重新安裝，沒有另外備份的存檔可能無法找回。
+        advice: 程式啟動時會重新建立空的資料夾，但不會補回原本的內容。若曾在設定中改用其他位置，實際資料可能不在這裡。
+      en:
+        name: Vita3K Emulated Console Storage (vita)
+        purpose: The folder that the PlayStation Vita emulator Vita3K uses as the console's internal storage. It holds installed games and each user's game saves (savedata under ux0/user).
+        if_deleted: Installed games and game saves would be lost together. Games would have to be installed again, and saves without a separate backup may not be recoverable.
+        advice: The app creates an empty folder again at startup, but that does not bring back the previous contents. If another location was chosen in the settings, the actual data may not be here.
+    sources:
+      - url: "https://github.com/Vita3K/Vita3K/blob/ae587dcd52957fc290d7e850f03b744c4d5f5da7/android/app/build.gradle#L26"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Vita3K/Vita3K/blob/ae587dcd52957fc290d7e850f03b744c4d5f5da7/android/app/src/main/java/org/vita3k/emulator/data/AppStorage.kt#L11-L18"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Vita3K/Vita3K/blob/ae587dcd52957fc290d7e850f03b744c4d5f5da7/vita3k/android/jni/native_bootstrap.cpp#L68-L90"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Vita3K/Vita3K/blob/ae587dcd52957fc290d7e850f03b744c4d5f5da7/vita3k/io/src/io.cpp#L270-L272"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.vita3k.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.vita3k.emulator"
+        - "{InternalStorage}/Android/data/org.vita3k.emulator/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vita3K 模擬器資料
+        purpose: PlayStation Vita 模擬器 Vita3K 的專屬資料夾，內含模擬主機儲存空間（vita）、設定、快取、記錄檔，以及修補檔（patch）、金手指（cheats）與材質（textures）資料夾。
+        if_deleted: 已安裝的遊戲、遊戲存檔、設定與自行放入的修補檔會一起遺失，沒有備份的存檔可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Vita3K Emulator Data
+        purpose: The app-specific folder of the PlayStation Vita emulator Vita3K. It contains the emulated console storage (vita), settings, cache, logs, and folders for patches (patch), cheats (cheats), and textures (textures).
+        if_deleted: Installed games, game saves, settings, and patches placed here would be lost together, and saves without a backup may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/Vita3K/Vita3K/blob/ae587dcd52957fc290d7e850f03b744c4d5f5da7/android/app/build.gradle#L26"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Vita3K/Vita3K/blob/ae587dcd52957fc290d7e850f03b744c4d5f5da7/android/app/src/main/java/org/vita3k/emulator/data/AppStorage.kt#L11-L18"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Vita3K/Vita3K/blob/ae587dcd52957fc290d7e850f03b744c4d5f5da7/vita3k/android/jni/native_bootstrap.cpp#L68-L90"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.cemu.mlc01
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/info.cemu.cemu/files/mlc01"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cemu 模擬主機儲存空間（mlc01）
+        purpose: Wii U 模擬器 Cemu（SSimco 的實驗性 Android 移植版）用來模擬主機內部儲存空間的資料夾，存放帳號資料、遊戲存檔（usr/save），以及安裝進模擬器的更新與追加內容。
+        if_deleted: 遊戲存檔與模擬器內的帳號資料會遺失，安裝過的更新與追加內容需要重新安裝；沒有備份的存檔可能無法找回。
+        advice: 若曾在設定中指定其他 mlc 位置，實際使用的資料可能不在這裡。
+      en:
+        name: Cemu Emulated Console Storage (mlc01)
+        purpose: The folder that SSimco's experimental Android port of the Wii U emulator Cemu uses as the console's internal storage. It holds account data, game saves (usr/save), and updates and add-on content installed into the emulator.
+        if_deleted: Game saves and account data in the emulator would be lost, and installed updates and add-on content would have to be installed again. Saves without a backup may not be recoverable.
+        advice: If another mlc location was set in the settings, the data actually in use may not be here.
+    sources:
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/android/app/build.gradle.kts#L48"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/android/app/src/main/java/info/cemu/cemu/common/android/context/ContextExtensions.kt#L9-L15"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/android/app/src/main/java/info/cemu/cemu/CemuApplication.kt#L131-L151"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/config/ActiveSettings.cpp#L259-L284"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/Cafe/CafeSystem.cpp#L203"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/Cafe/Account/Account.cpp#L419"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.cemu.graphic-packs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/info.cemu.cemu/files/graphicPacks"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cemu 畫面調整包（graphicPacks）
+        purpose: Wii U 模擬器 Cemu（SSimco 的實驗性 Android 移植版）存放畫面調整包（調整解析度、畫面效果等的設定檔）的資料夾，從程式內下載的社群版本放在 downloadedGraphicPacks。
+        if_deleted: 已下載的畫面調整包需要在程式內重新下載；若自行放入過其他調整包，則要重新準備。
+        advice: 遊戲存檔預設放在旁邊的 mlc01 資料夾；若曾自訂儲存位置，存檔可能在其他地方。
+      en:
+        name: Cemu Graphic Packs (graphicPacks)
+        purpose: Where SSimco's experimental Android port of the Wii U emulator Cemu keeps graphic packs, which adjust resolution, visual effects, and similar options. Community packs downloaded in the app go to downloadedGraphicPacks.
+        if_deleted: Downloaded graphic packs would have to be downloaded again in the app, and any other packs placed here would have to be prepared again.
+        advice: Game saves are stored in the adjacent mlc01 folder by default. They may be elsewhere if a custom storage location was configured.
+    sources:
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/android/app/build.gradle.kts#L48"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/android/app/src/main/java/info/cemu/cemu/graphicpacks/GraphicPacksViewModel.kt#L204-L218"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/android/app/src/main/java/info/cemu/cemu/graphicpacks/GraphicPacksDownloader.kt#L103-L125"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.cemu.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/info.cemu.cemu"
+        - "{InternalStorage}/Android/data/info.cemu.cemu/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cemu 手機版模擬器資料
+        purpose: Wii U 模擬器 Cemu（SSimco 的實驗性 Android 移植版）的專屬資料夾，內含模擬主機儲存空間（mlc01）、畫面調整包（graphicPacks）、設定與快取。
+        if_deleted: 遊戲存檔、模擬器帳號與個人設定會一起遺失，沒有備份的存檔可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Cemu Mobile Emulator Data
+        purpose: The app-specific folder of SSimco's experimental Android port of the Wii U emulator Cemu. It contains the emulated console storage (mlc01), graphic packs (graphicPacks), settings, and cache.
+        if_deleted: Game saves, emulator accounts, and personal settings would be lost together, and saves without a backup may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/android/app/build.gradle.kts#L48"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/android/app/src/main/java/info/cemu/cemu/common/android/context/ContextExtensions.kt#L9-L15"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/android/app/src/main/java/info/cemu/cemu/CemuApplication.kt#L131-L151"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SSimco/Cemu/blob/8759323e5b72594665b55e02f99db3c1e1e7de8a/src/config/ActiveSettings.cpp#L281-L284"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.m64plus-fz.game-saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/M64Plus"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: M64Plus FZ 遊戲存檔（M64Plus）
+        purpose: 任天堂 64 模擬器 M64Plus FZ 較新版本預設存放遊戲資料的資料夾，遊戲結束後會把存檔與即時存檔（隨時保存的遊戲進度）整理到裡面的 GameData。
+        if_deleted: 遊戲進度與即時存檔會消失，沒有另外備份的內容可能無法找回。
+        advice: 若曾在設定中改用其他資料夾或改存於程式內部，實際存檔可能不在這裡。
+      en:
+        name: M64Plus FZ Game Saves (M64Plus)
+        purpose: The default game data folder of recent versions of M64Plus FZ, a Nintendo 64 emulator. After a game is closed, its saves and save states (progress captured at any moment) are placed in GameData inside this folder.
+        if_deleted: Game progress and save states would be gone, and anything without a separate backup may not be recoverable.
+        advice: If another folder or the app's internal storage was chosen in the settings, the actual saves may not be here.
+    sources:
+      - url: "https://github.com/mupen64plus-ae/mupen64plus-ae/blob/217aa078989734d6c93ceea0def5de0c2b5a8263/app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java#L712-L729"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mupen64plus-ae/mupen64plus-ae/blob/217aa078989734d6c93ceea0def5de0c2b5a8263/app/src/main/java/paulscode/android/mupen64plusae/jni/CoreService.java#L845-L898"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mupen64plus-ae/mupen64plus-ae/blob/217aa078989734d6c93ceea0def5de0c2b5a8263/app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java#L386-L389"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mupen64plus-ae/mupen64plus-ae/blob/217aa078989734d6c93ceea0def5de0c2b5a8263/app/src/main/java/paulscode/android/mupen64plusae/persistent/GamePrefs.java#L327-L331"
+        accessed: "2026-12-30"
+
+  - id: android.m64plus-fz.legacy-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/mupen64plus"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: M64Plus FZ 舊版資料（mupen64plus）
+        purpose: 任天堂 64 模擬器 M64Plus FZ 舊版本預設使用的資料夾，遊戲存檔放在裡面的 GameData。新版程式仍把這裡視為舊資料的位置。
+        if_deleted: 尚未移到新位置的舊存檔可能無法找回。
+        advice: 新版的遊戲存檔預設改放在 M64Plus 資料夾，可先在模擬器內確認舊遊戲的進度是否都在。
+      en:
+        name: M64Plus FZ Legacy Data (mupen64plus)
+        purpose: The default folder used by older versions of M64Plus FZ, a Nintendo 64 emulator, with game saves in GameData. Current versions still treat it as the location of legacy data.
+        if_deleted: Old saves that were never moved to the new location may not be recoverable.
+        advice: Current versions keep game saves in the M64Plus folder by default, so check in the emulator whether progress from older games is all there.
+    sources:
+      - url: "https://github.com/mupen64plus-ae/mupen64plus-ae/blob/217aa078989734d6c93ceea0def5de0c2b5a8263/app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java#L327-L331"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mupen64plus-ae/mupen64plus-ae/blob/217aa078989734d6c93ceea0def5de0c2b5a8263/app/src/main/java/paulscode/android/mupen64plusae/persistent/AppData.java#L383-L389"
+        accessed: "2026-12-30"
+
+  - id: android.m64plus-fz.screenshots
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/mupen64plus"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: M64Plus FZ 遊戲截圖
+        purpose: 任天堂 64 模擬器 M64Plus FZ 在 Android 9 以前的裝置上存放遊戲截圖的資料夾。
+        if_deleted: 從模擬器拍下的遊戲截圖會消失，沒有備份的圖片可能無法找回。
+        advice: Android 10 以後，程式改把截圖先放在內部暫存位置，因此這裡可能只有早期留下的圖片。
+      en:
+        name: M64Plus FZ Screenshots
+        purpose: Where the Nintendo 64 emulator M64Plus FZ keeps game screenshots on devices running Android 9 or earlier.
+        if_deleted: Screenshots taken in the emulator would be gone, and pictures without a backup may not be recoverable.
+        advice: On Android 10 and later the app first places screenshots in an internal temporary location, so this folder may only hold older pictures.
+    sources:
+      - url: "https://github.com/mupen64plus-ae/mupen64plus-ae/blob/217aa078989734d6c93ceea0def5de0c2b5a8263/app/src/main/java/paulscode/android/mupen64plusae/persistent/GlobalPrefs.java#L476-L482"
+        accessed: "2026-12-30"
+
+  - id: android.emuex.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.explusalpha.A2600Emu/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.C64Emu/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.GbaEmu/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.GbcEmu/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.LynxEmu/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.MdEmu/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.MsxEmu/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.NeoEmu/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.NesEmu/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.NgpEmu/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.PceEmu/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.SaturnEmu/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.Snes9xPlus/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.Snes9x/files/EmuEx"
+        - "{InternalStorage}/Android/data/com.explusalpha.SwanEmu/files/EmuEx"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: EmuEx 系列模擬器存檔（EmuEx）
+        purpose: Robert Broglia 開發的系列模擬器（如 Snes9x EX+、GBA.emu、NES.emu、MD.emu）共用的存檔資料夾名稱，裡面依遊戲主機分類，再以 saves 存放遊戲存檔。
+        if_deleted: 放在這裡的遊戲進度會消失，沒有另外備份的存檔可能無法找回。
+        advice: 存檔不一定都在這裡。程式能取得遊戲檔所在資料夾時，預設會存在遊戲檔旁邊，也可在設定中另選位置。
+      en:
+        name: EmuEx Emulator Saves (EmuEx)
+        purpose: The save folder name shared by the emulators developed by Robert Broglia, such as Snes9x EX+, GBA.emu, NES.emu, and MD.emu. Inside, folders are named after the console, each with game saves in saves.
+        if_deleted: Game progress kept here would be gone, and saves without a separate backup may not be recoverable.
+        advice: Saves are not always here. When the app can access the folder containing the game file, it saves next to that file by default, and another location can be chosen in the settings.
+    sources:
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/EmuFramework/src/EmuSystem.cc#L115-L150"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/imagine/src/base/android/ApplicationContext.cc#L52-L58"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/2600.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/C64.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/GBA.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/GBC.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/Lynx.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/MD.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/MSX.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/NEO.emu/metadata/conf.mk#L5"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/NES.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/NGP.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/PCE.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/Saturn.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/Snes9x/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/Snes9x/1.43/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/Swan.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/ndk/reference/struct/a-native-activity"
+        accessed: "2026-12-30"
+
+  - id: android.emuex.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.explusalpha.A2600Emu"
+        - "{InternalStorage}/Android/data/com.explusalpha.A2600Emu/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.C64Emu"
+        - "{InternalStorage}/Android/data/com.explusalpha.C64Emu/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.GbaEmu"
+        - "{InternalStorage}/Android/data/com.explusalpha.GbaEmu/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.GbcEmu"
+        - "{InternalStorage}/Android/data/com.explusalpha.GbcEmu/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.LynxEmu"
+        - "{InternalStorage}/Android/data/com.explusalpha.LynxEmu/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.MdEmu"
+        - "{InternalStorage}/Android/data/com.explusalpha.MdEmu/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.MsxEmu"
+        - "{InternalStorage}/Android/data/com.explusalpha.MsxEmu/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.NeoEmu"
+        - "{InternalStorage}/Android/data/com.explusalpha.NeoEmu/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.NesEmu"
+        - "{InternalStorage}/Android/data/com.explusalpha.NesEmu/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.NgpEmu"
+        - "{InternalStorage}/Android/data/com.explusalpha.NgpEmu/files"
+        - "{InternalStorage}/Android/data/com.PceEmu"
+        - "{InternalStorage}/Android/data/com.PceEmu/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.SaturnEmu"
+        - "{InternalStorage}/Android/data/com.explusalpha.SaturnEmu/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.Snes9xPlus"
+        - "{InternalStorage}/Android/data/com.explusalpha.Snes9xPlus/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.Snes9x"
+        - "{InternalStorage}/Android/data/com.explusalpha.Snes9x/files"
+        - "{InternalStorage}/Android/data/com.explusalpha.SwanEmu"
+        - "{InternalStorage}/Android/data/com.explusalpha.SwanEmu/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: EmuEx 系列模擬器資料
+        purpose: Robert Broglia 開發的系列模擬器（如 Snes9x EX+、GBA.emu、NES.emu、MD.emu）各自的專屬資料夾，預設存檔位置 EmuEx 就在裡面。
+        if_deleted: 存放在 EmuEx 裡的遊戲存檔會一起遺失，沒有備份的進度可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: EmuEx Emulator Data
+        purpose: The app-specific folders of the emulators developed by Robert Broglia, such as Snes9x EX+, GBA.emu, NES.emu, and MD.emu. The default save location, EmuEx, is inside.
+        if_deleted: Game saves kept in EmuEx would be lost as well, and progress without a backup may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/EmuFramework/src/EmuSystem.cc#L115-L150"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/imagine/src/base/android/ApplicationContext.cc#L52-L58"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/2600.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/C64.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/GBA.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/GBC.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/Lynx.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/MD.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/MSX.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/NEO.emu/metadata/conf.mk#L5"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/NES.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/NGP.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/PCE.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/Saturn.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/Snes9x/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/Snes9x/1.43/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Rakashazi/emu-ex-plus-alpha/blob/1c12fac5ce49badaadff2e2f210dcc30b89f4943/Swan.emu/metadata/conf.mk#L6"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/ndk/reference/struct/a-native-activity"
+        accessed: "2026-12-30"
+
+  - id: android.play-emulator.covers
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.virtualapplications.play/files/covers"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Play! 遊戲封面圖（covers）
+        purpose: PlayStation 2 模擬器 Play! 存放遊戲清單封面圖的資料夾，圖片多由網路遊戲資料庫下載，也可能有另外指定的自訂封面。
+        if_deleted: 遊戲清單會暫時改用預設圖示；有網路時程式會嘗試重新下載封面，自訂封面則可能需要重新設定。
+        advice: 程式設定中也有清除封面快取的選項，處理的就是這個資料夾。
+      en:
+        name: Play! Game Covers (covers)
+        purpose: Where the PlayStation 2 emulator Play! keeps cover images for its game list. Most are downloaded from an online game database, and custom covers may be present too.
+        if_deleted: The game list falls back to a default image. With a network connection the app tries to download covers again, while custom covers may have to be set again.
+        advice: The app's settings also offer an option to clear the cover cache, which acts on this folder.
+    sources:
+      - url: "https://github.com/jpd002/Play-/blob/fcca0c4ad8dc6cbc4f182194a067247a9c564f7c/build_android/build.gradle#L34"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jpd002/Play-/blob/fcca0c4ad8dc6cbc4f182194a067247a9c564f7c/Source/ui_android/java/com/virtualapplications/play/database/GameInfo.java#L106-L136"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jpd002/Play-/blob/fcca0c4ad8dc6cbc4f182194a067247a9c564f7c/Source/ui_android/java/com/virtualapplications/play/database/GameInfo.java#L153-L194"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jpd002/Play-/blob/fcca0c4ad8dc6cbc4f182194a067247a9c564f7c/Source/ui_android/java/com/virtualapplications/play/database/GameInfo.java#L209-L235"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jpd002/Play-/blob/fcca0c4ad8dc6cbc4f182194a067247a9c564f7c/Source/ui_android/java/com/virtualapplications/play/settings/UISettingsFragment.java#L38-L52"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.play-emulator.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.virtualapplications.play"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Play! 模擬器外部資料
+        purpose: PlayStation 2 模擬器 Play! 在共享儲存空間的專屬資料夾，目前已知用來存放遊戲封面圖（files/covers）。
+        if_deleted: 遊戲清單的封面圖會消失，有網路時程式會嘗試重新下載；若有其他內容，影響則不確定。
+        advice: 模擬器的其他資料主要放在程式內部空間，一般檔案管理程式看不到。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Play! Emulator External Data
+        purpose: The app-specific folder of the PlayStation 2 emulator Play! in shared storage. Its known use is storing game cover images (files/covers).
+        if_deleted: Cover images in the game list would be gone, and the app tries to download them again when online. The effect on any other contents is uncertain.
+        advice: Other emulator data is mainly in the app's internal storage, which ordinary file managers cannot see. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/jpd002/Play-/blob/fcca0c4ad8dc6cbc4f182194a067247a9c564f7c/build_android/build.gradle#L34"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jpd002/Play-/blob/fcca0c4ad8dc6cbc4f182194a067247a9c564f7c/Source/ui_android/java/com/virtualapplications/play/database/GameInfo.java#L106-L136"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jpd002/Play-/blob/fcca0c4ad8dc6cbc4f182194a067247a9c564f7c/Source/ui_android/java/com/virtualapplications/play/MainActivity.java#L127-L128"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.skyemu.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.sky.SkyEmu"
+        - "{InternalStorage}/Android/data/com.sky.SkyEmu/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SkyEmu 模擬器資料
+        purpose: 掌上遊戲機模擬器 SkyEmu（支援 GB、GBC、GBA、NDS）的專屬資料夾。從手機選取遊戲檔時，程式會複製一份到裡面的 files，遊戲存檔預設也建立在遊戲檔旁邊。
+        if_deleted: 複製進來的遊戲檔與旁邊的存檔會一起遺失，沒有備份的遊戲進度可能無法找回。
+        advice: 若在設定中指定了其他存檔位置，存檔可能不在這裡。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: SkyEmu Emulator Data
+        purpose: The app-specific folder of SkyEmu, a handheld console emulator for GB, GBC, GBA, and NDS. When a game file is picked on the phone, the app copies it into files, and game saves are created next to the game file by default.
+        if_deleted: Copied game files and the saves next to them would be lost together, and progress without a backup may not be recoverable.
+        advice: If another save location was set in the settings, saves may not be here. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/skylersaleh/SkyEmu/blob/c40cef7797143a37ae57dc771cd32899e02191f9/tools/android_project/app/build.gradle#L17"
+        accessed: "2026-12-30"
+      - url: "https://github.com/skylersaleh/SkyEmu/blob/c40cef7797143a37ae57dc771cd32899e02191f9/tools/android_project/app/src/main/java/com/sky/SkyEmu/EnhancedNativeActivity.java#L362-L380"
+        accessed: "2026-12-30"
+      - url: "https://github.com/skylersaleh/SkyEmu/blob/c40cef7797143a37ae57dc771cd32899e02191f9/src/main.c#L2495-L2520"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.j2me-loader.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/J2ME-Loader/data"
+        - "{InternalStorage}/Android/data/ru.playsoftware.j2meloader/files/data"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: J2ME Loader 遊戲存檔（data）
+        purpose: J2ME Loader（在 Android 上執行舊式手機 Java 遊戲的模擬器）存放各遊戲進度與內部紀錄的資料夾，依遊戲分開存放。
+        if_deleted: 各款 Java 遊戲的進度與設定會消失，沒有另外備份的內容可能無法找回。
+        advice: 位置會因 Android 版本與安裝方式而不同，兩個位置可能各有一份。
+      en:
+        name: J2ME Loader Game Saves (data)
+        purpose: Where J2ME Loader, an emulator that runs Java games from older mobile phones on Android, keeps the progress and internal records of each game, with one folder per game.
+        if_deleted: Progress and settings of the Java games would be gone, and anything without a separate backup may not be recoverable.
+        advice: The location depends on the Android version and how the app was installed, so both locations may exist.
+    sources:
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/build.gradle.kts#L20"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/ru/playsoftware/j2meloader/config/Config.java#L77-L94"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/ru/playsoftware/j2meloader/config/Config.java#L159-L165"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/javax/microedition/shell/AppClassLoader.java#L57-L59"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/javax/microedition/rms/impl/AndroidRecordStoreManager.java#L125"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.j2me-loader.shared-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/J2ME-Loader"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: J2ME Loader 共用資料（J2ME-Loader）
+        purpose: J2ME Loader（在 Android 上執行舊式手機 Java 遊戲的模擬器）在較舊的儲存模式下使用的主要資料夾，內含轉換後的遊戲（converted）、遊戲進度（data）、各遊戲設定（configs）與設定範本（templates）。
+        if_deleted: 已安裝的 Java 遊戲、遊戲進度與按鍵等設定會一起消失，沒有備份的進度可能無法找回。
+        advice: 這是舊儲存模式的預設位置，也可在設定中改用其他資料夾；較新的 Android 通常改用 Android/data 底下的專屬資料夾。
+      en:
+        name: J2ME Loader Shared Data (J2ME-Loader)
+        purpose: The main folder of J2ME Loader, an emulator that runs Java games from older mobile phones on Android, when the older storage mode is in use. It contains converted games (converted), game progress (data), per-game settings (configs), and setting templates (templates).
+        if_deleted: Installed Java games, game progress, and settings such as key layouts would be lost together, and progress without a backup may not be recoverable.
+        advice: This is the default location in the older storage mode, and another folder can be chosen in the settings. Newer Android versions usually use the app-specific folder under Android/data instead.
+    sources:
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/build.gradle.kts#L20"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/ru/playsoftware/j2meloader/config/Config.java#L77-L94"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/ru/playsoftware/j2meloader/config/Config.java#L159-L165"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/javax/microedition/shell/AppClassLoader.java#L57-L59"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/javax/microedition/rms/impl/AndroidRecordStoreManager.java#L125"
+        accessed: "2026-12-30"
+
+  - id: android.j2me-loader.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/ru.playsoftware.j2meloader"
+        - "{InternalStorage}/Android/data/ru.playsoftware.j2meloader/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: J2ME Loader 專屬資料
+        purpose: J2ME Loader（在 Android 上執行舊式手機 Java 遊戲的模擬器）在較新的 Android 上使用的專屬資料夾，內含轉換後的遊戲、遊戲進度（data）與各遊戲設定。
+        if_deleted: 已安裝的 Java 遊戲、遊戲進度與設定會一起消失，沒有備份的進度可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: J2ME Loader App Data
+        purpose: The app-specific folder that J2ME Loader, an emulator that runs Java games from older mobile phones on Android, uses on newer Android versions. It contains converted games, game progress (data), and per-game settings.
+        if_deleted: Installed Java games, game progress, and settings would be lost together, and progress without a backup may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/build.gradle.kts#L20"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/ru/playsoftware/j2meloader/config/Config.java#L77-L94"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/ru/playsoftware/j2meloader/config/Config.java#L159-L165"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/javax/microedition/shell/AppClassLoader.java#L57-L59"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/javax/microedition/rms/impl/AndroidRecordStoreManager.java#L125"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.j2me-loader.screenshots
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/J2ME-Loader"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: J2ME Loader 遊戲截圖
+        purpose: J2ME Loader（在 Android 上執行舊式手機 Java 遊戲的模擬器）存放遊戲截圖的資料夾。
+        if_deleted: 從模擬器拍下的截圖會消失，沒有備份的圖片可能無法找回。
+        advice: 遊戲進度不在這裡，而是在 J2ME Loader 的資料夾中。
+      en:
+        name: J2ME Loader Screenshots
+        purpose: Where J2ME Loader, an emulator that runs Java games from older mobile phones on Android, keeps game screenshots.
+        if_deleted: Screenshots taken in the emulator would be gone, and pictures without a backup may not be recoverable.
+        advice: Game progress is not kept here. It is in the J2ME Loader data folder.
+    sources:
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/ru/playsoftware/j2meloader/config/Config.java#L77-L84"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nikita36078/J2ME-Loader/blob/4c6da8438d9226973820b3de902f35efc225d952/app/src/main/java/javax/microedition/shell/MicroLoader.java#L310-L330"
+        accessed: "2026-12-30"
+
+  - id: android.devilutionx.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.diasurgical.devilutionx"
+        - "{InternalStorage}/Android/data/org.diasurgical.devilutionx/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DevilutionX 遊戲資料與存檔
+        purpose: DevilutionX（讓初代《暗黑破壞神》在新裝置上執行的開源遊戲引擎）的專屬資料夾，遊戲存檔（檔名以 .sv 結尾）、設定檔 diablo.ini 與使用者放入的原版遊戲資料檔都在 files 裡。
+        if_deleted: 角色進度、設定與放入的遊戲資料檔會一起遺失；遊戲資料檔需要重新準備，沒有備份的角色存檔可能無法找回。
+        advice: 裝有記憶卡時，程式也可能改用記憶卡上的對應資料夾。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: DevilutionX Game Data and Saves
+        purpose: The app-specific folder of DevilutionX, an open-source engine for playing the first Diablo on modern devices. Game saves (file names ending in .sv), the diablo.ini settings file, and the original game data files supplied by the user are all in files.
+        if_deleted: Character progress, settings, and the supplied game data files would be lost together. The game data files would have to be prepared again, and character saves without a backup may not be recoverable.
+        advice: With a memory card inserted, the app may use the matching folder on the card instead. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/diasurgical/devilutionX/blob/2f3b12ee3c4108ca8c3a6f41730f1ebcf25b1071/android-project/app/build.gradle#L14"
+        accessed: "2026-12-30"
+      - url: "https://github.com/diasurgical/devilutionX/blob/2f3b12ee3c4108ca8c3a6f41730f1ebcf25b1071/android-project/app/src/main/java/org/diasurgical/devilutionx/ExternalFilesManager.java#L58-L85"
+        accessed: "2026-12-30"
+      - url: "https://github.com/diasurgical/devilutionX/blob/2f3b12ee3c4108ca8c3a6f41730f1ebcf25b1071/android-project/app/src/main/java/org/diasurgical/devilutionx/DevilutionXSDLActivity.java#L165-L188"
+        accessed: "2026-12-30"
+      - url: "https://github.com/diasurgical/devilutionX/blob/2f3b12ee3c4108ca8c3a6f41730f1ebcf25b1071/Source/pfile.cpp#L83-L105"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.openbor.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.openbor.engine/files/Saves"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenBOR 遊戲存檔（Saves）
+        purpose: 橫向捲軸動作遊戲引擎 OpenBOR 在 Android 上存放遊戲進度、最高分與設定的資料夾，各款遊戲共用這個位置。
+        if_deleted: 以 OpenBOR 遊玩的各款遊戲進度與設定會消失，沒有另外備份的內容可能無法找回。
+        advice: 程式啟動時會重新建立空的 Saves 資料夾，但不會補回原本的存檔。
+      en:
+        name: OpenBOR Game Saves (Saves)
+        purpose: Where the side-scrolling action game engine OpenBOR keeps game progress, high scores, and settings on Android. All games played with it share this location.
+        if_deleted: Progress and settings of the games played with OpenBOR would be gone, and anything without a separate backup may not be recoverable.
+        advice: The app creates an empty Saves folder again at startup, but that does not bring back previous saves.
+    sources:
+      - url: "https://github.com/DCurrent/openbor/blob/86768583490b2503d106d67bb1826bb872d58fe2/engine/android/app/build.gradle#L10"
+        accessed: "2026-12-30"
+      - url: "https://github.com/DCurrent/openbor/blob/86768583490b2503d106d67bb1826bb872d58fe2/engine/sdl/sdlport.c#L102-L122"
+        accessed: "2026-12-30"
+      - url: "https://github.com/DCurrent/openbor/blob/86768583490b2503d106d67bb1826bb872d58fe2/engine/openbor.c#L3189-L3320"
+        accessed: "2026-12-30"
+      - url: "https://wiki.libsdl.org/SDL2/SDL_AndroidGetExternalStoragePath"
+        accessed: "2026-12-30"
+
+  - id: android.openbor.paks
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.openbor.engine/files/Paks"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenBOR 遊戲檔（Paks）
+        purpose: 橫向捲軸動作遊戲引擎 OpenBOR 存放遊戲檔（.pak）的資料夾。在程式內選取 .pak 檔時，會複製一份到這裡供遊戲讀取。
+        if_deleted: OpenBOR 的清單中將看不到這些遊戲，需要重新選取或放入原本的 .pak 檔。
+        advice: 若手上沒有保留原始的 .pak 檔，這裡的複本可能是唯一一份。遊戲進度放在旁邊的 Saves 資料夾。
+      en:
+        name: OpenBOR Game Files (Paks)
+        purpose: Where the side-scrolling action game engine OpenBOR keeps game files (.pak). When a .pak file is picked in the app, a copy is placed here for the engine to read.
+        if_deleted: These games would no longer appear in OpenBOR, and the original .pak files would have to be picked or placed here again.
+        advice: If the original .pak files were not kept, the copies here may be the only ones. Game progress is in the Saves folder next to it.
+    sources:
+      - url: "https://github.com/DCurrent/openbor/blob/86768583490b2503d106d67bb1826bb872d58fe2/engine/android/app/build.gradle#L10"
+        accessed: "2026-12-30"
+      - url: "https://github.com/DCurrent/openbor/blob/86768583490b2503d106d67bb1826bb872d58fe2/engine/sdl/sdlport.c#L102-L122"
+        accessed: "2026-12-30"
+      - url: "https://github.com/DCurrent/openbor/blob/86768583490b2503d106d67bb1826bb872d58fe2/engine/android/app/src/main/java/org/openbor/engine/LauncherActivity.java#L82-L111"
+        accessed: "2026-12-30"
+      - url: "https://github.com/DCurrent/openbor/blob/86768583490b2503d106d67bb1826bb872d58fe2/engine/android/app/src/main/java/org/openbor/engine/LauncherActivity.java#L130-L150"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.openbor.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.openbor.engine"
+        - "{InternalStorage}/Android/data/org.openbor.engine/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenBOR 遊戲引擎資料
+        purpose: 橫向捲軸動作遊戲引擎 OpenBOR 的專屬資料夾，內含遊戲檔（Paks）、存檔（Saves）、截圖（ScreenShots）與記錄檔（Logs）。
+        if_deleted: 遊戲檔、遊戲進度與截圖會一起遺失，沒有備份的內容可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: OpenBOR Engine Data
+        purpose: The app-specific folder of the side-scrolling action game engine OpenBOR. It contains game files (Paks), saves (Saves), screenshots (ScreenShots), and logs (Logs).
+        if_deleted: Game files, game progress, and screenshots would be lost together, and anything without a backup may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/DCurrent/openbor/blob/86768583490b2503d106d67bb1826bb872d58fe2/engine/android/app/build.gradle#L10"
+        accessed: "2026-12-30"
+      - url: "https://github.com/DCurrent/openbor/blob/86768583490b2503d106d67bb1826bb872d58fe2/engine/sdl/sdlport.c#L102-L122"
+        accessed: "2026-12-30"
+      - url: "https://wiki.libsdl.org/SDL2/SDL_AndroidGetExternalStoragePath"
+        accessed: "2026-12-30"
+
+  - id: android.cataclysm-dda.user-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/com.cleverraven.cataclysmdda"
+        - "{InternalStorage}/Android/media/com.cleverraven.cataclysmdda/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cataclysm DDA 使用者資料
+        purpose: 末日生存遊戲《Cataclysm：Dark Days Ahead》較新版本在 Android 10 以後存放使用者資料的位置，內含存檔（save）、設定（config）、模組（mods）、角色紀念檔與自訂字型、音效。
+        if_deleted: 遊戲世界、角色進度與自行加入的模組會一起遺失，沒有備份的存檔可能無法找回。
+        advice: 舊版資料原本在 Android/data 底下，更新後由遊戲複製到這裡，因此兩處可能各有一份。
+      en:
+        name: Cataclysm DDA User Data
+        purpose: Where recent versions of the survival game Cataclysm DDA (Dark Days Ahead) keep user data on Android 10 and later. It contains saves (save), settings (config), mods (mods), character memorials, and custom fonts and sounds.
+        if_deleted: Game worlds, character progress, and added mods would be lost together, and saves without a backup may not be recoverable.
+        advice: Older versions kept this data under Android/data, and the game copies it here after an update, so both locations may hold a copy.
+    sources:
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/c753546249bbe4ca728629b3df07f9c698c765bf/android/app/build.gradle#L353"
+        accessed: "2026-12-30"
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/c753546249bbe4ca728629b3df07f9c698c765bf/android/app/src/main/java/com/cleverraven/cataclysmdda/GamePaths.java#L22-L49"
+        accessed: "2026-12-30"
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/c753546249bbe4ca728629b3df07f9c698c765bf/android/app/src/main/java/com/cleverraven/cataclysmdda/GamePaths.java#L97-L117"
+        accessed: "2026-12-30"
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/c753546249bbe4ca728629b3df07f9c698c765bf/android/app/src/main/java/com/cleverraven/cataclysmdda/CataclysmDDA.java#L484-L490"
+        accessed: "2026-12-30"
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/c753546249bbe4ca728629b3df07f9c698c765bf/src/path_info.cpp#L144"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalMediaDirs()"
+        accessed: "2026-12-30"
+
+  - id: android.cataclysm-dda.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.cleverraven.cataclysmdda"
+        - "{InternalStorage}/Android/data/com.cleverraven.cataclysmdda/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cataclysm DDA 程式資料
+        purpose: 末日生存遊戲 Cataclysm DDA 的專屬資料夾，存放從安裝檔解開的遊戲資料。舊版遊戲或較舊的 Android 也把存檔（save）、設定與模組放在 files 裡。
+        if_deleted: 遊戲資料可能需要重新解開；若存檔仍放在這裡且沒有備份，遊戲進度可能無法找回。
+        advice: 較新版本會把使用者資料複製到 Android/media 底下的位置，可先在遊戲內確認存檔是否都在。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Cataclysm DDA App Data
+        purpose: The app-specific folder of the survival game Cataclysm DDA. It holds game data unpacked from the install package. Older game versions, or older Android versions, also keep saves (save), settings, and mods in files.
+        if_deleted: Game data may have to be unpacked again. If saves are still kept here without a backup, game progress may not be recoverable.
+        advice: Recent versions copy user data to a location under Android/media, so check in the game whether all saves are there. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/c753546249bbe4ca728629b3df07f9c698c765bf/android/app/build.gradle#L353"
+        accessed: "2026-12-30"
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/c753546249bbe4ca728629b3df07f9c698c765bf/android/app/src/main/java/com/cleverraven/cataclysmdda/GamePaths.java#L22-L49"
+        accessed: "2026-12-30"
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/c753546249bbe4ca728629b3df07f9c698c765bf/android/app/src/main/java/com/cleverraven/cataclysmdda/GamePaths.java#L56-L85"
+        accessed: "2026-12-30"
+      - url: "https://github.com/CleverRaven/Cataclysm-DDA/blob/c753546249bbe4ca728629b3df07f9c698c765bf/src/main.cpp#L655-L673"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.cataclysm-bn.user-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Documents/cataclysm-bn"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cataclysm BN 使用者資料（cataclysm-bn）
+        purpose: 末日生存遊戲 Cataclysm BN（Bright Nights）較新版本在文件資料夾中存放使用者資料的位置，內含存檔（save）、設定（config）、角色紀念檔，以及自訂字型、圖像與音效。
+        if_deleted: 遊戲世界、角色進度與個人設定會消失，沒有另外備份的存檔可能無法找回。
+        advice: 若啟用了遊戲的舊式儲存選項，資料會改放在 Android/data 底下的專屬資料夾。
+      en:
+        name: Cataclysm BN User Data (cataclysm-bn)
+        purpose: Where recent versions of the survival game Cataclysm BN (Bright Nights) keep user data inside the Documents folder. It contains saves (save), settings (config), character memorials, and custom fonts, graphics, and sounds.
+        if_deleted: Game worlds, character progress, and personal settings would be gone, and saves without a separate backup may not be recoverable.
+        advice: If the game's legacy storage option is turned on, data goes to the app-specific folder under Android/data instead.
+    sources:
+      - url: "https://github.com/cataclysmbn/Cataclysm-BN/blob/608afef92dbdff236105a528f4647056aaf29def/android/app/build.gradle.kts#L241"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cataclysmbn/Cataclysm-BN/blob/608afef92dbdff236105a528f4647056aaf29def/android/app/src/main/java/com/cleverraven/cataclysmdda/CataclysmDDA.java#L22-L27"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cataclysmbn/Cataclysm-BN/blob/608afef92dbdff236105a528f4647056aaf29def/src/utils/path_info.cpp#L51-L79"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cataclysmbn/Cataclysm-BN/blob/608afef92dbdff236105a528f4647056aaf29def/src/utils/path_info.cpp#L129-L131"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cataclysmbn/Cataclysm-BN/blob/608afef92dbdff236105a528f4647056aaf29def/src/main.cpp#L809-L831"
+        accessed: "2026-12-30"
+
+  - id: android.cataclysm-bn.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.cataclysmbnteam.cataclysmbn"
+        - "{InternalStorage}/Android/data/com.cataclysmbnteam.cataclysmbn/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Cataclysm BN 程式資料
+        purpose: 末日生存遊戲 Cataclysm BN（Bright Nights）的專屬資料夾，存放從安裝檔解開的遊戲資料（data、gfx、lang）。舊版遊戲或啟用舊式儲存選項時，存檔與設定也在 files 裡。
+        if_deleted: 遊戲資料可能需要重新解開；若存檔仍放在這裡且沒有備份，遊戲進度可能無法找回。
+        advice: 較新版本預設把存檔放在 Documents/cataclysm-bn，舊資料是複製過去的，因此兩處可能各有一份。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Cataclysm BN App Data
+        purpose: The app-specific folder of the survival game Cataclysm BN (Bright Nights). It holds game data unpacked from the install package (data, gfx, lang). With older game versions or the legacy storage option, saves and settings are also in files.
+        if_deleted: Game data may have to be unpacked again. If saves are still kept here without a backup, game progress may not be recoverable.
+        advice: Recent versions keep saves in Documents/cataclysm-bn by default and copy old data there, so both locations may hold a copy. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/cataclysmbn/Cataclysm-BN/blob/608afef92dbdff236105a528f4647056aaf29def/android/app/build.gradle.kts#L241"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cataclysmbn/Cataclysm-BN/blob/608afef92dbdff236105a528f4647056aaf29def/android/app/src/main/java/com/cleverraven/cataclysmdda/SplashScreen.java#L188-L219"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cataclysmbn/Cataclysm-BN/blob/608afef92dbdff236105a528f4647056aaf29def/src/utils/path_info.cpp#L51-L55"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cataclysmbn/Cataclysm-BN/blob/608afef92dbdff236105a528f4647056aaf29def/src/main.cpp#L280-L299"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cataclysmbn/Cataclysm-BN/blob/608afef92dbdff236105a528f4647056aaf29def/src/main.cpp#L809-L827"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+      - url: "https://wiki.libsdl.org/SDL2/SDL_AndroidGetExternalStoragePath"
+        accessed: "2026-12-30"
+
+  - id: android.luanti.worlds
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/net.minetest.minetest/files/Minetest/worlds"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Luanti 遊戲世界（worlds）
+        purpose: 開源方塊沙盒遊戲平台 Luanti（舊名 Minetest）存放單人世界與自己開設的世界的資料夾，每個世界一個資料夾。
+        if_deleted: 自己建立的世界與裡面的建築、進度會消失，沒有另外備份的內容可能無法找回。
+        advice: 在別人伺服器上遊玩的世界由該伺服器保存，不在這裡。
+      en:
+        name: Luanti Worlds (worlds)
+        purpose: Where Luanti (formerly Minetest), an open-source voxel sandbox game platform, keeps single-player and self-hosted worlds, with one folder per world.
+        if_deleted: Worlds created on this device, including buildings and progress, would be gone, and anything without a separate backup may not be recoverable.
+        advice: Worlds played on someone else's server are kept by that server, not here.
+    sources:
+      - url: "https://github.com/luanti-org/luanti/blob/81b84b8e8a5e17c09e56dbb14dd3090b2a87f2ba/android/app/build.gradle#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/luanti-org/luanti/blob/81b84b8e8a5e17c09e56dbb14dd3090b2a87f2ba/android/app/src/main/java/net/minetest/minetest/Utils.java#L21-L28"
+        accessed: "2026-12-30"
+      - url: "https://github.com/luanti-org/luanti/blob/81b84b8e8a5e17c09e56dbb14dd3090b2a87f2ba/src/porting_android.cpp#L102-L114"
+        accessed: "2026-12-30"
+      - url: "https://github.com/luanti-org/luanti/blob/81b84b8e8a5e17c09e56dbb14dd3090b2a87f2ba/README.md#L105"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.luanti.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/net.minetest.minetest"
+        - "{InternalStorage}/Android/data/net.minetest.minetest/files"
+        - "{InternalStorage}/Android/data/net.minetest.minetest/files/Minetest"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Luanti 遊戲資料
+        purpose: 開源方塊沙盒遊戲平台 Luanti（舊名 Minetest）的專屬資料夾，實際內容在 files/Minetest，包含遊戲世界（worlds）、設定，以及安裝的遊戲、模組與材質。
+        if_deleted: 自己建立的世界、設定與安裝的內容會一起遺失；遊戲與模組可重新取得，沒有備份的世界則可能無法找回。
+        advice: 資料夾名稱沿用改名前的 Minetest。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Luanti Game Data
+        purpose: The app-specific folder of Luanti (formerly Minetest), an open-source voxel sandbox game platform. The actual contents are in files/Minetest, including worlds (worlds), settings, and installed games, mods, and textures.
+        if_deleted: Worlds created on this device, settings, and installed content would be lost together. Games and mods can be obtained again, but worlds without a backup may not be recoverable.
+        advice: The folder keeps the former name Minetest. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/luanti-org/luanti/blob/81b84b8e8a5e17c09e56dbb14dd3090b2a87f2ba/android/app/build.gradle#L6"
+        accessed: "2026-12-30"
+      - url: "https://github.com/luanti-org/luanti/blob/81b84b8e8a5e17c09e56dbb14dd3090b2a87f2ba/android/app/src/main/java/net/minetest/minetest/Utils.java#L21-L28"
+        accessed: "2026-12-30"
+      - url: "https://github.com/luanti-org/luanti/blob/81b84b8e8a5e17c09e56dbb14dd3090b2a87f2ba/src/porting_android.cpp#L102-L114"
+        accessed: "2026-12-30"
+      - url: "https://github.com/luanti-org/luanti/blob/81b84b8e8a5e17c09e56dbb14dd3090b2a87f2ba/README.md#L105-L110"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.endless-sky.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.github.thewierdnut.endless_mobile/files/saves"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Endless Sky 手機版存檔（saves）
+        purpose: 太空貿易與探索遊戲 Endless Sky 的 Android 移植版存放遊戲存檔的資料夾。
+        if_deleted: 駕駛員的遊戲進度會消失，沒有另外備份的存檔可能無法找回。
+        advice: 遊戲啟動時會重新建立空的資料夾，但不會補回原本的存檔。
+      en:
+        name: Endless Sky Mobile Saves (saves)
+        purpose: Where the Android port of the space trading and exploration game Endless Sky keeps game saves.
+        if_deleted: Pilot progress would be gone, and saves without a separate backup may not be recoverable.
+        advice: The game creates an empty folder again at startup, but that does not bring back previous saves.
+    sources:
+      - url: "https://github.com/thewierdnut/endless-mobile/blob/e5c9024fe6cda2370fa8016796ca036aa965f768/android/app/build.gradle#L14"
+        accessed: "2026-12-30"
+      - url: "https://github.com/thewierdnut/endless-mobile/blob/e5c9024fe6cda2370fa8016796ca036aa965f768/source/Files.cpp#L318-L347"
+        accessed: "2026-12-30"
+      - url: "https://wiki.libsdl.org/SDL2/SDL_AndroidGetExternalStoragePath"
+        accessed: "2026-12-30"
+
+  - id: android.endless-sky.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.github.thewierdnut.endless_mobile"
+        - "{InternalStorage}/Android/data/com.github.thewierdnut.endless_mobile/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Endless Sky 手機版資料
+        purpose: 太空貿易與探索遊戲 Endless Sky 的 Android 移植版專屬資料夾，內含遊戲存檔（saves）、駕駛員資料（pilots）、使用者加入的外掛（plugins）與偏好設定。
+        if_deleted: 遊戲進度、設定與加入的外掛會一起遺失，沒有備份的存檔可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Endless Sky Mobile Data
+        purpose: The app-specific folder of the Android port of the space trading and exploration game Endless Sky. It contains game saves (saves), pilot data (pilots), plugins added by the user (plugins), and preferences.
+        if_deleted: Game progress, settings, and added plugins would be lost together, and saves without a backup may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/thewierdnut/endless-mobile/blob/e5c9024fe6cda2370fa8016796ca036aa965f768/android/app/build.gradle#L14"
+        accessed: "2026-12-30"
+      - url: "https://github.com/thewierdnut/endless-mobile/blob/e5c9024fe6cda2370fa8016796ca036aa965f768/source/Files.cpp#L318-L347"
+        accessed: "2026-12-30"
+      - url: "https://wiki.libsdl.org/SDL2/SDL_AndroidGetExternalStoragePath"
+        accessed: "2026-12-30"
+
+  - id: android.xash3d.game-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/xash"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Xash3D 遊戲資料（xash）
+        purpose: Xash3D FWGS（相容《戰慄時空》及其模組的開源遊戲引擎）在 Android 上預設讀取遊戲的資料夾，由使用者放入遊戲檔（如 valve 資料夾），存檔與設定也放在各遊戲的資料夾裡。
+        if_deleted: 放入的遊戲檔與模組需要重新準備，遊戲會無法啟動；沒有備份的存檔可能無法找回。
+        advice: 若曾在程式設定中改用其他資料夾，實際使用的遊戲檔可能不在這裡。
+      en:
+        name: Xash3D Game Data (xash)
+        purpose: The default game folder on Android of Xash3D FWGS, an open-source engine compatible with Half-Life and its mods. Users place game files here, such as the valve folder, and saves and settings are kept inside each game's folder.
+        if_deleted: Game files and mods placed here would have to be prepared again and the games could not start. Saves without a backup may not be recoverable.
+        advice: If another folder was chosen in the app settings, the game files actually in use may not be here.
+    sources:
+      - url: "https://github.com/FWGS/xash3d-fwgs/blob/563c445fe5862524f71f11ad2f66f8563700ded1/android/app/build.gradle.kts#L17"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FWGS/xash3d-fwgs/blob/563c445fe5862524f71f11ad2f66f8563700ded1/android/app/src/main/java/su/xash/engine/util/Prefs.kt#L12-L23"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FWGS/xash3d-fwgs/blob/563c445fe5862524f71f11ad2f66f8563700ded1/android/app/src/main/java/su/xash/engine/XashActivity.java#L232-L237"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FWGS/xash3d-fwgs/blob/563c445fe5862524f71f11ad2f66f8563700ded1/engine/common/com_strings.h#L59"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FWGS/xash3d-fwgs/blob/563c445fe5862524f71f11ad2f66f8563700ded1/engine/server/sv_cmds.c#L406"
+        accessed: "2026-12-30"
+
+  - id: android.freedoom.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Freedoom/config/gzdoom_saves"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Freedoom 手機版存檔（gzdoom_saves）
+        purpose: 第一人稱射擊遊戲 Freedoom 的 Android 版（以 GZDoom 引擎執行）存放遊戲存檔的資料夾。
+        if_deleted: 遊戲進度會消失，沒有另外備份的存檔可能無法找回。
+        advice: 若曾在程式選項中更改基本資料夾，存檔會在新位置的對應資料夾中。
+      en:
+        name: Freedoom Mobile Saves (gzdoom_saves)
+        purpose: Where the Android version of the first-person shooter Freedoom, which runs on the GZDoom engine, keeps game saves.
+        if_deleted: Game progress would be gone, and saves without a separate backup may not be recoverable.
+        advice: If the base folder was changed in the app options, saves are in the matching folder at the new location.
+    sources:
+      - url: "https://github.com/emileb/Freedoom-for-Android/blob/b6cd1025e73cdc57b01e026b7d79bf8580749e64/doom/src/main/AndroidManifest.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/emileb/Freedoom-for-Android/blob/b6cd1025e73cdc57b01e026b7d79bf8580749e64/doom/src/main/java/net/nullsum/freedoom/AppSettings.java#L25-L28"
+        accessed: "2026-12-30"
+      - url: "https://github.com/emileb/Freedoom-for-Android/blob/b6cd1025e73cdc57b01e026b7d79bf8580749e64/doom/src/main/java/net/nullsum/freedoom/AppSettings.java#L55-L58"
+        accessed: "2026-12-30"
+      - url: "https://github.com/emileb/Freedoom-for-Android/blob/b6cd1025e73cdc57b01e026b7d79bf8580749e64/doom/src/main/java/net/nullsum/freedoom/LaunchFragmentGZdoom.java#L188-L198"
+        accessed: "2026-12-30"
+
+  - id: android.freedoom.shared-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Freedoom"
+        - "{InternalStorage}/Freedoom/config"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Freedoom 手機版資料（Freedoom）
+        purpose: 第一人稱射擊遊戲 Freedoom 的 Android 版使用的主要資料夾，config 裡有遊戲存檔（gzdoom_saves）、引擎設定，以及使用者放入的關卡檔（wads）與模組（mods）。
+        if_deleted: 遊戲進度、設定與放入的關卡檔會一起消失，沒有備份的內容可能無法找回。
+        advice: 這是預設位置，也可在程式選項中改用其他資料夾。
+      en:
+        name: Freedoom Mobile Data (Freedoom)
+        purpose: The main folder used by the Android version of the first-person shooter Freedoom. Inside, config holds game saves (gzdoom_saves), engine settings, and level files (wads) and mods (mods) added by the user.
+        if_deleted: Game progress, settings, and added level files would be lost together, and anything without a backup may not be recoverable.
+        advice: This is the default location, and another folder can be chosen in the app options.
+    sources:
+      - url: "https://github.com/emileb/Freedoom-for-Android/blob/b6cd1025e73cdc57b01e026b7d79bf8580749e64/doom/src/main/AndroidManifest.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/emileb/Freedoom-for-Android/blob/b6cd1025e73cdc57b01e026b7d79bf8580749e64/doom/src/main/java/net/nullsum/freedoom/AppSettings.java#L25-L28"
+        accessed: "2026-12-30"
+      - url: "https://github.com/emileb/Freedoom-for-Android/blob/b6cd1025e73cdc57b01e026b7d79bf8580749e64/doom/src/main/java/net/nullsum/freedoom/AppSettings.java#L55-L91"
+        accessed: "2026-12-30"
+      - url: "https://github.com/emileb/Freedoom-for-Android/blob/b6cd1025e73cdc57b01e026b7d79bf8580749e64/doom/src/main/java/net/nullsum/freedoom/LaunchFragmentGZdoom.java#L188-L198"
+        accessed: "2026-12-30"
+
+  - id: android.fheroes2.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.fheroes2/files/files/save"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: fheroes2 遊戲存檔（save）
+        purpose: fheroes2（《魔法門之英雄無敵 II》的開源重製引擎）在 Android 上存放單人、戰役與多人遊戲存檔的資料夾。
+        if_deleted: 遊戲進度會消失，沒有另外匯出或備份的存檔可能無法找回。
+        advice: 程式附有存檔管理畫面，列出的就是這個資料夾的內容。
+      en:
+        name: fheroes2 Game Saves (save)
+        purpose: Where fheroes2, an open-source recreation of the Heroes of Might and Magic II engine, keeps standard, campaign, and multiplayer saves on Android.
+        if_deleted: Game progress would be gone, and saves that were not exported or backed up may not be recoverable.
+        advice: The app includes a save file manager, which lists the contents of this folder.
+    sources:
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/android/app/build.gradle#L14"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/android/app/src/main/java/org/fheroes2/SaveFileManagerActivity.java#L305"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/src/fheroes2/game/game_io.cpp#L379"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/src/engine/system.cpp#L85-L93"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.fheroes2.maps
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.fheroes2/files/maps"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: fheroes2 地圖（maps）
+        purpose: fheroes2（《魔法門之英雄無敵 II》的開源重製引擎）存放遊戲地圖的資料夾，包含程式內附的地圖、原版遊戲的地圖，以及使用者匯入的地圖。
+        if_deleted: 遊戲的地圖清單會缺少這些地圖；原版與匯入的地圖需要重新匯入，自製地圖若沒有備份可能無法找回。
+        advice: 遊戲存檔不在這裡，而是在 files/save 資料夾。
+      en:
+        name: fheroes2 Maps (maps)
+        purpose: Where fheroes2, an open-source recreation of the Heroes of Might and Magic II engine, keeps game maps, including maps bundled with the app, maps from the original game, and maps imported by the user.
+        if_deleted: These maps would be missing from the map list. Original and imported maps would have to be imported again, and self-made maps without a backup may not be recoverable.
+        advice: Game saves are not kept here. They are in the files/save folder.
+    sources:
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/android/app/build.gradle#L14"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/android/app/src/main/java/org/fheroes2/GameActivity.java#L45-L58"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/android/app/src/main/java/org/fheroes2/MapFileManagerActivity.java#L306"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/android/app/src/main/java/org/fheroes2/MapFileManagerActivity.java#L123-L138"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/android/app/src/main/java/org/fheroes2/HoMM2AssetManagement.java#L63-L64"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.fheroes2.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.fheroes2"
+        - "{InternalStorage}/Android/data/org.fheroes2/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: fheroes2 遊戲資料
+        purpose: fheroes2（《魔法門之英雄無敵 II》的開源重製引擎）的專屬資料夾，內含使用者匯入的原版遊戲檔（data、maps）、遊戲存檔（files/save）與設定。
+        if_deleted: 遊戲進度會遺失，原版遊戲檔也需要重新匯入才能遊玩；沒有備份的存檔可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: fheroes2 Game Data
+        purpose: The app-specific folder of fheroes2, an open-source recreation of the Heroes of Might and Magic II engine. It contains original game files imported by the user (data, maps), game saves (files/save), and settings.
+        if_deleted: Game progress would be lost, and the original game files would have to be imported again before playing. Saves without a backup may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/android/app/build.gradle#L14"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/android/app/src/main/java/org/fheroes2/GameActivity.java#L45-L68"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/android/app/src/main/java/org/fheroes2/HoMM2AssetManagement.java#L50-L64"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/src/engine/system.cpp#L85-L93"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ihhub/fheroes2/blob/da4a134511a7711c91e3be8e3559e9cc36405f61/src/fheroes2/game/game_io.cpp#L379"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.srb2.shared-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Sonic Robo Blast 2"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sonic Robo Blast 2 手機版資料
+        purpose: 同人平台動作遊戲 Sonic Robo Blast 2（已封存的 SRB2-Mobile Android 移植版）在共享儲存空間使用的資料夾，存放遊戲存檔（srb2sav 開頭的檔案）、設定、觸控按鍵配置、連線時下載的附加檔（DOWNLOAD）與記錄檔。
+        if_deleted: 遊戲進度與個人設定會消失，附加檔需要重新取得；沒有備份的存檔可能無法找回。
+        advice: 部分設定或下載內容也可能放在程式於 Android/data 底下的專屬資料夾。
+      en:
+        name: Sonic Robo Blast 2 Mobile Data
+        purpose: The shared storage folder used by the archived SRB2-Mobile Android port of the fan-made platform game Sonic Robo Blast 2. It holds game saves (files starting with srb2sav), settings, touch control layouts, add-ons downloaded during online play (DOWNLOAD), and logs.
+        if_deleted: Game progress and personal settings would be gone, and add-ons would have to be obtained again. Saves without a backup may not be recoverable.
+        advice: Some settings or downloads may also be in the app-specific folder under Android/data.
+    sources:
+      - url: "https://github.com/SRB2-Mobile/SRB2-Android/blob/b6c17ee1e00a7d4720a0fdfb2e0e68c4fd00d964/android/app/build.gradle#L14"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SRB2-Mobile/SRB2-Android/blob/b6c17ee1e00a7d4720a0fdfb2e0e68c4fd00d964/src/doomdef.h#L516"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SRB2-Mobile/SRB2-Android/blob/b6c17ee1e00a7d4720a0fdfb2e0e68c4fd00d964/src/sdl/i_system.c#L3033-L3054"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SRB2-Mobile/SRB2-Android/blob/b6c17ee1e00a7d4720a0fdfb2e0e68c4fd00d964/android/app/jni/src/jni_android.c#L161-L213"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SRB2-Mobile/SRB2-Android/blob/b6c17ee1e00a7d4720a0fdfb2e0e68c4fd00d964/src/d_main.c#L1872-L1882"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SRB2-Mobile/SRB2-Android/blob/b6c17ee1e00a7d4720a0fdfb2e0e68c4fd00d964/src/d_main.c#L1937-L1994"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SRB2-Mobile/SRB2-Android/blob/b6c17ee1e00a7d4720a0fdfb2e0e68c4fd00d964/src/doomdef.h#L560"
+        accessed: "2026-12-30"
+
+  - id: android.remixed-dungeon.mods
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.nyrds.pixeldungeon.ml"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Remixed Dungeon 模組資料
+        purpose: 地城冒險遊戲 Remixed Dungeon 在共享儲存空間的專屬資料夾，用來存放安裝的模組（改變遊戲內容的附加檔），每個模組一個資料夾。
+        if_deleted: 已安裝的模組會消失，需要重新安裝；自行修改的模組若沒有備份，可能無法找回。
+        advice: 遊戲存檔使用程式內部空間，一般檔案管理程式看不到。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Remixed Dungeon Mods
+        purpose: The app-specific folder of the dungeon crawler Remixed Dungeon in shared storage. It holds installed mods (add-ons that change the game), with one folder per mod.
+        if_deleted: Installed mods would be gone and have to be installed again, and mods edited by the user may not be recoverable without a backup.
+        advice: Game saves use the app's internal storage, which ordinary file managers cannot see. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/NYRDS/remixed-dungeon/blob/9f9792223b7edb0b8293de7c9d412147679f91ae/RemixedDungeon/build.gradle#L49"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NYRDS/remixed-dungeon/blob/9f9792223b7edb0b8293de7c9d412147679f91ae/RemixedDungeon/src/android/java/com/nyrds/platform/storage/FileSystem.java#L65-L81"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NYRDS/remixed-dungeon/blob/9f9792223b7edb0b8293de7c9d412147679f91ae/RemixedDungeon/src/android/java/com/nyrds/platform/storage/FileSystem.java#L118-L125"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NYRDS/remixed-dungeon/blob/9f9792223b7edb0b8293de7c9d412147679f91ae/RemixedDungeon/src/android/java/com/nyrds/platform/game/InstallMod.java#L100-L112"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NYRDS/remixed-dungeon/blob/9f9792223b7edb0b8293de7c9d412147679f91ae/RemixedDungeon/src/android/java/com/nyrds/util/ModdingMode.java#L73"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.zalith-launcher.minecraft
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/games/ZalithLauncher/.minecraft"
+        - "{InternalStorage}/Android/data/com.movtery.zalithlauncher/files/.minecraft"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Zalith Launcher 的 Minecraft 遊戲資料（.minecraft）
+        purpose: Zalith Launcher（在 Android 上執行 Minecraft Java 版的啟動器）存放遊戲的資料夾，內含已安裝的遊戲版本（versions）、遊戲世界（saves）、模組、資源包與截圖。
+        if_deleted: 單人遊戲世界、模組與截圖會一起消失；遊戲版本可重新下載，沒有備份的世界可能無法找回。
+        advice: 啟用版本隔離時，世界可能放在 versions 底下各版本的資料夾裡。若另外新增過遊戲路徑，資料也可能在其他位置。
+      en:
+        name: Zalith Launcher Minecraft Data (.minecraft)
+        purpose: Where Zalith Launcher, a launcher that runs Minecraft Java Edition on Android, keeps the game. It contains installed game versions (versions), worlds (saves), mods, resource packs, and screenshots.
+        if_deleted: Single-player worlds, mods, and screenshots would be lost together. Game versions can be downloaded again, but worlds without a backup may not be recoverable.
+        advice: When version isolation is on, worlds may be inside each version's folder under versions. If other game paths were added, data may also be elsewhere.
+    sources:
+      - url: "https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/build.gradle.kts#L30"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/build.gradle.kts#L72"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/gradle.properties#L1"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/src/main/java/com/movtery/zalithlauncher/utils/path/PathManager.kt#L38-L79"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/src/main/java/com/movtery/zalithlauncher/feature/customprofilepath/ProfilePathHome.kt#L6-L18"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/fragment/VersionManagerFragment.kt#L78-L92"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.zalith-launcher.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/games/ZalithLauncher"
+        - "{InternalStorage}/Android/data/com.movtery.zalithlauncher"
+        - "{InternalStorage}/Android/data/com.movtery.zalithlauncher/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Zalith Launcher 啟動器資料
+        purpose: Zalith Launcher（在 Android 上執行 Minecraft Java 版的啟動器）的主要資料夾，內含遊戲資料（.minecraft）、觸控按鍵配置（controlmap）、自訂滑鼠圖示與背景，以及記錄檔。
+        if_deleted: 遊戲世界、模組與按鍵配置會一起遺失，沒有備份的內容可能無法找回。
+        advice: Android 9 以前使用 games/ZalithLauncher，Android 10 以後使用 Android/data 底下的專屬資料夾；後者會在解除安裝程式時由系統一併移除。
+      en:
+        name: Zalith Launcher Data
+        purpose: The main folder of Zalith Launcher, a launcher that runs Minecraft Java Edition on Android. It contains game data (.minecraft), touch control layouts (controlmap), custom mouse pointers and backgrounds, and logs.
+        if_deleted: Worlds, mods, and control layouts would be lost together, and anything without a backup may not be recoverable.
+        advice: Android 9 and earlier use games/ZalithLauncher, while Android 10 and later use the app-specific folder under Android/data, which the system also removes when the app is uninstalled.
+    sources:
+      - url: "https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/build.gradle.kts#L30"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/build.gradle.kts#L72"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/gradle.properties#L1"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/src/main/java/com/movtery/zalithlauncher/utils/path/PathManager.kt#L38-L79"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/src/main/java/com/movtery/zalithlauncher/feature/customprofilepath/ProfilePathHome.kt#L6-L18"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ZalithLauncher/ZalithLauncher/blob/ed8a5c873b25f19d08aef5bdfc1084fd9aff836c/ZalithLauncher/src/main/java/com/movtery/zalithlauncher/ui/fragment/VersionManagerFragment.kt#L78-L92"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.fold-craft-launcher.minecraft
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/FCL/.minecraft"
+        - "{InternalStorage}/Android/data/com.tungsten.fcl/files/.minecraft"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fold Craft Launcher 的 Minecraft 遊戲資料（.minecraft）
+        purpose: Fold Craft Launcher（簡稱 FCL，在 Android 上執行 Minecraft Java 版的啟動器）存放遊戲的資料夾，內含遊戲版本、遊戲世界（saves）、模組與資源包。程式預設提供共用與私有兩個位置。
+        if_deleted: 單人遊戲世界、模組與遊戲設定會一起消失；遊戲版本可重新下載，沒有備份的世界可能無法找回。
+        advice: 兩個位置可能各有不同的遊戲內容，實際使用哪一個取決於啟動器內選擇的遊戲目錄。
+      en:
+        name: Fold Craft Launcher Minecraft Data (.minecraft)
+        purpose: Where Fold Craft Launcher (FCL), a launcher that runs Minecraft Java Edition on Android, keeps the game. It contains game versions, worlds (saves), mods, and resource packs. The app offers a shared and a private location by default.
+        if_deleted: Single-player worlds, mods, and game settings would be lost together. Game versions can be downloaded again, but worlds without a backup may not be recoverable.
+        advice: The two locations may hold different game contents. Which one is used depends on the game directory selected in the launcher.
+    sources:
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/build.gradle.kts#L78"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fclauncher/utils/FCLPath.java#L41-L53"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fclauncher/utils/FCLPath.java#L74-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fcl/setting/Profiles.kt#L81-L87"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fcl/game/FCLGameRepository.java#L205-L218"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.fold-craft-launcher.controls
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/FCL/control"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fold Craft Launcher 按鍵配置（control）
+        purpose: Fold Craft Launcher（簡稱 FCL，在 Android 上執行 Minecraft Java 版的啟動器）存放觸控按鍵配置、按鍵樣式與快速輸入文字的資料夾。
+        if_deleted: 自行調整的按鍵配置與樣式會消失，沒有匯出或備份的內容可能無法找回。
+        advice: 程式啟動時會重新建立空的資料夾，但不會補回自訂的配置。
+      en:
+        name: Fold Craft Launcher Control Layouts (control)
+        purpose: Where Fold Craft Launcher (FCL), a launcher that runs Minecraft Java Edition on Android, keeps touch control layouts, button styles, and quick input texts.
+        if_deleted: Customized control layouts and styles would be gone, and anything not exported or backed up may not be recoverable.
+        advice: The app creates an empty folder again at startup, but that does not bring back customized layouts.
+    sources:
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/build.gradle.kts#L78"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fclauncher/utils/FCLPath.java#L41-L53"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fclauncher/utils/FCLPath.java#L74-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fcl/setting/Controller.java#L508"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fcl/control/data/ButtonStyles.java#L115"
+        accessed: "2026-12-30"
+
+  - id: android.fold-craft-launcher.logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/FCL/log"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fold Craft Launcher 記錄檔（log）
+        purpose: Fold Craft Launcher（簡稱 FCL，在 Android 上執行 Minecraft Java 版的啟動器）存放遊戲執行記錄的資料夾，遊戲無法啟動或當掉時可用來查原因。
+        if_deleted: 過去的執行記錄會消失，之後查詢先前的問題時會缺少線索。
+        advice: 程式啟動時會重新建立這個資料夾，但不會補回舊記錄。遊戲世界不在這裡，而是在 .minecraft 資料夾。
+      en:
+        name: Fold Craft Launcher Logs (log)
+        purpose: Where Fold Craft Launcher (FCL), a launcher that runs Minecraft Java Edition on Android, keeps game run logs, which help find out why a game failed to start or crashed.
+        if_deleted: Past logs would be gone, leaving fewer clues when looking into earlier problems.
+        advice: The app creates this folder again at startup, but that does not bring back old logs. Worlds are not kept here. They are in the .minecraft folder.
+    sources:
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/build.gradle.kts#L78"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fclauncher/utils/FCLPath.java#L41-L53"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fclauncher/utils/FCLPath.java#L74-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fclauncher/utils/FCLPath.java#L117-L119"
+        accessed: "2026-12-30"
+
+  - id: android.fold-craft-launcher.shared-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/FCL"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fold Craft Launcher 共用資料（FCL）
+        purpose: Fold Craft Launcher（簡稱 FCL，在 Android 上執行 Minecraft Java 版的啟動器）在內部儲存空間最上層使用的資料夾，內含共用的遊戲資料（.minecraft）、按鍵配置（control）與記錄檔（log），部分整合包也會安裝在這裡。
+        if_deleted: 遊戲世界、模組、整合包與按鍵配置會一起消失，沒有備份的內容可能無法找回。
+        advice: 解除安裝程式後，這個資料夾通常仍會留在手機裡。
+      en:
+        name: Fold Craft Launcher Shared Data (FCL)
+        purpose: The folder that Fold Craft Launcher (FCL), a launcher that runs Minecraft Java Edition on Android, uses at the top of internal storage. It contains shared game data (.minecraft), control layouts (control), and logs (log), and some modpacks are installed here as well.
+        if_deleted: Worlds, mods, modpacks, and control layouts would be lost together, and anything without a backup may not be recoverable.
+        advice: This folder usually stays on the phone after the app is uninstalled.
+    sources:
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/build.gradle.kts#L78"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fclauncher/utils/FCLPath.java#L41-L53"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fclauncher/utils/FCLPath.java#L74-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fcl/game/ManuallyCreatedModpackInstallTask.java#L47-L52"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fcl/setting/Profiles.kt#L81-L87"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fcl/game/FCLGameRepository.java#L205-L218"
+        accessed: "2026-12-30"
+
+  - id: android.fold-craft-launcher.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.tungsten.fcl"
+        - "{InternalStorage}/Android/data/com.tungsten.fcl/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fold Craft Launcher 專屬資料
+        purpose: Fold Craft Launcher（簡稱 FCL，在 Android 上執行 Minecraft Java 版的啟動器）的專屬資料夾，選用私有遊戲目錄時，遊戲版本、世界與模組都在 files/.minecraft 裡。
+        if_deleted: 若使用私有遊戲目錄，遊戲世界與模組會一起遺失，沒有備份的世界可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Fold Craft Launcher App Data
+        purpose: The app-specific folder of Fold Craft Launcher (FCL), a launcher that runs Minecraft Java Edition on Android. When the private game directory is selected, game versions, worlds, and mods are in files/.minecraft.
+        if_deleted: If the private game directory is in use, worlds and mods would be lost together, and worlds without a backup may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/build.gradle.kts#L78"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fclauncher/utils/FCLPath.java#L41-L53"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fclauncher/utils/FCLPath.java#L74-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fcl/setting/Profiles.kt#L81-L87"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FCL-Team/FoldCraftLauncher/blob/f967d349572284d57f1c882c4eeae54dd8ce90bd/FCL/src/main/java/com/tungsten/fcl/game/FCLGameRepository.java#L205-L218"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.wesnoth.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.wesnoth.Wesnoth/files/sync/saves"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 韋諾之戰手機版存檔（saves）
+        purpose: 回合制策略遊戲《韋諾之戰》（Battle for Wesnoth）的 Android 版存放戰役與對戰存檔的資料夾。
+        if_deleted: 遊戲進度會消失，沒有另外匯出或備份的存檔可能無法找回。
+        advice: 較早的版本可能使用不同的資料夾結構，存檔不一定在這裡。
+      en:
+        name: Battle for Wesnoth Mobile Saves (saves)
+        purpose: Where the Android version of the turn-based strategy game Battle for Wesnoth keeps campaign and match saves.
+        if_deleted: Game progress would be gone, and saves that were not exported or backed up may not be recoverable.
+        advice: Earlier versions may use a different folder layout, so saves are not always here.
+    sources:
+      - url: "https://github.com/wesnoth/wesnoth/blob/7eb44091379031615cd58fc6e4de2da1cf3c4748/packaging/android/app/build.gradle#L11"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wesnoth/wesnoth/blob/7eb44091379031615cd58fc6e4de2da1cf3c4748/src/filesystem.cpp#L761-L762"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wesnoth/wesnoth/blob/7eb44091379031615cd58fc6e4de2da1cf3c4748/src/filesystem_common.cpp#L188-L197"
+        accessed: "2026-12-30"
+      - url: "https://wiki.libsdl.org/SDL2/SDL_AndroidGetExternalStoragePath"
+        accessed: "2026-12-30"
+
+  - id: android.wesnoth.gamedata
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.wesnoth.Wesnoth/files/gamedata"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 韋諾之戰手機版遊戲素材（gamedata）
+        purpose: 回合制策略遊戲《韋諾之戰》的 Android 版存放戰役、圖片、音效等遊戲素材的資料夾，由遊戲首次啟動時從網路下載並解開。
+        if_deleted: 遊戲要再次取得素材才能遊玩，通常會在下次啟動時重新下載；若當初是手動匯入素材檔，則可能需要再匯入一次。
+        advice: 重新下載需要網路連線與足夠的儲存空間。遊戲存檔不在這裡。
+      en:
+        name: Battle for Wesnoth Mobile Game Assets (gamedata)
+        purpose: Where the Android version of the turn-based strategy game Battle for Wesnoth keeps campaigns, images, sounds, and other game assets, which the game downloads and unpacks when first started.
+        if_deleted: The game needs the assets again before it can be played and usually downloads them at the next start. If the assets were imported manually, they may have to be imported again.
+        advice: Downloading again needs a network connection and enough storage space. Game saves are not kept here.
+    sources:
+      - url: "https://github.com/wesnoth/wesnoth/blob/7eb44091379031615cd58fc6e4de2da1cf3c4748/packaging/android/app/build.gradle#L11"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wesnoth/wesnoth/blob/7eb44091379031615cd58fc6e4de2da1cf3c4748/packaging/android/app/src/main/java/org/wesnoth/Wesnoth/InitActivity.java#L240-L247"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wesnoth/wesnoth/blob/7eb44091379031615cd58fc6e4de2da1cf3c4748/packaging/android/app/src/main/java/org/wesnoth/Wesnoth/InitActivity.java#L262-L345"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.wesnoth.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.wesnoth.Wesnoth"
+        - "{InternalStorage}/Android/data/org.wesnoth.Wesnoth/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 韋諾之戰手機版資料
+        purpose: 回合制策略遊戲《韋諾之戰》的 Android 版專屬資料夾，內含下載的遊戲素材（gamedata），以及存檔、偏好設定與安裝的附加內容等使用者資料。
+        if_deleted: 遊戲進度與個人設定會遺失，遊戲素材也需要重新下載；沒有備份的存檔可能無法找回。
+        advice: 遊戲啟動畫面提供使用者資料的匯出與匯入功能。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Battle for Wesnoth Mobile Data
+        purpose: The app-specific folder of the Android version of the turn-based strategy game Battle for Wesnoth. It contains downloaded game assets (gamedata) and user data such as saves, preferences, and installed add-ons.
+        if_deleted: Game progress and personal settings would be lost, and game assets would have to be downloaded again. Saves without a backup may not be recoverable.
+        advice: The game's launch screen offers export and import of user data. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/wesnoth/wesnoth/blob/7eb44091379031615cd58fc6e4de2da1cf3c4748/packaging/android/app/build.gradle#L11"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wesnoth/wesnoth/blob/7eb44091379031615cd58fc6e4de2da1cf3c4748/packaging/android/app/src/main/java/org/wesnoth/Wesnoth/InitActivity.java#L240-L247"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wesnoth/wesnoth/blob/7eb44091379031615cd58fc6e4de2da1cf3c4748/packaging/android/app/src/main/java/org/wesnoth/Wesnoth/InitActivity.java#L499-L528"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wesnoth/wesnoth/blob/7eb44091379031615cd58fc6e4de2da1cf3c4748/src/filesystem.cpp#L761-L762"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wesnoth/wesnoth/blob/7eb44091379031615cd58fc6e4de2da1cf3c4748/src/filesystem_common.cpp#L188-L197"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+      - url: "https://wiki.libsdl.org/SDL2/SDL_AndroidGetExternalStoragePath"
+        accessed: "2026-12-30"

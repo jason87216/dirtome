@@ -1,0 +1,2477 @@
+schema: 1
+rules:
+  - id: android.orgzly-revived.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.orgzlyrevived"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Orgzly Revived 外部專屬資料
+        purpose: 筆記程式 Orgzly Revived 在共享儲存空間的專屬資料夾。在 Android 11 以上使用 Git（記錄檔案變更的版本管理工具）同步時，筆記的本機副本預設放在裡面。
+        if_deleted: 放在這裡的本機筆記副本會消失；尚未送到遠端 Git 儲存庫的修改可能無法找回。
+        advice: 解除安裝時，系統會一併移除這個專屬資料夾。沒有使用 Git 同步時，裡面可能只有少量檔案。
+      en:
+        name: Orgzly Revived App-Specific External Data
+        purpose: The Orgzly Revived notes app's own folder in shared storage. On Android 11 and later, local copies of notes synced through Git, a tool that records file changes, are kept inside by default.
+        if_deleted: Local note copies kept here disappear. Changes not yet sent to the remote Git repository may be unrecoverable.
+        advice: The system also removes this app-specific folder on uninstall. Without Git sync it may hold only a few files.
+    sources:
+      - url: "https://github.com/orgzly-revived/orgzly-android-revived/blob/6c8ef3e194e393c2242d15e24f7bbc6eaeb41c54/app/build.gradle#L18"
+        accessed: "2026-12-30"
+      - url: "https://github.com/orgzly-revived/orgzly-android-revived/blob/6c8ef3e194e393c2242d15e24f7bbc6eaeb41c54/app/src/main/java/com/orgzly/android/ui/repo/git/GitRepoActivity.kt#L221-L237"
+        accessed: "2026-12-30"
+      - url: "https://github.com/orgzly-revived/orgzly-android-revived/blob/6c8ef3e194e393c2242d15e24f7bbc6eaeb41c54/app/src/main/java/com/orgzly/android/ui/repo/git/GitRepoDirs.kt#L5-L21"
+        accessed: "2026-12-30"
+
+  - id: android.orgzly.git-repository
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/orgzly-git"
+        - "{InternalStorage}/Android/data/com.orgzlyrevived/files/orgzly-git"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Orgzly Git 筆記副本
+        purpose: Orgzly 與 Orgzly Revived 使用 Git（記錄檔案變更的版本管理工具）同步筆記時，建議使用的本機資料夾。Orgzly 與舊版 Android 上的 Orgzly Revived 放在儲存空間最上層，Android 11 以上的 Orgzly Revived 則放在專屬資料夾內。
+        if_deleted: 本機的筆記檔與變更紀錄會消失。已送到遠端儲存庫的內容可能可以重新取得，只存在手機上的修改則不一定。
+        advice: 使用者可以改選其他位置；設定多個儲存庫時，也可能出現名稱後面加上數字的同類資料夾。
+      en:
+        name: Orgzly Git Notes Copy
+        purpose: The suggested local folder when Orgzly or Orgzly Revived syncs notes through Git, a tool that records file changes. Orgzly, and Orgzly Revived on older Android versions, place it at the top of storage. Orgzly Revived on Android 11 and later places it in the app-specific folder.
+        if_deleted: Local note files and their change history disappear. Content already sent to a remote repository may be obtainable again, but changes that exist only on the phone may not be.
+        advice: The user can choose another location, and similar folders with a number added to the name may appear when several repositories are set up.
+    sources:
+      - url: "https://github.com/orgzly-revived/orgzly-android-revived/blob/6c8ef3e194e393c2242d15e24f7bbc6eaeb41c54/app/build.gradle#L18"
+        accessed: "2026-12-30"
+      - url: "https://github.com/orgzly-revived/orgzly-android-revived/blob/6c8ef3e194e393c2242d15e24f7bbc6eaeb41c54/app/src/main/java/com/orgzly/android/ui/repo/git/GitRepoActivity.kt#L221-L237"
+        accessed: "2026-12-30"
+      - url: "https://github.com/orgzly-revived/orgzly-android-revived/blob/6c8ef3e194e393c2242d15e24f7bbc6eaeb41c54/app/src/main/java/com/orgzly/android/ui/repo/git/GitRepoDirs.kt#L5-L21"
+        accessed: "2026-12-30"
+      - url: "https://github.com/orgzly/orgzly-android/blob/a94a7e8e3c577364f342982720aafddd22eee1d1/app/src/main/java/com/orgzly/android/ui/repo/git/GitRepoActivity.kt#L207-L220"
+        accessed: "2026-12-30"
+
+  - id: android.notallyx.media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/com.philkes.notallyx"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NotallyX 外部媒體資料
+        purpose: 筆記程式 NotallyX 的外部專屬資料夾。使用者選擇把資料放在公開資料夾時，筆記資料庫與附件都會存在這裡，平時也可能有備份、記錄檔與當機資料。
+        if_deleted: 若已選擇把資料放在公開資料夾，筆記與附件會消失，沒有其他備份時可能無法找回。
+        advice: 資料預設放在一般檔案管理員看不到的程式內部空間；這個資料夾存在，不代表筆記一定在裡面。
+      en:
+        name: NotallyX External Media Data
+        purpose: The external app-specific folder of the NotallyX notes app. When the user chooses to keep data in the public folder, the note database and attachments are stored here. It may also hold backups, logs, and crash data.
+        if_deleted: If data was set to be kept in the public folder, notes and attachments disappear and may be unrecoverable without another backup.
+        advice: By default, data stays in internal app storage that ordinary file managers cannot see, so the presence of this folder does not mean notes are inside.
+    sources:
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/app/build.gradle.kts#L35"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/shared/src/androidMain/kotlin/com/philkes/notallyx/core/common/extensions/IOExtensions.kt#L433-L440"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/shared/src/androidMain/kotlin/com/philkes/notallyx/core/platform/AndroidPathProvider.kt#L18-L24"
+        accessed: "2026-12-30"
+
+  - id: android.notallyx.attachments
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/com.philkes.notallyx/Images"
+        - "{InternalStorage}/Android/media/com.philkes.notallyx/Files"
+        - "{InternalStorage}/Android/media/com.philkes.notallyx/Audios"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NotallyX 筆記附件
+        purpose: 使用者選擇把 NotallyX 的資料放在公開資料夾時，存放筆記圖片、檔案與錄音的位置。
+        if_deleted: 筆記中對應的圖片、檔案或錄音會消失，沒有備份時可能無法找回。
+        advice: 設定不同時，附件會改放在程式內部空間，這些資料夾可能是空的或不存在。
+      en:
+        name: NotallyX Note Attachments
+        purpose: Where pictures, files, and voice recordings attached to notes are kept when the user chooses to store NotallyX data in the public folder.
+        if_deleted: The matching pictures, files, or recordings disappear from notes and may be unrecoverable without a backup.
+        advice: With a different setting, attachments are kept in internal app storage and these folders may be empty or absent.
+    sources:
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/app/build.gradle.kts#L35"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/shared/src/androidMain/kotlin/com/philkes/notallyx/core/common/extensions/IOExtensions.kt#L433-L440"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/shared/src/androidMain/kotlin/com/philkes/notallyx/core/common/extensions/IOExtensions.kt#L31-L43"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/shared/src/androidMain/kotlin/com/philkes/notallyx/core/common/extensions/IOExtensions.kt#L78-L89"
+        accessed: "2026-12-30"
+
+  - id: android.notallyx.backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/com.philkes.notallyx/Backups"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NotallyX 資料庫備份
+        purpose: NotallyX 在轉換筆記資料庫（例如加密）出現問題時，額外保存資料庫副本的資料夾。
+        if_deleted: 先前保留的資料庫副本會消失，日後無法再用它們救回當時的筆記。
+        advice: 使用者自行設定的自動備份會存到自己挑選的資料夾，不一定在這裡。
+      en:
+        name: NotallyX Database Backups
+        purpose: Where NotallyX keeps an extra copy of the note database when converting it, for example during encryption, runs into a problem.
+        if_deleted: Database copies kept earlier disappear and can no longer be used to recover the notes from that time.
+        advice: Automatic backups set up by the user go to a folder of the user's choice, which may not be this one.
+    sources:
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/app/build.gradle.kts#L35"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/shared/src/androidMain/kotlin/com/philkes/notallyx/core/common/extensions/IOExtensions.kt#L31-L45"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/app/src/main/java/com/philkes/notallyx/feature/migration/backup/DatabaseTransitionActivity.kt#L335-L351"
+        accessed: "2026-12-30"
+
+  - id: android.notallyx.crashes
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/com.philkes.notallyx/Crashes"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NotallyX 當機資料
+        purpose: NotallyX 發生問題時存放診斷記錄的資料夾，也可能包含當時筆記資料庫的原始副本。
+        if_deleted: 診斷記錄與當時的資料庫副本會消失；原本的筆記若已損壞，就少了一個可能的救援來源。
+        advice: 資料庫副本可能含有筆記內容，分享給他人之前值得留意。程式只保留最近的一部分項目。
+      en:
+        name: NotallyX Crash Data
+        purpose: Where NotallyX keeps diagnostic logs after a problem. It may also contain raw copies of the note database from that moment.
+        if_deleted: Diagnostic logs and those database copies disappear. If the original notes are damaged, one possible source for recovery is lost.
+        advice: Database copies may contain note content, which matters before sharing them. The app keeps only a number of recent entries.
+    sources:
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/app/build.gradle.kts#L35"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/shared/src/androidMain/kotlin/com/philkes/notallyx/core/common/extensions/LoggingExtensions.kt#L65-L88"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Crustack/NotallyX/blob/62c2f6250c2cd24c801d705ab67ec8298cb92164/shared/src/androidMain/kotlin/com/philkes/notallyx/feature/migration/backup/DatabaseBackupExtensions.kt#L63-L85"
+        accessed: "2026-12-30"
+
+  - id: android.tasks-org.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.tasks"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tasks.org 外部專屬資料
+        purpose: 待辦清單程式 Tasks.org 在共享儲存空間的專屬資料夾，預設用來存放自動備份與待辦事項的附件。
+        if_deleted: 存在這裡的備份與附件會消失，沒有其他副本時可能無法找回。
+        advice: 解除安裝時，系統會一併移除這個資料夾，所以裡面的備份也會跟著消失。
+      en:
+        name: Tasks.org App-Specific External Data
+        purpose: The Tasks.org to-do app's own folder in shared storage, used by default for automatic backups and task attachments.
+        if_deleted: Backups and attachments kept here disappear and may be unrecoverable without another copy.
+        advice: The system also removes this folder on uninstall, so the backups inside go with it.
+    sources:
+      - url: "https://github.com/tasks/tasks/blob/dbee1c4883c92643b10e59a9748d8ffb83a8babe/gradle/libs.versions.toml#L2"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tasks/tasks/blob/dbee1c4883c92643b10e59a9748d8ffb83a8babe/app/src/main/java/org/tasks/preferences/Preferences.kt#L630-L637"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tasks/tasks/blob/dbee1c4883c92643b10e59a9748d8ffb83a8babe/app/src/main/java/org/tasks/preferences/Preferences.kt#L660-L673"
+        accessed: "2026-12-30"
+
+  - id: android.tasks-org.backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.tasks/files/backups"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tasks.org 自動備份
+        purpose: Tasks.org 預設存放待辦清單備份檔的資料夾。
+        if_deleted: 既有的備份會消失，無法再用它們還原當時的待辦清單；程式之後的自動備份只會包含當下的內容。
+        advice: 使用者可以在設定中改用其他位置。程式會自行移除較舊的備份，只留下較新的幾份。
+      en:
+        name: Tasks.org Automatic Backups
+        purpose: The default folder for Tasks.org to-do list backup files.
+        if_deleted: Existing backups disappear and can no longer restore the lists from that time. Later automatic backups contain only the content at that point.
+        advice: The user can choose another location in settings. The app removes older backups itself and keeps the newer ones.
+    sources:
+      - url: "https://github.com/tasks/tasks/blob/dbee1c4883c92643b10e59a9748d8ffb83a8babe/gradle/libs.versions.toml#L2"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tasks/tasks/blob/dbee1c4883c92643b10e59a9748d8ffb83a8babe/app/src/main/java/org/tasks/preferences/Preferences.kt#L630-L631"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tasks/tasks/blob/dbee1c4883c92643b10e59a9748d8ffb83a8babe/app/src/main/java/org/tasks/preferences/Preferences.kt#L660-L673"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tasks/tasks/blob/dbee1c4883c92643b10e59a9748d8ffb83a8babe/app/src/main/java/org/tasks/jobs/BackupWork.kt#L56-L80"
+        accessed: "2026-12-30"
+
+  - id: android.tasks-org.attachments
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.tasks/files/attachments"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tasks.org 待辦附件
+        purpose: Tasks.org 預設存放待辦事項附件的資料夾，例如加入的照片與檔案。
+        if_deleted: 待辦事項中的附件會無法開啟，沒有其他副本時可能無法找回。
+        advice: 使用者可以在設定中改用其他位置，因此附件不一定都在這裡。
+      en:
+        name: Tasks.org Task Attachments
+        purpose: The default folder for files attached to tasks in Tasks.org, such as added photos and documents.
+        if_deleted: Attachments on tasks can no longer be opened and may be unrecoverable without another copy.
+        advice: The user can choose another location in settings, so not every attachment is necessarily here.
+    sources:
+      - url: "https://github.com/tasks/tasks/blob/dbee1c4883c92643b10e59a9748d8ffb83a8babe/gradle/libs.versions.toml#L2"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tasks/tasks/blob/dbee1c4883c92643b10e59a9748d8ffb83a8babe/app/src/main/java/org/tasks/preferences/Preferences.kt#L636-L637"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tasks/tasks/blob/dbee1c4883c92643b10e59a9748d8ffb83a8babe/app/src/main/java/org/tasks/preferences/Preferences.kt#L660-L673"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tasks/tasks/blob/dbee1c4883c92643b10e59a9748d8ffb83a8babe/data/src/commonMain/kotlin/org/tasks/data/entity/TaskAttachment.kt#L36"
+        accessed: "2026-12-30"
+
+  - id: android.etar.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/ws.xsoh.etar"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Etar 行事曆外部專屬資料
+        purpose: 行事曆程式 Etar 的外部專屬資料夾。分享活動時，程式會在裡面的暫存區產生行事曆檔案，再交給其他程式。
+        if_deleted: 尚未送出的分享檔案會失效；其他內容是否能補回，現有資料不足以判斷。
+        advice: 原始碼顯示這裡用於分享時的暫存檔。Etar 關閉主畫面時，會自行移除這類暫存檔。
+      en:
+        name: Etar Calendar App-Specific External Data
+        purpose: The external app-specific folder of the Etar calendar app. When an event is shared, the app creates a calendar file in the temporary area inside and hands it to another app.
+        if_deleted: Shared files not yet sent stop working. There is not enough information to tell whether anything else can be restored.
+        advice: The source code shows this location being used for temporary files made while sharing. Etar removes such files itself when its main screen closes.
+    sources:
+      - url: "https://github.com/Etar-Group/Etar-Calendar/blob/3b7572b48282d88c1d23bde9c5e94b24b57832c9/app/build.gradle.kts#L24"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Etar-Group/Etar-Calendar/blob/3b7572b48282d88c1d23bde9c5e94b24b57832c9/app/src/main/java/com/android/calendar/EventInfoFragment.java#L1263-L1286"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Etar-Group/Etar-Calendar/blob/3b7572b48282d88c1d23bde9c5e94b24b57832c9/app/src/main/java/com/android/calendar/AllInOneActivity.java#L741-L752"
+        accessed: "2026-12-30"
+
+  - id: android.orion-viewer.bookmark-exports
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Documents/orion"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Orion Viewer 匯出的書籤
+        purpose: 文件閱讀器 Orion Viewer 匯出書籤時使用的資料夾。書籍所在位置無法寫入時，書籤檔會改存到這裡。
+        if_deleted: 已匯出的書籤檔會消失；閱讀器內若仍保有書籤，可以再次匯出。
+        advice: 匯出檔通常會優先放在書籍旁邊，因此不一定所有匯出的書籤都在這裡。
+      en:
+        name: Orion Viewer Exported Bookmarks
+        purpose: A folder used when the Orion Viewer document reader exports bookmarks. Bookmark files go here when the book's own location cannot be written to.
+        if_deleted: Exported bookmark files disappear. They can be exported again if the reader still has the bookmarks.
+        advice: Exports are normally placed next to the book first, so not every exported bookmark file is here.
+    sources:
+      - url: "https://github.com/max-kammerer/orion-viewer/blob/29af99cacbc1931164ad8ce4e1eba9673c1679a1/orion-viewer/build.gradle#L84"
+        accessed: "2026-12-30"
+      - url: "https://github.com/max-kammerer/orion-viewer/blob/29af99cacbc1931164ad8ce4e1eba9673c1679a1/orion-viewer/src/main/java/universe/constellation/orion/viewer/bookmarks/exportPath.kt#L23-L44"
+        accessed: "2026-12-30"
+
+  - id: android.orion-viewer.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/universe.constellation.orion.viewer"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Orion Viewer 外部專屬資料
+        purpose: Orion Viewer 的外部專屬資料夾。書籍旁邊與公開的 Documents 資料夾都無法寫入時，匯出的書籤會存到這裡；舊版的偵錯記錄也可能留在裡面。
+        if_deleted: 存在這裡的書籤匯出檔會消失，沒有其他副本時可能無法找回。
+        advice: 解除安裝時，系統會一併移除這個資料夾。
+      en:
+        name: Orion Viewer App-Specific External Data
+        purpose: The external app-specific folder of Orion Viewer. Exported bookmarks go here when neither the book's folder nor the public Documents folder can be written to. Debug logs from older versions may also remain inside.
+        if_deleted: Bookmark exports kept here disappear and may be unrecoverable without another copy.
+        advice: The system also removes this folder on uninstall.
+    sources:
+      - url: "https://github.com/max-kammerer/orion-viewer/blob/29af99cacbc1931164ad8ce4e1eba9673c1679a1/orion-viewer/build.gradle#L84"
+        accessed: "2026-12-30"
+      - url: "https://github.com/max-kammerer/orion-viewer/blob/29af99cacbc1931164ad8ce4e1eba9673c1679a1/orion-viewer/src/main/java/universe/constellation/orion/viewer/bookmarks/exportPath.kt#L23-L44"
+        accessed: "2026-12-30"
+      - url: "https://github.com/max-kammerer/orion-viewer/blob/29af99cacbc1931164ad8ce4e1eba9673c1679a1/orion-viewer/src/main/java/universe/constellation/orion/viewer/prefs/OrionApplication.kt#L318-L321"
+        accessed: "2026-12-30"
+
+  - id: android.mj-pdf.copies
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Documents/MJ PDF"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MJ PDF 保存的文件副本
+        purpose: PDF 閱讀器 MJ PDF 保存 PDF 文件副本的公開資料夾。
+        if_deleted: 文件副本會消失；原始檔案若已不存在，可能無法找回。
+        advice: 這裡放的是副本，原始文件可能仍在別處，也可能只剩這一份。程式另有一個放在內部空間的副本位置。
+      en:
+        name: MJ PDF Saved Document Copies
+        purpose: The public folder where the MJ PDF reader keeps copies of PDF documents.
+        if_deleted: Document copies disappear and may be unrecoverable if the original file no longer exists.
+        advice: These are copies. The original may still be elsewhere, or this may be the only one left. The app also has a separate location for copies in internal app storage.
+    sources:
+      - url: "https://gitlab.com/mudlej_android/mj_pdf_reader/-/blob/0039d8556414a5231fcf0900101256f4f0ca8860/app/build.gradle#L52"
+        accessed: "2026-12-30"
+      - url: "https://gitlab.com/mudlej_android/mj_pdf_reader/-/blob/0039d8556414a5231fcf0900101256f4f0ca8860/app/src/main/java/com/gitlab/mudlej/MjPdfReader/core/io/DurableCopyStore.kt#L67-L75"
+        accessed: "2026-12-30"
+      - url: "https://gitlab.com/mudlej_android/mj_pdf_reader/-/blob/0039d8556414a5231fcf0900101256f4f0ca8860/app/src/main/java/com/gitlab/mudlej/MjPdfReader/core/io/DurableCopyStore.kt#L173-L182"
+        accessed: "2026-12-30"
+
+  - id: android.tachiyomi-sy.storage
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/TachiyomiSY"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TachiyomiSY 儲存資料夾
+        purpose: 漫畫程式 TachiyomiSY 預設建議使用的儲存位置，用來集中放置自動備份、離線下載內容與使用者自行放入的檔案。
+        if_deleted: 自動備份、離線內容與自行放入的檔案都會消失，其中只存在這裡的檔案可能無法找回。
+        advice: 使用者可以在程式中改選其他位置，所以實際使用的資料夾名稱與位置可能不同。
+      en:
+        name: TachiyomiSY Storage Folder
+        purpose: The default suggested storage location of the manga app TachiyomiSY. It brings together automatic backups, offline downloads, and files added by the user.
+        if_deleted: Automatic backups, offline content, and user-added files all disappear. Files that exist only here may be unrecoverable.
+        advice: The user can choose another location in the app, so the folder actually in use may have a different name and place.
+    sources:
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/app/build.gradle.kts#L36"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/core/common/src/main/kotlin/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L21-L26"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L43-L59"
+        accessed: "2026-12-30"
+
+  - id: android.tachiyomi-sy.autobackup
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/TachiyomiSY/autobackup"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TachiyomiSY 自動備份
+        purpose: TachiyomiSY 自動建立的備份檔，可用來還原收藏書庫等資料。
+        if_deleted: 既有的自動備份會消失，更換手機或重新安裝後無法再用它們還原。
+        advice: 備份與原始資料在同一支手機上，手機遺失或損壞時可能一起不見。
+      en:
+        name: TachiyomiSY Automatic Backups
+        purpose: Backup files that TachiyomiSY creates automatically. They can restore data such as the library.
+        if_deleted: Existing automatic backups disappear and can no longer be used after changing phones or reinstalling.
+        advice: The backups are on the same phone as the original data, so both may be lost if the phone is lost or damaged.
+    sources:
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/core/common/src/main/kotlin/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L21-L26"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L66-L68"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L93-L95"
+        accessed: "2026-12-30"
+
+  - id: android.tachiyomi-sy.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/TachiyomiSY/downloads"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TachiyomiSY 離線下載內容
+        purpose: TachiyomiSY 存放已下載漫畫章節的資料夾，供沒有網路時觀看。
+        if_deleted: 離線內容會消失。來源網站仍提供時可以再次下載，已下架的內容則可能無法取得。
+        advice: 裡面有一個名為 .nomedia 的標記檔，用來避免內容出現在相簿中。
+      en:
+        name: TachiyomiSY Offline Downloads
+        purpose: Where TachiyomiSY keeps downloaded manga chapters for use without a connection.
+        if_deleted: Offline content disappears. It can be downloaded again while the source still offers it, but removed content may be unavailable.
+        advice: A marker file named .nomedia inside keeps the content from appearing in gallery apps.
+    sources:
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/core/common/src/main/kotlin/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L21-L26"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L70-L72"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L93-L95"
+        accessed: "2026-12-30"
+
+  - id: android.tachiyomi-sy.local
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/TachiyomiSY/local"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TachiyomiSY 自行放入的漫畫
+        purpose: 讓使用者自己放入漫畫檔案的資料夾，TachiyomiSY 會從這裡讀取並顯示。
+        if_deleted: 使用者放入的檔案會消失，程式無法代為重新取得。
+        advice: 內容由使用者自行管理，是否另有副本需要自行確認。
+      en:
+        name: TachiyomiSY Local Manga
+        purpose: A folder where the user places their own manga files for TachiyomiSY to read and display.
+        if_deleted: Files placed here disappear, and the app has no way to obtain them again.
+        advice: The user manages this content, so whether another copy exists has to be checked individually.
+    sources:
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/core/common/src/main/kotlin/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L21-L26"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L74-L76"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L93-L95"
+        accessed: "2026-12-30"
+
+  - id: android.tachiyomi-sy.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/TachiyomiSY"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TachiyomiSY 儲存的圖片
+        purpose: 使用者在 TachiyomiSY 中選擇儲存的頁面或封面圖片。
+        if_deleted: 已儲存的圖片會從手機與相簿中消失，沒有備份時可能無法找回。
+        advice: 這些是使用者主動存下的圖片，與離線下載內容分開存放。
+      en:
+        name: TachiyomiSY Saved Pictures
+        purpose: Pages or cover images that the user chose to save in TachiyomiSY.
+        if_deleted: Saved images disappear from the phone and gallery apps and may be unrecoverable without a backup.
+        advice: The user saved these images on purpose. They are separate from offline downloads.
+    sources:
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/app/src/main/java/eu/kanade/tachiyomi/data/saver/ImageSaver.kt#L82-L94"
+        accessed: "2026-12-30"
+
+  - id: android.tachiyomi-sy.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/eu.kanade.tachiyomi.sy"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TachiyomiSY 外部專屬資料
+        purpose: TachiyomiSY 在共享儲存空間的專屬資料夾，裡面有封面圖片，也包括使用者自訂的封面。
+        if_deleted: 封面會消失。一般封面可能可以重新下載，自訂封面沒有其他副本時則可能無法找回。
+        advice: 解除安裝時，系統會一併移除這個資料夾。離線下載與自動備份通常放在另外設定的儲存資料夾。
+      en:
+        name: TachiyomiSY App-Specific External Data
+        purpose: TachiyomiSY's own folder in shared storage. It holds cover images, including covers customized by the user.
+        if_deleted: Covers disappear. Ordinary covers may be downloadable again, but custom covers may be unrecoverable without another copy.
+        advice: The system also removes this folder on uninstall. Offline downloads and automatic backups are normally kept in a separately chosen storage folder.
+    sources:
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/app/build.gradle.kts#L36"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/app/src/main/java/eu/kanade/tachiyomi/data/cache/CoverCache.kt#L32-L41"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/app/src/main/java/eu/kanade/tachiyomi/data/cache/CoverCache.kt#L146-L149"
+        accessed: "2026-12-30"
+
+  - id: android.tachiyomi-sy.custom-covers
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/eu.kanade.tachiyomi.sy/files/covers/custom"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TachiyomiSY 自訂封面
+        purpose: 使用者在 TachiyomiSY 中替作品換上的自訂封面圖片。
+        if_deleted: 自訂封面會消失，作品可能改回顯示原本的封面；原圖若已不在，就無法重新設定同一張。
+        advice: 這裡只有封面圖片，不包含作品內容或閱讀進度。
+      en:
+        name: TachiyomiSY Custom Covers
+        purpose: Cover images the user set for titles in TachiyomiSY.
+        if_deleted: Custom covers disappear and titles may show their original covers again. The same image cannot be set again if the source picture is gone.
+        advice: Only cover images are here, not the titles' content or reading progress.
+    sources:
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/app/build.gradle.kts#L36"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/app/src/main/java/eu/kanade/tachiyomi/data/cache/CoverCache.kt#L32-L41"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jobobby04/TachiyomiSY/blob/0f979d59a5a105a146cda250ae055adf346bdee7/app/src/main/java/eu/kanade/tachiyomi/data/cache/CoverCache.kt#L146-L149"
+        accessed: "2026-12-30"
+
+  - id: android.komikku.storage
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Komikku"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Komikku 儲存資料夾
+        purpose: 漫畫程式 Komikku 預設建議使用的儲存位置，用來集中放置自動備份、離線下載內容與使用者自行放入的檔案。
+        if_deleted: 自動備份、離線內容與自行放入的檔案都會消失，其中只存在這裡的檔案可能無法找回。
+        advice: 使用者可以在程式中改選其他位置，所以實際使用的資料夾名稱與位置可能不同。
+      en:
+        name: Komikku Storage Folder
+        purpose: The default suggested storage location of the manga app Komikku. It brings together automatic backups, offline downloads, and files added by the user.
+        if_deleted: Automatic backups, offline content, and user-added files all disappear. Files that exist only here may be unrecoverable.
+        advice: The user can choose another location in the app, so the folder actually in use may have a different name and place.
+    sources:
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/app/build.gradle.kts#L31"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/core/common/src/main/kotlin/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L17-L22"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L46-L62"
+        accessed: "2026-12-30"
+
+  - id: android.komikku.autobackup
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Komikku/autobackup"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Komikku 自動備份
+        purpose: Komikku 自動建立的備份檔，可用來還原收藏書庫等資料。
+        if_deleted: 既有的自動備份會消失，更換手機或重新安裝後無法再用它們還原。
+        advice: 備份與原始資料在同一支手機上，手機遺失或損壞時可能一起不見。
+      en:
+        name: Komikku Automatic Backups
+        purpose: Backup files that Komikku creates automatically. They can restore data such as the library.
+        if_deleted: Existing automatic backups disappear and can no longer be used after changing phones or reinstalling.
+        advice: The backups are on the same phone as the original data, so both may be lost if the phone is lost or damaged.
+    sources:
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/core/common/src/main/kotlin/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L17-L22"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L73-L75"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L222-L224"
+        accessed: "2026-12-30"
+
+  - id: android.komikku.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Komikku/downloads"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Komikku 離線下載內容
+        purpose: Komikku 存放已下載漫畫章節的資料夾，供沒有網路時觀看。
+        if_deleted: 離線內容會消失。來源網站仍提供時可以再次下載，已下架的內容則可能無法取得。
+        advice: 裡面有一個名為 .nomedia 的標記檔，用來避免內容出現在相簿中。
+      en:
+        name: Komikku Offline Downloads
+        purpose: Where Komikku keeps downloaded manga chapters for use without a connection.
+        if_deleted: Offline content disappears. It can be downloaded again while the source still offers it, but removed content may be unavailable.
+        advice: A marker file named .nomedia inside keeps the content from appearing in gallery apps.
+    sources:
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/core/common/src/main/kotlin/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L17-L22"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L77-L79"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L222-L224"
+        accessed: "2026-12-30"
+
+  - id: android.komikku.local
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Komikku/local"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Komikku 自行放入的漫畫
+        purpose: 讓使用者自己放入漫畫檔案的資料夾，Komikku 會從這裡讀取並顯示。
+        if_deleted: 使用者放入的檔案會消失，程式無法代為重新取得。
+        advice: 內容由使用者自行管理，是否另有副本需要自行確認。
+      en:
+        name: Komikku Local Manga
+        purpose: A folder where the user places their own manga files for Komikku to read and display.
+        if_deleted: Files placed here disappear, and the app has no way to obtain them again.
+        advice: The user manages this content, so whether another copy exists has to be checked individually.
+    sources:
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/core/common/src/main/kotlin/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L17-L22"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L81-L83"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L222-L224"
+        accessed: "2026-12-30"
+
+  - id: android.komikku.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Komikku"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Komikku 儲存的圖片
+        purpose: 使用者在 Komikku 中選擇儲存的頁面或封面圖片。
+        if_deleted: 已儲存的圖片會從手機與相簿中消失，沒有備份時可能無法找回。
+        advice: 這些是使用者主動存下的圖片，與離線下載內容分開存放。
+      en:
+        name: Komikku Saved Pictures
+        purpose: Pages or cover images that the user chose to save in Komikku.
+        if_deleted: Saved images disappear from the phone and gallery apps and may be unrecoverable without a backup.
+        advice: The user saved these images on purpose. They are separate from offline downloads.
+    sources:
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/app/src/main/java/eu/kanade/tachiyomi/data/saver/ImageSaver.kt#L77-L89"
+        accessed: "2026-12-30"
+
+  - id: android.komikku.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/app.komikku"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Komikku 外部專屬資料
+        purpose: Komikku 在共享儲存空間的專屬資料夾，裡面有封面圖片，也包括使用者自訂的封面。
+        if_deleted: 封面會消失。一般封面可能可以重新下載，自訂封面沒有其他副本時則可能無法找回。
+        advice: 解除安裝時，系統會一併移除這個資料夾。離線下載與自動備份通常放在另外設定的儲存資料夾。
+      en:
+        name: Komikku App-Specific External Data
+        purpose: Komikku's own folder in shared storage. It holds cover images, including covers customized by the user.
+        if_deleted: Covers disappear. Ordinary covers may be downloadable again, but custom covers may be unrecoverable without another copy.
+        advice: The system also removes this folder on uninstall. Offline downloads and automatic backups are normally kept in a separately chosen storage folder.
+    sources:
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/app/build.gradle.kts#L31"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/app/src/main/java/eu/kanade/tachiyomi/data/cache/CoverCache.kt#L21-L30"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/app/src/main/java/eu/kanade/tachiyomi/data/cache/CoverCache.kt#L102"
+        accessed: "2026-12-30"
+
+  - id: android.komikku.custom-covers
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/app.komikku/files/covers/custom"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Komikku 自訂封面
+        purpose: 使用者在 Komikku 中替作品換上的自訂封面圖片。
+        if_deleted: 自訂封面會消失，作品可能改回顯示原本的封面；原圖若已不在，就無法重新設定同一張。
+        advice: 這裡只有封面圖片，不包含作品內容或閱讀進度。
+      en:
+        name: Komikku Custom Covers
+        purpose: Cover images the user set for titles in Komikku.
+        if_deleted: Custom covers disappear and titles may show their original covers again. The same image cannot be set again if the source picture is gone.
+        advice: Only cover images are here, not the titles' content or reading progress.
+    sources:
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/app/build.gradle.kts#L31"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/app/src/main/java/eu/kanade/tachiyomi/data/cache/CoverCache.kt#L21-L30"
+        accessed: "2026-12-30"
+      - url: "https://github.com/komikku-app/komikku/blob/1c6d17b6facf2a1cc3c78bffeb280fd55a79e5c1/app/src/main/java/eu/kanade/tachiyomi/data/cache/CoverCache.kt#L102"
+        accessed: "2026-12-30"
+
+  - id: android.aniyomi.storage
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Aniyomi"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aniyomi 儲存資料夾
+        purpose: 漫畫與動畫程式 Aniyomi 預設建議使用的儲存位置，用來集中放置自動備份、離線下載內容與使用者自行放入的檔案。
+        if_deleted: 自動備份、離線內容與自行放入的檔案都會消失，其中只存在這裡的檔案可能無法找回。
+        advice: 使用者可以在程式中改選其他位置，所以實際使用的資料夾名稱與位置可能不同。
+      en:
+        name: Aniyomi Storage Folder
+        purpose: The default suggested storage location of the manga and anime app Aniyomi. It brings together automatic backups, offline downloads, and files added by the user.
+        if_deleted: Automatic backups, offline content, and user-added files all disappear. Files that exist only here may be unrecoverable.
+        advice: The user can choose another location in the app, so the folder actually in use may have a different name and place.
+    sources:
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/app/build.gradle.kts#L20"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/core/common/src/main/java/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L14-L20"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L31-L54"
+        accessed: "2026-12-30"
+
+  - id: android.aniyomi.autobackup
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Aniyomi/autobackup"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aniyomi 自動備份
+        purpose: Aniyomi 自動建立的備份檔，可用來還原收藏書庫等資料。
+        if_deleted: 既有的自動備份會消失，更換手機或重新安裝後無法再用它們還原。
+        advice: 備份與原始資料在同一支手機上，手機遺失或損壞時可能一起不見。
+      en:
+        name: Aniyomi Automatic Backups
+        purpose: Backup files that Aniyomi creates automatically. They can restore data such as the library.
+        if_deleted: Existing automatic backups disappear and can no longer be used after changing phones or reinstalling.
+        advice: The backups are on the same phone as the original data, so both may be lost if the phone is lost or damaged.
+    sources:
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/core/common/src/main/java/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L14-L20"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L61-L63"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L98-L101"
+        accessed: "2026-12-30"
+
+  - id: android.aniyomi.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Aniyomi/downloads"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aniyomi 離線下載內容
+        purpose: Aniyomi 存放已下載漫畫章節與動畫集數的資料夾，供沒有網路時觀看。
+        if_deleted: 離線內容會消失。來源網站仍提供時可以再次下載，已下架的內容則可能無法取得。
+        advice: 裡面有一個名為 .nomedia 的標記檔，用來避免內容出現在相簿中。
+      en:
+        name: Aniyomi Offline Downloads
+        purpose: Where Aniyomi keeps downloaded manga chapters and anime episodes for use without a connection.
+        if_deleted: Offline content disappears. It can be downloaded again while the source still offers it, but removed content may be unavailable.
+        advice: A marker file named .nomedia inside keeps the content from appearing in gallery apps.
+    sources:
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/core/common/src/main/java/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L14-L20"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L65-L67"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L98-L101"
+        accessed: "2026-12-30"
+
+  - id: android.aniyomi.local
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Aniyomi/local"
+        - "{InternalStorage}/Aniyomi/localanime"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aniyomi 自行放入的漫畫與動畫
+        purpose: 讓使用者自己放入漫畫與動畫檔案的資料夾，Aniyomi 會從這裡讀取並顯示。
+        if_deleted: 使用者放入的檔案會消失，程式無法代為重新取得。
+        advice: 內容由使用者自行管理，是否另有副本需要自行確認。
+      en:
+        name: Aniyomi Local Manga and Anime
+        purpose: A folder where the user places their own manga and anime files for Aniyomi to read and display.
+        if_deleted: Files placed here disappear, and the app has no way to obtain them again.
+        advice: The user manages this content, so whether another copy exists has to be checked individually.
+    sources:
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/core/common/src/main/java/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L14-L20"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L69-L75"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L98-L101"
+        accessed: "2026-12-30"
+
+  - id: android.aniyomi.mpv-config
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Aniyomi/mpv-config"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aniyomi 播放器自訂設定
+        purpose: Aniyomi 影片播放器 mpv 的自訂資料夾，可放入字型、腳本（擴充播放功能的小程式）與畫面處理檔案。
+        if_deleted: 使用者放入的字型、腳本與設定會消失，相關的自訂播放效果可能無法使用。
+        advice: 程式可以重新建立空的資料夾，但不會補回使用者自己放入的檔案。
+      en:
+        name: Aniyomi Player Customization
+        purpose: The customization folder for mpv, Aniyomi's video player. It can hold fonts, scripts, which are small programs that extend playback, and picture-processing files.
+        if_deleted: Fonts, scripts, and settings added by the user disappear, and related custom playback features may stop working.
+        advice: The app can create empty folders again, but it does not bring back files the user added.
+    sources:
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/core/common/src/main/java/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L14-L20"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L77-L95"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L102-L106"
+        accessed: "2026-12-30"
+
+  - id: android.aniyomi.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Aniyomi"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aniyomi 儲存的圖片
+        purpose: 使用者在 Aniyomi 中選擇儲存的頁面或封面圖片。
+        if_deleted: 已儲存的圖片會從手機與相簿中消失，沒有備份時可能無法找回。
+        advice: 這些是使用者主動存下的圖片，與離線下載內容分開存放。
+      en:
+        name: Aniyomi Saved Pictures
+        purpose: Pages or cover images that the user chose to save in Aniyomi.
+        if_deleted: Saved images disappear from the phone and gallery apps and may be unrecoverable without a backup.
+        advice: The user saved these images on purpose. They are separate from offline downloads.
+    sources:
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/i18n/src/commonMain/moko-resources/base/strings.xml#L3"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/app/src/main/java/eu/kanade/tachiyomi/data/saver/ImageSaver.kt#L79-L91"
+        accessed: "2026-12-30"
+
+  - id: android.aniyomi.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/xyz.jmir.tachiyomi.mi"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aniyomi 外部專屬資料
+        purpose: Aniyomi 在共享儲存空間的專屬資料夾，裡面有封面圖片，也包括使用者自訂的封面。
+        if_deleted: 封面會消失。一般封面可能可以重新下載，自訂封面沒有其他副本時則可能無法找回。
+        advice: 解除安裝時，系統會一併移除這個資料夾。離線下載與自動備份通常放在另外設定的儲存資料夾。
+      en:
+        name: Aniyomi App-Specific External Data
+        purpose: Aniyomi's own folder in shared storage. It holds cover images, including covers customized by the user.
+        if_deleted: Covers disappear. Ordinary covers may be downloadable again, but custom covers may be unrecoverable without another copy.
+        advice: The system also removes this folder on uninstall. Offline downloads and automatic backups are normally kept in a separately chosen storage folder.
+    sources:
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/app/build.gradle.kts#L20"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/app/src/main/java/eu/kanade/tachiyomi/data/cache/MangaCoverCache.kt#L21-L30"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/app/src/main/java/eu/kanade/tachiyomi/data/cache/MangaCoverCache.kt#L102"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/app/src/main/java/eu/kanade/tachiyomi/data/cache/AnimeCoverCache.kt#L21-L30"
+        accessed: "2026-12-30"
+
+  - id: android.aniyomi.custom-covers
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/xyz.jmir.tachiyomi.mi/files/covers/custom"
+        - "{InternalStorage}/Android/data/xyz.jmir.tachiyomi.mi/files/animecovers/custom"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aniyomi 自訂封面
+        purpose: 使用者在 Aniyomi 中替作品換上的自訂封面圖片。
+        if_deleted: 自訂封面會消失，作品可能改回顯示原本的封面；原圖若已不在，就無法重新設定同一張。
+        advice: 這裡只有封面圖片，不包含作品內容或閱讀進度。
+      en:
+        name: Aniyomi Custom Covers
+        purpose: Cover images the user set for titles in Aniyomi.
+        if_deleted: Custom covers disappear and titles may show their original covers again. The same image cannot be set again if the source picture is gone.
+        advice: Only cover images are here, not the titles' content or reading progress.
+    sources:
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/app/build.gradle.kts#L20"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/app/src/main/java/eu/kanade/tachiyomi/data/cache/MangaCoverCache.kt#L21-L30"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/app/src/main/java/eu/kanade/tachiyomi/data/cache/MangaCoverCache.kt#L102"
+        accessed: "2026-12-30"
+      - url: "https://github.com/aniyomiorg/aniyomi/blob/97414446b8a95994c72dd33c41c971a89d4d25b8/app/src/main/java/eu/kanade/tachiyomi/data/cache/AnimeCoverCache.kt#L21-L30"
+        accessed: "2026-12-30"
+
+  - id: android.cloudstream.shared-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Cloudstream3"
+        - "{InternalStorage}/Cloudstream3/plugins"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: CloudStream 本機外掛
+        purpose: 影音程式 CloudStream 讀取本機外掛（擴充功能的附加檔案）的資料夾，由使用者自行把外掛檔案放進來。
+        if_deleted: 自行放入的外掛會消失，相關功能可能無法繼續使用；程式只會重新建立空資料夾。
+        advice: 從程式內的外掛儲存庫安裝的外掛存在程式內部空間，不在這裡。下載的影片也不是預設存到這個資料夾。
+      en:
+        name: CloudStream Local Plugins
+        purpose: A folder where the CloudStream media app reads local plugins, which are add-on files that extend the app. The user places plugin files here.
+        if_deleted: Plugins added by the user disappear and related features may stop working. The app only creates an empty folder again.
+        advice: Plugins installed from repositories inside the app are kept in internal app storage, not here. Downloaded videos are not saved here by default either.
+    sources:
+      - url: "https://github.com/recloudstream/cloudstream/blob/9299c23f75713d48db0ab1f56d5d004c480196e8/app/build.gradle.kts#L106"
+        accessed: "2026-12-30"
+      - url: "https://github.com/recloudstream/cloudstream/blob/9299c23f75713d48db0ab1f56d5d004c480196e8/app/src/main/java/com/lagradost/cloudstream3/plugins/PluginManager.kt#L186-L189"
+        accessed: "2026-12-30"
+      - url: "https://github.com/recloudstream/cloudstream/blob/9299c23f75713d48db0ab1f56d5d004c480196e8/app/src/main/java/com/lagradost/cloudstream3/plugins/PluginManager.kt#L505-L564"
+        accessed: "2026-12-30"
+
+  - id: android.cloudstream.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.lagradost.cloudstream3"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: CloudStream 外部專屬資料
+        purpose: CloudStream 的外部專屬資料夾，可放使用者加入的字幕字型，以及本機外掛的執行用副本。
+        if_deleted: 自行加入的字型會消失，字幕可能改用其他字型；外掛副本是否能補回，取決於原始外掛檔是否還在。
+        advice: 解除安裝時，系統會一併移除這個資料夾。影片下載位置由程式另外設定。
+      en:
+        name: CloudStream App-Specific External Data
+        purpose: CloudStream's external app-specific folder. It can hold subtitle fonts added by the user and working copies of local plugins.
+        if_deleted: User-added fonts disappear and subtitles may use another font. Whether plugin copies can return depends on the original plugin files still being present.
+        advice: The system also removes this folder on uninstall. The video download location is set separately in the app.
+    sources:
+      - url: "https://github.com/recloudstream/cloudstream/blob/9299c23f75713d48db0ab1f56d5d004c480196e8/app/build.gradle.kts#L106"
+        accessed: "2026-12-30"
+      - url: "https://github.com/recloudstream/cloudstream/blob/9299c23f75713d48db0ab1f56d5d004c480196e8/app/src/main/java/com/lagradost/cloudstream3/plugins/PluginManager.kt#L505-L564"
+        accessed: "2026-12-30"
+      - url: "https://github.com/recloudstream/cloudstream/blob/9299c23f75713d48db0ab1f56d5d004c480196e8/app/src/main/java/com/lagradost/cloudstream3/ui/subtitles/SubtitlesFragment.kt#L341-L352"
+        accessed: "2026-12-30"
+
+  - id: android.cloudstream.plugin-copies
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.lagradost.cloudstream3/files/plugins"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: CloudStream 外掛執行副本
+        purpose: CloudStream 把使用者放入的本機外掛複製到這裡，再從這份副本載入。
+        if_deleted: 本機外掛會暫時無法載入。原始外掛檔仍在時，程式下次讀取外掛會再複製一份；原始檔不在時就無法補回。
+        advice: 原始外掛檔放在儲存空間最上層的 Cloudstream3 資料夾內。
+      en:
+        name: CloudStream Plugin Working Copies
+        purpose: CloudStream copies local plugins supplied by the user into this folder and loads them from these copies.
+        if_deleted: Local plugins are temporarily unavailable. If the original files are still present, the app copies them again the next time it loads plugins. Otherwise they cannot be replaced.
+        advice: The original plugin files are kept in the Cloudstream3 folder at the top of storage.
+    sources:
+      - url: "https://github.com/recloudstream/cloudstream/blob/9299c23f75713d48db0ab1f56d5d004c480196e8/app/build.gradle.kts#L106"
+        accessed: "2026-12-30"
+      - url: "https://github.com/recloudstream/cloudstream/blob/9299c23f75713d48db0ab1f56d5d004c480196e8/app/src/main/java/com/lagradost/cloudstream3/plugins/PluginManager.kt#L505-L564"
+        accessed: "2026-12-30"
+
+  - id: android.cloudstream.fonts
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.lagradost.cloudstream3/files/Fonts"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: CloudStream 字幕字型
+        purpose: 使用者可把字型檔放進這個資料夾，供 CloudStream 顯示字幕時選用。
+        if_deleted: 自行放入的字型會消失，字幕可能改用其他字型；沒有原始檔時需要重新取得字型。
+        advice: 程式會建立這個資料夾，但不會補回使用者放入的字型。
+      en:
+        name: CloudStream Subtitle Fonts
+        purpose: The user can place font files in this folder for CloudStream to use when showing subtitles.
+        if_deleted: Fonts added by the user disappear and subtitles may use another font. The font must be obtained again if no original file remains.
+        advice: The app creates this folder but does not bring back fonts the user added.
+    sources:
+      - url: "https://github.com/recloudstream/cloudstream/blob/9299c23f75713d48db0ab1f56d5d004c480196e8/app/build.gradle.kts#L106"
+        accessed: "2026-12-30"
+      - url: "https://github.com/recloudstream/cloudstream/blob/9299c23f75713d48db0ab1f56d5d004c480196e8/app/src/main/java/com/lagradost/cloudstream3/ui/subtitles/SubtitlesFragment.kt#L341-L352"
+        accessed: "2026-12-30"
+
+  - id: android.capy-reader.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Capy Reader"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Capy Reader 儲存的圖片
+        purpose: 使用者在新聞訂閱閱讀器 Capy Reader 中選擇儲存的文章圖片。
+        if_deleted: 已儲存的圖片會從手機與相簿中消失；原文章或網站移除圖片後可能無法找回。
+        advice: 這些是使用者主動存下的圖片，與文章訂閱清單分開。
+      en:
+        name: Capy Reader Saved Pictures
+        purpose: Article images the user chose to save in the Capy Reader feed reader.
+        if_deleted: Saved images disappear from the phone and gallery apps, and may be unrecoverable once the article or website removes them.
+        advice: The user saved these images on purpose. They are separate from the list of feed subscriptions.
+    sources:
+      - url: "https://github.com/jocmp/capyreader/blob/e0e3e4d32267ac3437560ca28aead54e5e994f1c/app/build.gradle.kts#L31"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jocmp/capyreader/blob/e0e3e4d32267ac3437560ca28aead54e5e994f1c/app/src/main/java/com/capyreader/app/ui/articles/media/ImageSaver.kt#L30-L42"
+        accessed: "2026-12-30"
+
+  - id: android.capy-reader.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.capyreader.app"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Capy Reader 外部專屬資料
+        purpose: Capy Reader 的外部專屬資料夾，裡面的暫存區用來準備要分享的圖片與當機記錄。
+        if_deleted: 尚未送出的分享檔案會失效；其他內容是否能補回，現有資料不足以判斷。
+        advice: 使用者選擇儲存的圖片另外放在 Pictures 資料夾內。
+      en:
+        name: Capy Reader App-Specific External Data
+        purpose: Capy Reader's external app-specific folder. Its temporary area is used to prepare images and crash logs for sharing.
+        if_deleted: Shared files not yet sent stop working. There is not enough information to tell whether anything else can be restored.
+        advice: Images the user chose to save are kept separately in the Pictures folder.
+    sources:
+      - url: "https://github.com/jocmp/capyreader/blob/e0e3e4d32267ac3437560ca28aead54e5e994f1c/app/build.gradle.kts#L31"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jocmp/capyreader/blob/e0e3e4d32267ac3437560ca28aead54e5e994f1c/app/src/main/java/com/capyreader/app/common/ContextFileExt.kt#L12-L31"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jocmp/capyreader/blob/e0e3e4d32267ac3437560ca28aead54e5e994f1c/app/src/main/java/com/capyreader/app/logging/CrashLogExport.kt#L38"
+        accessed: "2026-12-30"
+
+  - id: android.wallabag.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/fr.gaulupeau.apps.InThePoche"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: wallabag 外部專屬資料
+        purpose: 稍後閱讀程式 wallabag 的外部專屬資料夾，可存放離線文章圖片、匯出的文章檔案與記錄檔；使用者更改儲存設定時，文章資料庫也可能放在這裡。
+        if_deleted: 離線圖片與匯出的文章會消失；資料庫若放在這裡，尚未同步到伺服器的變更可能無法找回。
+        advice: 文章是否仍可重新取得，取決於 wallabag 伺服器上是否還有內容。解除安裝時，系統會一併移除這個資料夾。
+      en:
+        name: wallabag App-Specific External Data
+        purpose: The external app-specific folder of the wallabag read-later app. It can hold offline article images, exported articles, and logs. The article database may also be here if the user changed the storage setting.
+        if_deleted: Offline images and exported articles disappear. If the database is here, changes not yet synced to the server may be unrecoverable.
+        advice: Whether articles can be obtained again depends on the wallabag server still having them. The system also removes this folder on uninstall.
+    sources:
+      - url: "https://github.com/wallabag/android-app/blob/76c8e84da68f8ee948059cdd9972536f2646f115/app/build.gradle#L7"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wallabag/android-app/blob/76c8e84da68f8ee948059cdd9972536f2646f115/app/src/main/java/fr/gaulupeau/apps/Poche/data/StorageHelper.java#L59-L85"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wallabag/android-app/blob/76c8e84da68f8ee948059cdd9972536f2646f115/app/src/main/java/fr/gaulupeau/apps/Poche/service/workers/ArticleAsFileDownloader.java#L162-L169"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wallabag/android-app/blob/76c8e84da68f8ee948059cdd9972536f2646f115/app/src/main/java/fr/gaulupeau/apps/Poche/data/Settings.java#L805-L807"
+        accessed: "2026-12-30"
+
+  - id: android.wallabag.image-cache
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/fr.gaulupeau.apps.InThePoche/files/imagecache"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: wallabag 離線文章圖片
+        purpose: wallabag 為離線閱讀預先下載的文章圖片，依文章編號分開存放。
+        if_deleted: 離線閱讀時文章可能缺少圖片；能否再次下載，取決於原網站或伺服器是否仍提供圖片。
+        advice: 文章文字不在這個資料夾裡。
+      en:
+        name: wallabag Offline Article Images
+        purpose: Article images that wallabag downloads in advance for offline reading, separated by article number.
+        if_deleted: Articles may lack images when read offline. Downloading them again depends on the website or server still offering them.
+        advice: Article text is not kept in this folder.
+    sources:
+      - url: "https://github.com/wallabag/android-app/blob/76c8e84da68f8ee948059cdd9972536f2646f115/app/build.gradle#L7"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wallabag/android-app/blob/76c8e84da68f8ee948059cdd9972536f2646f115/app/src/main/java/fr/gaulupeau/apps/Poche/data/StorageHelper.java#L59-L85"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wallabag/android-app/blob/76c8e84da68f8ee948059cdd9972536f2646f115/app/src/main/java/fr/gaulupeau/apps/Poche/network/ImageCacheUtils.java#L167-L237"
+        accessed: "2026-12-30"
+
+  - id: android.oss-document-scanner.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.akylas.documentscanner"
+        - "{InternalStorage}/Android/data/com.akylas.documentscanner/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OSS Document Scanner 掃描資料
+        purpose: 文件掃描程式 OSS Document Scanner 的外部專屬資料夾，可存放掃描文件的圖片與記錄文件資訊的資料庫。
+        if_deleted: 存在這裡的掃描文件與整理資訊會消失，沒有匯出或備份時可能無法找回。
+        advice: 使用者可以改存到程式內部空間；手機有記憶卡時，資料也可能放在記憶卡上。解除安裝時，系統會一併移除這個資料夾。
+      en:
+        name: OSS Document Scanner Scan Data
+        purpose: The external app-specific folder of the OSS Document Scanner app. It can hold images of scanned documents and the database that records document details.
+        if_deleted: Scanned documents and their organization kept here disappear and may be unrecoverable without an export or backup.
+        advice: The user can switch to internal app storage, and data may be on a memory card if the phone has one. The system also removes this folder on uninstall.
+    sources:
+      - url: "https://github.com/Akylas/OSS-DocumentScanner/blob/4b46eb52f4d26dfcef57cfad8eef600b32e2fcd9/.env.ci.documentscanner#L2"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Akylas/OSS-DocumentScanner/blob/4b46eb52f4d26dfcef57cfad8eef600b32e2fcd9/app/services/documents.ts#L1034-L1070"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NativeScript/NativeScript/blob/cfc468175e8b030734b2fd3a7ddb2471a60f8720/packages/core/file-system/file-system-access.android.ts#L220-L230"
+        accessed: "2026-12-30"
+
+  - id: android.oss-document-scanner.documents
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.akylas.documentscanner/files/data"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OSS Document Scanner 文件圖片
+        purpose: OSS Document Scanner 存放每份掃描文件頁面圖片的資料夾。
+        if_deleted: 掃描頁面的圖片會消失，程式中的文件可能無法開啟；沒有匯出或備份時可能無法找回。
+        advice: 文件名稱等資訊另外記錄在上一層的資料庫檔案中，只留下其中一邊並不完整。
+      en:
+        name: OSS Document Scanner Document Images
+        purpose: Where OSS Document Scanner keeps the page images of each scanned document.
+        if_deleted: Images of scanned pages disappear and documents may no longer open in the app. They may be unrecoverable without an export or backup.
+        advice: Details such as document names are recorded separately in a database file one level up, so keeping only one of the two is incomplete.
+    sources:
+      - url: "https://github.com/Akylas/OSS-DocumentScanner/blob/4b46eb52f4d26dfcef57cfad8eef600b32e2fcd9/.env.ci.documentscanner#L2"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Akylas/OSS-DocumentScanner/blob/4b46eb52f4d26dfcef57cfad8eef600b32e2fcd9/app/services/documents.ts#L1034-L1070"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NativeScript/NativeScript/blob/cfc468175e8b030734b2fd3a7ddb2471a60f8720/packages/core/file-system/file-system-access.android.ts#L220-L230"
+        accessed: "2026-12-30"
+
+  - id: android.heliboard.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/helium314.keyboard"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: HeliBoard 外部專屬資料
+        purpose: 鍵盤輸入法 HeliBoard 的外部專屬資料夾，發生當機時會在裡面留下當機報告。
+        if_deleted: 當機報告會消失，之後回報問題時少了當時的紀錄；其他內容是否能補回，現有資料不足以判斷。
+        advice: 當機報告包含裝置與程式的診斷資訊，分享之前可以先看過內容。
+      en:
+        name: HeliBoard App-Specific External Data
+        purpose: The external app-specific folder of the HeliBoard keyboard. Crash reports are left inside when the app crashes.
+        if_deleted: Crash reports disappear, so those records are missing when reporting a problem. There is not enough information to tell whether anything else can be restored.
+        advice: Crash reports contain diagnostic details about the device and app, which can be reviewed before sharing.
+    sources:
+      - url: "https://github.com/Helium314/HeliBoard/blob/106386356f0ff5b13ab6617bca4d1cea4d9513e6/app/build.gradle.kts#L13"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Helium314/HeliBoard/blob/106386356f0ff5b13ab6617bca4d1cea4d9513e6/app/src/main/java/helium314/keyboard/latin/define/DebugFlags.kt#L64-L69"
+        accessed: "2026-12-30"
+
+  - id: android.fcitx5.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.fcitx.fcitx5.android"
+        - "{InternalStorage}/Android/data/org.fcitx.fcitx5.android/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小企鵝輸入法外部專屬資料
+        purpose: 小企鵝輸入法（Fcitx5 for Android）的外部專屬資料夾，存放使用者匯入的詞庫、碼表（按鍵與文字的對照表）、快速輸入內容與佈景主題。
+        if_deleted: 自訂詞庫、碼表、快速輸入內容與主題會消失，沒有匯出或備份時可能無法找回。
+        advice: 程式匯出使用者資料時會包含這裡的檔案。解除安裝時，系統會一併移除這個資料夾。
+      en:
+        name: Fcitx5 for Android App-Specific External Data
+        purpose: The external app-specific folder of the Fcitx5 for Android keyboard. It holds imported dictionaries, input tables that map keys to characters, quick phrases, and themes.
+        if_deleted: Custom dictionaries, input tables, quick phrases, and themes disappear and may be unrecoverable without an export or backup.
+        advice: The app includes these files when exporting user data. The system also removes this folder on uninstall.
+    sources:
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/build.gradle.kts#L16"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/src/main/java/org/fcitx/fcitx5/android/core/Fcitx.kt#L449-L457"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/src/main/java/org/fcitx/fcitx5/android/data/UserDataManager.kt#L56-L67"
+        accessed: "2026-12-30"
+
+  - id: android.fcitx5.user-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.fcitx.fcitx5.android/files/data"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小企鵝輸入法使用者資料
+        purpose: 小企鵝輸入法存放詞庫、碼表與快速輸入內容等輸入資料的資料夾。
+        if_deleted: 使用者加入的輸入資料會消失，打字時的候選字詞可能改變；沒有備份時可能無法找回。
+        advice: 程式內建的詞庫另外存放，不等於這裡的自訂內容。
+      en:
+        name: Fcitx5 for Android User Data
+        purpose: Where Fcitx5 for Android keeps input data such as dictionaries, input tables, and quick phrases.
+        if_deleted: Input data added by the user disappears and suggested words may change while typing. It may be unrecoverable without a backup.
+        advice: Dictionaries built into the app are kept separately from the custom content here.
+    sources:
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/build.gradle.kts#L16"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/src/main/java/org/fcitx/fcitx5/android/data/pinyin/PinyinDictManager.kt#L21-L23"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/src/main/java/org/fcitx/fcitx5/android/data/table/TableManager.kt#L20-L26"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/src/main/java/org/fcitx/fcitx5/android/data/quickphrase/QuickPhraseManager.kt#L21-L23"
+        accessed: "2026-12-30"
+
+  - id: android.fcitx5.dictionaries
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.fcitx.fcitx5.android/files/data/pinyin/dictionaries"
+        - "{InternalStorage}/Android/data/org.fcitx.fcitx5.android/files/data/table"
+        - "{InternalStorage}/Android/data/org.fcitx.fcitx5.android/files/data/inputmethod"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小企鵝輸入法自訂詞庫與碼表
+        purpose: 使用者匯入的拼音詞庫，以及碼表輸入法的對照表與設定檔。
+        if_deleted: 匯入的詞庫與碼表輸入法會無法使用；仍有原始檔案時可以重新匯入。
+        advice: 程式會重新建立空資料夾，但不會補回匯入的檔案。
+      en:
+        name: Fcitx5 for Android Custom Dictionaries and Tables
+        purpose: Pinyin dictionaries imported by the user, along with the mapping tables and settings files for table-based input methods.
+        if_deleted: Imported dictionaries and table-based input methods stop being available. They can be imported again if the original files still exist.
+        advice: The app creates empty folders again but does not bring back imported files.
+    sources:
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/build.gradle.kts#L16"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/src/main/java/org/fcitx/fcitx5/android/data/pinyin/PinyinDictManager.kt#L21-L23"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/src/main/java/org/fcitx/fcitx5/android/data/table/TableManager.kt#L20-L26"
+        accessed: "2026-12-30"
+
+  - id: android.fcitx5.quick-phrases
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.fcitx.fcitx5.android/files/data/data/quickphrase.d"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小企鵝輸入法快速輸入
+        purpose: 使用者自訂的快速輸入內容，也就是用簡短代碼打出常用文字的對照清單。
+        if_deleted: 自訂的常用文字與代碼會消失，沒有備份時需要重新輸入。
+        advice: 內容可能包含使用者自己填入的個人文字，例如地址或常用回覆。
+      en:
+        name: Fcitx5 for Android Quick Phrases
+        purpose: Quick phrases customized by the user, which are lists that turn short codes into frequently used text.
+        if_deleted: Custom phrases and codes disappear and must be entered again without a backup.
+        advice: The content may include personal text entered by the user, such as an address or common replies.
+    sources:
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/build.gradle.kts#L16"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/src/main/java/org/fcitx/fcitx5/android/data/quickphrase/QuickPhraseManager.kt#L21-L23"
+        accessed: "2026-12-30"
+
+  - id: android.fcitx5.themes
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.fcitx.fcitx5.android/files/theme"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小企鵝輸入法自訂主題
+        purpose: 使用者建立或匯入的鍵盤佈景主題，包括背景圖片與配色設定。
+        if_deleted: 自訂主題與背景圖片會消失，鍵盤可能改回其他外觀。
+        advice: 這裡只影響鍵盤外觀，與詞庫和輸入內容分開存放。
+      en:
+        name: Fcitx5 for Android Custom Themes
+        purpose: Keyboard themes created or imported by the user, including background images and color settings.
+        if_deleted: Custom themes and background images disappear, and the keyboard may return to another appearance.
+        advice: This affects only the keyboard's appearance and is separate from dictionaries and phrases.
+    sources:
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/build.gradle.kts#L16"
+        accessed: "2026-12-30"
+      - url: "https://github.com/fcitx5-android/fcitx5-android/blob/c73128f4bb2e6716d171800f894ac797d44596d6/app/src/main/java/org/fcitx/fcitx5/android/data/theme/ThemeFilesManager.kt#L21-L34"
+        accessed: "2026-12-30"
+
+  - id: android.opentracks.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/de.dennisguse.opentracks"
+        - "{InternalStorage}/Android/data/de.dennisguse.opentracks.playstore"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenTracks 外部專屬資料
+        purpose: 運動軌跡記錄程式 OpenTracks 的外部專屬資料夾，裡面有使用者在軌跡標記點加入的照片。
+        if_deleted: 標記點照片會消失，沒有匯出或其他副本時可能無法找回。
+        advice: 解除安裝時，系統會一併移除這個資料夾。
+      en:
+        name: OpenTracks App-Specific External Data
+        purpose: The external app-specific folder of the OpenTracks activity tracker. It holds photos the user added to markers along a track.
+        if_deleted: Marker photos disappear and may be unrecoverable without an export or another copy.
+        advice: The system also removes this folder on uninstall.
+    sources:
+      - url: "https://github.com/OpenTracksApp/OpenTracks/blob/3c23a9f5400c7b5b914a221469d76cc019a18296/build.gradle#L94-L113"
+        accessed: "2026-12-30"
+      - url: "https://github.com/OpenTracksApp/OpenTracks/blob/3c23a9f5400c7b5b914a221469d76cc019a18296/src/main/java/de/dennisguse/opentracks/util/FileUtils.java#L57-L65"
+        accessed: "2026-12-30"
+
+  - id: android.opentracks.marker-photos
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/de.dennisguse.opentracks/files/Pictures"
+        - "{InternalStorage}/Android/data/de.dennisguse.opentracks.playstore/files/Pictures"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenTracks 標記點照片
+        purpose: OpenTracks 依每筆軌跡分開存放標記點照片的資料夾，子資料夾名稱是軌跡編號。
+        if_deleted: 軌跡標記點的照片會消失，沒有匯出或其他副本時可能無法找回。
+        advice: 在程式中移除一筆軌跡時，對應的照片資料夾也會一起移除。
+      en:
+        name: OpenTracks Marker Photos
+        purpose: Where OpenTracks keeps marker photos, separated by track. Each subfolder is named after the track's number.
+        if_deleted: Photos on track markers disappear and may be unrecoverable without an export or another copy.
+        advice: When a track is removed in the app, its photo folder is removed too.
+    sources:
+      - url: "https://github.com/OpenTracksApp/OpenTracks/blob/3c23a9f5400c7b5b914a221469d76cc019a18296/build.gradle#L94-L113"
+        accessed: "2026-12-30"
+      - url: "https://github.com/OpenTracksApp/OpenTracks/blob/3c23a9f5400c7b5b914a221469d76cc019a18296/src/main/java/de/dennisguse/opentracks/util/FileUtils.java#L57-L65"
+        accessed: "2026-12-30"
+      - url: "https://github.com/OpenTracksApp/OpenTracks/blob/3c23a9f5400c7b5b914a221469d76cc019a18296/src/main/java/de/dennisguse/opentracks/data/ContentProviderUtils.java#L182-L198"
+        accessed: "2026-12-30"
+
+  - id: android.runnerup.exports
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Documents/RunnerUp"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RunnerUp 匯出的運動紀錄
+        purpose: 跑步記錄程式 RunnerUp 開啟匯出到檔案的功能後，預設存放運動紀錄檔的資料夾。
+        if_deleted: 已匯出的紀錄檔會消失；程式內若仍保有該次運動，可能可以再次匯出。
+        advice: 使用者可以改用其他資料夾名稱。紀錄檔可能包含路線位置，分享之前值得留意。
+      en:
+        name: RunnerUp Exported Activities
+        purpose: The default folder for activity files once the export-to-file feature is turned on in the RunnerUp running tracker.
+        if_deleted: Exported files disappear. They may be exported again if the app still has the activity.
+        advice: The user can choose another folder name. The files may contain route locations, which matters before sharing them.
+    sources:
+      - url: "https://github.com/jonasoreland/runnerup/blob/9ae289ff22ea257b971c9aad9699d900f887a2da/build.gradle#L85-L90"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jonasoreland/runnerup/blob/9ae289ff22ea257b971c9aad9699d900f887a2da/app/src/main/org/runnerup/export/SyncManager.java#L517-L527"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jonasoreland/runnerup/blob/9ae289ff22ea257b971c9aad9699d900f887a2da/app/src/main/org/runnerup/export/FileSynchronizer.java#L242-L263"
+        accessed: "2026-12-30"
+
+  - id: android.runnerup.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.runnerup"
+        - "{InternalStorage}/Android/data/org.runnerup.free"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RunnerUp 外部專屬資料
+        purpose: RunnerUp 的外部專屬資料夾，分享運動紀錄時用來產生暫時的軌跡檔案。
+        if_deleted: 尚未送出的分享檔案會失效；其他內容是否能補回，現有資料不足以判斷。
+        advice: 選擇匯出到檔案的運動紀錄，預設另外放在 Documents 資料夾內。
+      en:
+        name: RunnerUp App-Specific External Data
+        purpose: RunnerUp's external app-specific folder, used to create temporary track files when sharing an activity.
+        if_deleted: Shared files not yet sent stop working. There is not enough information to tell whether anything else can be restored.
+        advice: Activities exported to files are kept separately, in the Documents folder by default.
+    sources:
+      - url: "https://github.com/jonasoreland/runnerup/blob/9ae289ff22ea257b971c9aad9699d900f887a2da/build.gradle#L85-L90"
+        accessed: "2026-12-30"
+      - url: "https://github.com/jonasoreland/runnerup/blob/9ae289ff22ea257b971c9aad9699d900f887a2da/app/src/main/org/runnerup/content/ActivityProvider.java#L77-L107"
+        accessed: "2026-12-30"
+
+  - id: android.kiwix.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.kiwix.kiwixmobile"
+        - "{InternalStorage}/Android/data/org.kiwix.kiwixmobile.standalone"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kiwix 外部專屬資料
+        purpose: 離線百科閱讀器 Kiwix 的外部專屬資料夾，存放書籤、使用者寫下的筆記與離線書庫清單。
+        if_deleted: 書籤與筆記會消失，沒有匯出或備份時可能無法找回。
+        advice: 離線百科檔案通常另外放在 Android/media 內。解除安裝時，系統會一併移除這個資料夾。
+      en:
+        name: Kiwix App-Specific External Data
+        purpose: The external app-specific folder of the Kiwix offline encyclopedia reader. It holds bookmarks, notes written by the user, and the offline library list.
+        if_deleted: Bookmarks and notes disappear and may be unrecoverable without an export or backup.
+        advice: Offline encyclopedia files are normally kept separately under Android/media. The system also removes this folder on uninstall.
+    sources:
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/app/build.gradle.kts#L59-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/utils/StorageUtils.kt#L32-L33"
+        accessed: "2026-12-30"
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/dao/LibkiwixBookmarks.kt#L94-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/dao/LibkiwixBookOnDisk.kt#L251-L262"
+        accessed: "2026-12-30"
+
+  - id: android.kiwix.bookmarks
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.kiwix.kiwixmobile/files/Bookmarks"
+        - "{InternalStorage}/Android/data/org.kiwix.kiwixmobile.standalone/files/Bookmarks"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kiwix 書籤
+        purpose: Kiwix 存放使用者書籤清單的資料夾。
+        if_deleted: 書籤會消失；先前匯出過的書籤檔可以用來還原。
+        advice: 程式會重新建立空的清單檔，但不會補回原本的書籤。
+      en:
+        name: Kiwix Bookmarks
+        purpose: Where Kiwix keeps the user's list of bookmarks.
+        if_deleted: Bookmarks disappear. A bookmark file exported earlier can be used to restore them.
+        advice: The app creates empty list files again but does not bring back the original bookmarks.
+    sources:
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/app/build.gradle.kts#L59-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/dao/LibkiwixBookmarks.kt#L94-L108"
+        accessed: "2026-12-30"
+
+  - id: android.kiwix.notes
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.kiwix.kiwixmobile/files/Kiwix/Notes"
+        - "{InternalStorage}/Android/data/org.kiwix.kiwixmobile.standalone/files/Kiwix/Notes"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kiwix 文章筆記
+        purpose: 使用者在 Kiwix 閱讀文章時寫下的筆記，依離線書籍分開存放。
+        if_deleted: 寫下的筆記會消失，沒有其他副本時可能無法找回。
+        advice: 筆記與離線百科檔案分開存放，重新下載百科檔案不會帶回筆記。
+      en:
+        name: Kiwix Article Notes
+        purpose: Notes the user wrote while reading articles in Kiwix, separated by offline book.
+        if_deleted: Written notes disappear and may be unrecoverable without another copy.
+        advice: Notes are separate from the offline encyclopedia files, so downloading those files again does not bring back notes.
+    sources:
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/app/build.gradle.kts#L59-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/utils/StorageUtils.kt#L32-L33"
+        accessed: "2026-12-30"
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/main/note/helper/NoteMetadataFactory.kt#L61"
+        accessed: "2026-12-30"
+
+  - id: android.kiwix.library-list
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.kiwix.kiwixmobile/files/ZIMFiles"
+        - "{InternalStorage}/Android/data/org.kiwix.kiwixmobile.standalone/files/ZIMFiles"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kiwix 離線書庫清單
+        purpose: Kiwix 記錄手機上有哪些離線百科檔案的清單資料夾，內容是一份書庫清單檔。
+        if_deleted: 程式中的離線書籍可能暫時不顯示；清單能否完整重建，現有資料不足以判斷。
+        advice: 名稱雖然是 ZIMFiles（ZIM 是離線百科的檔案格式），百科檔案本身通常不在這裡。
+      en:
+        name: Kiwix Offline Library List
+        purpose: Where Kiwix keeps the list of offline encyclopedia files on the phone, as a library list file.
+        if_deleted: Offline books may not appear in the app for a while. There is not enough information to tell whether the list can be fully rebuilt.
+        advice: Despite the name ZIMFiles, after the ZIM format used for offline encyclopedias, the encyclopedia files themselves are normally not here.
+    sources:
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/app/build.gradle.kts#L59-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/dao/LibkiwixBookOnDisk.kt#L251-L262"
+        accessed: "2026-12-30"
+
+  - id: android.kiwix.library-files
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Kiwix"
+        - "{InternalStorage}/Android/media/org.kiwix.kiwixmobile"
+        - "{InternalStorage}/Android/media/org.kiwix.kiwixmobile.standalone"
+        - "{InternalStorage}/Android/media/org.kiwix.kiwixmobile/Kiwix"
+        - "{InternalStorage}/Android/media/org.kiwix.kiwixmobile.standalone/Kiwix"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kiwix 離線百科檔案
+        purpose: Kiwix 預設存放離線百科檔案的位置，也可能有使用者從文章中儲存的檔案。Android 9 以下放在儲存空間最上層，較新的版本放在 Android/media 內。
+        if_deleted: 離線百科會無法閱讀。官方仍提供時可重新下載，但檔案可能很大；使用者另外存下的檔案不一定找得回來。
+        advice: 百科檔案的副檔名通常是 zim。使用者可以改用其他儲存位置。
+      en:
+        name: Kiwix Offline Encyclopedia Files
+        purpose: The default location for Kiwix offline encyclopedia files. Files the user saved from articles may also be here. Android 9 and earlier use the top of storage, while newer versions use Android/media.
+        if_deleted: Offline encyclopedias can no longer be read. They can be downloaded again while still offered, though they may be large. Other files the user saved may not be recoverable.
+        advice: Encyclopedia files usually end in zim. The user can choose another storage location.
+    sources:
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/app/build.gradle.kts#L59-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/utils/datastore/KiwixDataStore.kt#L480-L495"
+        accessed: "2026-12-30"
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/downloader/model/DownloadRequest.kt#L29-L30"
+        accessed: "2026-12-30"
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/utils/files/FileUtils.kt#L691-L705"
+        accessed: "2026-12-30"
+
+  - id: android.kiwix.bookmark-exports
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/org.kiwix"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kiwix 匯出的書籤
+        purpose: 使用者在 Kiwix 中匯出書籤時，存放書籤檔的資料夾。
+        if_deleted: 已匯出的書籤檔會消失，無法再用它們還原當時的書籤。
+        advice: 這裡是匯出的副本，程式目前使用的書籤存放在另一個資料夾。
+      en:
+        name: Kiwix Exported Bookmarks
+        purpose: Where bookmark files are saved when the user exports bookmarks in Kiwix.
+        if_deleted: Exported bookmark files disappear and can no longer restore the bookmarks from that time.
+        advice: These are exported copies. The bookmarks currently used by the app are kept in another folder.
+    sources:
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/utils/files/FileUtils.kt#L67-L69"
+        accessed: "2026-12-30"
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/dao/LibkiwixBookmarks.kt#L468-L484"
+        accessed: "2026-12-30"
+
+  - id: android.kiwix.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Kiwix"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kiwix 儲存的圖片
+        purpose: 使用者在 Kiwix 閱讀文章時選擇儲存的圖片。
+        if_deleted: 已儲存的圖片會從手機與相簿中消失；離線百科檔案仍在時，可能可以再次儲存。
+        advice: 這些是使用者另外存出的圖片，與離線百科檔案分開。
+      en:
+        name: Kiwix Saved Pictures
+        purpose: Images the user chose to save while reading articles in Kiwix.
+        if_deleted: Saved images disappear from the phone and gallery apps. They may be saved again if the offline encyclopedia file is still present.
+        advice: The user saved these images separately from the offline encyclopedia files.
+    sources:
+      - url: "https://github.com/kiwix/kiwix-android/blob/ce341f9a65a7317928ad216bd614d077c10d2647/core/src/main/java/org/kiwix/kiwixmobile/core/utils/files/FileUtils.kt#L865-L878"
+        accessed: "2026-12-30"
+
+  - id: android.conversations.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/Conversations"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Conversations 下載與備份
+        purpose: 聊天程式 Conversations 在 Download 內的資料夾，存放聊天備份；開啟共用儲存設定時，也會存放收到的一般檔案。
+        if_deleted: 聊天備份與存在這裡的檔案會消失，沒有其他副本時可能無法找回。
+        advice: 使用者可以另外指定備份位置，因此備份不一定都在這裡。
+      en:
+        name: Conversations Downloads and Backups
+        purpose: The folder of the Conversations chat app inside Download. It holds chat backups, and also general files received when the shared storage setting is on.
+        if_deleted: Chat backups and files kept here disappear and may be unrecoverable without another copy.
+        advice: The user can choose another backup location, so backups are not necessarily all here.
+    sources:
+      - url: "https://codeberg.org/iNPUTmice/Conversations/src/commit/edb9f06b67c8e70cfbf61b84ac56966202e885ef/build.gradle#L115-L118"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/iNPUTmice/Conversations/src/commit/edb9f06b67c8e70cfbf61b84ac56966202e885ef/src/main/java/eu/siacs/conversations/persistance/FileBackend.java#L141-L153"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/iNPUTmice/Conversations/src/commit/edb9f06b67c8e70cfbf61b84ac56966202e885ef/src/main/java/eu/siacs/conversations/persistance/FileBackend.java#L849-L885"
+        accessed: "2026-12-30"
+
+  - id: android.conversations.backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/Conversations/Backup"
+        - "{InternalStorage}/Conversations/Backup"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Conversations 聊天備份
+        purpose: Conversations 存放帳號與聊天紀錄備份檔的資料夾；儲存空間最上層的同名位置是較舊版本使用的。
+        if_deleted: 既有的備份會消失，更換手機或重新安裝後無法再用它們還原聊天紀錄。
+        advice: 備份與原始資料在同一支手機上，手機遺失或損壞時可能一起不見。
+      en:
+        name: Conversations Chat Backups
+        purpose: Where Conversations keeps backup files of accounts and chat history. The location of the same name at the top of storage was used by older versions.
+        if_deleted: Existing backups disappear and can no longer restore chat history after changing phones or reinstalling.
+        advice: Backups are on the same phone as the original data, so both may be lost if the phone is lost or damaged.
+    sources:
+      - url: "https://codeberg.org/iNPUTmice/Conversations/src/commit/edb9f06b67c8e70cfbf61b84ac56966202e885ef/build.gradle#L115-L118"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/iNPUTmice/Conversations/src/commit/edb9f06b67c8e70cfbf61b84ac56966202e885ef/src/main/java/eu/siacs/conversations/persistance/FileBackend.java#L141-L153"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/iNPUTmice/Conversations/src/commit/edb9f06b67c8e70cfbf61b84ac56966202e885ef/src/main/java/eu/siacs/conversations/utils/BackupFile.java#L124-L133"
+        accessed: "2026-12-30"
+
+  - id: android.conversations.legacy-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Conversations"
+        - "{InternalStorage}/Conversations/Media"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Conversations 舊版資料夾
+        purpose: 較舊版本的 Conversations 在儲存空間最上層使用的資料夾，可能留有聊天圖片、影片、檔案與備份。
+        if_deleted: 舊聊天中的媒體檔案與備份會消失，沒有其他副本時可能無法找回。
+        advice: 新版改用其他位置，但舊訊息的附件仍可能放在這裡。
+      en:
+        name: Conversations Legacy Folder
+        purpose: The folder older versions of Conversations used at the top of storage. Chat pictures, videos, files, and backups may remain inside.
+        if_deleted: Media files and backups from older chats disappear and may be unrecoverable without another copy.
+        advice: Newer versions use other locations, but attachments of old messages may still be here.
+    sources:
+      - url: "https://codeberg.org/iNPUTmice/Conversations/src/commit/edb9f06b67c8e70cfbf61b84ac56966202e885ef/build.gradle#L115-L118"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/iNPUTmice/Conversations/src/commit/edb9f06b67c8e70cfbf61b84ac56966202e885ef/src/main/java/eu/siacs/conversations/persistance/FileBackend.java#L141-L153"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/iNPUTmice/Conversations/src/commit/edb9f06b67c8e70cfbf61b84ac56966202e885ef/src/main/java/eu/siacs/conversations/persistance/DatabaseBackend.java#L848-L870"
+        accessed: "2026-12-30"
+
+  - id: android.conversations.saved-media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Conversations"
+        - "{InternalStorage}/DCIM/Conversations"
+        - "{InternalStorage}/Movies/Conversations"
+        - "{InternalStorage}/Documents/Conversations"
+        - "{InternalStorage}/Audiobooks/Conversations"
+        - "{InternalStorage}/Recordings/Conversations"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Conversations 聊天媒體
+        purpose: 開啟共用儲存設定後，Conversations 依類型存放聊天圖片、影片、文件與錄音的資料夾。
+        if_deleted: 聊天中的圖片、影片、文件或錄音會消失，伺服器已不保留時可能無法找回。
+        advice: 這項設定預設關閉，此時附件存放在程式內部空間，這些資料夾可能不存在。
+      en:
+        name: Conversations Chat Media
+        purpose: Folders where Conversations keeps chat pictures, videos, documents, and recordings by type once the shared storage setting is on.
+        if_deleted: Pictures, videos, documents, or recordings from chats disappear and may be unrecoverable once the server no longer keeps them.
+        advice: This setting is off by default. Attachments are then kept in internal app storage and these folders may not exist.
+    sources:
+      - url: "https://codeberg.org/iNPUTmice/Conversations/src/commit/edb9f06b67c8e70cfbf61b84ac56966202e885ef/build.gradle#L115-L118"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/iNPUTmice/Conversations/src/commit/edb9f06b67c8e70cfbf61b84ac56966202e885ef/src/main/java/eu/siacs/conversations/persistance/FileBackend.java#L849-L885"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/iNPUTmice/Conversations/src/commit/edb9f06b67c8e70cfbf61b84ac56966202e885ef/src/main/res/values/defaults.xml#L52"
+        accessed: "2026-12-30"
+
+  - id: android.nekogram.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/tw.nekomimi.nekogram"
+        - "{InternalStorage}/Android/data/tw.nekomimi.nekogram/files/Telegram"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nekogram 外部專屬資料
+        purpose: Nekogram（Telegram 的第三方版本）的外部專屬資料夾，聊天中下載的圖片、影片、語音與文件會放在裡面的 Telegram 子資料夾。
+        if_deleted: 已下載到手機的聊天媒體會消失。仍在雲端聊天中的內容可能可以重新下載，已移除或只存在本機的內容則不一定。
+        advice: 解除安裝時，系統會一併移除這個資料夾。另外儲存到相簿的圖片與影片不在這裡。
+      en:
+        name: Nekogram App-Specific External Data
+        purpose: The external app-specific folder of Nekogram, a third-party version of Telegram. Pictures, videos, voice messages, and documents downloaded from chats are kept in the Telegram subfolder inside.
+        if_deleted: Chat media already on the phone disappears. Content still in cloud chats may be downloadable again, but removed or device-only content may not be.
+        advice: The system also removes this folder on uninstall. Pictures and videos saved to the gallery are kept elsewhere.
+    sources:
+      - url: "https://github.com/Nekogram/Nekogram/blob/059479b0b19ef918c000246a928ffd04ee9a2188/gradle.properties#L23"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Nekogram/Nekogram/blob/059479b0b19ef918c000246a928ffd04ee9a2188/TMessagesProj/src/main/java/org/telegram/messenger/SharedConfig.java#L1569-L1589"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Nekogram/Nekogram/blob/059479b0b19ef918c000246a928ffd04ee9a2188/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java#L2501-L2583"
+        accessed: "2026-12-30"
+
+  - id: android.nekogram.media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/tw.nekomimi.nekogram"
+        - "{InternalStorage}/Android/media/tw.nekomimi.nekogram/Nekogram"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nekogram 公開媒體
+        purpose: Nekogram 在 Android 11 以上使用的外部媒體資料夾，存放可讓相簿等程式看到的聊天圖片與影片。
+        if_deleted: 這裡的聊天圖片與影片會消失。仍在雲端聊天中的內容可能可以重新下載，其他內容則不一定。
+        advice: 這裡與使用者手動儲存到 Pictures 或 Movies 的檔案是分開的。
+      en:
+        name: Nekogram Public Media
+        purpose: The external media folder Nekogram uses on Android 11 and later for chat pictures and videos that gallery and other apps can see.
+        if_deleted: Chat pictures and videos here disappear. Content still in cloud chats may be downloadable again, but other content may not be.
+        advice: This is separate from files the user saved to Pictures or Movies by hand.
+    sources:
+      - url: "https://github.com/Nekogram/Nekogram/blob/059479b0b19ef918c000246a928ffd04ee9a2188/gradle.properties#L23"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Nekogram/Nekogram/blob/059479b0b19ef918c000246a928ffd04ee9a2188/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java#L2488-L2499"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Nekogram/Nekogram/blob/059479b0b19ef918c000246a928ffd04ee9a2188/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java#L2584-L2610"
+        accessed: "2026-12-30"
+
+  - id: android.nekogram.saved-media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Nekogram"
+        - "{InternalStorage}/Movies/Nekogram"
+        - "{InternalStorage}/Music/Nekogram"
+        - "{InternalStorage}/Download/Nekogram"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nekogram 儲存的檔案
+        purpose: 使用者從 Nekogram 聊天中另外儲存圖片、影片、音樂或檔案時使用的資料夾，依類型分開存放。
+        if_deleted: 已儲存的檔案會從手機中消失，原訊息已不在時可能無法找回。
+        advice: 這些是獨立存出的檔案，和 Nekogram 自己保存的聊天媒體分開。
+      en:
+        name: Files Saved from Nekogram
+        purpose: Folders used when the user saves pictures, videos, music, or files from Nekogram chats, separated by type.
+        if_deleted: Saved files disappear from the phone and may be unrecoverable if the original message is gone.
+        advice: These are separately saved files, apart from the chat media Nekogram keeps for itself.
+    sources:
+      - url: "https://github.com/Nekogram/Nekogram/blob/059479b0b19ef918c000246a928ffd04ee9a2188/gradle.properties#L23"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Nekogram/Nekogram/blob/059479b0b19ef918c000246a928ffd04ee9a2188/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java#L6331-L6364"
+        accessed: "2026-12-30"
+
+  - id: android.molly.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/im.molly.app"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Molly 外部專屬資料
+        purpose: Molly（Signal 的第三方版本）的外部專屬資料夾，可能有下載的更新安裝檔，以及匯出聊天時的暫存檔。
+        if_deleted: 尚未完成的更新或聊天匯出可能需要重做；其他內容是否能補回，現有資料不足以判斷。
+        advice: 使用者另外儲存的附件不在這裡。解除安裝時，系統會一併移除這個資料夾。
+      en:
+        name: Molly App-Specific External Data
+        purpose: The external app-specific folder of Molly, a third-party version of Signal. It may contain a downloaded update installer and temporary files made while exporting chats.
+        if_deleted: An unfinished update or chat export may have to be repeated. There is not enough information to tell whether anything else can be restored.
+        advice: Attachments saved separately by the user are not here. The system also removes this folder on uninstall.
+    sources:
+      - url: "https://github.com/mollyim/mollyim-android/blob/9b9e63b194abe07bd74bc6dcedda6e90f4512146/app/gradle.properties#L2-L4"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mollyim/mollyim-android/blob/9b9e63b194abe07bd74bc6dcedda6e90f4512146/app/src/main/java/org/thoughtcrime/securesms/jobs/ApkUpdateJob.kt#L178-L225"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mollyim/mollyim-android/blob/9b9e63b194abe07bd74bc6dcedda6e90f4512146/app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ConversationViewModel.kt#L824"
+        accessed: "2026-12-30"
+
+  - id: android.molly.backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Molly"
+        - "{InternalStorage}/Molly/Backups"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Molly 聊天備份
+        purpose: Molly 直接寫入共享儲存空間時，存放本機聊天備份的資料夾。
+        if_deleted: 既有的聊天備份會消失，更換手機或重新安裝後無法再用它們還原訊息。
+        advice: 備份位置也可能由使用者自行挑選，因此備份可能在別處。
+      en:
+        name: Molly Chat Backups
+        purpose: The folder for Molly's local chat backups when the app writes directly to shared storage.
+        if_deleted: Existing chat backups disappear and can no longer restore messages after changing phones or reinstalling.
+        advice: The backup location may also be chosen by the user, so backups may be elsewhere.
+    sources:
+      - url: "https://github.com/mollyim/mollyim-android/blob/9b9e63b194abe07bd74bc6dcedda6e90f4512146/app/gradle.properties#L2-L4"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mollyim/mollyim-android/blob/9b9e63b194abe07bd74bc6dcedda6e90f4512146/core/ui/src/main/java/org/signal/core/ui/util/StorageUtil.java#L29-L52"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mollyim/mollyim-android/blob/9b9e63b194abe07bd74bc6dcedda6e90f4512146/app/src/main/java/org/thoughtcrime/securesms/util/BackupUtil.java#L220-L222"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mollyim/mollyim-android/blob/9b9e63b194abe07bd74bc6dcedda6e90f4512146/app/build.gradle.kts#L182"
+        accessed: "2026-12-30"
+
+  - id: android.molly.saved-media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Molly"
+        - "{InternalStorage}/Movies/Molly"
+        - "{InternalStorage}/Music/Molly"
+        - "{InternalStorage}/Download/Molly"
+        - "{InternalStorage}/Documents/Molly"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Molly 儲存的附件
+        purpose: 使用者從 Molly 聊天中另外儲存附件時使用的資料夾，依圖片、影片、音訊與其他檔案分開存放。
+        if_deleted: 已儲存的附件會從手機中消失，聊天中的原附件已不在時可能無法找回。
+        advice: 這些檔案放在公開資料夾，其他有權限的程式也可能看得到。
+      en:
+        name: Attachments Saved from Molly
+        purpose: Folders used when the user saves attachments from Molly chats, separated into pictures, videos, audio, and other files.
+        if_deleted: Saved attachments disappear from the phone and may be unrecoverable if the original in the chat is gone.
+        advice: These files are in public folders, so other apps with permission may be able to see them.
+    sources:
+      - url: "https://github.com/mollyim/mollyim-android/blob/9b9e63b194abe07bd74bc6dcedda6e90f4512146/app/gradle.properties#L2-L4"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mollyim/mollyim-android/blob/9b9e63b194abe07bd74bc6dcedda6e90f4512146/app/build.gradle.kts#L177"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mollyim/mollyim-android/blob/9b9e63b194abe07bd74bc6dcedda6e90f4512146/app/src/main/java/org/thoughtcrime/securesms/util/SaveAttachmentUtil.kt#L165-L173"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mollyim/mollyim-android/blob/9b9e63b194abe07bd74bc6dcedda6e90f4512146/app/src/main/java/org/thoughtcrime/securesms/util/SaveAttachmentUtil.kt#L233-L242"
+        accessed: "2026-12-30"
+
+  - id: android.infinity-reddit.saved-media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Infinity"
+        - "{InternalStorage}/Movies/Infinity"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Infinity 儲存的圖片與影片
+        purpose: 使用者在 Reddit 閱讀程式 Infinity 中下載圖片與影片時的預設資料夾，也可能依討論版再分子資料夾。
+        if_deleted: 已下載的圖片與影片會消失；原貼文已移除時可能無法再次下載。
+        advice: 使用者可以在設定中改用其他下載位置。
+      en:
+        name: Infinity Saved Pictures and Videos
+        purpose: The default folders for pictures and videos downloaded in Infinity, a Reddit reader. They may be divided further by community.
+        if_deleted: Downloaded pictures and videos disappear and may not be downloadable again if the original post was removed.
+        advice: The user can choose other download locations in settings.
+    sources:
+      - url: "https://github.com/Docile-Alligator/Infinity-For-Reddit/blob/3e7b019a70b0d35813fbecb1b29e8c3f4b0d25a4/app/build.gradle#L11"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Docile-Alligator/Infinity-For-Reddit/blob/3e7b019a70b0d35813fbecb1b29e8c3f4b0d25a4/app/src/main/java/ml/docilealligator/infinityforreddit/services/DownloadMediaService.java#L604-L624"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Docile-Alligator/Infinity-For-Reddit/blob/3e7b019a70b0d35813fbecb1b29e8c3f4b0d25a4/app/src/main/java/ml/docilealligator/infinityforreddit/services/DownloadRedditVideoService.java#L219-L236"
+        accessed: "2026-12-30"
+
+  - id: android.infinity-reddit.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/ml.docilealligator.infinityforreddit"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Infinity 外部專屬資料
+        purpose: Infinity 的外部專屬資料夾，可存放使用者匯入的字型，以及處理影片與發文圖片時的暫存檔。
+        if_deleted: 匯入的字型會消失，文字可能改用其他字型；進行中的下載或發文可能需要重做。
+        advice: 解除安裝時，系統會一併移除這個資料夾。下載完成的圖片與影片預設另外存放。
+      en:
+        name: Infinity App-Specific External Data
+        purpose: Infinity's external app-specific folder. It can hold fonts imported by the user and temporary files made while processing videos and images for posts.
+        if_deleted: Imported fonts disappear and text may use another font. Downloads or posts in progress may have to be repeated.
+        advice: The system also removes this folder on uninstall. Finished pictures and videos are kept elsewhere by default.
+    sources:
+      - url: "https://github.com/Docile-Alligator/Infinity-For-Reddit/blob/3e7b019a70b0d35813fbecb1b29e8c3f4b0d25a4/app/build.gradle#L11"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Docile-Alligator/Infinity-For-Reddit/blob/3e7b019a70b0d35813fbecb1b29e8c3f4b0d25a4/app/src/main/java/ml/docilealligator/infinityforreddit/settings/FontPreferenceFragment.java#L180-L200"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Docile-Alligator/Infinity-For-Reddit/blob/3e7b019a70b0d35813fbecb1b29e8c3f4b0d25a4/app/src/main/java/ml/docilealligator/infinityforreddit/utils/Utils.java#L601-L618"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Docile-Alligator/Infinity-For-Reddit/blob/3e7b019a70b0d35813fbecb1b29e8c3f4b0d25a4/app/src/main/java/ml/docilealligator/infinityforreddit/activities/PostImageActivity.java#L355"
+        accessed: "2026-12-30"
+
+  - id: android.infinity-reddit.fonts
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/ml.docilealligator.infinityforreddit/files/fonts"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Infinity 自訂字型
+        purpose: 使用者匯入 Infinity 的字型檔副本，用於介面、標題與內文。
+        if_deleted: 自訂字型會消失，文字可能改用其他字型；仍有原始字型檔時可以重新匯入。
+        advice: 這裡只影響文字外觀，不包含貼文或帳號資料。
+      en:
+        name: Infinity Custom Fonts
+        purpose: Copies of font files the user imported into Infinity for the interface, titles, and body text.
+        if_deleted: Custom fonts disappear and text may use another font. They can be imported again if the original font files still exist.
+        advice: This affects only how text looks and does not contain posts or account data.
+    sources:
+      - url: "https://github.com/Docile-Alligator/Infinity-For-Reddit/blob/3e7b019a70b0d35813fbecb1b29e8c3f4b0d25a4/app/build.gradle#L11"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Docile-Alligator/Infinity-For-Reddit/blob/3e7b019a70b0d35813fbecb1b29e8c3f4b0d25a4/app/src/main/java/ml/docilealligator/infinityforreddit/settings/FontPreferenceFragment.java#L180-L200"
+        accessed: "2026-12-30"
+
+  - id: android.redreader.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.quantumbadger.redreader"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RedReader 外部專屬資料
+        purpose: Reddit 閱讀程式 RedReader 的外部專屬資料夾，預設用來暫存瀏覽過的貼文清單、縮圖與圖片。
+        if_deleted: 暫存內容會消失，瀏覽時可能需要重新下載；已被移除的貼文或圖片則可能無法再看到。
+        advice: 使用者可以在設定中更改暫存位置。另外儲存的圖片不在這裡。
+      en:
+        name: RedReader App-Specific External Data
+        purpose: The external app-specific folder of the RedReader Reddit app. By default it temporarily keeps viewed post lists, thumbnails, and images.
+        if_deleted: Temporary content disappears and may have to be downloaded again while browsing. Posts or images that were removed may no longer be viewable.
+        advice: The user can change the temporary storage location in settings. Images saved separately are not here.
+    sources:
+      - url: "https://github.com/QuantumBadger/RedReader/blob/3a1ab4f32a763155c49fa233cd1314173abd22d9/build.gradle.kts#L81"
+        accessed: "2026-12-30"
+      - url: "https://github.com/QuantumBadger/RedReader/blob/3a1ab4f32a763155c49fa233cd1314173abd22d9/src/main/java/org/quantumbadger/redreader/common/PrefsUtility.java#L1365-L1373"
+        accessed: "2026-12-30"
+      - url: "https://github.com/QuantumBadger/RedReader/blob/3a1ab4f32a763155c49fa233cd1314173abd22d9/src/main/java/org/quantumbadger/redreader/cache/CacheManager.java#L167-L200"
+        accessed: "2026-12-30"
+
+  - id: android.jerboa.saved-media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Jerboa"
+        - "{InternalStorage}/Movies/Jerboa"
+        - "{InternalStorage}/Download/Jerboa"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Jerboa 儲存的媒體
+        purpose: 使用者在 Lemmy（類似論壇的社群網路）閱讀程式 Jerboa 中儲存圖片、影片與檔案時使用的資料夾，依類型分開存放。
+        if_deleted: 已儲存的圖片、影片與檔案會消失，原貼文已移除時可能無法找回。
+        advice: 這些是使用者主動存下的檔案，與瀏覽時的暫存內容分開。
+      en:
+        name: Jerboa Saved Media
+        purpose: Folders used when the user saves pictures, videos, and files in Jerboa, an app for the forum-like social network Lemmy. They are separated by type.
+        if_deleted: Saved pictures, videos, and files disappear and may be unrecoverable if the original post was removed.
+        advice: The user saved these files on purpose. They are separate from temporary browsing content.
+    sources:
+      - url: "https://github.com/LemmyNet/jerboa/blob/db3392d9fda233c87c1516aeb1dfd05c4565b012/app/build.gradle.kts#L39"
+        accessed: "2026-12-30"
+      - url: "https://github.com/LemmyNet/jerboa/blob/db3392d9fda233c87c1516aeb1dfd05c4565b012/app/src/main/java/com/jerboa/feat/UserActions.kt#L271-L287"
+        accessed: "2026-12-30"
+      - url: "https://github.com/LemmyNet/jerboa/blob/db3392d9fda233c87c1516aeb1dfd05c4565b012/app/src/main/java/com/jerboa/feat/UserActions.kt#L332-L337"
+        accessed: "2026-12-30"
+
+  - id: android.delta-chat.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/chat.delta"
+        - "{InternalStorage}/Android/data/com.b44t.messenger"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Delta Chat 外部專屬資料
+        purpose: 以電子郵件技術傳訊的聊天程式 Delta Chat 的外部專屬資料夾，可能有下載的更新安裝檔與準備分享的記錄檔。
+        if_deleted: 尚未完成的更新可能需要重新下載；其他內容是否能補回，現有資料不足以判斷。
+        advice: 不同發行版本使用不同的資料夾名稱。使用者另外儲存的附件會放到 Pictures、Download 等公開資料夾。
+      en:
+        name: Delta Chat App-Specific External Data
+        purpose: The external app-specific folder of Delta Chat, a messenger built on email technology. It may contain a downloaded update installer and log files prepared for sharing.
+        if_deleted: An unfinished update may have to be downloaded again. There is not enough information to tell whether anything else can be restored.
+        advice: Different releases use different folder names. Attachments the user saves separately go to public folders such as Pictures and Download.
+    sources:
+      - url: "https://github.com/deltachat/deltachat-android/blob/548019c035744c7650d42d63586d5d127da6c075/build.gradle#L43"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deltachat/deltachat-android/blob/548019c035744c7650d42d63586d5d127da6c075/build.gradle#L143"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deltachat/deltachat-android/blob/548019c035744c7650d42d63586d5d127da6c075/src/main/java/org/thoughtcrime/securesms/updater/AppUpdate.java#L196-L206"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deltachat/deltachat-android/blob/548019c035744c7650d42d63586d5d127da6c075/src/main/java/org/thoughtcrime/securesms/LogViewActivity.java#L99"
+        accessed: "2026-12-30"
