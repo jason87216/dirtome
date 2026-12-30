@@ -1,6 +1,6 @@
 # DirTome 知識庫輸出介面契約（v1）
 
-本文件定義獨立資料夾知識庫 `dirtome` 的唯一資料輸出格式，供所有相容客戶端（首個應用為檔案與資料夾備註軟體 `dirtome-desktop` Windows 版，以及未來 Android 端或第三方工具）讀取。任何客戶端只要遵守本契約並通過 `tests/fixtures/windows-v1-cases.json`，即可與本資料庫完全解耦。
+本文件定義獨立資料夾知識庫 `dirtome` 的唯一資料輸出格式，供所有相容客戶端（首個應用為檔案與資料夾備註軟體 `dirtome-desktop` Windows 版，以及 Android 端或第三方工具）讀取。任何客戶端只要遵守本契約並通過對應平台的跨語言案例集（`tests/fixtures/<platform>-v1-cases.json`），即可與本資料庫完全解耦。
 
 ---
 
@@ -11,6 +11,8 @@
 - `dist/manifest.json`
 - `dist/rules.windows.zh-TW.v1.json.gz`
 - `dist/rules.windows.en.v1.json.gz`
+- `dist/rules.android.zh-TW.v1.json.gz`（當 `rules/android/` 存在時自動產出，可用 `--no-android` 略過）
+- `dist/rules.android.en.v1.json.gz`
 - `dist/aliases.zh-TW.v1.json.gz`（純中文顯示別名對照包，繁體中文；`aliases/` 存在且安裝 OpenCC 時自動產出，可用 `--aliases-dir aliases` 強制產出或 `--no-aliases` 略過；僅安裝 `PyYAML` 的降級環境未指定 `--aliases-dir` 時僅產出規則包）
 - `dist/aliases.zh-CN.v1.json.gz`（純中文顯示別名對照包，由 `zh-TW` 經 OpenCC `tw2sp`＋術語表自動編譯）
 
@@ -102,17 +104,19 @@
    - 邊界語義：停用規則（`FAIL_CLOSED_RULE`）與條件不可讀（`CONDITION_UNREADABLE`）的祖先**不向下繼承**；祖先評估只對祖先路徑本身執行規則與 `exclude_paths` 比對（不對子孫重複檢查祖先的 `exclude_paths`），無條件的紅燈 `subtree` 祖先即使本身為 ReparsePoint 或雲端佔位，子孫仍繼承 🔴。
    - 診斷欄位如 `all_matched_rule_ids`、`conflicts` 屬實作端選配欄位，非跨語言契約強制要求。
 6. **Known Folders 變數**：
-   `{LocalAppData}`、`{LocalAppDataLow}`、`{RoamingAppData}`、`{UserProfile}`、`{Documents}`、`{Downloads}`、`{Desktop}`、`{SavedGames}`、`{ProgramFiles}`、`{ProgramFilesX86}`、`{ProgramData}`、`{Windows}`（皆透過 Win32 `SHGetKnownFolderPath` 解析）。
-   - `{Temp}` 代表目前使用者的暫存目錄。
-   - `{SystemDrive}` 代表系統碟根目錄，展開值為不含尾端斜線的磁碟代號（如 `C:`）。Windows 下優先取 `{Windows}` 路徑的磁碟根，無法取得時使用 `Environment.GetEnvironmentVariable("SystemDrive")`。客戶端須同步支援此變數，才能匹配 `{SystemDrive}/Windows.old`、`{SystemDrive}/$Recycle.Bin` 等根目錄下的資料夾。
+   - **Windows（`platform: windows`）**：`{LocalAppData}`、`{LocalAppDataLow}`、`{RoamingAppData}`、`{UserProfile}`、`{Documents}`、`{Downloads}`、`{Desktop}`、`{SavedGames}`、`{ProgramFiles}`、`{ProgramFilesX86}`、`{ProgramData}`、`{Windows}`（皆透過 Win32 `SHGetKnownFolderPath` 解析）、`{Temp}`（目前使用者的暫存目錄），以及 `{SystemDrive}`（系統碟根目錄，不含尾端斜線，如 `C:`；優先取 `{Windows}` 路徑的磁碟根，無法取得時使用 `Environment.GetEnvironmentVariable("SystemDrive")`）。
+   - **Android（`platform: android`）**：`{InternalStorage}` 代表主內部共享儲存空間根目錄（通常為 `/storage/emulated/0`，可由 `Environment.getExternalStorageDirectory()` 取得）。契約路徑比對於 Android 共享儲存空間（FUSE／sdcardfs）採不分大小寫比對（各語言實作以標準大小寫正規化為準，例如 Python `casefold()`、Kotlin `lowercase(Locale.ROOT)`；實際底層檔案系統大小寫行為仍以裝置為準）；硬保護根為 `/`、`/system`、`/data`、`{InternalStorage}` 及其祖先目錄（如 `/storage`、`/storage/emulated`）。
+   - 規則只能使用其所宣告 `platform` 共同支援的已知資料夾變數（跨平台規則如 `**/` 不可混用單一作業系統專屬變數）。
 
 ---
 
 ## 4. 跨語言共用測試案例集
 
-位置：`tests/fixtures/windows-v1-cases.json`
+位置：
+- Windows：`tests/fixtures/windows-v1-cases.json`
+- Android：`tests/fixtures/android-v1-cases.json`
 
-任何語言實作的相容讀取端（如 Python 驗證器、C#/.NET 8 備註軟體、未來 Android Kotlin 端）都必須直接讀取此 JSON 與編譯出的 `rules.windows.zh-TW.v1.json.gz`，並通過全部 3 大類斷言：
+任何語言實作的相容讀取端（如 Python 驗證器、C#/.NET 8 備註軟體、Android Kotlin 端）都必須直接讀取對應平台的案例集 JSON 與編譯出的 `rules.<platform>.zh-TW.v1.json.gz`，並通過全部 3 大類斷言：
 1. `truth_table_cases`：全部 48 組 `(required_by, user_data, recovery)` 推導結果（含 `light` 與 `reason_code`）。
 2. `match_cases`：真實規則包的正例、反例、排除、繼承、父層提示、硬保護根與 ReparsePoint 略過測試。
 3. `fail_closed_cases`：未知鍵停用與權限拒絕阻擋較寬鬆綠燈規則之安全測試。

@@ -197,3 +197,17 @@ folders:
   "Final": "定稿"
   "Important": "重要"
   "Unsorted": "未分類"
+
+  # --- Android 儲存空間 ---
+  "Android": "Android 資料"
+  "Download": "下載"
+  "Ringtones": "鈴聲"
+  "Notifications": "通知"
+  "Alarms": "鬧鐘音效"
+  "obb": {zh-TW: "大型擴充檔", zh-CN: "大型扩展包"}
+  "LOST.DIR": {zh-TW: "遺失檔案復原區", zh-CN: "丢失文件恢复区"}
+  ".thumbnails": {zh-TW: "縮圖快取", zh-CN: "缩略图缓存"}
+  "Voice Recorder": {zh-TW: "錄音檔", zh-CN: "录音文件"}
+  "SoundRecorder": "錄音機"
+  "MIUI": "小米系統資料"
+  "SmartSwitch": "三星換機資料"

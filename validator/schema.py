@@ -32,7 +32,7 @@ CLEANUP_COMMAND_RE = re.compile(
     re.IGNORECASE,
 )
 
-ALLOWED_KNOWN_FOLDERS = frozenset(
+WINDOWS_KNOWN_FOLDERS = frozenset(
     {
         "LocalAppData",
         "LocalAppDataLow",
@@ -50,6 +50,12 @@ ALLOWED_KNOWN_FOLDERS = frozenset(
         "SystemDrive",
     }
 )
+ANDROID_KNOWN_FOLDERS = frozenset({"InternalStorage"})
+KNOWN_FOLDERS_BY_PLATFORM: dict[str, frozenset[str]] = {
+    "windows": WINDOWS_KNOWN_FOLDERS,
+    "android": ANDROID_KNOWN_FOLDERS,
+}
+ALLOWED_KNOWN_FOLDERS = WINDOWS_KNOWN_FOLDERS | ANDROID_KNOWN_FOLDERS
 
 ALLOWED_FILE_KEYS = frozenset({"schema", "rules"})
 ALLOWED_RULE_KEYS = frozenset(
@@ -137,7 +143,12 @@ def compute_content_hash(match: MatchSpec, facts: Facts, applies_to: str) -> str
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
-def _validate_pattern(pattern: str, field_name: str) -> list[str]:
+def _validate_pattern(
+    pattern: str,
+    field_name: str,
+    *,
+    allowed_vars: frozenset[str] = ALLOWED_KNOWN_FOLDERS,
+) -> list[str]:
     errors: list[str] = []
     if not isinstance(pattern, str) or not pattern.strip():
         return [f"{field_name} must be a non-empty string"]
@@ -157,7 +168,7 @@ def _validate_pattern(pattern: str, field_name: str) -> list[str]:
                     f"{field_name} only allows '**' as the leading segment: {pattern!r}"
                 )
         for var in VAR_TOKEN_RE.findall(seg):
-            if var not in ALLOWED_KNOWN_FOLDERS:
+            if var not in allowed_vars:
                 errors.append(f"{field_name} uses unknown variable '{{{var}}}'")
             if idx != 0 or seg != f"{{{var}}}":
                 errors.append(
@@ -238,13 +249,18 @@ def parse_rule_dict(
         if unknown_match:
             errors.append(f"{prefix}: unknown match keys: {sorted(unknown_match)}")
 
+        allowed_vars = frozenset.intersection(
+            *(KNOWN_FOLDERS_BY_PLATFORM.get(p, frozenset()) for p in platform)
+        )
         raw_paths = match_raw.get("paths")
         if not isinstance(raw_paths, list) or not raw_paths:
             errors.append(f"{prefix}: match.paths must be a non-empty list")
             paths_unparseable = True
         else:
             for p in raw_paths:
-                p_errs = _validate_pattern(p, f"{prefix}: match.paths")
+                p_errs = _validate_pattern(
+                    p, f"{prefix}: match.paths", allowed_vars=allowed_vars
+                )
                 if p_errs:
                     errors.extend(p_errs)
                     paths_unparseable = True
@@ -264,7 +280,11 @@ def parse_rule_dict(
             else:
                 for item in val:
                     if validate_pat:
-                        errors.extend(_validate_pattern(item, f"{prefix}: match.{opt_key}"))
+                        errors.extend(
+                            _validate_pattern(
+                                item, f"{prefix}: match.{opt_key}", allowed_vars=allowed_vars
+                            )
+                        )
                     target_list.append(item)
 
     # Facts section

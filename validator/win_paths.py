@@ -160,12 +160,23 @@ def is_cloud_placeholder(path: str | Path) -> bool:
     return bool(attrs & CLOUD_PLACEHOLDER_MASK)
 
 
-def build_hard_protected_roots(known_folders: dict[str, str]) -> set[str]:
+def build_hard_protected_roots(
+    known_folders: dict[str, str], *, platform: str = "windows"
+) -> set[str]:
     """Build normalized case-folded set of hard-protected system roots.
 
     Deleting these paths or any of their ancestors is strictly blocked.
     """
     roots: set[str] = set()
+    if platform == "android":
+        roots.update(("/", "/system", "/data"))
+        internal = known_folders.get("InternalStorage")
+        if internal:
+            norm = normalize_path(internal)
+            if norm:
+                roots.add(path_key(norm))
+        return roots
+
     for letter in string.ascii_uppercase:
         roots.add(path_key(f"{letter}:/"))
     for key in ("Windows", "UserProfile", "ProgramFiles", "ProgramFilesX86", "ProgramData"):

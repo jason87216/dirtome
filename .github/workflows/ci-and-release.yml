@@ -29,9 +29,13 @@ jobs:
       - name: Sync locked dependencies
         run: uv sync --frozen
 
-      - name: Validate all rule schemas and invariants
+      - name: Validate Windows rule schemas and invariants
         shell: pwsh
-        run: uv run --frozen --no-sync python -X utf8 -m validator validate-rules
+        run: uv run --frozen --no-sync python -X utf8 -m validator validate-rules --rules-dir rules/windows
+
+      - name: Validate Android rule schemas and invariants
+        shell: pwsh
+        run: uv run --frozen --no-sync python -X utf8 -m validator validate-rules --rules-dir rules/android
 
       - name: Validate Chinese display alias packs
         shell: pwsh
@@ -81,6 +85,8 @@ jobs:
             dist/manifest.json.sig `
             dist/rules.windows.zh-TW.v1.json.gz `
             dist/rules.windows.en.v1.json.gz `
+            dist/rules.android.zh-TW.v1.json.gz `
+            dist/rules.android.en.v1.json.gz `
             dist/aliases.zh-TW.v1.json.gz `
             dist/aliases.zh-CN.v1.json.gz `
             --title "DirTome ${{ github.ref_name }}" `

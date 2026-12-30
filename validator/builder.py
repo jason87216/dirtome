@@ -130,11 +130,30 @@ def build_dist(
     revision: int = 1,
     aliases_dir: Path | None = None,
     alias_locales: tuple[str, ...] = ALIAS_LOCALES,
+    extra_platforms: dict[str, Path] | None = None,
 ) -> tuple[Path, list[Path]]:
     """Validate rules (and optional aliases) strictly and compile .json.gz bundles + manifest.json."""
+    platform_sources: list[tuple[str, list[Rule]]] = []
     rules, errors = load_rules_from_dir(rules_dir, fail_closed=False)
     if errors:
         raise ValueError(f"Cannot build: {len(errors)} rule validation error(s): {errors[:3]}")
+    if not any(r.status == "active" and platform in r.platform for r in rules):
+        raise ValueError(f"Cannot build ({platform}): no active rules for platform in {rules_dir}")
+    platform_sources.append((platform, rules))
+
+    for extra_plat, extra_dir in (extra_platforms or {}).items():
+        if extra_plat == platform:
+            raise ValueError(f"Cannot build: duplicate platform {extra_plat!r}")
+        extra_rules, extra_errors = load_rules_from_dir(extra_dir, fail_closed=False)
+        if extra_errors:
+            raise ValueError(
+                f"Cannot build ({extra_plat}): {len(extra_errors)} rule validation error(s): {extra_errors[:3]}"
+            )
+        if not any(r.status == "active" and extra_plat in r.platform for r in extra_rules):
+            raise ValueError(
+                f"Cannot build ({extra_plat}): no active rules for platform in {extra_dir}"
+            )
+        platform_sources.append((extra_plat, extra_rules))
 
     alias_pack: AliasPack | None = None
     if aliases_dir is not None:
@@ -148,24 +167,25 @@ def build_dist(
     artifacts: list[dict[str, Any]] = []
     written_bundles: list[Path] = []
 
-    for locale in locales:
-        raw_bytes, gz_bytes = build_bundle_bytes(
-            rules, platform=platform, locale=locale, revision=revision
-        )
-        filename = f"rules.{platform}.{locale}.v1.json.gz"
-        bundle_path = out_dir / filename
-        bundle_path.write_bytes(gz_bytes)
-        written_bundles.append(bundle_path)
-        artifacts.append(
-            {
-                "platform": platform,
-                "locale": locale,
-                "file": filename,
-                "gzip_bytes": len(gz_bytes),
-                "raw_bytes": len(raw_bytes),
-                "sha256": hashlib.sha256(gz_bytes).hexdigest(),
-            }
-        )
+    for plat, plat_rules in platform_sources:
+        for locale in locales:
+            raw_bytes, gz_bytes = build_bundle_bytes(
+                plat_rules, platform=plat, locale=locale, revision=revision
+            )
+            filename = f"rules.{plat}.{locale}.v1.json.gz"
+            bundle_path = out_dir / filename
+            bundle_path.write_bytes(gz_bytes)
+            written_bundles.append(bundle_path)
+            artifacts.append(
+                {
+                    "platform": plat,
+                    "locale": locale,
+                    "file": filename,
+                    "gzip_bytes": len(gz_bytes),
+                    "raw_bytes": len(raw_bytes),
+                    "sha256": hashlib.sha256(gz_bytes).hexdigest(),
+                }
+            )
 
     if alias_pack is not None:
         for locale in alias_locales:

@@ -108,6 +108,8 @@ def cmd_build(
     aliases_dir: Path | None = None,
     *,
     no_aliases: bool = False,
+    android_rules_dir: Path | None = None,
+    no_android: bool = False,
 ) -> int:
     effective_aliases: Path | None = None
     explicit_aliases = aliases_dir is not None
@@ -119,9 +121,22 @@ def cmd_build(
             if default_aliases.is_dir():
                 effective_aliases = default_aliases
 
+    extra_platforms: dict[str, Path] = {}
+    if not no_android:
+        if android_rules_dir is not None:
+            extra_platforms["android"] = android_rules_dir
+        else:
+            default_android = Path("rules/android")
+            if default_android.is_dir() and any(default_android.rglob("*.yaml")):
+                extra_platforms["android"] = default_android
+
     try:
         manifest_path, bundles = build_dist(
-            rules_dir, out_dir, revision=revision, aliases_dir=effective_aliases
+            rules_dir,
+            out_dir,
+            revision=revision,
+            aliases_dir=effective_aliases,
+            extra_platforms=extra_platforms or None,
         )
     except ImportError as exc:
         if explicit_aliases:
@@ -130,7 +145,11 @@ def cmd_build(
         print(f"NOTE: skipping alias bundles ({exc})")
         try:
             manifest_path, bundles = build_dist(
-                rules_dir, out_dir, revision=revision, aliases_dir=None
+                rules_dir,
+                out_dir,
+                revision=revision,
+                aliases_dir=None,
+                extra_platforms=extra_platforms or None,
             )
         except ValueError as val_exc:
             print(f"FAILED: {val_exc}")
@@ -171,6 +190,8 @@ def main(argv: list[str] | None = None) -> int:
 
     p_build = sub.add_parser("build", help="Compile rules into .json.gz bundles + manifest.json")
     p_build.add_argument("--rules-dir", type=Path, default=Path("rules/windows"))
+    p_build.add_argument("--android-rules-dir", type=Path, default=None)
+    p_build.add_argument("--no-android", action="store_true")
     p_build.add_argument("--aliases-dir", type=Path, default=None)
     p_build.add_argument("--no-aliases", action="store_true")
     p_build.add_argument("--out-dir", type=Path, default=Path("dist"))
@@ -197,6 +218,8 @@ def main(argv: list[str] | None = None) -> int:
             args.revision,
             aliases_dir=args.aliases_dir,
             no_aliases=args.no_aliases,
+            android_rules_dir=args.android_rules_dir,
+            no_android=args.no_android,
         )
     if args.command == "scan":
         return cmd_scan(args.rules_dir, args.out_dir)

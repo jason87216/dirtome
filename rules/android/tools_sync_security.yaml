@@ -1,0 +1,840 @@
+schema: 1
+rules:
+  - id: termux.external-dirs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.termux"
+        - "{InternalStorage}/Android/media/com.termux"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Termux 共享區專屬資料夾
+        purpose: 終端機程式 Termux 在共享儲存空間的專屬位置。使用者在 Termux 內設定儲存空間存取後，程式會建立通往 Android/data/com.termux/files 與 Android/media/com.termux 的捷徑，方便在終端機與手機其他地方之間交換檔案。
+        if_deleted: 使用者或指令稿（自動執行的指令檔）放在這裡的檔案會一併消失；Termux 本身的套件與主目錄位於另外的內部私有空間。
+        advice: 裡面有什麼取決於使用者自己放了哪些檔案，可能是空的。解除安裝 Termux 時，Android 也會移除應用程式專屬資料夾。
+      en:
+        name: Termux Shared-Storage App Folders
+        purpose: Locations in shared storage that belong to the Termux terminal app. After storage access is set up inside Termux, the app creates shortcuts pointing to Android/data/com.termux/files and Android/media/com.termux so files can be exchanged between the terminal and the rest of the phone.
+        if_deleted: Files that the user or scripts (files of automated commands) placed here would be lost. Termux's own packages and home directory are kept separately in private internal storage.
+        advice: The contents depend on what the user stored here, and the folder may be empty. Android also removes app-specific folders when Termux is uninstalled.
+    sources:
+      - url: "https://github.com/termux/termux-app/blob/e61a5bec9cb0a4b69476c35d08381a3ab94c6c4d/app/src/main/java/com/termux/app/TermuxInstaller.java#L338-L360"
+        accessed: "2026-12-30"
+      - url: "https://github.com/termux/termux-app/blob/e61a5bec9cb0a4b69476c35d08381a3ab94c6c4d/termux-shared/src/main/java/com/termux/shared/termux/TermuxConstants.java#L352"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: syncthing-fork.config-backup
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/backups/syncthing"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Syncthing-Fork 設定匯出備份
+        purpose: 檔案同步工具 Syncthing-Fork 匯出設定時的預設位置，產生的 config.zip 內含同步設定、偏好設定，以及用來識別這台裝置的金鑰檔。
+        if_deleted: 已匯出的設定備份會消失。若程式仍可正常使用，可以再匯出一份新的；若程式已移除或手機已重設，就無法靠這份備份還原原本的裝置身分與設定。
+        advice: 匯出時若沒有設定密碼，壓縮檔不會加密，而裡面含有裝置金鑰，分享或上傳前需要留意。匯出路徑可以在程式內更改。
+      en:
+        name: Syncthing-Fork Configuration Backup
+        purpose: The default location where the file synchronization app Syncthing-Fork exports its settings. The resulting config.zip contains the sync configuration, preferences, and the key files that identify this device.
+        if_deleted: The exported configuration backup would be lost. A new one can be exported while the app still works, but if the app was removed or the phone was reset, this backup can no longer restore the original device identity and settings.
+        advice: If no password was set for the export, the archive is not encrypted even though it contains device keys, so take care before sharing or uploading it. The export path can be changed in the app.
+    sources:
+      - url: "https://github.com/researchxxl/syncthing-android/blob/fc574dbf56161b00ea523295bdeaadf2ae3bd22a/app/src/main/java/com/nutomic/syncthingandroid/service/SyncthingService.java#L797-L900"
+        accessed: "2026-12-30"
+      - url: "https://github.com/researchxxl/syncthing-android/blob/fc574dbf56161b00ea523295bdeaadf2ae3bd22a/wiki/tips-and-tricks/Access-Syncthing-config-and-key-files.md#L3"
+        accessed: "2026-12-30"
+
+  - id: syncthing-fork.app-media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/com.github.catfriend1.syncthingfork"
+        - "{InternalStorage}/Android/media/com.github.catfriend1.syncthingandroid"
+        - "{InternalStorage}/Android/data/com.github.catfriend1.syncthingandroid/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Syncthing-Fork 專屬同步區
+        purpose: 檔案同步工具 Syncthing-Fork 在共享儲存空間的專屬位置，使用者可以把要同步的資料夾建在這裡。名稱結尾為 syncthingandroid 的是舊版套件名稱，syncthingfork 則是目前版本。
+        if_deleted: 放在這裡的同步檔案會從這台手機消失；若該資料夾設定為雙向同步，刪除的變更也可能傳到其他已連線的裝置。
+        advice: 官方升級說明提醒，解除安裝程式時，部分 Android 版本可能一併刪除這裡的內容，因此換版本前需要另外備份。其他裝置是否還有副本，取決於同步設定。
+      en:
+        name: Syncthing-Fork App Sync Area
+        purpose: Locations in shared storage that belong to the file synchronization app Syncthing-Fork, where users can place the folders they sync. The name ending in syncthingandroid is the older package name, while syncthingfork is the current one.
+        if_deleted: Synced files stored here would disappear from this phone. If the folder syncs in both directions, the deletion may also be passed on to other connected devices.
+        advice: The official upgrade notes warn that some Android versions may delete these contents when the app is uninstalled, so a separate backup is needed before switching versions. Whether another device still has a copy depends on the sync setup.
+    sources:
+      - url: "https://github.com/researchxxl/syncthing-android/blob/fc574dbf56161b00ea523295bdeaadf2ae3bd22a/app/src/main/java/com/nutomic/syncthingandroid/util/FileUtils.java#L215-L257"
+        accessed: "2026-12-30"
+      - url: "https://github.com/researchxxl/syncthing-android/blob/fc574dbf56161b00ea523295bdeaadf2ae3bd22a/app/build.gradle.kts#L61"
+        accessed: "2026-12-30"
+      - url: "https://github.com/researchxxl/syncthing-android/blob/fc574dbf56161b00ea523295bdeaadf2ae3bd22a/wiki/Important-News.md#L11"
+        accessed: "2026-12-30"
+
+  - id: syncthing-fork.camera-pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/com.github.catfriend1.syncthingfork/Pictures"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Syncthing-Fork 內建相機照片
+        purpose: 使用 Syncthing-Fork 內建的拍照同步功能時，拍下的照片會先存在這裡，再同步到其他裝置。
+        if_deleted: 尚未同步出去的照片會消失；已同步的照片，刪除動作也可能傳到其他裝置。
+        advice: 這裡的照片與手機相機程式的相簿分開存放。解除安裝程式時，Android 可能一併移除這個位置。
+      en:
+        name: Syncthing-Fork Camera Pictures
+        purpose: When the built-in camera feature of Syncthing-Fork is used, photos taken with it are saved here first and then synced to other devices.
+        if_deleted: Photos that have not been synced yet would be lost. For photos already synced, the deletion may also be passed on to other devices.
+        advice: These photos are kept separately from the phone's regular camera album. Android may remove this location when the app is uninstalled.
+    sources:
+      - url: "https://github.com/researchxxl/syncthing-android/blob/fc574dbf56161b00ea523295bdeaadf2ae3bd22a/app/src/main/java/com/nutomic/syncthingandroid/activities/PhotoShootActivity.java#L186-L203"
+        accessed: "2026-12-30"
+      - url: "https://github.com/researchxxl/syncthing-android/blob/fc574dbf56161b00ea523295bdeaadf2ae3bd22a/app/src/main/java/com/nutomic/syncthingandroid/util/ConfigXml.java#L1344-L1368"
+        accessed: "2026-12-30"
+      - url: "https://github.com/researchxxl/syncthing-android/blob/fc574dbf56161b00ea523295bdeaadf2ae3bd22a/app/build.gradle.kts#L61"
+        accessed: "2026-12-30"
+
+  - id: nextcloud-android.app-storage
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/com.nextcloud.client"
+        - "{InternalStorage}/Android/data/com.nextcloud.client"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nextcloud 共享區專屬資料夾
+        purpose: 雲端硬碟程式 Nextcloud 在共享儲存空間的專屬位置，可在程式設定中選作資料儲存位置，用來存放下載到手機的雲端檔案。
+        if_deleted: 下載到手機的檔案副本會消失。伺服器上仍有的檔案可以重新下載，但尚未上傳的修改可能無法找回。
+        advice: Nextcloud 也可以把資料放在內部私有空間或記憶卡，因此這裡不一定有內容。解除安裝程式時，Android 會移除應用程式專屬資料夾。
+      en:
+        name: Nextcloud Shared-Storage App Folders
+        purpose: Locations in shared storage that belong to the Nextcloud cloud storage app. They can be selected in the app's settings as the data storage location for cloud files downloaded to the phone.
+        if_deleted: Downloaded copies would be lost. Files still on the server can be downloaded again, but changes that were not uploaded yet may not be recoverable.
+        advice: Nextcloud can also keep its data in private internal storage or on a memory card, so these folders may have no content. Android removes app-specific folders when the app is uninstalled.
+    sources:
+      - url: "https://github.com/nextcloud/android/blob/2dc819f73b081f8a6b27f7534899f73ec976fef4/app/src/main/java/com/owncloud/android/datastorage/DataStorageProvider.kt#L20-L30"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nextcloud/android/blob/2dc819f73b081f8a6b27f7534899f73ec976fef4/app/src/main/java/com/owncloud/android/utils/FileStorageUtils.kt#L114-L127"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nextcloud/android/blob/2dc819f73b081f8a6b27f7534899f73ec976fef4/app/src/main/res/values/setup.xml#L24"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nextcloud/android/blob/2dc819f73b081f8a6b27f7534899f73ec976fef4/app/build.gradle.kts#L110"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: nextcloud-android.synced-files
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/com.nextcloud.client/nextcloud"
+        - "{InternalStorage}/Android/data/com.nextcloud.client/files/nextcloud"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nextcloud 已下載的雲端檔案
+        purpose: Nextcloud 存放已下載雲端檔案的資料夾，底下依帳號分開，並保留與伺服器相同的資料夾結構。
+        if_deleted: 手機上的離線副本會消失。伺服器上仍有的檔案可以重新下載，但還沒上傳的修改可能無法找回。
+        advice: 在程式外直接改動這裡的檔案，可能讓手機與伺服器的內容不一致。尚未完成同步時，先確認伺服器上是否已有最新版本。
+      en:
+        name: Nextcloud Downloaded Cloud Files
+        purpose: The folder where Nextcloud keeps downloaded cloud files. It is divided by account and mirrors the folder structure on the server.
+        if_deleted: The offline copies on the phone would be lost. Files still on the server can be downloaded again, but changes that were not uploaded yet may not be recoverable.
+        advice: Changing files here from outside the app can make the phone and server contents differ. If syncing has not finished, check whether the server already has the latest version.
+    sources:
+      - url: "https://github.com/nextcloud/android/blob/2dc819f73b081f8a6b27f7534899f73ec976fef4/app/src/main/java/com/owncloud/android/datastorage/DataStorageProvider.kt#L20-L30"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nextcloud/android/blob/2dc819f73b081f8a6b27f7534899f73ec976fef4/app/src/main/java/com/owncloud/android/utils/FileStorageUtils.kt#L114-L127"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nextcloud/android/blob/2dc819f73b081f8a6b27f7534899f73ec976fef4/app/src/main/res/values/setup.xml#L24"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nextcloud/android/blob/2dc819f73b081f8a6b27f7534899f73ec976fef4/app/build.gradle.kts#L110"
+        accessed: "2026-12-30"
+
+  - id: owncloud-android.legacy-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/owncloud"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ownCloud 舊版檔案資料夾
+        purpose: 雲端硬碟程式 ownCloud 舊版本用來存放已下載檔案的資料夾，底下依帳號分開。較新版本改存放在內部私有空間，並提供搬移精靈把這裡的內容移過去。
+        if_deleted: 若內容尚未搬移，手機上的離線副本會消失；還沒上傳到伺服器的修改可能無法找回。
+        advice: 搬移完成後，程式會自行移除這個資料夾。它若仍然存在，可能代表搬移還沒進行，或是由其他程式或使用者自行建立的同名資料夾。
+      en:
+        name: ownCloud Legacy Files Folder
+        purpose: The folder where older versions of the ownCloud cloud storage app kept downloaded files, divided by account. Newer versions use private internal storage and offer a migration wizard that moves this content over.
+        if_deleted: If the content has not been migrated, the offline copies on the phone would be lost, and changes not yet uploaded to the server may not be recoverable.
+        advice: The app removes this folder itself after migration. If it still exists, the migration may not have run, or another app or the user may have created a folder with the same name.
+    sources:
+      - url: "https://github.com/owncloud/android/blob/8b212b6c0d9e05bf974c6e28a4239418b6e99408/owncloudData/src/main/java/com/owncloud/android/data/providers/LegacyStorageProvider.kt#L26-L31"
+        accessed: "2026-12-30"
+      - url: "https://github.com/owncloud/android/blob/8b212b6c0d9e05bf974c6e28a4239418b6e99408/owncloudData/src/main/java/com/owncloud/android/data/providers/LocalStorageProvider.kt#L152-L179"
+        accessed: "2026-12-30"
+      - url: "https://github.com/owncloud/android/blob/8b212b6c0d9e05bf974c6e28a4239418b6e99408/owncloudApp/src/main/res/values/setup.xml#L12"
+        accessed: "2026-12-30"
+
+  - id: owncloud-android.thumbnail-cache
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.owncloud.android/cache/thumbnailCache"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: ownCloud 縮圖快取
+        purpose: 雲端硬碟程式 ownCloud 存放檔案縮圖（預覽用的小圖）的位置，程式把這份快取的容量設定為約 10 MB。
+        if_deleted: 檔案列表再次顯示時，程式會向伺服器重新取得縮圖，或由手機上的檔案重新產生；原始檔案不在這裡。
+        advice: 需要從伺服器重新取得的縮圖須有網路連線，期間列表可能暫時只顯示一般圖示。
+      en:
+        name: ownCloud Thumbnail Cache
+        purpose: Where the ownCloud cloud storage app keeps file thumbnails (small preview images). The app sets the size of this cache to about 10 MB.
+        if_deleted: When file lists are shown again, the app requests thumbnails from the server or generates them from files on the phone. The original files are not stored here.
+        advice: Thumbnails that need to be fetched again from the server require a network connection, and lists may show generic icons in the meantime.
+    sources:
+      - url: "https://github.com/owncloud/android/blob/8b212b6c0d9e05bf974c6e28a4239418b6e99408/owncloudApp/src/main/java/com/owncloud/android/datamodel/ThumbnailsCacheManager.java#L69-L121"
+        accessed: "2026-12-30"
+      - url: "https://github.com/owncloud/android/blob/8b212b6c0d9e05bf974c6e28a4239418b6e99408/owncloudApp/src/main/java/com/owncloud/android/datamodel/ThumbnailsCacheManager.java#L281-L366"
+        accessed: "2026-12-30"
+      - url: "https://github.com/owncloud/android/blob/8b212b6c0d9e05bf974c6e28a4239418b6e99408/owncloudApp/build.gradle#L185"
+        accessed: "2026-12-30"
+
+  - id: amaze-file-manager.trash-bin
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/.AmazeData"
+        - "{InternalStorage}/.AmazeData/TrashBinFiles"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Amaze 檔案管理員資源回收筒
+        purpose: 檔案管理程式 Amaze 的資源回收筒。使用者選擇移到回收筒的檔案會搬到 TrashBinFiles 子資料夾，旁邊的 metadata.json 記錄每個檔案原本的位置。
+        if_deleted: 回收筒內的檔案會消失，無法再從 Amaze 還原；若只少了記錄檔，程式也可能無法得知檔案原本放在哪裡。
+        advice: 檔案是搬移過來而不是複製，因此這裡可能是唯一的一份。名稱以點開頭，多數檔案管理程式預設不顯示。
+      en:
+        name: Amaze File Manager Trash Bin
+        purpose: The trash bin of the Amaze file manager. Files the user moves to the bin are placed in the TrashBinFiles subfolder, and metadata.json next to it records where each file came from.
+        if_deleted: Files in the bin would be lost and could no longer be restored from Amaze. If only the record file is missing, the app may not know where the files originally belonged.
+        advice: Files are moved here rather than copied, so this may be the only copy. The name starts with a dot, so most file managers hide it by default.
+    sources:
+      - url: "https://github.com/TeamAmaze/AmazeFileManager/blob/f326ca53eaf9bd292f52db091d2276c1032fdc36/app/src/main/java/com/amaze/filemanager/application/AppConfig.java#L89-L90"
+        accessed: "2026-12-30"
+      - url: "https://github.com/TeamAmaze/AmazeFileManager/blob/f326ca53eaf9bd292f52db091d2276c1032fdc36/app/src/main/java/com/amaze/filemanager/application/AppConfig.java#L290-L319"
+        accessed: "2026-12-30"
+      - url: "https://github.com/TeamAmaze/AmazeTrashBin/blob/a657fdc33647853c565ea7377b3ed238fec4e9db/trashbin/src/main/java/com/amaze/trashbin/TrashBinConfig.kt#L43-L69"
+        accessed: "2026-12-30"
+      - url: "https://github.com/TeamAmaze/AmazeTrashBin/blob/a657fdc33647853c565ea7377b3ed238fec4e9db/trashbin/src/main/java/com/amaze/trashbin/TrashBin.kt#L137-L202"
+        accessed: "2026-12-30"
+
+  - id: material-files.open-cache
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/me.zhanghai.android.files/cache/open_cache"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Material Files 開啟檔案暫存
+        purpose: 檔案管理程式 Material Files 開啟壓縮檔內的項目，或其他需要先取出才能開啟的檔案時，會先複製一份到這裡，再交給其他程式開啟。
+        if_deleted: 這些暫存副本會消失，再次開啟時程式會重新複製；如果曾用其他程式直接修改副本，修改內容可能一併遺失。
+        advice: 原始檔案仍在原本的位置，但對副本所做的修改是否已存回原處，需要自行確認。
+      en:
+        name: Material Files Opened-File Copies
+        purpose: When the Material Files file manager opens an item inside an archive, or another file that has to be extracted first, it copies the item here and then hands the copy to another app.
+        if_deleted: These temporary copies would be lost, and the app copies the file again the next time it is opened. If another app edited a copy directly, those edits may be lost too.
+        advice: The original file stays where it was, but check whether edits made to a copy were saved back to the original.
+    sources:
+      - url: "https://github.com/zhanghai/MaterialFiles/blob/93c333960aa897836ba3f215a19d0cb0de494db1/app/src/main/java/me/zhanghai/android/files/filejob/FileJobs.kt#L1500-L1535"
+        accessed: "2026-12-30"
+      - url: "https://github.com/zhanghai/MaterialFiles/blob/93c333960aa897836ba3f215a19d0cb0de494db1/app/build.gradle#L33"
+        accessed: "2026-12-30"
+
+  - id: obtainium.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/dev.imranr.obtainium/files/app_data"
+        - "{InternalStorage}/Android/data/dev.imranr.obtainium.fdroid/files/app_data"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Obtainium 追蹤清單
+        purpose: 應用程式更新工具 Obtainium 存放追蹤清單的位置，每個追蹤中的應用程式各有一個 JSON 檔（文字格式的設定檔），記錄來源與個別設定。
+        if_deleted: 追蹤的應用程式清單與個別設定會消失，需要重新加入或從先前的匯出檔匯入；已安裝在手機上的應用程式不在這裡。
+        advice: 程式會重新建立空的資料夾，但不會補回原本的清單。解除安裝 Obtainium 時，這裡的內容也會被移除。
+      en:
+        name: Obtainium Tracked Apps List
+        purpose: Where the app updater Obtainium stores its list of tracked apps. Each tracked app has its own JSON file (a text-based settings file) recording its source and individual settings.
+        if_deleted: The list of tracked apps and their settings would be lost and would have to be added again or imported from an earlier export. Apps already installed on the phone are not stored here.
+        advice: The app creates an empty folder again but does not bring back the previous list. The contents are also removed when Obtainium is uninstalled.
+    sources:
+      - url: "https://github.com/ImranR98/Obtainium/blob/6d104b8a485e03a9c6d9ef8b6986f55b5291cc2e/lib/providers/apps_provider_lifecycle.dart#L129-L172"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ImranR98/Obtainium/blob/6d104b8a485e03a9c6d9ef8b6986f55b5291cc2e/lib/providers/apps_provider.dart#L723-L734"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ImranR98/Obtainium/blob/6d104b8a485e03a9c6d9ef8b6986f55b5291cc2e/android/app/build.gradle.kts#L57-L75"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: obtainium.export
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/Obtainium"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Obtainium 匯出檔
+        purpose: 應用程式更新工具 Obtainium 在沒有資料夾選擇畫面的裝置（例如部分電視）上，會把匯出的追蹤清單與憑證存到這裡。
+        if_deleted: 已匯出的備份會消失。程式仍可使用時可以再匯出一次；若程式資料已不在，就無法靠這份檔案還原清單。
+        advice: 一般手機匯出時由使用者自行選擇資料夾，因此多數手機上不會出現這個位置。
+      en:
+        name: Obtainium Exports
+        purpose: On devices without a folder picker, such as some TVs, the app updater Obtainium saves its exported app list and certificates here.
+        if_deleted: The exported backup would be lost. It can be exported again while the app still works, but if the app's own data is gone, this file can no longer be used to restore the list.
+        advice: On regular phones the user picks the export folder, so this location does not appear on most phones.
+    sources:
+      - url: "https://github.com/ImranR98/Obtainium/blob/6d104b8a485e03a9c6d9ef8b6986f55b5291cc2e/android/app/src/main/kotlin/dev/imranr/obtainium/MainActivity.kt#L505-L535"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ImranR98/Obtainium/blob/6d104b8a485e03a9c6d9ef8b6986f55b5291cc2e/lib/providers/apps_provider_import_export.dart#L186"
+        accessed: "2026-12-30"
+
+  - id: neo-backup.logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.machiav3lli.backup/files/logs"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Neo Backup 執行記錄
+        purpose: 應用程式備份工具 Neo Backup 存放執行記錄的位置，用來查看備份或還原過程的訊息與錯誤。
+        if_deleted: 過去的記錄會消失，之後較難追查先前備份失敗的原因；程式需要寫入記錄時會重新建立資料夾。
+        advice: 實際的應用程式備份存放在使用者自行選擇的資料夾，不在這裡。記錄可能提到手機上安裝了哪些應用程式，分享前需要留意。
+      en:
+        name: Neo Backup Logs
+        purpose: Where the app backup tool Neo Backup stores its logs, used to review messages and errors from backup and restore runs.
+        if_deleted: Past logs would be lost, making it harder to find out why an earlier backup failed. The app creates the folder again when it needs to write a log.
+        advice: The actual app backups are kept in a folder chosen by the user, not here. Logs may mention which apps are installed on the phone, so take care before sharing them.
+    sources:
+      - url: "https://github.com/NeoApplications/Neo-Backup/blob/09dabfc761a72aedb1fe7f659ae938ed951c423f/src/main/java/com/machiav3lli/backup/NeoApp.kt#L262-L270"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NeoApplications/Neo-Backup/blob/09dabfc761a72aedb1fe7f659ae938ed951c423f/src/main/java/com/machiav3lli/backup/manager/handler/LogsHandler.kt#L68"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NeoApplications/Neo-Backup/blob/09dabfc761a72aedb1fe7f659ae938ed951c423f/build.gradle.kts#L58"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NeoApplications/Neo-Backup/blob/09dabfc761a72aedb1fe7f659ae938ed951c423f/FAQ.md#L417"
+        accessed: "2026-12-30"
+
+  - id: neo-backup.user-plugins
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.machiav3lli.backup/files/plugin"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Neo Backup 自訂外掛
+        purpose: 應用程式備份工具 Neo Backup 讀取使用者自訂外掛的位置。外掛是用來調整備份行為的小型設定檔或指令檔。
+        if_deleted: 自訂或修改過的外掛會消失，備份與還原的行為可能回到內建設定。
+        advice: 內建外掛存放在其他位置。沒有自訂過外掛時，這個資料夾可能是空的或不存在。
+      en:
+        name: Neo Backup Custom Plugins
+        purpose: Where the app backup tool Neo Backup looks for the user's own plugins, which are small settings or script files that adjust how backups work.
+        if_deleted: Custom or modified plugins would be lost, and backup and restore behavior may return to the built-in settings.
+        advice: Built-in plugins are kept elsewhere. If no custom plugins were made, this folder may be empty or missing.
+    sources:
+      - url: "https://github.com/NeoApplications/Neo-Backup/blob/09dabfc761a72aedb1fe7f659ae938ed951c423f/src/main/java/com/machiav3lli/backup/data/plugins/Plugin.kt#L127-L168"
+        accessed: "2026-12-30"
+      - url: "https://github.com/NeoApplications/Neo-Backup/blob/09dabfc761a72aedb1fe7f659ae938ed951c423f/build.gradle.kts#L58"
+        accessed: "2026-12-30"
+
+  - id: seedvault.backup-repository
+    platform: [android]
+    status: active
+    applies_to: subtree
+    match:
+      paths:
+        - "{InternalStorage}/.SeedVaultAndroidBackup"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Seedvault 手機備份
+        purpose: 部分 Android 系統內建的備份工具 Seedvault 存放加密備份的位置，可能包含應用程式、應用程式資料與檔案的備份，也可能同時有多部裝置或多個使用者的內容。
+        if_deleted: 存放在這裡的備份會消失，日後可能無法還原應用程式與資料。只少了其中部分檔案，也可能讓整份備份無法完整還原。
+        advice: 備份需要使用者保存的復原碼才能解開。存在手機內部的備份，會隨手機遺失或損壞而無法使用。資料夾名稱以點開頭，多數檔案管理程式預設不顯示。
+      en:
+        name: Seedvault Phone Backup
+        purpose: Where Seedvault, a backup tool built into some Android systems, stores encrypted backups. It may contain backups of apps, app data, and files, and can hold content from several devices or users.
+        if_deleted: Backups stored here would be lost, and apps and data might no longer be restorable. Losing only some of the files may also prevent a complete restore.
+        advice: The recovery code kept by the user is needed to unlock the backup. A backup on the phone's internal storage becomes unavailable if the phone is lost or broken. The name starts with a dot, so most file managers hide it by default.
+    sources:
+      - url: "https://github.com/seedvault-app/seedvault/blob/aa69b2bf3f2441dc9b0eb47fdf56f558e62b22ac/core/src/main/java/org/calyxos/seedvault/core/backends/Constants.kt#L10-L25"
+        accessed: "2026-12-30"
+      - url: "https://github.com/seedvault-app/seedvault/blob/aa69b2bf3f2441dc9b0eb47fdf56f558e62b22ac/doc/README.md#L38-L98"
+        accessed: "2026-12-30"
+      - url: "https://github.com/seedvault-app/seedvault/blob/aa69b2bf3f2441dc9b0eb47fdf56f558e62b22ac/app/src/main/res/values/strings.xml#L283-L286"
+        accessed: "2026-12-30"
+
+  - id: keepass2android.default-database
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/keepass2android.keepass2android"
+        - "{InternalStorage}/Android/data/keepass2android.keepass2android/files"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Keepass2Android 密碼資料庫預設位置
+        purpose: 密碼管理程式 Keepass2Android 建立新密碼資料庫時的預設位置，檔名通常是 keepass.kdbx，裡面是使用者加密保存的帳號與密碼。
+        if_deleted: 若密碼資料庫存在這裡且沒有其他副本，裡面的帳號密碼可能無法找回。
+        advice: 建立資料庫時也可以改選其他儲存位置，因此這裡不一定有檔案。解除安裝程式時，Android 會移除應用程式專屬資料夾，資料庫也會一起消失。
+      en:
+        name: Keepass2Android Default Database Location
+        purpose: The default location where the password manager Keepass2Android creates a new password database. The file is usually named keepass.kdbx and holds the user's encrypted accounts and passwords.
+        if_deleted: If the password database is stored here and no other copy exists, the accounts and passwords inside may not be recoverable.
+        advice: Another storage location can be chosen when creating a database, so there may be no file here. Android removes app-specific folders when the app is uninstalled, and the database would go with them.
+    sources:
+      - url: "https://github.com/PhilippC/keepass2android/blob/5fe3c7d09eb19d499ceae36301ad642e0ec35a36/src/keepass2android-app/CreateDatabaseActivity.cs#L290-L313"
+        accessed: "2026-12-30"
+      - url: "https://github.com/PhilippC/keepass2android/blob/5fe3c7d09eb19d499ceae36301ad642e0ec35a36/src/keepass2android-app/keepass2android-app.csproj#L12"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: ente-auth.local-backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/EnteAuthBackups"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Ente Auth 驗證碼本機備份
+        purpose: 雙重驗證程式 Ente Auth 的本機備份位置之一，在原本選定的路徑無法使用時作為替代。裡面是以密碼加密的驗證碼備份檔，程式最多保留最近 5 份。
+        if_deleted: 這些本機備份會消失。若手機上的程式資料也不在，又沒有使用雲端同步或其他備份，驗證碼可能無法找回，影響相關帳號登入。
+        advice: 備份檔需要當初設定的密碼才能解開。使用者通常會自行選擇備份資料夾，因此備份也可能放在別處。
+      en:
+        name: Ente Auth Local Backups
+        purpose: One of the local backup locations of the two-factor authentication app Ente Auth, used as a fallback when the originally selected path is not usable. It holds password-encrypted backups of authentication codes, and the app keeps at most the 5 most recent ones.
+        if_deleted: These local backups would be lost. If the app's data on the phone is also gone and neither cloud sync nor another backup exists, the codes may not be recoverable, which can affect signing in to the related accounts.
+        advice: The password set for the backups is needed to open them. Users normally pick a backup folder themselves, so backups may also be stored elsewhere.
+    sources:
+      - url: "https://github.com/ente-io/ente/blob/3ab10441a14d6a05d98fc9b30828b3f1e7d0e932/mobile/apps/auth/lib/ui/settings/data/local_backup/local_backup_experience.dart#L769-L789"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ente-io/ente/blob/3ab10441a14d6a05d98fc9b30828b3f1e7d0e932/mobile/apps/auth/lib/ui/settings/data/local_backup/local_backup_experience.dart#L844-L856"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ente-io/ente/blob/3ab10441a14d6a05d98fc9b30828b3f1e7d0e932/mobile/apps/auth/lib/services/local_backup_service.dart#L200-L224"
+        accessed: "2026-12-30"
+
+  - id: sing-box-android.working-directory
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/io.nekohasekai.sfa"
+        - "{InternalStorage}/Android/data/io.nekohasekai.sfa/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: sing-box 工作目錄
+        purpose: 網路代理程式 sing-box 的工作目錄，存放核心執行時產生的檔案、當機報告，以及透過 Taildrop（裝置間傳檔功能）收到的檔案。
+        if_deleted: 執行資料與報告會消失，收到但還沒另存的檔案也可能無法找回。
+        advice: 程式的設定檔存放在另外的內部私有空間，不在這裡。
+      en:
+        name: sing-box Working Directory
+        purpose: The working directory of the sing-box network proxy app. It holds files produced while the core runs, crash reports, and files received through Taildrop (a device-to-device file transfer feature).
+        if_deleted: Runtime data and reports would be lost, and received files that were not saved elsewhere may not be recoverable.
+        advice: The app's profiles are kept separately in private internal storage, not here.
+    sources:
+      - url: "https://github.com/SagerNet/sing-box-for-android/blob/39bf57001c4e5567c160b6eda9c0695c69ea5f00/app/src/main/java/io/nekohasekai/sfa/Application.kt#L94-L119"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SagerNet/sing-box-for-android/blob/39bf57001c4e5567c160b6eda9c0695c69ea5f00/app/src/main/java/io/nekohasekai/sfa/compose/screen/configuration/NewProfileViewModel.kt#L238-L239"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SagerNet/sing-box-for-android/blob/39bf57001c4e5567c160b6eda9c0695c69ea5f00/app/src/main/java/io/nekohasekai/sfa/compose/screen/tools/TaildropViewModel.kt#L54-L59"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SagerNet/sing-box-for-android/blob/39bf57001c4e5567c160b6eda9c0695c69ea5f00/app/build.gradle.kts#L71"
+        accessed: "2026-12-30"
+
+  - id: sing-box-android.taildrop
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/io.nekohasekai.sfa/files/Taildrop"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: sing-box 收到的 Taildrop 檔案
+        purpose: 網路代理程式 sing-box 存放透過 Taildrop（裝置間傳檔功能）收到之檔案的位置。
+        if_deleted: 收到但還沒另存到其他地方的檔案會消失，可能需要請對方重新傳送。
+        advice: 只有使用 Taildrop 功能時才會有內容。解除安裝程式時，這裡的檔案也會被移除。
+      en:
+        name: sing-box Received Taildrop Files
+        purpose: Where the sing-box network proxy app keeps files received through Taildrop, a device-to-device file transfer feature.
+        if_deleted: Received files that were not saved elsewhere would be lost and may have to be sent again.
+        advice: It only has content when Taildrop is used. The files are also removed when the app is uninstalled.
+    sources:
+      - url: "https://github.com/SagerNet/sing-box-for-android/blob/39bf57001c4e5567c160b6eda9c0695c69ea5f00/app/src/main/java/io/nekohasekai/sfa/compose/screen/tools/TaildropViewModel.kt#L42-L59"
+        accessed: "2026-12-30"
+      - url: "https://github.com/SagerNet/sing-box-for-android/blob/39bf57001c4e5567c160b6eda9c0695c69ea5f00/app/build.gradle.kts#L71"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: osmand.shared-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/osmand"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OsmAnd 舊式共用資料夾
+        purpose: 離線地圖程式 OsmAnd 直接放在內部共享儲存空間的資料夾，主要見於較早的安裝。裡面包含離線地圖、軌跡、收藏地點與其他地圖資料。
+        if_deleted: 離線地圖可以重新下載，但自己錄製的軌跡、收藏地點與筆記若沒有備份，可能無法找回。
+        advice: 較新的 Android 限制程式直接使用這種共用資料夾，OsmAnd 會引導使用者把資料複製到新位置，因此這裡也可能是搬移後留下的舊資料。
+      en:
+        name: OsmAnd Legacy Shared Folder
+        purpose: A folder that the offline map app OsmAnd keeps directly in internal shared storage, mainly on older installations. It contains offline maps, tracks, favorite places, and other map data.
+        if_deleted: Offline maps can be downloaded again, but recorded tracks, favorite places, and notes may not be recoverable without a backup.
+        advice: Newer Android versions restrict direct use of shared folders like this, and OsmAnd guides users through copying the data to a new location, so this may also be old data left after that move.
+    sources:
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/settings/backend/OsmandSettings.java#L2595-L2604"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd-java/src/main/java/net/osmand/IndexConstants.java#L78-L120"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/res/values/strings.xml#L2484-L2486"
+        accessed: "2026-12-30"
+
+  - id: osmand.app-storage
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/net.osmand"
+        - "{InternalStorage}/Android/data/net.osmand.plus"
+        - "{InternalStorage}/Android/data/net.osmand/files"
+        - "{InternalStorage}/Android/data/net.osmand.plus/files"
+        - "{InternalStorage}/Android/media/net.osmand"
+        - "{InternalStorage}/Android/media/net.osmand.plus"
+        - "{InternalStorage}/Android/obb/net.osmand"
+        - "{InternalStorage}/Android/obb/net.osmand.plus"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OsmAnd 地圖與使用者資料
+        purpose: 離線地圖程式 OsmAnd 的資料位置，存放下載的離線地圖、軌跡、收藏地點、語音提示與設定。net.osmand 是免費版，net.osmand.plus 是 OsmAnd+。
+        if_deleted: 離線地圖需要重新下載，可能耗用大量流量；自己錄製的軌跡、收藏地點與筆記若沒有備份，可能無法找回。
+        advice: 官方文件說明，解除安裝程式或清除程式資料時，資料夾也會一起刪除。實際使用哪個位置，由程式內的資料儲存設定決定，其他位置可能是空的。
+      en:
+        name: OsmAnd Maps and User Data
+        purpose: Data locations of the offline map app OsmAnd, holding downloaded maps, tracks, favorite places, voice prompts, and settings. net.osmand is the free edition and net.osmand.plus is OsmAnd+.
+        if_deleted: Offline maps would have to be downloaded again, which can use a lot of data. Recorded tracks, favorite places, and notes may not be recoverable without a backup.
+        advice: The official documentation says the data folder is also deleted when the app is uninstalled or its data is cleared. The app's data storage setting decides which location is used, so the others may be empty.
+    sources:
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/settings/backend/OsmandSettings.java#L2478-L2530"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/settings/datastorage/DataStorageHelper.java#L88-L119"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/build.gradle#L127-L144"
+        accessed: "2026-12-30"
+      - url: "https://osmand.net/docs/user/personal/import-export/"
+        accessed: "2026-12-30"
+
+  - id: osmand.tracks
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/osmand/tracks"
+        - "{InternalStorage}/Android/data/net.osmand/files/tracks"
+        - "{InternalStorage}/Android/data/net.osmand.plus/files/tracks"
+        - "{InternalStorage}/Android/media/net.osmand/tracks"
+        - "{InternalStorage}/Android/media/net.osmand.plus/tracks"
+        - "{InternalStorage}/Android/obb/net.osmand/tracks"
+        - "{InternalStorage}/Android/obb/net.osmand.plus/tracks"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OsmAnd 軌跡紀錄
+        purpose: 離線地圖程式 OsmAnd 存放 GPX 軌跡（記錄行走或行車路線的檔案）的位置；自己錄製的路線放在 rec 子資料夾，匯入的放在 import 子資料夾。
+        if_deleted: 錄製與匯入的路線會消失，沒有匯出檔、雲端備份或其他副本時可能無法找回。
+        advice: 軌跡會記錄實際去過的地點與時間，分享前需要留意隱私。
+      en:
+        name: OsmAnd Tracks
+        purpose: Where the offline map app OsmAnd stores GPX tracks (files that record a walked or driven route). Routes recorded by the user are in the rec subfolder, and imported ones are in the import subfolder.
+        if_deleted: Recorded and imported routes would be lost and may not be recoverable without an exported file, cloud backup, or another copy.
+        advice: Tracks record places actually visited and when, so consider privacy before sharing them.
+    sources:
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd-java/src/main/java/net/osmand/IndexConstants.java#L83-L87"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/settings/backend/OsmandSettings.java#L2478-L2530"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/settings/datastorage/DataStorageHelper.java#L88-L119"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/build.gradle#L127-L144"
+        accessed: "2026-12-30"
+
+  - id: osmand.favorites
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/osmand/favorites"
+        - "{InternalStorage}/Android/data/net.osmand/files/favorites"
+        - "{InternalStorage}/Android/data/net.osmand.plus/files/favorites"
+        - "{InternalStorage}/Android/media/net.osmand/favorites"
+        - "{InternalStorage}/Android/media/net.osmand.plus/favorites"
+        - "{InternalStorage}/Android/obb/net.osmand/favorites"
+        - "{InternalStorage}/Android/obb/net.osmand.plus/favorites"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OsmAnd 收藏地點
+        purpose: 離線地圖程式 OsmAnd 存放收藏地點檔案的位置，內容是使用者在地圖上儲存的地點與分組。
+        if_deleted: 收藏的地點與分組可能遺失，沒有匯出檔或雲端備份時可能無法找回。
+        advice: 收藏內容可能包含住家或公司等個人地點，分享前需要留意隱私。
+      en:
+        name: OsmAnd Favorites
+        purpose: Where the offline map app OsmAnd stores its favorites files, which contain places the user saved on the map and their groups.
+        if_deleted: Saved places and groups may be lost and may not be recoverable without an exported file or cloud backup.
+        advice: Favorites may include personal places such as a home or workplace, so consider privacy before sharing them.
+    sources:
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd-java/src/main/java/net/osmand/IndexConstants.java#L84"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/myplaces/favorites/FavouritesFileHelper.java#L89"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/settings/backend/OsmandSettings.java#L2478-L2530"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/settings/datastorage/DataStorageHelper.java#L88-L119"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/build.gradle#L127-L144"
+        accessed: "2026-12-30"
+
+  - id: osmand.media-notes
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/osmand/avnotes"
+        - "{InternalStorage}/Android/data/net.osmand/files/avnotes"
+        - "{InternalStorage}/Android/data/net.osmand.plus/files/avnotes"
+        - "{InternalStorage}/Android/media/net.osmand/avnotes"
+        - "{InternalStorage}/Android/media/net.osmand.plus/avnotes"
+        - "{InternalStorage}/Android/obb/net.osmand/avnotes"
+        - "{InternalStorage}/Android/obb/net.osmand.plus/avnotes"
+        - "{InternalStorage}/Pictures/OsmAnd"
+        - "{InternalStorage}/Movies/OsmAnd"
+        - "{InternalStorage}/Music/OsmAnd"
+        - "{InternalStorage}/DCIM/OsmAnd"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OsmAnd 影音筆記
+        purpose: 離線地圖程式 OsmAnd 存放影音筆記的位置，也就是使用者在地圖地點上加入的照片、錄音與影片。較新版本可設定改存到圖片、影片、音樂或相機資料夾下的 OsmAnd 子資料夾。
+        if_deleted: 拍攝的照片、錄音與影片會消失，沒有備份時可能無法找回，地圖上的筆記也會失去對應內容。
+        advice: 檔案可能帶有拍攝地點，分享前需要留意隱私。
+      en:
+        name: OsmAnd Media Notes
+        purpose: Where the offline map app OsmAnd stores media notes, meaning photos, audio, and videos the user attaches to places on the map. Newer versions can be set to save them in an OsmAnd subfolder of the pictures, movies, music, or camera folders instead.
+        if_deleted: The photos, recordings, and videos would be lost and may not be recoverable without a backup, and notes on the map would lose their content.
+        advice: The files may reveal where they were taken, so consider privacy before sharing them.
+    sources:
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd-java/src/main/java/net/osmand/IndexConstants.java#L99"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/plugins/audionotes/AudioVideoNotesPlugin.java#L198"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/settings/mediastorage/MediaStorageUtils.java#L66-L90"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/settings/mediastorage/MediaDirType.java#L17-L19"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/settings/backend/OsmandSettings.java#L2478-L2530"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/src/net/osmand/plus/settings/datastorage/DataStorageHelper.java#L88-L119"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/build.gradle#L127-L144"
+        accessed: "2026-12-30"
+
+  - id: organic-maps.app-storage
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/app.organicmaps"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Organic Maps 離線地圖資料夾
+        purpose: 離線地圖程式 Organic Maps 在共享儲存空間的專屬資料夾，可用來存放下載的地圖檔，也可能有使用者自行加入的地圖樣式與記錄檔。
+        if_deleted: 下載的離線地圖會消失，需要重新下載後才能離線使用；自行加入的樣式檔若沒有副本，也需要重新準備。
+        advice: 地圖檔可能占用較多空間。程式也可以把地圖存放在內部私有空間或記憶卡，因此這裡不一定有地圖。解除安裝程式時，Android 會移除這個資料夾。
+      en:
+        name: Organic Maps Offline Map Folder
+        purpose: The shared-storage folder that belongs to the offline map app Organic Maps. It can hold downloaded map files, and may also contain map styles added by the user and log files.
+        if_deleted: Downloaded offline maps would be lost and must be downloaded again before offline use. Custom style files would have to be prepared again if there is no other copy.
+        advice: Map files can take up considerable space. The app can also keep maps in private internal storage or on a memory card, so there may be no maps here. Android removes this folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/organicmaps/organicmaps/blob/29e2b36a158bb516fca76e37cdf18c4da982fe47/android/sdk/src/main/java/app/organicmaps/sdk/settings/StoragePathManager.java#L241-L298"
+        accessed: "2026-12-30"
+      - url: "https://github.com/organicmaps/organicmaps/blob/29e2b36a158bb516fca76e37cdf18c4da982fe47/libs/platform/local_country_file_utils.cpp#L69"
+        accessed: "2026-12-30"
+      - url: "https://github.com/organicmaps/organicmaps/blob/29e2b36a158bb516fca76e37cdf18c4da982fe47/docs/STYLES.md#L79"
+        accessed: "2026-12-30"
+      - url: "https://github.com/organicmaps/organicmaps/blob/29e2b36a158bb516fca76e37cdf18c4da982fe47/android/build.gradle#L40"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"

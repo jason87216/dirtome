@@ -1,0 +1,664 @@
+schema: 1
+rules:
+  - id: android.telegram-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.telegram.messenger"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Telegram 外部專屬資料
+        purpose: Telegram 在共享儲存空間的專屬資料夾。較新的 Android 版本上，聊天中下載的圖片、影片、語音與文件會放在裡面的 Telegram 子資料夾。
+        if_deleted: 已下載到手機的聊天媒體與檔案會消失。仍保留在雲端聊天中的內容可能可以重新下載，已從對話移除或只存在本機的內容則不一定找得回來。
+        advice: 解除安裝 Telegram 時，系統會一併移除這個專屬資料夾。
+      en:
+        name: Telegram App-Specific External Data
+        purpose: Telegram's own folder in shared storage. On newer Android versions, pictures, videos, voice messages, and documents downloaded from chats are kept in the Telegram subfolder inside.
+        if_deleted: Chat media and files already downloaded to the phone will be gone. Content still in cloud chats may be downloadable again, but items removed from the conversation or kept only on the device may not be recoverable.
+        advice: The system also removes this app-specific folder when Telegram is uninstalled.
+    sources:
+      - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java#L2515-L2538"
+        accessed: "2026-12-30"
+      - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java#L2553-L2635"
+        accessed: "2026-12-30"
+      - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/gradle.properties#L18"
+        accessed: "2026-12-30"
+
+  - id: android.telegram-media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/org.telegram.messenger"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Telegram 媒體資料夾（Android/media）
+        purpose: Telegram 在 Android 11 以上版本使用的媒體資料夾，裡面的 Telegram 子資料夾會分別放圖片與影片，這個位置的內容可供相簿等程式讀取。
+        if_deleted: 存放在這裡的聊天圖片與影片會消失，能否重新下載取決於原訊息是否仍在。
+        advice: 內容與 Android/data 底下的 Telegram 資料夾用途相近，但兩處存放的檔案不一定相同。
+      en:
+        name: Telegram Media Folder (Android/media)
+        purpose: The media folder Telegram uses on Android 11 and later. Its Telegram subfolder holds pictures and videos separately, in a location that gallery apps can read.
+        if_deleted: Chat pictures and videos stored here will be gone. Whether they can be downloaded again depends on whether the original messages still exist.
+        advice: It serves a similar purpose to the Telegram folder under Android/data, but the two do not necessarily hold the same files.
+    sources:
+      - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java#L2514-L2525"
+        accessed: "2026-12-30"
+      - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java#L2636-L2660"
+        accessed: "2026-12-30"
+      - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/gradle.properties#L18"
+        accessed: "2026-12-30"
+
+  - id: android.telegram-legacy
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Telegram"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Telegram 舊版資料夾
+        purpose: Telegram 在 Android 10 以前的版本使用的資料夾，位於內部儲存空間最上層，存放聊天中下載的圖片、影片、語音與文件。
+        if_deleted: 尚未搬移到新位置的聊天媒體與檔案會消失，不在雲端聊天中的內容可能無法找回。
+        advice: 程式內建搬移功能，會把這裡的檔案移到新的專屬資料夾；手機升級過系統時，這裡仍可能留有舊檔案。
+      en:
+        name: Telegram Legacy Folder
+        purpose: The folder Telegram uses on Android 10 and earlier, at the top level of internal storage. It holds pictures, videos, voice messages, and documents downloaded from chats.
+        if_deleted: Chat media and files not yet moved to the newer location will be gone, and content that is not in cloud chats may not be recoverable.
+        advice: The app includes a migration step that moves these files to its newer app-specific folder. Older files may still remain here on phones that have been upgraded.
+    sources:
+      - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/ImageLoader.java#L2528-L2538"
+        accessed: "2026-12-30"
+      - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/FilesMigrationService.java#L90-L121"
+        accessed: "2026-12-30"
+
+  - id: android.telegram-pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Telegram"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Telegram 儲存的圖片
+        purpose: 從 Telegram 將圖片存到相簿時使用的資料夾，用 Telegram 拍攝的照片也可能存放在這裡。
+        if_deleted: 已存下的圖片會從手機與相簿消失，沒有備份或原訊息已不在時可能無法找回。
+        advice: 這裡的圖片是獨立存出的檔案，和 Telegram 自己保存的聊天媒體分開。
+      en:
+        name: Pictures Saved from Telegram
+        purpose: The folder used when pictures are saved from Telegram to the gallery. Photos taken with Telegram may also be stored here.
+        if_deleted: Saved pictures will disappear from the phone and gallery, and may not be recoverable without a backup or the original message.
+        advice: These are separately saved files, apart from the chat media that Telegram keeps for itself.
+    sources:
+      - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java#L6035-L6042"
+        accessed: "2026-12-30"
+      - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java#L3787-L3797"
+        accessed: "2026-12-30"
+
+  - id: android.telegram-movies
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Movies/Telegram"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Telegram 儲存的影片
+        purpose: 從 Telegram 將影片存到相簿時使用的資料夾。
+        if_deleted: 已存下的影片會從手機與相簿消失，沒有備份或原訊息已不在時可能無法找回。
+        advice: 影片檔案通常較大，這個資料夾可能占用較多空間。
+      en:
+        name: Videos Saved from Telegram
+        purpose: The folder used when videos are saved from Telegram to the gallery.
+        if_deleted: Saved videos will disappear from the phone and gallery, and may not be recoverable without a backup or the original message.
+        advice: Video files are often large, so this folder may take up a fair amount of space.
+    sources:
+      - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java#L6043-L6050"
+        accessed: "2026-12-30"
+
+  - id: android.telegram-downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/Telegram"
+        - "{InternalStorage}/Music/Telegram"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Telegram 儲存的檔案與音樂
+        purpose: 從 Telegram 將檔案存到「下載」或將音訊存到「音樂」時使用的資料夾，內容可能包含文件、壓縮檔與歌曲。
+        if_deleted: 已存下的檔案與音訊會消失，沒有備份或原訊息已不在時可能無法找回。
+        advice: 檔案種類由使用者存下的內容決定，可能混有工作或個人文件。
+      en:
+        name: Files and Music Saved from Telegram
+        purpose: The folders used when files are saved from Telegram to Downloads or audio is saved to Music. Contents may include documents, archives, and songs.
+        if_deleted: Saved files and audio will be gone, and may not be recoverable without a backup or the original message.
+        advice: The contents depend on what the user saved and may include work or personal documents.
+    sources:
+      - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java#L6051-L6067"
+        accessed: "2026-12-30"
+
+  - id: android.telegram-x-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.thunderdog.challegram"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Telegram X 外部專屬資料
+        purpose: Telegram X（Telegram 的另一款用戶端程式）在共享儲存空間的專屬資料夾，存放聊天中下載的媒體與檔案；登入多個帳號時，其他帳號會有各自的子資料夾。
+        if_deleted: 已下載到手機的聊天媒體與檔案會消失。仍在雲端聊天中的內容可能可以重新下載，其他內容則不一定找得回來。
+        advice: 解除安裝 Telegram X 時，系統會一併移除這個專屬資料夾。
+      en:
+        name: Telegram X App-Specific External Data
+        purpose: The folder in shared storage that belongs to Telegram X, an alternative Telegram client. It holds media and files downloaded from chats, and additional accounts get their own subfolders.
+        if_deleted: Chat media and files already downloaded to the phone will be gone. Content still in cloud chats may be downloadable again, but other items may not be recoverable.
+        advice: The system also removes this app-specific folder when Telegram X is uninstalled.
+    sources:
+      - url: "https://github.com/TGX-Android/Telegram-X/blob/ec7971cf821afc81822eb6e1bfb8d2e668f44e8a/app/src/main/java/org/thunderdog/challegram/telegram/TdlibManager.java#L2555-L2600"
+        accessed: "2026-12-30"
+      - url: "https://github.com/TGX-Android/Telegram-X/blob/ec7971cf821afc81822eb6e1bfb8d2e668f44e8a/app/src/main/java/org/thunderdog/challegram/telegram/Tdlib.java#L6452-L6453"
+        accessed: "2026-12-30"
+      - url: "https://github.com/TGX-Android/Telegram-X/blob/ec7971cf821afc81822eb6e1bfb8d2e668f44e8a/README.md"
+        accessed: "2026-12-30"
+
+  - id: android.signal-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.thoughtcrime.securesms"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Signal 外部專屬資料
+        purpose: Signal 在共享儲存空間的專屬資料夾，可能包含匯出聊天內容時產生的壓縮檔，以及非商店版本下載的更新安裝檔。
+        if_deleted: 裡面的匯出檔與更新檔會消失；更新檔可能會重新下載，匯出的聊天內容若沒有另存，需要重新匯出。
+        advice: 資料夾名稱沿用早期的套件名稱（應用程式的識別名稱），因此看不出是 Signal。匯出的壓縮檔可能含有可直接閱讀的對話內容。
+      en:
+        name: Signal App-Specific External Data
+        purpose: Signal's own folder in shared storage. It may contain archives created when exporting a chat, and update installers downloaded by the version distributed outside app stores.
+        if_deleted: Export archives and update files inside will be gone. Update files may be downloaded again, while an exported chat that was not saved elsewhere has to be exported again.
+        advice: The folder keeps an early package name (the app's identifier), so it is not obviously Signal. Export archives may contain readable conversation content.
+    sources:
+      - url: "https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/app/src/main/java/org/thoughtcrime/securesms/conversation/v2/ConversationViewModel.kt#L836-L846"
+        accessed: "2026-12-30"
+      - url: "https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/app/src/main/java/org/thoughtcrime/securesms/jobs/ApkUpdateJob.kt#L160-L168"
+        accessed: "2026-12-30"
+      - url: "https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/core/ui/src/main/java/org/signal/core/ui/util/StorageUtil.java#L29"
+        accessed: "2026-12-30"
+
+  - id: android.signal-backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Signal"
+        - "{InternalStorage}/Signal/Backups"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Signal 本機備份
+        purpose: Signal 將聊天備份存放在手機本機時使用的舊有預設位置，備份檔位於 Signal 底下的 Backups 資料夾。
+        if_deleted: 本機的聊天備份會消失。若手機遺失、損壞或重新安裝 Signal，可能無法再用這些備份還原對話。
+        advice: 較新的 Android 版本通常由使用者自行選擇備份資料夾，因此備份也可能放在其他位置。
+      en:
+        name: Signal Local Backups
+        purpose: The older default location Signal uses for chat backups stored on the phone. Backup files are in the Backups folder inside Signal.
+        if_deleted: Local chat backups will be gone. If the phone is lost or damaged, or Signal is reinstalled, these backups may no longer be available to restore conversations.
+        advice: On newer Android versions the user usually chooses the backup folder, so backups may also be kept elsewhere.
+    sources:
+      - url: "https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/core/ui/src/main/java/org/signal/core/ui/util/StorageUtil.java#L67-L79"
+        accessed: "2026-12-30"
+      - url: "https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/app/src/main/java/org/thoughtcrime/securesms/jobs/LocalBackupJob.java#L126"
+        accessed: "2026-12-30"
+      - url: "https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/app/src/main/java/org/thoughtcrime/securesms/util/BackupUtil.java#L57-L64"
+        accessed: "2026-12-30"
+
+  - id: android.signal-saved-media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Signal"
+        - "{InternalStorage}/Movies/Signal"
+        - "{InternalStorage}/Music/Signal"
+        - "{InternalStorage}/Download/Signal"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Signal 儲存的附件
+        purpose: 在 Signal 中將附件存到手機時使用的資料夾，依類型分別放在圖片、影片、音樂或下載底下。
+        if_deleted: 已存下的附件會消失，沒有備份或原訊息已不在時可能無法找回。
+        advice: 這些是另外存出的檔案，其他取得媒體或檔案權限的程式也可能讀取。較舊的 Android 版本不一定會建立這些子資料夾。
+      en:
+        name: Attachments Saved from Signal
+        purpose: The folders used when attachments are saved from Signal to the phone, placed under Pictures, Movies, Music, or Download by type.
+        if_deleted: Saved attachments will be gone, and may not be recoverable without a backup or the original message.
+        advice: These are separately saved copies, and other apps with media or file access may be able to read them. Older Android versions may not create these subfolders.
+    sources:
+      - url: "https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/app/src/main/java/org/thoughtcrime/securesms/util/SaveAttachmentUtil.kt#L161-L169"
+        accessed: "2026-12-30"
+
+  - id: android.line-pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/LINE"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LINE 儲存的照片
+        purpose: 從 LINE 聊天室將照片儲存到 Android 手機時使用的資料夾。
+        if_deleted: 已存下的照片會從手機與相簿消失，沒有備份或聊天室中的照片已無法開啟時，可能找不回來。
+        advice: 不同手機與系統版本顯示的資料夾名稱可能不同，例如「圖片」或「Pictures」。
+      en:
+        name: Photos Saved from LINE
+        purpose: The folder used when photos are saved from LINE chats to an Android phone.
+        if_deleted: Saved photos will disappear from the phone and gallery, and may not be recoverable without a backup or if the photo in the chat can no longer be opened.
+        advice: The displayed folder name can differ by phone and system version, for example Images or Pictures.
+    sources:
+      - url: "https://help.line.me/line/smartphone/sp?contentId=20008461&lang=ko"
+        accessed: "2026-12-30"
+      - url: "https://help.line.me/line/smartphone/sp?contentId=20008461&lang=zh-Hant"
+        accessed: "2026-12-30"
+
+  - id: android.line-movies
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Movies/LINE"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LINE 儲存的影片
+        purpose: 從 LINE 聊天室將影片儲存到 Android 手機時使用的資料夾。
+        if_deleted: 已存下的影片會從手機與相簿消失，沒有備份或聊天室中的影片已無法開啟時，可能找不回來。
+        advice: 不同手機與系統版本顯示的資料夾名稱可能不同，例如「影片」或「Movies」。
+      en:
+        name: Videos Saved from LINE
+        purpose: The folder used when videos are saved from LINE chats to an Android phone.
+        if_deleted: Saved videos will disappear from the phone and gallery, and may not be recoverable without a backup or if the video in the chat can no longer be opened.
+        advice: The displayed folder name can differ by phone and system version, for example Videos or Movies.
+    sources:
+      - url: "https://help.line.me/line/smartphone/sp?contentId=20008461&lang=ko"
+        accessed: "2026-12-30"
+      - url: "https://help.line.me/line/smartphone/sp?contentId=20008461&lang=zh-Hant"
+        accessed: "2026-12-30"
+
+  - id: android.firefox-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.mozilla.firefox"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Firefox 外部專屬資料
+        purpose: Firefox 瀏覽器在共享儲存空間的專屬資料夾。瀏覽器啟動時會準備這個位置，供核心元件存放更新等檔案。
+        if_deleted: 裡面的檔案會消失，實際影響取決於當時存放的內容，目前沒有足夠的公開資料可以確認。
+        advice: 一般網頁下載的檔案預設放在公開的「下載」資料夾，不在這裡。
+      en:
+        name: Firefox App-Specific External Data
+        purpose: The Firefox browser's own folder in shared storage. The browser prepares this location at startup so its core components can keep files such as updates there.
+        if_deleted: Files inside will be gone. The actual effect depends on what is stored at the time, and there is not enough public information to confirm it.
+        advice: Regular web downloads go to the public Download folder by default, not here.
+    sources:
+      - url: "https://github.com/mozilla-firefox/firefox/blob/a4659fd0471869d7cd890de346b90f9efad642bb/mobile/android/geckoview/src/main/java/org/mozilla/gecko/mozglue/GeckoLoader.java#L45-L62"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mozilla-firefox/firefox/blob/a4659fd0471869d7cd890de346b90f9efad642bb/mobile/android/geckoview/src/main/java/org/mozilla/gecko/mozglue/GeckoLoader.java#L152-L155"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mozilla-firefox/firefox/blob/a4659fd0471869d7cd890de346b90f9efad642bb/mobile/android/fenix/app/build.gradle#L146"
+        accessed: "2026-12-30"
+
+  - id: android.chrome-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.android.chrome"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Chrome 外部專屬資料
+        purpose: Chrome 瀏覽器在共享儲存空間的專屬資料夾，可能包含瀏覽器專用的下載資料夾（files/Download）。
+        if_deleted: 裡面的檔案會消失。若其中有下載內容，可能需要重新下載，原網址失效時則不一定能取得。
+        advice: 書籤、密碼與瀏覽記錄的存放情形不在這條說明的查證範圍內。
+      en:
+        name: Chrome App-Specific External Data
+        purpose: The Chrome browser's own folder in shared storage, which may include a browser-specific download folder (files/Download).
+        if_deleted: Files inside will be gone. Any downloads among them may need to be downloaded again, which may not be possible if the original address no longer works.
+        advice: Where bookmarks, passwords, and browsing history are stored was not covered by the research for this entry.
+    sources:
+      - url: "https://github.com/chromium/chromium/blob/7d46e1a6006faa2014a47f442b5c78789beb010e/base/android/java/src/org/chromium/base/PathUtils.java#L318-L331"
+        accessed: "2026-12-30"
+      - url: "https://github.com/chromium/chromium/blob/7d46e1a6006faa2014a47f442b5c78789beb010e/chrome/browser/util/android/java/src/org/chromium/chrome/browser/util/ChromePackageNameVariant.java#L19"
+        accessed: "2026-12-30"
+
+  - id: android.brave-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.brave.browser"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Brave 外部專屬資料
+        purpose: Brave 瀏覽器在共享儲存空間的專屬資料夾。Brave 以 Chromium（Chrome 的開放原始碼基礎）製作，可能包含瀏覽器專用的下載資料夾（files/Download）。
+        if_deleted: 裡面的檔案會消失。若其中有下載內容，可能需要重新下載，原網址失效時則不一定能取得。
+        advice: 從 Brave 匯出的書籤等檔案會放在公開的「下載」資料夾，不在這裡。
+      en:
+        name: Brave App-Specific External Data
+        purpose: The Brave browser's own folder in shared storage. Brave is built on Chromium, the open-source base of Chrome, and may include a browser-specific download folder (files/Download).
+        if_deleted: Files inside will be gone. Any downloads among them may need to be downloaded again, which may not be possible if the original address no longer works.
+        advice: Files exported from Brave, such as bookmarks, go to the public Download folder, not here.
+    sources:
+      - url: "https://github.com/chromium/chromium/blob/7d46e1a6006faa2014a47f442b5c78789beb010e/base/android/java/src/org/chromium/base/PathUtils.java#L318-L331"
+        accessed: "2026-12-30"
+      - url: "https://github.com/brave/brave-core/blob/84048c83b5899d49818cd9e17ceafb53607bfba4/build/commands/lib/buildArgs.ts#L245"
+        accessed: "2026-12-30"
+      - url: "https://github.com/brave/brave-core/blob/84048c83b5899d49818cd9e17ceafb53607bfba4/android/java/org/chromium/chrome/browser/bookmarks/BraveBookmarkManagerMediator.java#L296"
+        accessed: "2026-12-30"
+
+  - id: android.duckduckgo-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.duckduckgo.mobile.android"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DuckDuckGo 外部專屬資料
+        purpose: DuckDuckGo 瀏覽器在共享儲存空間的專屬資料夾，會暫放為了上傳到網頁而拍攝的照片、影片或錄音檔（browser-uploads），部分裝置也會暫放剪貼簿圖片。
+        if_deleted: 裡面的檔案會消失，正在進行的上傳可能需要重新操作；拍攝或錄製的內容若沒有另存，可能無法找回。
+        advice: 裡面可能包含尚未另存的媒體檔，建議先確認內容再決定是否保留。
+      en:
+        name: DuckDuckGo App-Specific External Data
+        purpose: The DuckDuckGo browser's own folder in shared storage. It temporarily holds photos, videos, or audio recorded for uploading to a web page (browser-uploads), and on some devices clipboard images.
+        if_deleted: Files inside will be gone and an upload in progress may have to be repeated. Captured or recorded content that was not saved elsewhere may not be recoverable.
+        advice: This folder may contain media that has not been saved elsewhere; check its contents before deciding.
+    sources:
+      - url: "https://github.com/duckduckgo/Android/blob/ff6560d7df27cbb24fd3677804e5cc58db506475/app/src/main/java/com/duckduckgo/app/browser/filechooser/capture/MediaCaptureResultHandler.kt#L52-L64"
+        accessed: "2026-12-30"
+      - url: "https://github.com/duckduckgo/Android/blob/ff6560d7df27cbb24fd3677804e5cc58db506475/app/src/main/java/com/duckduckgo/app/browser/webview/ClipboardImageInjector.kt#L388-L393"
+        accessed: "2026-12-30"
+      - url: "https://github.com/duckduckgo/Android/blob/ff6560d7df27cbb24fd3677804e5cc58db506475/app/build.gradle#L25"
+        accessed: "2026-12-30"
+
+  - id: android.duckduckgo-install-marker
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/DuckDuckGo"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DuckDuckGo 安裝標記資料夾
+        purpose: DuckDuckGo 瀏覽器在 Android 11 以上版本建立的標記資料夾，用來判斷這支手機以前是否安裝過，程式建立時裡面是空的。
+        if_deleted: 日後重新安裝時，瀏覽器可能會把這支手機視為第一次安裝。
+        advice: 若裡面有檔案，可能是使用者或其他功能放入的，建議先確認再決定是否保留。
+      en:
+        name: DuckDuckGo Install Marker Folder
+        purpose: A marker folder the DuckDuckGo browser creates on Android 11 and later to tell whether it was previously installed on the phone. It is empty when the app creates it.
+        if_deleted: If the browser is reinstalled later, it may treat the phone as a first-time installation.
+        advice: Any files found inside may have been placed by the user or another feature; check them before deciding.
+    sources:
+      - url: "https://github.com/duckduckgo/Android/blob/ff6560d7df27cbb24fd3677804e5cc58db506475/app/src/main/java/com/duckduckgo/app/install/ReinstallDetector.kt#L242-L262"
+        accessed: "2026-12-30"
+      - url: "https://github.com/duckduckgo/Android/blob/ff6560d7df27cbb24fd3677804e5cc58db506475/app/src/main/java/com/duckduckgo/app/install/ReinstallDetector.kt#L310-L330"
+        accessed: "2026-12-30"
+      - url: "https://github.com/duckduckgo/Android/blob/ff6560d7df27cbb24fd3677804e5cc58db506475/app/src/main/java/com/duckduckgo/app/install/ReinstallDetector.kt#L346"
+        accessed: "2026-12-30"
+
+  - id: android.fairemail-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/eu.faircode.email"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FairEmail 外部專屬資料
+        purpose: FairEmail 郵件程式在共享儲存空間的專屬資料夾。使用者開啟「使用外部儲存空間」選項後，郵件附件會存放在這裡；小工具使用的寄件者頭像也可能放在這裡。
+        if_deleted: 存放在這裡的附件會從手機消失。郵件仍在伺服器上時可能可以重新下載，否則不一定找得回來。
+        advice: 附件預設存放在程式的內部空間，只有開啟該選項時才會放在這裡。
+      en:
+        name: FairEmail App-Specific External Data
+        purpose: The FairEmail app's own folder in shared storage. Mail attachments are kept here when the user turns on the option to use external storage, and sender avatars used by widgets may be here too.
+        if_deleted: Attachments stored here will be gone from the phone. They may be downloadable again if the mail is still on the server, but otherwise may not be recoverable.
+        advice: Attachments are kept in the app's internal space by default and are stored here only when that option is on.
+    sources:
+      - url: "https://github.com/M66B/FairEmail/blob/e9509bf326fedb2e070f338fd55bbacc2ed0c1b3/app/src/main/java/eu/faircode/email/EntityAttachment.java#L216-L227"
+        accessed: "2026-12-30"
+      - url: "https://github.com/M66B/FairEmail/blob/e9509bf326fedb2e070f338fd55bbacc2ed0c1b3/app/src/main/java/eu/faircode/email/WidgetUnifiedRemoteViewsFactory.java#L183"
+        accessed: "2026-12-30"
+      - url: "https://github.com/M66B/FairEmail/blob/e9509bf326fedb2e070f338fd55bbacc2ed0c1b3/app/build.gradle#L27"
+        accessed: "2026-12-30"
+
+  - id: android.fairemail-pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/FairEmail"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FairEmail 儲存的圖片
+        purpose: 在 FairEmail 中將郵件的圖片附件存到相簿時使用的資料夾，適用於 Android 10 以上版本。
+        if_deleted: 已存下的圖片會從手機與相簿消失，沒有備份或原郵件已不在時可能無法找回。
+        advice: 較舊的 Android 版本會把圖片直接放在「圖片」資料夾，不會建立這個子資料夾。
+      en:
+        name: Pictures Saved from FairEmail
+        purpose: The folder used when picture attachments are saved from FairEmail to the gallery, on Android 10 and later.
+        if_deleted: Saved pictures will disappear from the phone and gallery, and may not be recoverable without a backup or the original mail.
+        advice: Older Android versions place the pictures directly in the Pictures folder without creating this subfolder.
+    sources:
+      - url: "https://github.com/M66B/FairEmail/blob/e9509bf326fedb2e070f338fd55bbacc2ed0c1b3/app/src/main/java/eu/faircode/email/AdapterMessage.java#L4365-L4405"
+        accessed: "2026-12-30"
+      - url: "https://github.com/M66B/FairEmail/blob/e9509bf326fedb2e070f338fd55bbacc2ed0c1b3/app/src/main/res/values/strings.xml#L2"
+        accessed: "2026-12-30"
+
+  - id: android.tusky-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.keylesspalace.tusky"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tusky 外部專屬資料
+        purpose: Tusky（Mastodon 社群網路的用戶端程式）在共享儲存空間的專屬資料夾，存放草稿附帶的圖片與影片、撰寫貼文時拍攝的照片，以及分享用的暫存檔。
+        if_deleted: 尚未發佈的草稿可能失去附帶的圖片或影片，在程式內拍攝且沒有另存的照片可能無法找回。
+        advice: 解除安裝 Tusky 時，系統會一併移除這個專屬資料夾。
+      en:
+        name: Tusky App-Specific External Data
+        purpose: The folder in shared storage that belongs to Tusky, a client for the Mastodon social network. It holds pictures and videos attached to drafts, photos taken while composing posts, and temporary files for sharing.
+        if_deleted: Unpublished drafts may lose their attached pictures or videos, and photos taken in the app that were not saved elsewhere may not be recoverable.
+        advice: The system also removes this app-specific folder when Tusky is uninstalled.
+    sources:
+      - url: "https://github.com/tuskyapp/Tusky/blob/43ae0bb4556392393a3d759ce42a93f3a003e83a/app/src/main/java/com/keylesspalace/tusky/components/drafts/DraftHelper.kt#L72-L95"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tuskyapp/Tusky/blob/43ae0bb4556392393a3d759ce42a93f3a003e83a/app/src/main/java/com/keylesspalace/tusky/components/compose/MediaUploader.kt#L80-L86"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tuskyapp/Tusky/blob/43ae0bb4556392393a3d759ce42a93f3a003e83a/app/build.gradle#L19"
+        accessed: "2026-12-30"
+
+  - id: android.mastodon-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.joinmastodon.android"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mastodon 外部專屬資料
+        purpose: Mastodon 官方程式在共享儲存空間的專屬資料夾。從 GitHub 取得的版本會把下載的更新安裝檔（update.apk）放在裡面的快取資料夾。
+        if_deleted: 已下載但尚未安裝的更新檔會消失，可能需要重新下載；其他內容的影響目前沒有足夠資料可以確認。
+        advice: 從應用程式商店安裝的版本由商店負責更新，裡面不一定有這個更新檔。
+      en:
+        name: Mastodon App-Specific External Data
+        purpose: The official Mastodon app's own folder in shared storage. The version distributed through GitHub places its downloaded update installer (update.apk) in the cache folder inside.
+        if_deleted: An update that was downloaded but not yet installed will be gone and may need to be downloaded again. There is not enough information to confirm the effect on other contents.
+        advice: Versions installed from an app store are updated by the store, so this update file may not be present.
+    sources:
+      - url: "https://github.com/mastodon/mastodon-android/blob/4f503d66bb5a67cd34895325ca41b5e5c6eb03dd/mastodon/src/github/java/org/joinmastodon/android/updater/GithubSelfUpdaterImpl.java#L179-L195"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mastodon/mastodon-android/blob/4f503d66bb5a67cd34895325ca41b5e5c6eb03dd/mastodon/build.gradle#L13"
+        accessed: "2026-12-30"
+
+  - id: android.bluesky-pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Bluesky"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Bluesky 儲存的圖片
+        purpose: 在 Bluesky 社群程式中將貼文圖片存到手機時使用的相簿資料夾。
+        if_deleted: 已存下的圖片會從手機與相簿消失，沒有備份或原貼文已移除時可能無法找回。
+        advice: 無法寫入這個相簿時，程式會改存到相機資料夾（DCIM），因此存下的圖片不一定都在這裡。
+      en:
+        name: Pictures Saved from Bluesky
+        purpose: The album folder used when pictures from posts are saved to the phone in the Bluesky social app.
+        if_deleted: Saved pictures will disappear from the phone and gallery, and may not be recoverable without a backup or if the original post was removed.
+        advice: If the app cannot write to this album it saves to the camera folder (DCIM) instead, so not every saved picture is necessarily here.
+    sources:
+      - url: "https://github.com/bluesky-social/social-app/blob/f48f479098a5b3d0c9d038343a30c838c7feedcd/src/lib/media/manip.ts#L110-L155"
+        accessed: "2026-12-30"
+      - url: "https://github.com/expo/expo/blob/a848c65b9bdefda7846bb8e8ef654e05d51cfda3/packages/expo-media-library/android/src/main/java/expo/modules/medialibrary/next/objects/album/factories/AlbumModernFactory.kt#L53-L58"
+        accessed: "2026-12-30"
+      - url: "https://github.com/expo/expo/blob/a848c65b9bdefda7846bb8e8ef654e05d51cfda3/packages/expo-media-library/android/src/main/java/expo/modules/medialibrary/next/objects/wrappers/MimeType.kt"
+        accessed: "2026-12-30"
+      - url: "https://github.com/expo/expo/blob/a848c65b9bdefda7846bb8e8ef654e05d51cfda3/packages/expo-media-library/android/src/main/java/expo/modules/medialibrary/next/objects/wrappers/RelativePath.kt"
+        accessed: "2026-12-30"

@@ -1,0 +1,3419 @@
+{
+  "fixture_schema": 1,
+  "platform": "android",
+  "description": "Cross-language Android v1 contract test fixture shared by dirtome (Python) and future Android (Kotlin) clients.",
+  "known_folders": {
+    "InternalStorage": "/storage/emulated/0"
+  },
+  "fs_children": {},
+  "unreadable_dirs": [],
+  "reparse_points": [
+    "/storage/emulated/0/SymlinkDir"
+  ],
+  "truth_table_cases": [
+    {
+      "required_by": "none",
+      "user_data": "false",
+      "recovery": "automatic",
+      "expected_light": "green",
+      "expected_reason_code": "AUTO_REBUILD"
+    },
+    {
+      "required_by": "none",
+      "user_data": "false",
+      "recovery": "impossible",
+      "expected_light": "yellow",
+      "expected_reason_code": "NOT_RECOVERABLE"
+    },
+    {
+      "required_by": "none",
+      "user_data": "false",
+      "recovery": "manual",
+      "expected_light": "yellow",
+      "expected_reason_code": "MANUAL_REBUILD"
+    },
+    {
+      "required_by": "none",
+      "user_data": "false",
+      "recovery": "unknown",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "true",
+      "recovery": "automatic",
+      "expected_light": "yellow",
+      "expected_reason_code": "CONTRADICTORY_FACTS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "true",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "true",
+      "recovery": "manual",
+      "expected_light": "yellow",
+      "expected_reason_code": "RECOVERABLE_USER_DATA"
+    },
+    {
+      "required_by": "none",
+      "user_data": "true",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "unknown",
+      "recovery": "automatic",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "unknown",
+      "recovery": "impossible",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "unknown",
+      "recovery": "manual",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "none",
+      "user_data": "unknown",
+      "recovery": "unknown",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "program",
+      "user_data": "false",
+      "recovery": "automatic",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "false",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "false",
+      "recovery": "manual",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "false",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "true",
+      "recovery": "automatic",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "true",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "true",
+      "recovery": "manual",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "true",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "unknown",
+      "recovery": "automatic",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "unknown",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "unknown",
+      "recovery": "manual",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "program",
+      "user_data": "unknown",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "false",
+      "recovery": "automatic",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "false",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "false",
+      "recovery": "manual",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "false",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "true",
+      "recovery": "automatic",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "true",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "true",
+      "recovery": "manual",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "true",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "unknown",
+      "recovery": "automatic",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "unknown",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "unknown",
+      "recovery": "manual",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "system",
+      "user_data": "unknown",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "false",
+      "recovery": "automatic",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "false",
+      "recovery": "impossible",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "false",
+      "recovery": "manual",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "false",
+      "recovery": "unknown",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "true",
+      "recovery": "automatic",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "true",
+      "recovery": "impossible",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "true",
+      "recovery": "manual",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "true",
+      "recovery": "unknown",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "unknown",
+      "recovery": "automatic",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "unknown",
+      "recovery": "impossible",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "unknown",
+      "recovery": "manual",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    },
+    {
+      "required_by": "unknown",
+      "user_data": "unknown",
+      "recovery": "unknown",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS"
+    }
+  ],
+  "match_cases": [
+    {
+      "name": "android_hard_protected_root",
+      "path": "/",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_hard_protected_system",
+      "path": "/system",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_hard_protected_data",
+      "path": "/data",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_hard_protected_storage_ancestor",
+      "path": "/storage/emulated",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_reparse_skipped",
+      "path": "/storage/emulated/0/SymlinkDir",
+      "expected_light": "white",
+      "expected_reason_code": "REPARSE_SKIPPED",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_case_insensitive_dcim_camera",
+      "path": "/storage/emulated/0/dcim/camera",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.dcim-camera"
+    },
+    {
+      "name": "android_internal_storage_positive",
+      "path": "/storage/emulated/0",
+      "expected_light": "red",
+      "expected_reason_code": "HARD_PROTECTED",
+      "expected_rule_id": "android.internal-storage"
+    },
+    {
+      "name": "android_internal_storage_negative",
+      "path": "/storage/emulated/1",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_android_root_positive",
+      "path": "/storage/emulated/0/Android",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "android.android-root"
+    },
+    {
+      "name": "android_android_root_negative",
+      "path": "/storage/emulated/0/Android_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_app_external_data_positive",
+      "path": "/storage/emulated/0/Android/data",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.app-external-data"
+    },
+    {
+      "name": "android_app_external_data_negative",
+      "path": "/storage/emulated/0/Android/data_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_app_external_files_positive",
+      "path": "/storage/emulated/0/Android/data/com.example.app/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.app-external-files"
+    },
+    {
+      "name": "android_app_external_files_negative",
+      "path": "/storage/emulated/0/Android/data/com.example.app/files_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_app_external_cache_positive",
+      "path": "/storage/emulated/0/Android/data/com.example.app/cache",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.app-external-cache"
+    },
+    {
+      "name": "android_app_external_cache_negative",
+      "path": "/storage/emulated/0/Android/data/com.example.app/cache_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_app_obb_positive",
+      "path": "/storage/emulated/0/Android/obb",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "android.app-obb"
+    },
+    {
+      "name": "android_app_obb_negative",
+      "path": "/storage/emulated/0/Android/obb_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_app_media_positive",
+      "path": "/storage/emulated/0/Android/media",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.app-media"
+    },
+    {
+      "name": "android_app_media_negative",
+      "path": "/storage/emulated/0/Android/media_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_dcim_positive",
+      "path": "/storage/emulated/0/DCIM",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.dcim"
+    },
+    {
+      "name": "android_dcim_negative",
+      "path": "/storage/emulated/0/DCIM_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_dcim_camera_positive",
+      "path": "/storage/emulated/0/DCIM/Camera",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.dcim-camera"
+    },
+    {
+      "name": "android_dcim_camera_negative",
+      "path": "/storage/emulated/0/DCIM/Camera_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_media_thumbnails_positive_1",
+      "path": "/storage/emulated/0/Pictures/.thumbnails",
+      "expected_light": "green",
+      "expected_reason_code": "AUTO_REBUILD",
+      "expected_rule_id": "android.media-thumbnails"
+    },
+    {
+      "name": "android_media_thumbnails_positive_2",
+      "path": "/storage/emulated/0/Movies/.thumbnails",
+      "expected_light": "green",
+      "expected_reason_code": "AUTO_REBUILD",
+      "expected_rule_id": "android.media-thumbnails"
+    },
+    {
+      "name": "android_media_thumbnails_positive_3",
+      "path": "/storage/emulated/0/Music/.thumbnails",
+      "expected_light": "green",
+      "expected_reason_code": "AUTO_REBUILD",
+      "expected_rule_id": "android.media-thumbnails"
+    },
+    {
+      "name": "android_media_thumbnails_negative",
+      "path": "/storage/emulated/0/Pictures/.thumbnails_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_dcim_thumbnails_positive",
+      "path": "/storage/emulated/0/DCIM/.thumbnails",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.dcim-thumbnails"
+    },
+    {
+      "name": "android_dcim_thumbnails_negative",
+      "path": "/storage/emulated/0/DCIM/.thumbnails_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_pictures_positive",
+      "path": "/storage/emulated/0/Pictures",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.pictures"
+    },
+    {
+      "name": "android_pictures_negative",
+      "path": "/storage/emulated/0/Pictures_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_screenshots_positive_1",
+      "path": "/storage/emulated/0/Pictures/Screenshots",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.screenshots"
+    },
+    {
+      "name": "android_screenshots_positive_2",
+      "path": "/storage/emulated/0/DCIM/Screenshots",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.screenshots"
+    },
+    {
+      "name": "android_screenshots_negative",
+      "path": "/storage/emulated/0/Pictures/Screenshots_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_movies_positive",
+      "path": "/storage/emulated/0/Movies",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.movies"
+    },
+    {
+      "name": "android_movies_negative",
+      "path": "/storage/emulated/0/Movies_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_music_positive",
+      "path": "/storage/emulated/0/Music",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.music"
+    },
+    {
+      "name": "android_music_negative",
+      "path": "/storage/emulated/0/Music_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_download_positive",
+      "path": "/storage/emulated/0/Download",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.download"
+    },
+    {
+      "name": "android_download_negative",
+      "path": "/storage/emulated/0/Download_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_documents_positive",
+      "path": "/storage/emulated/0/Documents",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.documents"
+    },
+    {
+      "name": "android_documents_negative",
+      "path": "/storage/emulated/0/Documents_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_recordings_positive",
+      "path": "/storage/emulated/0/Recordings",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.recordings"
+    },
+    {
+      "name": "android_recordings_negative",
+      "path": "/storage/emulated/0/Recordings_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_ringtones_positive",
+      "path": "/storage/emulated/0/Ringtones",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.ringtones"
+    },
+    {
+      "name": "android_ringtones_negative",
+      "path": "/storage/emulated/0/Ringtones_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_notifications_positive",
+      "path": "/storage/emulated/0/Notifications",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.notifications"
+    },
+    {
+      "name": "android_notifications_negative",
+      "path": "/storage/emulated/0/Notifications_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_alarms_positive",
+      "path": "/storage/emulated/0/Alarms",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.alarms"
+    },
+    {
+      "name": "android_alarms_negative",
+      "path": "/storage/emulated/0/Alarms_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_podcasts_positive",
+      "path": "/storage/emulated/0/Podcasts",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.podcasts"
+    },
+    {
+      "name": "android_podcasts_negative",
+      "path": "/storage/emulated/0/Podcasts_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_audiobooks_positive",
+      "path": "/storage/emulated/0/Audiobooks",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.audiobooks"
+    },
+    {
+      "name": "android_audiobooks_negative",
+      "path": "/storage/emulated/0/Audiobooks_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_media_transforms_positive",
+      "path": "/storage/emulated/0/.transforms",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.media-transforms"
+    },
+    {
+      "name": "android_media_transforms_negative",
+      "path": "/storage/emulated/0/.transforms_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_telegram_data_positive",
+      "path": "/storage/emulated/0/Android/data/org.telegram.messenger",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.telegram-data"
+    },
+    {
+      "name": "android_telegram_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.telegram.messenger_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_telegram_media_positive",
+      "path": "/storage/emulated/0/Android/media/org.telegram.messenger",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.telegram-media"
+    },
+    {
+      "name": "android_telegram_media_negative",
+      "path": "/storage/emulated/0/Android/media/org.telegram.messenger_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_telegram_legacy_positive",
+      "path": "/storage/emulated/0/Telegram",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.telegram-legacy"
+    },
+    {
+      "name": "android_telegram_legacy_negative",
+      "path": "/storage/emulated/0/Telegram_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_telegram_pictures_positive",
+      "path": "/storage/emulated/0/Pictures/Telegram",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.telegram-pictures"
+    },
+    {
+      "name": "android_telegram_pictures_negative",
+      "path": "/storage/emulated/0/Pictures/Telegram_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_telegram_movies_positive",
+      "path": "/storage/emulated/0/Movies/Telegram",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.telegram-movies"
+    },
+    {
+      "name": "android_telegram_movies_negative",
+      "path": "/storage/emulated/0/Movies/Telegram_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_telegram_downloads_positive_1",
+      "path": "/storage/emulated/0/Download/Telegram",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.telegram-downloads"
+    },
+    {
+      "name": "android_telegram_downloads_positive_2",
+      "path": "/storage/emulated/0/Music/Telegram",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.telegram-downloads"
+    },
+    {
+      "name": "android_telegram_downloads_negative",
+      "path": "/storage/emulated/0/Download/Telegram_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_telegram_x_data_positive",
+      "path": "/storage/emulated/0/Android/data/org.thunderdog.challegram",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.telegram-x-data"
+    },
+    {
+      "name": "android_telegram_x_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.thunderdog.challegram_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_signal_data_positive",
+      "path": "/storage/emulated/0/Android/data/org.thoughtcrime.securesms",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.signal-data"
+    },
+    {
+      "name": "android_signal_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.thoughtcrime.securesms_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_signal_backups_positive_1",
+      "path": "/storage/emulated/0/Signal",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.signal-backups"
+    },
+    {
+      "name": "android_signal_backups_positive_2",
+      "path": "/storage/emulated/0/Signal/Backups",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.signal-backups"
+    },
+    {
+      "name": "android_signal_backups_negative",
+      "path": "/storage/emulated/0/Signal_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_signal_saved_media_positive_1",
+      "path": "/storage/emulated/0/Pictures/Signal",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.signal-saved-media"
+    },
+    {
+      "name": "android_signal_saved_media_positive_2",
+      "path": "/storage/emulated/0/Movies/Signal",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.signal-saved-media"
+    },
+    {
+      "name": "android_signal_saved_media_positive_3",
+      "path": "/storage/emulated/0/Music/Signal",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.signal-saved-media"
+    },
+    {
+      "name": "android_signal_saved_media_positive_4",
+      "path": "/storage/emulated/0/Download/Signal",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.signal-saved-media"
+    },
+    {
+      "name": "android_signal_saved_media_negative",
+      "path": "/storage/emulated/0/Pictures/Signal_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_line_pictures_positive",
+      "path": "/storage/emulated/0/Pictures/LINE",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.line-pictures"
+    },
+    {
+      "name": "android_line_pictures_negative",
+      "path": "/storage/emulated/0/Pictures/LINE_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_line_movies_positive",
+      "path": "/storage/emulated/0/Movies/LINE",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.line-movies"
+    },
+    {
+      "name": "android_line_movies_negative",
+      "path": "/storage/emulated/0/Movies/LINE_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_firefox_data_positive",
+      "path": "/storage/emulated/0/Android/data/org.mozilla.firefox",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.firefox-data"
+    },
+    {
+      "name": "android_firefox_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.mozilla.firefox_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_chrome_data_positive",
+      "path": "/storage/emulated/0/Android/data/com.android.chrome",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.chrome-data"
+    },
+    {
+      "name": "android_chrome_data_negative",
+      "path": "/storage/emulated/0/Android/data/com.android.chrome_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_brave_data_positive",
+      "path": "/storage/emulated/0/Android/data/com.brave.browser",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.brave-data"
+    },
+    {
+      "name": "android_brave_data_negative",
+      "path": "/storage/emulated/0/Android/data/com.brave.browser_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_duckduckgo_data_positive",
+      "path": "/storage/emulated/0/Android/data/com.duckduckgo.mobile.android",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.duckduckgo-data"
+    },
+    {
+      "name": "android_duckduckgo_data_negative",
+      "path": "/storage/emulated/0/Android/data/com.duckduckgo.mobile.android_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_duckduckgo_install_marker_positive",
+      "path": "/storage/emulated/0/Download/DuckDuckGo",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.duckduckgo-install-marker"
+    },
+    {
+      "name": "android_duckduckgo_install_marker_negative",
+      "path": "/storage/emulated/0/Download/DuckDuckGo_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_fairemail_data_positive",
+      "path": "/storage/emulated/0/Android/data/eu.faircode.email",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.fairemail-data"
+    },
+    {
+      "name": "android_fairemail_data_negative",
+      "path": "/storage/emulated/0/Android/data/eu.faircode.email_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_fairemail_pictures_positive",
+      "path": "/storage/emulated/0/Pictures/FairEmail",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.fairemail-pictures"
+    },
+    {
+      "name": "android_fairemail_pictures_negative",
+      "path": "/storage/emulated/0/Pictures/FairEmail_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_tusky_data_positive",
+      "path": "/storage/emulated/0/Android/data/com.keylesspalace.tusky",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.tusky-data"
+    },
+    {
+      "name": "android_tusky_data_negative",
+      "path": "/storage/emulated/0/Android/data/com.keylesspalace.tusky_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_mastodon_data_positive",
+      "path": "/storage/emulated/0/Android/data/org.joinmastodon.android",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.mastodon-data"
+    },
+    {
+      "name": "android_mastodon_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.joinmastodon.android_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_bluesky_pictures_positive",
+      "path": "/storage/emulated/0/Pictures/Bluesky",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.bluesky-pictures"
+    },
+    {
+      "name": "android_bluesky_pictures_negative",
+      "path": "/storage/emulated/0/Pictures/Bluesky_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_vlc_app_data_positive",
+      "path": "/storage/emulated/0/Android/data/org.videolan.vlc",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.vlc.app-data"
+    },
+    {
+      "name": "android_vlc_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.videolan.vlc_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_vlc_medialib_thumbnails_positive",
+      "path": "/storage/emulated/0/Android/data/org.videolan.vlc/files/medialib",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.vlc.medialib-thumbnails"
+    },
+    {
+      "name": "android_vlc_medialib_thumbnails_negative",
+      "path": "/storage/emulated/0/Android/data/org.videolan.vlc/files/medialib_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_vlc_subtitles_positive",
+      "path": "/storage/emulated/0/Android/data/org.videolan.vlc/files/subtitles",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.vlc.subtitles"
+    },
+    {
+      "name": "android_vlc_subtitles_negative",
+      "path": "/storage/emulated/0/Android/data/org.videolan.vlc/files/subtitles_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_kodi_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/org.xbmc.kodi",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.kodi.data"
+    },
+    {
+      "name": "android_kodi_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/org.xbmc.kodi/files/.kodi",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.kodi.data"
+    },
+    {
+      "name": "android_kodi_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.xbmc.kodi_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_kodi_userdata_positive",
+      "path": "/storage/emulated/0/Android/data/org.xbmc.kodi/files/.kodi/userdata",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.kodi.userdata"
+    },
+    {
+      "name": "android_kodi_userdata_negative",
+      "path": "/storage/emulated/0/Android/data/org.xbmc.kodi/files/.kodi/userdata_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_newpipe_movies_positive",
+      "path": "/storage/emulated/0/Movies/NewPipe",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.newpipe.movies"
+    },
+    {
+      "name": "android_newpipe_movies_negative",
+      "path": "/storage/emulated/0/Movies/NewPipe_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_newpipe_music_positive",
+      "path": "/storage/emulated/0/Music/NewPipe",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.newpipe.music"
+    },
+    {
+      "name": "android_newpipe_music_negative",
+      "path": "/storage/emulated/0/Music/NewPipe_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_antennapod_app_data_positive",
+      "path": "/storage/emulated/0/Android/data/de.danoeh.antennapod",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.antennapod.app-data"
+    },
+    {
+      "name": "android_antennapod_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/de.danoeh.antennapod_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_antennapod_media_positive",
+      "path": "/storage/emulated/0/Android/data/de.danoeh.antennapod/files/media",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.antennapod.media"
+    },
+    {
+      "name": "android_antennapod_media_negative",
+      "path": "/storage/emulated/0/Android/data/de.danoeh.antennapod/files/media_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_retro_music_backups_positive_1",
+      "path": "/storage/emulated/0/Documents/RetroMusic",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.retro-music.backups"
+    },
+    {
+      "name": "android_retro_music_backups_positive_2",
+      "path": "/storage/emulated/0/Documents/RetroMusic/Backups",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.retro-music.backups"
+    },
+    {
+      "name": "android_retro_music_backups_negative",
+      "path": "/storage/emulated/0/Documents/RetroMusic_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_mihon_storage_positive",
+      "path": "/storage/emulated/0/Mihon",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.mihon.storage"
+    },
+    {
+      "name": "android_mihon_storage_negative",
+      "path": "/storage/emulated/0/Mihon_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_mihon_autobackup_positive",
+      "path": "/storage/emulated/0/Mihon/autobackup",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.mihon.autobackup"
+    },
+    {
+      "name": "android_mihon_autobackup_negative",
+      "path": "/storage/emulated/0/Mihon/autobackup_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_mihon_downloads_positive",
+      "path": "/storage/emulated/0/Mihon/downloads",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.mihon.downloads"
+    },
+    {
+      "name": "android_mihon_downloads_negative",
+      "path": "/storage/emulated/0/Mihon/downloads_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_mihon_local_positive",
+      "path": "/storage/emulated/0/Mihon/local",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.mihon.local"
+    },
+    {
+      "name": "android_mihon_local_negative",
+      "path": "/storage/emulated/0/Mihon/local_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_mihon_pictures_positive",
+      "path": "/storage/emulated/0/Pictures/Mihon",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.mihon.pictures"
+    },
+    {
+      "name": "android_mihon_pictures_negative",
+      "path": "/storage/emulated/0/Pictures/Mihon_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_mihon_app_data_positive",
+      "path": "/storage/emulated/0/Android/data/app.mihon",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.mihon.app-data"
+    },
+    {
+      "name": "android_mihon_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/app.mihon_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_mihon_custom_covers_positive",
+      "path": "/storage/emulated/0/Android/data/app.mihon/files/covers/custom",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.mihon.custom-covers"
+    },
+    {
+      "name": "android_mihon_custom_covers_negative",
+      "path": "/storage/emulated/0/Android/data/app.mihon/files/covers/custom_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_kotatsu_app_data_positive",
+      "path": "/storage/emulated/0/Android/data/org.koitharu.kotatsu",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.kotatsu.app-data"
+    },
+    {
+      "name": "android_kotatsu_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.koitharu.kotatsu_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_kotatsu_manga_positive",
+      "path": "/storage/emulated/0/Android/data/org.koitharu.kotatsu/files/manga",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.kotatsu.manga"
+    },
+    {
+      "name": "android_kotatsu_manga_negative",
+      "path": "/storage/emulated/0/Android/data/org.koitharu.kotatsu/files/manga_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_koreader_data_positive",
+      "path": "/storage/emulated/0/koreader",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.koreader.data"
+    },
+    {
+      "name": "android_koreader_data_negative",
+      "path": "/storage/emulated/0/koreader_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_koreader_settings_positive",
+      "path": "/storage/emulated/0/koreader/settings",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.koreader.settings"
+    },
+    {
+      "name": "android_koreader_settings_negative",
+      "path": "/storage/emulated/0/koreader/settings_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_koreader_docsettings_positive",
+      "path": "/storage/emulated/0/koreader/docsettings",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.koreader.docsettings"
+    },
+    {
+      "name": "android_koreader_docsettings_negative",
+      "path": "/storage/emulated/0/koreader/docsettings_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_koreader_clipboard_positive",
+      "path": "/storage/emulated/0/koreader/clipboard",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.koreader.clipboard"
+    },
+    {
+      "name": "android_koreader_clipboard_negative",
+      "path": "/storage/emulated/0/koreader/clipboard_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_koreader_screenshots_positive",
+      "path": "/storage/emulated/0/koreader/screenshots",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.koreader.screenshots"
+    },
+    {
+      "name": "android_koreader_screenshots_negative",
+      "path": "/storage/emulated/0/koreader/screenshots_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_librera_data_positive_1",
+      "path": "/storage/emulated/0/Librera",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.librera.data"
+    },
+    {
+      "name": "android_librera_data_positive_2",
+      "path": "/storage/emulated/0/Download/Librera",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.librera.data"
+    },
+    {
+      "name": "android_librera_data_negative",
+      "path": "/storage/emulated/0/Librera_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_fbreader_books_positive",
+      "path": "/storage/emulated/0/Books",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.fbreader.books"
+    },
+    {
+      "name": "android_fbreader_books_negative",
+      "path": "/storage/emulated/0/Books_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_ankidroid_collection_positive",
+      "path": "/storage/emulated/0/AnkiDroid",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.ankidroid.collection"
+    },
+    {
+      "name": "android_ankidroid_collection_negative",
+      "path": "/storage/emulated/0/AnkiDroid_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_ankidroid_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/com.ichi2.anki",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.ankidroid.app-data"
+    },
+    {
+      "name": "android_ankidroid_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/com.ichi2.anki/files/AnkiDroid",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.ankidroid.app-data"
+    },
+    {
+      "name": "android_ankidroid_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/com.ichi2.anki_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_ankidroid_backup_positive_1",
+      "path": "/storage/emulated/0/AnkiDroid/backup",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.ankidroid.backup"
+    },
+    {
+      "name": "android_ankidroid_backup_positive_2",
+      "path": "/storage/emulated/0/Android/data/com.ichi2.anki/files/AnkiDroid/backup",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.ankidroid.backup"
+    },
+    {
+      "name": "android_ankidroid_backup_negative",
+      "path": "/storage/emulated/0/AnkiDroid/backup_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_ankidroid_pictures_positive",
+      "path": "/storage/emulated/0/Pictures/AnkiDroid",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.ankidroid.pictures"
+    },
+    {
+      "name": "android_ankidroid_pictures_negative",
+      "path": "/storage/emulated/0/Pictures/AnkiDroid_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_markor_notebook_positive",
+      "path": "/storage/emulated/0/Documents/markor",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.markor.notebook"
+    },
+    {
+      "name": "android_markor_notebook_negative",
+      "path": "/storage/emulated/0/Documents/markor_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_aves_trash_positive",
+      "path": "/storage/emulated/0/Android/data/deckers.thibault.aves/files/trash",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.aves.trash"
+    },
+    {
+      "name": "android_aves_trash_negative",
+      "path": "/storage/emulated/0/Android/data/deckers.thibault.aves/files/trash_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_seal_downloads_positive",
+      "path": "/storage/emulated/0/Download/Seal",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.seal.downloads"
+    },
+    {
+      "name": "android_seal_downloads_negative",
+      "path": "/storage/emulated/0/Download/Seal_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_seal_audio_positive",
+      "path": "/storage/emulated/0/Download/Seal/Audio",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.seal.audio"
+    },
+    {
+      "name": "android_seal_audio_negative",
+      "path": "/storage/emulated/0/Download/Seal/Audio_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_seal_tmp_positive",
+      "path": "/storage/emulated/0/Download/Seal/tmp",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "android.seal.tmp"
+    },
+    {
+      "name": "android_seal_tmp_negative",
+      "path": "/storage/emulated/0/Download/Seal/tmp_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_seal_private_positive",
+      "path": "/storage/emulated/0/Download/.Seal",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.seal.private"
+    },
+    {
+      "name": "android_seal_private_negative",
+      "path": "/storage/emulated/0/Download/.Seal_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_read_you_pictures_positive",
+      "path": "/storage/emulated/0/Pictures/Read You",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.read-you.pictures"
+    },
+    {
+      "name": "android_read_you_pictures_negative",
+      "path": "/storage/emulated/0/Pictures/Read You_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "android_fossify_voice_recorder_recordings_positive",
+      "path": "/storage/emulated/0/Fossify Voice Recorder",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "android.fossify-voice-recorder.recordings"
+    },
+    {
+      "name": "android_fossify_voice_recorder_recordings_negative",
+      "path": "/storage/emulated/0/Fossify Voice Recorder_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "termux_external_dirs_positive_1",
+      "path": "/storage/emulated/0/Android/data/com.termux",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "termux.external-dirs"
+    },
+    {
+      "name": "termux_external_dirs_positive_2",
+      "path": "/storage/emulated/0/Android/media/com.termux",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "termux.external-dirs"
+    },
+    {
+      "name": "termux_external_dirs_negative",
+      "path": "/storage/emulated/0/Android/data/com.termux_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "syncthing_fork_config_backup_positive",
+      "path": "/storage/emulated/0/backups/syncthing",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "syncthing-fork.config-backup"
+    },
+    {
+      "name": "syncthing_fork_config_backup_negative",
+      "path": "/storage/emulated/0/backups/syncthing_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "syncthing_fork_app_media_positive_1",
+      "path": "/storage/emulated/0/Android/media/com.github.catfriend1.syncthingfork",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "syncthing-fork.app-media"
+    },
+    {
+      "name": "syncthing_fork_app_media_positive_2",
+      "path": "/storage/emulated/0/Android/media/com.github.catfriend1.syncthingandroid",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "syncthing-fork.app-media"
+    },
+    {
+      "name": "syncthing_fork_app_media_positive_3",
+      "path": "/storage/emulated/0/Android/data/com.github.catfriend1.syncthingandroid/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "syncthing-fork.app-media"
+    },
+    {
+      "name": "syncthing_fork_app_media_negative",
+      "path": "/storage/emulated/0/Android/media/com.github.catfriend1.syncthingfork_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "syncthing_fork_camera_pictures_positive",
+      "path": "/storage/emulated/0/Android/media/com.github.catfriend1.syncthingfork/Pictures",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "syncthing-fork.camera-pictures"
+    },
+    {
+      "name": "syncthing_fork_camera_pictures_negative",
+      "path": "/storage/emulated/0/Android/media/com.github.catfriend1.syncthingfork/Pictures_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "nextcloud_android_app_storage_positive_1",
+      "path": "/storage/emulated/0/Android/media/com.nextcloud.client",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "nextcloud-android.app-storage"
+    },
+    {
+      "name": "nextcloud_android_app_storage_positive_2",
+      "path": "/storage/emulated/0/Android/data/com.nextcloud.client",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "nextcloud-android.app-storage"
+    },
+    {
+      "name": "nextcloud_android_app_storage_negative",
+      "path": "/storage/emulated/0/Android/media/com.nextcloud.client_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "nextcloud_android_synced_files_positive_1",
+      "path": "/storage/emulated/0/Android/media/com.nextcloud.client/nextcloud",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "nextcloud-android.synced-files"
+    },
+    {
+      "name": "nextcloud_android_synced_files_positive_2",
+      "path": "/storage/emulated/0/Android/data/com.nextcloud.client/files/nextcloud",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "nextcloud-android.synced-files"
+    },
+    {
+      "name": "nextcloud_android_synced_files_negative",
+      "path": "/storage/emulated/0/Android/media/com.nextcloud.client/nextcloud_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "owncloud_android_legacy_folder_positive",
+      "path": "/storage/emulated/0/owncloud",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "owncloud-android.legacy-folder"
+    },
+    {
+      "name": "owncloud_android_legacy_folder_negative",
+      "path": "/storage/emulated/0/owncloud_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "owncloud_android_thumbnail_cache_positive",
+      "path": "/storage/emulated/0/Android/data/com.owncloud.android/cache/thumbnailCache",
+      "expected_light": "green",
+      "expected_reason_code": "AUTO_REBUILD",
+      "expected_rule_id": "owncloud-android.thumbnail-cache"
+    },
+    {
+      "name": "owncloud_android_thumbnail_cache_negative",
+      "path": "/storage/emulated/0/Android/data/com.owncloud.android/cache/thumbnailCache_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "amaze_file_manager_trash_bin_positive_1",
+      "path": "/storage/emulated/0/.AmazeData",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "amaze-file-manager.trash-bin"
+    },
+    {
+      "name": "amaze_file_manager_trash_bin_positive_2",
+      "path": "/storage/emulated/0/.AmazeData/TrashBinFiles",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "amaze-file-manager.trash-bin"
+    },
+    {
+      "name": "amaze_file_manager_trash_bin_negative",
+      "path": "/storage/emulated/0/.AmazeData_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "material_files_open_cache_positive",
+      "path": "/storage/emulated/0/Android/data/me.zhanghai.android.files/cache/open_cache",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "material-files.open-cache"
+    },
+    {
+      "name": "material_files_open_cache_negative",
+      "path": "/storage/emulated/0/Android/data/me.zhanghai.android.files/cache/open_cache_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "obtainium_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/dev.imranr.obtainium/files/app_data",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "obtainium.app-data"
+    },
+    {
+      "name": "obtainium_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/dev.imranr.obtainium.fdroid/files/app_data",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "obtainium.app-data"
+    },
+    {
+      "name": "obtainium_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/dev.imranr.obtainium/files/app_data_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "obtainium_export_positive",
+      "path": "/storage/emulated/0/Download/Obtainium",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "obtainium.export"
+    },
+    {
+      "name": "obtainium_export_negative",
+      "path": "/storage/emulated/0/Download/Obtainium_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "neo_backup_logs_positive",
+      "path": "/storage/emulated/0/Android/data/com.machiav3lli.backup/files/logs",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "neo-backup.logs"
+    },
+    {
+      "name": "neo_backup_logs_negative",
+      "path": "/storage/emulated/0/Android/data/com.machiav3lli.backup/files/logs_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "neo_backup_user_plugins_positive",
+      "path": "/storage/emulated/0/Android/data/com.machiav3lli.backup/files/plugin",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "neo-backup.user-plugins"
+    },
+    {
+      "name": "neo_backup_user_plugins_negative",
+      "path": "/storage/emulated/0/Android/data/com.machiav3lli.backup/files/plugin_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "seedvault_backup_repository_positive",
+      "path": "/storage/emulated/0/.SeedVaultAndroidBackup",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "seedvault.backup-repository"
+    },
+    {
+      "name": "seedvault_backup_repository_negative",
+      "path": "/storage/emulated/0/.SeedVaultAndroidBackup_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "keepass2android_default_database_positive_1",
+      "path": "/storage/emulated/0/Android/data/keepass2android.keepass2android",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "keepass2android.default-database"
+    },
+    {
+      "name": "keepass2android_default_database_positive_2",
+      "path": "/storage/emulated/0/Android/data/keepass2android.keepass2android/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "keepass2android.default-database"
+    },
+    {
+      "name": "keepass2android_default_database_negative",
+      "path": "/storage/emulated/0/Android/data/keepass2android.keepass2android_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "ente_auth_local_backups_positive",
+      "path": "/storage/emulated/0/Download/EnteAuthBackups",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ente-auth.local-backups"
+    },
+    {
+      "name": "ente_auth_local_backups_negative",
+      "path": "/storage/emulated/0/Download/EnteAuthBackups_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "sing_box_android_working_directory_positive_1",
+      "path": "/storage/emulated/0/Android/data/io.nekohasekai.sfa",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "sing-box-android.working-directory"
+    },
+    {
+      "name": "sing_box_android_working_directory_positive_2",
+      "path": "/storage/emulated/0/Android/data/io.nekohasekai.sfa/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "sing-box-android.working-directory"
+    },
+    {
+      "name": "sing_box_android_working_directory_negative",
+      "path": "/storage/emulated/0/Android/data/io.nekohasekai.sfa_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "sing_box_android_taildrop_positive",
+      "path": "/storage/emulated/0/Android/data/io.nekohasekai.sfa/files/Taildrop",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "sing-box-android.taildrop"
+    },
+    {
+      "name": "sing_box_android_taildrop_negative",
+      "path": "/storage/emulated/0/Android/data/io.nekohasekai.sfa/files/Taildrop_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "osmand_shared_folder_positive",
+      "path": "/storage/emulated/0/osmand",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.shared-folder"
+    },
+    {
+      "name": "osmand_shared_folder_negative",
+      "path": "/storage/emulated/0/osmand_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "osmand_app_storage_positive_1",
+      "path": "/storage/emulated/0/Android/data/net.osmand",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.app-storage"
+    },
+    {
+      "name": "osmand_app_storage_positive_2",
+      "path": "/storage/emulated/0/Android/data/net.osmand.plus",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.app-storage"
+    },
+    {
+      "name": "osmand_app_storage_positive_3",
+      "path": "/storage/emulated/0/Android/data/net.osmand/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.app-storage"
+    },
+    {
+      "name": "osmand_app_storage_positive_4",
+      "path": "/storage/emulated/0/Android/data/net.osmand.plus/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.app-storage"
+    },
+    {
+      "name": "osmand_app_storage_positive_5",
+      "path": "/storage/emulated/0/Android/media/net.osmand",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.app-storage"
+    },
+    {
+      "name": "osmand_app_storage_positive_6",
+      "path": "/storage/emulated/0/Android/media/net.osmand.plus",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.app-storage"
+    },
+    {
+      "name": "osmand_app_storage_positive_7",
+      "path": "/storage/emulated/0/Android/obb/net.osmand",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.app-storage"
+    },
+    {
+      "name": "osmand_app_storage_positive_8",
+      "path": "/storage/emulated/0/Android/obb/net.osmand.plus",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.app-storage"
+    },
+    {
+      "name": "osmand_app_storage_negative",
+      "path": "/storage/emulated/0/Android/data/net.osmand_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "osmand_tracks_positive_1",
+      "path": "/storage/emulated/0/osmand/tracks",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.tracks"
+    },
+    {
+      "name": "osmand_tracks_positive_2",
+      "path": "/storage/emulated/0/Android/data/net.osmand/files/tracks",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.tracks"
+    },
+    {
+      "name": "osmand_tracks_positive_3",
+      "path": "/storage/emulated/0/Android/data/net.osmand.plus/files/tracks",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.tracks"
+    },
+    {
+      "name": "osmand_tracks_positive_4",
+      "path": "/storage/emulated/0/Android/media/net.osmand/tracks",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.tracks"
+    },
+    {
+      "name": "osmand_tracks_positive_5",
+      "path": "/storage/emulated/0/Android/media/net.osmand.plus/tracks",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.tracks"
+    },
+    {
+      "name": "osmand_tracks_positive_6",
+      "path": "/storage/emulated/0/Android/obb/net.osmand/tracks",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.tracks"
+    },
+    {
+      "name": "osmand_tracks_positive_7",
+      "path": "/storage/emulated/0/Android/obb/net.osmand.plus/tracks",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.tracks"
+    },
+    {
+      "name": "osmand_tracks_negative",
+      "path": "/storage/emulated/0/osmand/tracks_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "osmand_favorites_positive_1",
+      "path": "/storage/emulated/0/osmand/favorites",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.favorites"
+    },
+    {
+      "name": "osmand_favorites_positive_2",
+      "path": "/storage/emulated/0/Android/data/net.osmand/files/favorites",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.favorites"
+    },
+    {
+      "name": "osmand_favorites_positive_3",
+      "path": "/storage/emulated/0/Android/data/net.osmand.plus/files/favorites",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.favorites"
+    },
+    {
+      "name": "osmand_favorites_positive_4",
+      "path": "/storage/emulated/0/Android/media/net.osmand/favorites",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.favorites"
+    },
+    {
+      "name": "osmand_favorites_positive_5",
+      "path": "/storage/emulated/0/Android/media/net.osmand.plus/favorites",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.favorites"
+    },
+    {
+      "name": "osmand_favorites_positive_6",
+      "path": "/storage/emulated/0/Android/obb/net.osmand/favorites",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.favorites"
+    },
+    {
+      "name": "osmand_favorites_positive_7",
+      "path": "/storage/emulated/0/Android/obb/net.osmand.plus/favorites",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.favorites"
+    },
+    {
+      "name": "osmand_favorites_negative",
+      "path": "/storage/emulated/0/osmand/favorites_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "osmand_media_notes_positive_1",
+      "path": "/storage/emulated/0/osmand/avnotes",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.media-notes"
+    },
+    {
+      "name": "osmand_media_notes_positive_2",
+      "path": "/storage/emulated/0/Android/data/net.osmand/files/avnotes",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.media-notes"
+    },
+    {
+      "name": "osmand_media_notes_positive_3",
+      "path": "/storage/emulated/0/Android/data/net.osmand.plus/files/avnotes",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.media-notes"
+    },
+    {
+      "name": "osmand_media_notes_positive_4",
+      "path": "/storage/emulated/0/Android/media/net.osmand/avnotes",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.media-notes"
+    },
+    {
+      "name": "osmand_media_notes_positive_5",
+      "path": "/storage/emulated/0/Android/media/net.osmand.plus/avnotes",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.media-notes"
+    },
+    {
+      "name": "osmand_media_notes_positive_6",
+      "path": "/storage/emulated/0/Android/obb/net.osmand/avnotes",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.media-notes"
+    },
+    {
+      "name": "osmand_media_notes_positive_7",
+      "path": "/storage/emulated/0/Android/obb/net.osmand.plus/avnotes",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.media-notes"
+    },
+    {
+      "name": "osmand_media_notes_positive_8",
+      "path": "/storage/emulated/0/Pictures/OsmAnd",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.media-notes"
+    },
+    {
+      "name": "osmand_media_notes_positive_9",
+      "path": "/storage/emulated/0/Movies/OsmAnd",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.media-notes"
+    },
+    {
+      "name": "osmand_media_notes_positive_10",
+      "path": "/storage/emulated/0/Music/OsmAnd",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.media-notes"
+    },
+    {
+      "name": "osmand_media_notes_positive_11",
+      "path": "/storage/emulated/0/DCIM/OsmAnd",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osmand.media-notes"
+    },
+    {
+      "name": "osmand_media_notes_negative",
+      "path": "/storage/emulated/0/osmand/avnotes_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "organic_maps_app_storage_positive",
+      "path": "/storage/emulated/0/Android/data/app.organicmaps",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "organic-maps.app-storage"
+    },
+    {
+      "name": "organic_maps_app_storage_negative",
+      "path": "/storage/emulated/0/Android/data/app.organicmaps_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "minecraft_bedrock_android_shared_data_positive",
+      "path": "/storage/emulated/0/games/com.mojang",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "minecraft-bedrock-android.shared-data"
+    },
+    {
+      "name": "minecraft_bedrock_android_shared_data_negative",
+      "path": "/storage/emulated/0/games/com.mojang_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "stardew_valley_android_saves_positive",
+      "path": "/storage/emulated/0/Android/data/com.chucklefish.stardewvalley/files/Saves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "stardew-valley-android.saves"
+    },
+    {
+      "name": "stardew_valley_android_saves_negative",
+      "path": "/storage/emulated/0/Android/data/com.chucklefish.stardewvalley/files/Saves_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "stardew_valley_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/com.chucklefish.stardewvalley",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "stardew-valley-android.app-data"
+    },
+    {
+      "name": "stardew_valley_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/com.chucklefish.stardewvalley/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "stardew-valley-android.app-data"
+    },
+    {
+      "name": "stardew_valley_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/com.chucklefish.stardewvalley_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "stardew_valley_android_legacy_saves_positive",
+      "path": "/storage/emulated/0/StardewValley",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "stardew-valley-android.legacy-saves"
+    },
+    {
+      "name": "stardew_valley_android_legacy_saves_negative",
+      "path": "/storage/emulated/0/StardewValley_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "mindustry_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/io.anuke.mindustry",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "mindustry-android.app-data"
+    },
+    {
+      "name": "mindustry_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/io.anuke.mindustry/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "mindustry-android.app-data"
+    },
+    {
+      "name": "mindustry_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/io.anuke.mindustry_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "unciv_android_saves_positive_1",
+      "path": "/storage/emulated/0/Android/data/com.unciv.app/files/SaveFiles",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "unciv-android.saves"
+    },
+    {
+      "name": "unciv_android_saves_positive_2",
+      "path": "/storage/emulated/0/Android/data/com.unciv.app/files/MultiplayerGames",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "unciv-android.saves"
+    },
+    {
+      "name": "unciv_android_saves_negative",
+      "path": "/storage/emulated/0/Android/data/com.unciv.app/files/SaveFiles_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "unciv_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/com.unciv.app",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "unciv-android.app-data"
+    },
+    {
+      "name": "unciv_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/com.unciv.app/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "unciv-android.app-data"
+    },
+    {
+      "name": "unciv_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/com.unciv.app_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "retroarch_android_shared_data_positive_1",
+      "path": "/storage/emulated/0/RetroArch",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.shared-data"
+    },
+    {
+      "name": "retroarch_android_shared_data_positive_2",
+      "path": "/storage/emulated/0/Android/media/com.retroarch/RetroArch",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.shared-data"
+    },
+    {
+      "name": "retroarch_android_shared_data_positive_3",
+      "path": "/storage/emulated/0/Android/media/com.retroarch.aarch64/RetroArch",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.shared-data"
+    },
+    {
+      "name": "retroarch_android_shared_data_positive_4",
+      "path": "/storage/emulated/0/Android/media/com.retroarch.ra32/RetroArch",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.shared-data"
+    },
+    {
+      "name": "retroarch_android_shared_data_negative",
+      "path": "/storage/emulated/0/RetroArch_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "retroarch_android_saves_positive_1",
+      "path": "/storage/emulated/0/RetroArch/saves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_2",
+      "path": "/storage/emulated/0/RetroArch/states",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_3",
+      "path": "/storage/emulated/0/Android/media/com.retroarch/RetroArch/saves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_4",
+      "path": "/storage/emulated/0/Android/media/com.retroarch/RetroArch/states",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_5",
+      "path": "/storage/emulated/0/Android/media/com.retroarch.aarch64/RetroArch/saves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_6",
+      "path": "/storage/emulated/0/Android/media/com.retroarch.aarch64/RetroArch/states",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_7",
+      "path": "/storage/emulated/0/Android/media/com.retroarch.ra32/RetroArch/saves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_8",
+      "path": "/storage/emulated/0/Android/media/com.retroarch.ra32/RetroArch/states",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_9",
+      "path": "/storage/emulated/0/Android/data/com.retroarch/files/saves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_10",
+      "path": "/storage/emulated/0/Android/data/com.retroarch/files/states",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_11",
+      "path": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/saves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_12",
+      "path": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files/states",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_13",
+      "path": "/storage/emulated/0/Android/data/com.retroarch.ra32/files/saves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_positive_14",
+      "path": "/storage/emulated/0/Android/data/com.retroarch.ra32/files/states",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.saves"
+    },
+    {
+      "name": "retroarch_android_saves_negative",
+      "path": "/storage/emulated/0/RetroArch/saves_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "retroarch_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/com.retroarch",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.app-data"
+    },
+    {
+      "name": "retroarch_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/com.retroarch/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.app-data"
+    },
+    {
+      "name": "retroarch_android_app_data_positive_3",
+      "path": "/storage/emulated/0/Android/data/com.retroarch.aarch64",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.app-data"
+    },
+    {
+      "name": "retroarch_android_app_data_positive_4",
+      "path": "/storage/emulated/0/Android/data/com.retroarch.aarch64/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.app-data"
+    },
+    {
+      "name": "retroarch_android_app_data_positive_5",
+      "path": "/storage/emulated/0/Android/data/com.retroarch.ra32",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.app-data"
+    },
+    {
+      "name": "retroarch_android_app_data_positive_6",
+      "path": "/storage/emulated/0/Android/data/com.retroarch.ra32/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "retroarch-android.app-data"
+    },
+    {
+      "name": "retroarch_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/com.retroarch_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "ppsspp_android_memory_stick_positive_1",
+      "path": "/storage/emulated/0/PSP",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.memory-stick"
+    },
+    {
+      "name": "ppsspp_android_memory_stick_positive_2",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppsspp/files/PSP",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.memory-stick"
+    },
+    {
+      "name": "ppsspp_android_memory_stick_positive_3",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppssppgold/files/PSP",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.memory-stick"
+    },
+    {
+      "name": "ppsspp_android_memory_stick_positive_4",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppsspplegacy/files/PSP",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.memory-stick"
+    },
+    {
+      "name": "ppsspp_android_memory_stick_negative",
+      "path": "/storage/emulated/0/PSP_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "ppsspp_android_saves_positive_1",
+      "path": "/storage/emulated/0/PSP/SAVEDATA",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.saves"
+    },
+    {
+      "name": "ppsspp_android_saves_positive_2",
+      "path": "/storage/emulated/0/PSP/PPSSPP_STATE",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.saves"
+    },
+    {
+      "name": "ppsspp_android_saves_positive_3",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppsspp/files/PSP/SAVEDATA",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.saves"
+    },
+    {
+      "name": "ppsspp_android_saves_positive_4",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppsspp/files/PSP/PPSSPP_STATE",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.saves"
+    },
+    {
+      "name": "ppsspp_android_saves_positive_5",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppssppgold/files/PSP/SAVEDATA",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.saves"
+    },
+    {
+      "name": "ppsspp_android_saves_positive_6",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppssppgold/files/PSP/PPSSPP_STATE",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.saves"
+    },
+    {
+      "name": "ppsspp_android_saves_positive_7",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppsspplegacy/files/PSP/SAVEDATA",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.saves"
+    },
+    {
+      "name": "ppsspp_android_saves_positive_8",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppsspplegacy/files/PSP/PPSSPP_STATE",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.saves"
+    },
+    {
+      "name": "ppsspp_android_saves_negative",
+      "path": "/storage/emulated/0/PSP/SAVEDATA_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "ppsspp_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppsspp",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.app-data"
+    },
+    {
+      "name": "ppsspp_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppsspp/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.app-data"
+    },
+    {
+      "name": "ppsspp_android_app_data_positive_3",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppssppgold",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.app-data"
+    },
+    {
+      "name": "ppsspp_android_app_data_positive_4",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppssppgold/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.app-data"
+    },
+    {
+      "name": "ppsspp_android_app_data_positive_5",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppsspplegacy",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.app-data"
+    },
+    {
+      "name": "ppsspp_android_app_data_positive_6",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppsspplegacy/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "ppsspp-android.app-data"
+    },
+    {
+      "name": "ppsspp_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.ppsspp.ppsspp_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "dolphin_android_saves_positive_1",
+      "path": "/storage/emulated/0/Android/data/org.dolphinemu.dolphinemu/files/GC",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "dolphin-android.saves"
+    },
+    {
+      "name": "dolphin_android_saves_positive_2",
+      "path": "/storage/emulated/0/Android/data/org.dolphinemu.dolphinemu/files/Wii",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "dolphin-android.saves"
+    },
+    {
+      "name": "dolphin_android_saves_positive_3",
+      "path": "/storage/emulated/0/Android/data/org.dolphinemu.dolphinemu/files/StateSaves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "dolphin-android.saves"
+    },
+    {
+      "name": "dolphin_android_saves_positive_4",
+      "path": "/storage/emulated/0/dolphin-emu/GC",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "dolphin-android.saves"
+    },
+    {
+      "name": "dolphin_android_saves_positive_5",
+      "path": "/storage/emulated/0/dolphin-emu/Wii",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "dolphin-android.saves"
+    },
+    {
+      "name": "dolphin_android_saves_positive_6",
+      "path": "/storage/emulated/0/dolphin-emu/StateSaves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "dolphin-android.saves"
+    },
+    {
+      "name": "dolphin_android_saves_negative",
+      "path": "/storage/emulated/0/Android/data/org.dolphinemu.dolphinemu/files/GC_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "dolphin_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/org.dolphinemu.dolphinemu",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "dolphin-android.app-data"
+    },
+    {
+      "name": "dolphin_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/org.dolphinemu.dolphinemu/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "dolphin-android.app-data"
+    },
+    {
+      "name": "dolphin_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.dolphinemu.dolphinemu_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "dolphin_android_legacy_data_positive",
+      "path": "/storage/emulated/0/dolphin-emu",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "dolphin-android.legacy-data"
+    },
+    {
+      "name": "dolphin_android_legacy_data_negative",
+      "path": "/storage/emulated/0/dolphin-emu_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "duckstation_android_legacy_data_positive",
+      "path": "/storage/emulated/0/duckstation",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "duckstation-android.legacy-data"
+    },
+    {
+      "name": "duckstation_android_legacy_data_negative",
+      "path": "/storage/emulated/0/duckstation_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "melonds_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/me.magnum.melonds",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "melonds-android.app-data"
+    },
+    {
+      "name": "melonds_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/me.magnum.melonds/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "melonds-android.app-data"
+    },
+    {
+      "name": "melonds_android_app_data_positive_3",
+      "path": "/storage/emulated/0/Android/data/me.magnum.melonds/files/saves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "melonds-android.app-data"
+    },
+    {
+      "name": "melonds_android_app_data_positive_4",
+      "path": "/storage/emulated/0/Android/data/me.magnum.melonds/files/savestates",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "melonds-android.app-data"
+    },
+    {
+      "name": "melonds_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/me.magnum.melonds_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "melonds_android_cache_positive_1",
+      "path": "/storage/emulated/0/Android/data/me.magnum.melonds/cache/extracted_roms",
+      "expected_light": "green",
+      "expected_reason_code": "AUTO_REBUILD",
+      "expected_rule_id": "melonds-android.cache"
+    },
+    {
+      "name": "melonds_android_cache_positive_2",
+      "path": "/storage/emulated/0/Android/data/me.magnum.melonds/cache/rom_icons",
+      "expected_light": "green",
+      "expected_reason_code": "AUTO_REBUILD",
+      "expected_rule_id": "melonds-android.cache"
+    },
+    {
+      "name": "melonds_android_cache_positive_3",
+      "path": "/storage/emulated/0/Android/data/me.magnum.melonds/cache/background_thumbnails",
+      "expected_light": "green",
+      "expected_reason_code": "AUTO_REBUILD",
+      "expected_rule_id": "melonds-android.cache"
+    },
+    {
+      "name": "melonds_android_cache_negative",
+      "path": "/storage/emulated/0/Android/data/me.magnum.melonds/cache/extracted_roms_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "flycast_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/com.flycast.emulator",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "flycast-android.app-data"
+    },
+    {
+      "name": "flycast_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/com.flycast.emulator/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "flycast-android.app-data"
+    },
+    {
+      "name": "flycast_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/com.flycast.emulator_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "lemuroid_android_saves_positive_1",
+      "path": "/storage/emulated/0/Android/data/com.swordfish.lemuroid/files/saves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "lemuroid-android.saves"
+    },
+    {
+      "name": "lemuroid_android_saves_positive_2",
+      "path": "/storage/emulated/0/Android/data/com.swordfish.lemuroid/files/states",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "lemuroid-android.saves"
+    },
+    {
+      "name": "lemuroid_android_saves_negative",
+      "path": "/storage/emulated/0/Android/data/com.swordfish.lemuroid/files/saves_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "lemuroid_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/com.swordfish.lemuroid",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "lemuroid-android.app-data"
+    },
+    {
+      "name": "lemuroid_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/com.swordfish.lemuroid/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "lemuroid-android.app-data"
+    },
+    {
+      "name": "lemuroid_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/com.swordfish.lemuroid_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "winlator_android_exported_profiles_positive_1",
+      "path": "/storage/emulated/0/Download/Winlator",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "winlator-android.exported-profiles"
+    },
+    {
+      "name": "winlator_android_exported_profiles_positive_2",
+      "path": "/storage/emulated/0/Download/Winlator/profiles",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "winlator-android.exported-profiles"
+    },
+    {
+      "name": "winlator_android_exported_profiles_negative",
+      "path": "/storage/emulated/0/Download/Winlator_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "winlator_android_exported_logs_positive",
+      "path": "/storage/emulated/0/Documents/Winlator",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "winlator-android.exported-logs"
+    },
+    {
+      "name": "winlator_android_exported_logs_negative",
+      "path": "/storage/emulated/0/Documents/Winlator_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "pojavlauncher_android_game_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/net.kdt.pojavlaunch/files/.minecraft",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "pojavlauncher-android.game-data"
+    },
+    {
+      "name": "pojavlauncher_android_game_data_positive_2",
+      "path": "/storage/emulated/0/games/PojavLauncher/.minecraft",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "pojavlauncher-android.game-data"
+    },
+    {
+      "name": "pojavlauncher_android_game_data_negative",
+      "path": "/storage/emulated/0/Android/data/net.kdt.pojavlaunch/files/.minecraft_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "pojavlauncher_android_launcher_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/net.kdt.pojavlaunch",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "pojavlauncher-android.launcher-data"
+    },
+    {
+      "name": "pojavlauncher_android_launcher_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/net.kdt.pojavlaunch/files",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "pojavlauncher-android.launcher-data"
+    },
+    {
+      "name": "pojavlauncher_android_launcher_data_positive_3",
+      "path": "/storage/emulated/0/games/PojavLauncher",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "pojavlauncher-android.launcher-data"
+    },
+    {
+      "name": "pojavlauncher_android_launcher_data_negative",
+      "path": "/storage/emulated/0/Android/data/net.kdt.pojavlaunch_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "supertuxkart_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/org.supertuxkart.stk",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "supertuxkart-android.app-data"
+    },
+    {
+      "name": "supertuxkart_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/org.supertuxkart.stk/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "supertuxkart-android.app-data"
+    },
+    {
+      "name": "supertuxkart_android_app_data_positive_3",
+      "path": "/storage/emulated/0/Android/data/org.supertuxkart.stk/files/supertuxkart",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "supertuxkart-android.app-data"
+    },
+    {
+      "name": "supertuxkart_android_app_data_positive_4",
+      "path": "/storage/emulated/0/supertuxkart",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "supertuxkart-android.app-data"
+    },
+    {
+      "name": "supertuxkart_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.supertuxkart.stk_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "supertuxkart_android_assets_positive_1",
+      "path": "/storage/emulated/0/Android/data/org.supertuxkart.stk/files/supertuxkart/data",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "supertuxkart-android.assets"
+    },
+    {
+      "name": "supertuxkart_android_assets_positive_2",
+      "path": "/storage/emulated/0/supertuxkart/data",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "supertuxkart-android.assets"
+    },
+    {
+      "name": "supertuxkart_android_assets_negative",
+      "path": "/storage/emulated/0/Android/data/org.supertuxkart.stk/files/supertuxkart/data_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "osu_lazer_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/sh.ppy.osulazer",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osu-lazer-android.app-data"
+    },
+    {
+      "name": "osu_lazer_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/sh.ppy.osulazer/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "osu-lazer-android.app-data"
+    },
+    {
+      "name": "osu_lazer_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/sh.ppy.osulazer_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "vcmi_android_saves_positive",
+      "path": "/storage/emulated/0/Android/data/is.xyz.vcmi/files/vcmi-data/Saves",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "vcmi-android.saves"
+    },
+    {
+      "name": "vcmi_android_saves_negative",
+      "path": "/storage/emulated/0/Android/data/is.xyz.vcmi/files/vcmi-data/Saves_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "vcmi_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/is.xyz.vcmi",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "vcmi-android.app-data"
+    },
+    {
+      "name": "vcmi_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/is.xyz.vcmi/files",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "vcmi-android.app-data"
+    },
+    {
+      "name": "vcmi_android_app_data_positive_3",
+      "path": "/storage/emulated/0/Android/data/is.xyz.vcmi/files/vcmi-data",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "vcmi-android.app-data"
+    },
+    {
+      "name": "vcmi_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/is.xyz.vcmi_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "easyrpg_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/org.easyrpg.player",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "easyrpg-android.app-data"
+    },
+    {
+      "name": "easyrpg_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/org.easyrpg.player/files",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "easyrpg-android.app-data"
+    },
+    {
+      "name": "easyrpg_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.easyrpg.player_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "openttd_android_app_data_positive_1",
+      "path": "/storage/emulated/0/Android/data/org.openttd.sdl",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "openttd-android.app-data"
+    },
+    {
+      "name": "openttd_android_app_data_positive_2",
+      "path": "/storage/emulated/0/Android/data/org.openttd.sdl/files",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "openttd-android.app-data"
+    },
+    {
+      "name": "openttd_android_app_data_negative",
+      "path": "/storage/emulated/0/Android/data/org.openttd.sdl_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "openrct2_android_user_data_positive",
+      "path": "/storage/emulated/0/openrct2-user",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "openrct2-android.user-data"
+    },
+    {
+      "name": "openrct2_android_user_data_negative",
+      "path": "/storage/emulated/0/openrct2-user_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "openrct2_android_original_game_data_positive",
+      "path": "/storage/emulated/0/rct2",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "openrct2-android.original-game-data"
+    },
+    {
+      "name": "openrct2_android_original_game_data_negative",
+      "path": "/storage/emulated/0/rct2_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "openrct2_android_rct1_data_positive",
+      "path": "/storage/emulated/0/rct1",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "openrct2-android.rct1-data"
+    },
+    {
+      "name": "openrct2_android_rct1_data_negative",
+      "path": "/storage/emulated/0/rct1_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "openmw_android_user_data_positive_1",
+      "path": "/storage/emulated/0/omw",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "openmw-android.user-data"
+    },
+    {
+      "name": "openmw_android_user_data_positive_2",
+      "path": "/storage/emulated/0/omw_nightly",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "openmw-android.user-data"
+    },
+    {
+      "name": "openmw_android_user_data_negative",
+      "path": "/storage/emulated/0/omw_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "seedvault_backup_repository_subtree_child",
+      "path": "/storage/emulated/0/.SeedVaultAndroidBackup/abcdef0123456789/snapshot",
+      "expected_light": "red",
+      "expected_reason_code": "INHERITED_RED_SUBTREE",
+      "expected_rule_id": "seedvault.backup-repository",
+      "expected_inherited_from": "seedvault.backup-repository"
+    }
+  ],
+  "fail_closed_cases": [
+    {
+      "name": "android_unknown_key_blocks_looser_green",
+      "bundle": {
+        "schema": 1,
+        "revision": 1,
+        "platform": "android",
+        "locale": "zh-TW",
+        "rules": [
+          {
+            "id": "test.future-rule",
+            "applies_to": "self",
+            "match": {
+              "paths": [
+                "{InternalStorage}/Pictures/.thumbnails"
+              ],
+              "future_cond": true
+            },
+            "stop_descend": false,
+            "facts": {
+              "required_by": "none",
+              "user_data": "true",
+              "recovery": "impossible"
+            },
+            "text": {
+              "name": "Future",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          },
+          {
+            "id": "test.looser-green",
+            "applies_to": "self",
+            "match": {
+              "paths": [
+                "{InternalStorage}/Pictures/.thumbnails"
+              ]
+            },
+            "stop_descend": false,
+            "facts": {
+              "required_by": "none",
+              "user_data": "false",
+              "recovery": "automatic"
+            },
+            "text": {
+              "name": "Green",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          }
+        ]
+      },
+      "target_path": "/storage/emulated/0/Pictures/.thumbnails",
+      "expected_light": "white",
+      "expected_reason_code": "FAIL_CLOSED_RULE",
+      "expected_rule_id": "test.future-rule"
+    },
+    {
+      "name": "android_unreadable_condition_blocks_looser_green",
+      "bundle": {
+        "schema": 1,
+        "revision": 1,
+        "platform": "android",
+        "locale": "zh-TW",
+        "rules": [
+          {
+            "id": "test.strict-conditional-red",
+            "applies_to": "self",
+            "match": {
+              "paths": [
+                "{InternalStorage}/Android/data/*/cache"
+              ],
+              "self_contains": [
+                "important.db"
+              ]
+            },
+            "stop_descend": false,
+            "facts": {
+              "required_by": "none",
+              "user_data": "true",
+              "recovery": "impossible"
+            },
+            "text": {
+              "name": "Strict Conditional",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          },
+          {
+            "id": "test.looser-green-cache",
+            "applies_to": "self",
+            "match": {
+              "paths": [
+                "{InternalStorage}/Android/data/*/cache"
+              ]
+            },
+            "stop_descend": false,
+            "facts": {
+              "required_by": "none",
+              "user_data": "false",
+              "recovery": "automatic"
+            },
+            "text": {
+              "name": "Looser Green",
+              "purpose": "p",
+              "if_deleted": "d",
+              "advice": "",
+              "locale": "zh-TW"
+            },
+            "sources": [
+              "https://example.com/"
+            ]
+          }
+        ]
+      },
+      "unreadable_dirs": [
+        "/storage/emulated/0/Android/data/com.example.locked/cache"
+      ],
+      "target_path": "/storage/emulated/0/Android/data/com.example.locked/cache",
+      "expected_light": "white",
+      "expected_reason_code": "CONDITION_UNREADABLE",
+      "expected_rule_id": "test.strict-conditional-red"
+    }
+  ]
+}

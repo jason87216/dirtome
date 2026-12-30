@@ -1,0 +1,740 @@
+schema: 1
+rules:
+  - id: android.internal-storage
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}"
+    stop_descend: false
+    facts:
+      required_by: system
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 手機內部共享儲存空間（主目錄）
+        purpose: 手機檔案管理程式通常顯示為「內部儲存空間」的最上層，照片、下載、文件與各應用程式放在共享區的檔案都在裡面。
+        if_deleted: 整個共享區的個人檔案與應用程式資料會一起遺失，沒有備份的內容可能無法找回。
+        advice: 這是所有共享檔案的總入口，內容來源很雜，需要逐一看裡面的資料夾才能判斷用途。多使用者裝置上，每位使用者各有自己的一份。
+      en:
+        name: Internal Shared Storage (Top Level)
+        purpose: The top level usually shown as internal storage in file managers. Photos, downloads, documents, and files that apps keep in the shared area all live here.
+        if_deleted: Personal files and app data across the whole shared area would be lost together, and anything without a backup may not be recoverable.
+        advice: This is the entry point to all shared files and its contents are mixed, so each folder inside has to be judged separately. On devices with multiple users, each user has a separate copy.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#getExternalStorageDirectory()"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/system/vold/+/11760521a2e86389c56620ec50e780e8b17e40ca/model/EmulatedVolume.cpp#432"
+        accessed: "2026-12-30"
+
+  - id: android.android-root
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android"
+    stop_descend: false
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 應用程式共享區資料總目錄（Android）
+        purpose: 系統在共享儲存空間中替應用程式準備的總目錄，底下分成 data（應用程式檔案）、obb（大型擴充檔）與 media（應用程式的媒體檔）。
+        if_deleted: 多個應用程式存放在這裡的檔案會一起遺失，依賴擴充檔的遊戲或程式可能無法正常執行。
+        advice: 系統掛載儲存空間時會準備這些資料夾的外殼，但不會因此補回原本的內容。
+      en:
+        name: App Data Root in Shared Storage (Android)
+        purpose: The parent directory the system prepares for apps in shared storage. It holds data (app files), obb (large expansion files), and media (app media files).
+        if_deleted: Files that many apps keep here would be lost together, and games or apps that depend on expansion files may stop working properly.
+        advice: The system prepares the empty folder structure when storage is mounted, but that does not bring back the previous contents.
+    sources:
+      - url: "https://android.googlesource.com/platform/system/vold/+/11760521a2e86389c56620ec50e780e8b17e40ca/Utils.cpp#1860"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/google/play/expansion-files"
+        accessed: "2026-12-30"
+
+  - id: android.app-external-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 應用程式外部專屬資料（Android/data）
+        purpose: 各應用程式在共享儲存空間的專屬資料區，每個應用程式一個資料夾，以套件名稱（應用程式的識別名稱，例如 com.example.app）命名，裡面可能有長期保存的檔案與快取。
+        if_deleted: 應用程式存在這裡的離線內容、設定或使用者資料可能遺失，部分程式可能需要重新設定或下載。
+        advice: 解除安裝應用程式時，系統會一併移除它在這裡的專屬檔案。較新的 Android 版本會限制其他程式查看這個位置，因此檔案管理程式可能顯示不完整。
+      en:
+        name: App-Specific External Data (Android/data)
+        purpose: Holds each app's own area in shared storage, one folder per app named after its package name (the app's identifier, such as com.example.app). It may contain both long-term files and caches.
+        if_deleted: Offline content, settings, or user data that apps keep here may be lost, and some apps may need to be set up again or download content again.
+        advice: When an app is uninstalled, the system also removes its app-specific files here. Newer Android versions restrict other apps from viewing this location, so a file manager may show it incompletely.
+    sources:
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/system/vold/+/11760521a2e86389c56620ec50e780e8b17e40ca/Utils.cpp#1860"
+        accessed: "2026-12-30"
+
+  - id: android.app-external-files
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/*/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 應用程式外部專屬檔案（files）
+        purpose: 單一應用程式用來長期保存自己檔案的位置，內容由該程式決定，可能包含離線下載、錄製內容、專案或其他使用者資料。
+        if_deleted: 該應用程式保存在這裡的檔案會消失，能否找回取決於程式本身是否有雲端同步或備份。
+        advice: 解除安裝該應用程式時，這裡的檔案也會被移除。Android 的自動備份可能涵蓋此處，但有容量上限，應用程式也可以選擇不參與。
+      en:
+        name: App-Specific External Files (files)
+        purpose: Where a single app keeps its own long-term files. The app decides what goes here, which may include offline downloads, recordings, projects, or other user data.
+        if_deleted: Files the app stored here will be gone. Whether they can be recovered depends on whether the app has cloud sync or a backup.
+        advice: These files are also removed when the app is uninstalled. Android's automatic backup may cover this location, but it has a size limit and apps can opt out.
+    sources:
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/identity/data/autobackup"
+        accessed: "2026-12-30"
+
+  - id: android.app-external-cache
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/*/cache"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 應用程式外部快取（cache）
+        purpose: 單一應用程式在共享儲存空間放置快取（為了加快讀取而暫存的檔案）的位置，實際內容由該程式決定。
+        if_deleted: 應用程式可能需要重新下載或產生內容，載入時間與網路用量可能增加；是否會自動補回，因程式而異。
+        advice: 系統不一定會自動清理這裡的檔案，主要由應用程式自行管理。官方只規範用途，並未保證每個程式都不會放入其他資料。
+      en:
+        name: App-Specific External Cache (cache)
+        purpose: Where a single app places cache files (temporary copies kept to speed up loading) in shared storage. The app decides the actual contents.
+        if_deleted: The app may need to download or generate content again, which can increase loading time and network use. Whether the files come back automatically varies by app.
+        advice: The system does not always clear these files, and apps are mainly responsible for managing them. The documentation describes the intended use but does not guarantee that every app keeps other data out.
+    sources:
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalCacheDir()"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.app-obb
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/obb"
+    stop_descend: true
+    facts:
+      required_by: program
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: 應用程式大型擴充檔（OBB）
+        purpose: 存放部分遊戲與大型應用程式的擴充檔（OBB，安裝檔以外另附的圖像、音效等資源），依應用程式分資料夾。
+        if_deleted: 相關遊戲或程式可能無法開啟，或在啟動時要求重新下載大量資源。
+        advice: 從 Google Play 取得的程式，通常可由 Google Play 或程式本身重新下載；以其他方式安裝的程式，可能需要自行取得原本的擴充檔。
+      en:
+        name: App Expansion Files (OBB)
+        purpose: Stores expansion files (OBB, extra resources such as graphics and audio supplied outside the install package) for some games and large apps, with one folder per app.
+        if_deleted: The related games or apps may fail to open, or may ask to download a large amount of data again at startup.
+        advice: For apps obtained from Google Play, the files can usually be downloaded again by Google Play or the app itself. Apps installed another way may need the original expansion files to be obtained separately.
+    sources:
+      - url: "https://developer.android.com/google/play/expansion-files"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getObbDir()"
+        accessed: "2026-12-30"
+
+  - id: android.app-media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 應用程式共享媒體（Android/media）
+        purpose: 應用程式放置媒體檔的位置，依應用程式分資料夾；這裡的檔案會被系統掃描，並可提供給相簿、播放器等其他程式使用。
+        if_deleted: 應用程式存放在這裡的照片、影片、語音或其他檔案可能遺失。
+        advice: 解除安裝應用程式時，它在這裡的檔案也會被移除，需要保留的內容應先另存到其他位置。
+      en:
+        name: Shared App Media (Android/media)
+        purpose: Where apps place media files, with one folder per app. The system scans these files and can make them available to other apps such as galleries and players.
+        if_deleted: Photos, videos, voice messages, or other files that apps keep here may be lost.
+        advice: When an app is uninstalled, its files here are removed as well, so anything worth keeping should first be saved elsewhere.
+    sources:
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalMediaDirs()"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/system/vold/+/11760521a2e86389c56620ec50e780e8b17e40ca/Utils.cpp#1860"
+        accessed: "2026-12-30"
+
+  - id: android.dcim
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DCIM"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 相機照片與影片（DCIM）
+        purpose: 存放相機照片與影片的傳統標準位置，相簿程式會從這裡讀取內容；其他程式也可能在底下建立自己的資料夾。
+        if_deleted: 沒有備份的照片與影片可能無法找回。
+        advice: 若有使用雲端相簿，應先確認內容確實已上傳；有些同步服務也會把本機的刪除動作同步到雲端。
+      en:
+        name: Camera Photos and Videos (DCIM)
+        purpose: The traditional standard location for camera photos and videos, which gallery apps read from. Other apps may also create their own folders inside.
+        if_deleted: Photos and videos without a backup may not be recoverable.
+        advice: If a cloud photo service is in use, confirm that the content has actually been uploaded. Some sync services also apply local deletions to the cloud.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_DCIM"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/shared/media"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1340"
+        accessed: "2026-12-30"
+
+  - id: android.dcim-camera
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DCIM/Camera"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 相機拍攝的照片與影片（Camera）
+        purpose: 許多相機程式用來保存拍攝成果的資料夾。Android 11 以前的 AOSP（Android 開放原始碼專案）相機使用此位置，Android 的媒體服務也將它視為固定的相機資料夾。
+        if_deleted: 以手機拍攝且沒有備份的照片與影片可能無法找回。
+        advice: 不同品牌的相機程式可能改用其他資料夾，實際保存位置以相機程式的設定為準。
+      en:
+        name: Photos and Videos Taken with the Camera (Camera)
+        purpose: The folder many camera apps use for captured photos and videos. The AOSP (Android Open Source Project) camera used it through Android 11, and Android's media service treats it as a well-known camera folder.
+        if_deleted: Photos and videos taken on the phone without a backup may not be recoverable.
+        advice: Camera apps from different brands may use other folders, so the camera app's settings determine the actual location.
+    sources:
+      - url: "https://android.googlesource.com/platform/packages/apps/Camera2/+/e6fcdfb920031a10c5dcb0d55a852ca9a9ef8250/src/com/android/camera/Storage.java#49"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/util/FileUtils.java#1615"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_DCIM"
+        accessed: "2026-12-30"
+
+  - id: android.media-thumbnails
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/.thumbnails"
+        - "{InternalStorage}/Movies/.thumbnails"
+        - "{InternalStorage}/Music/.thumbnails"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: 媒體縮圖快取（.thumbnails）
+        purpose: Android 媒體服務為圖片、影片與音樂封面產生的小型預覽圖，讓相簿與播放器能較快顯示清單。
+        if_deleted: 預覽圖會在需要時由原始檔重新產生，期間瀏覽相簿可能變慢並增加耗電。
+        advice: 這裡保存的是縮小的預覽圖，不是原始照片或影片；若原始檔已不存在，對應的預覽圖就無法重新產生。
+      en:
+        name: Media Thumbnail Cache (.thumbnails)
+        purpose: Small previews that Android's media service generates for pictures, videos, and music artwork so galleries and players can show lists faster.
+        if_deleted: Previews are generated again from the original files when needed. Browsing may be slower and use more battery in the meantime.
+        advice: These are reduced-size previews, not the original photos or videos. If an original no longer exists, its preview cannot be generated again.
+    sources:
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#8496"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1424"
+        accessed: "2026-12-30"
+
+  - id: android.dcim-thumbnails
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DCIM/.thumbnails"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 舊版相簿縮圖快取（DCIM/.thumbnails）
+        purpose: Android 9 與更早版本存放照片及影片小型預覽圖的位置。之後的 Android 版本改用 Pictures、Movies 與 Music 底下的縮圖資料夾，這裡可能只剩舊檔。
+        if_deleted: 舊版 Android 的相簿可能需要重新產生預覽圖；較新版本是否仍有程式使用這裡，因裝置與程式而異。
+        advice: 縮圖不是原始照片。曾從舊版 Android 升級的裝置，或仍沿用此位置的程式，都可能留下這個資料夾。
+      en:
+        name: Legacy Gallery Thumbnail Cache (DCIM/.thumbnails)
+        purpose: Where Android 9 and earlier stored small previews of photos and videos. Later Android versions use thumbnail folders under Pictures, Movies, and Music, so only old files may remain here.
+        if_deleted: Galleries on older Android versions may need to generate previews again. On newer versions, whether any app still uses this folder varies by device and app.
+        advice: Thumbnails are not the original photos. The folder may remain on devices upgraded from an older Android version or where an app still uses this location.
+    sources:
+      - url: "https://android.googlesource.com/platform/frameworks/base/+/00d9027e38e8337b2358a06aa7e14840d6a1dfe9/media/java/android/media/MiniThumbFile.java#80"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/f39c3f11b96c738d338f6d5b4ec872e6d77dedbc/src/com/android/providers/media/MediaProvider.java#2560"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/6c79570ba1fa026d83996ad42a7d403c79811695/src/com/android/providers/media/MediaProvider.java#704"
+        accessed: "2026-12-30"
+
+  - id: android.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 圖片（Pictures）
+        purpose: 存放圖片的標準位置，常見內容包括螢幕截圖，以及通訊、社群或修圖程式儲存的圖片。
+        if_deleted: 沒有備份的圖片與截圖可能無法找回。
+        advice: 許多程式會在底下建立自己的資料夾，內容不限於相機拍攝的照片。
+      en:
+        name: Pictures
+        purpose: The standard location for pictures. Common contents include screenshots and images saved by messaging, social, or photo editing apps.
+        if_deleted: Pictures and screenshots without a backup may not be recoverable.
+        advice: Many apps create their own folders inside, so the contents are not limited to camera photos.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_PICTURES"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/shared/media"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1340"
+        accessed: "2026-12-30"
+
+  - id: android.screenshots
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Screenshots"
+        - "{InternalStorage}/DCIM/Screenshots"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 螢幕截圖（Screenshots）
+        purpose: 存放手機螢幕截圖的資料夾。AOSP（Android 開放原始碼專案）預設放在 Pictures 底下，部分裝置或程式則放在 DCIM 底下。
+        if_deleted: 沒有備份的截圖可能無法找回，例如付款憑證、票券或對話紀錄的畫面。
+        advice: 截圖常被當成臨時紀錄，裡面可能混有仍需要的重要畫面。
+      en:
+        name: Screenshots
+        purpose: Holds screenshots taken on the phone. AOSP (the Android Open Source Project) places them under Pictures by default, while some devices or apps use DCIM.
+        if_deleted: Screenshots without a backup may not be recoverable, such as images of payment records, tickets, or conversations.
+        advice: Screenshots are often used as quick notes, so important images may be mixed in.
+    sources:
+      - url: "https://android.googlesource.com/platform/frameworks/base/+/99b01a65cc4c104933788b3143285ab6bae65827/packages/SystemUI/src/com/android/systemui/screenshot/ImageExporter.java#73"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/util/FileUtils.java#1632"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_SCREENSHOTS"
+        accessed: "2026-12-30"
+
+  - id: android.movies
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Movies"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 影片（Movies）
+        purpose: 存放影片的標準位置，可能包含下載的影片、剪輯程式的輸出成品或其他程式儲存的錄影。
+        if_deleted: 沒有備份的影片可能無法找回。
+        advice: 相機拍攝的影片通常放在 DCIM，這裡較常見的是其他程式儲存的影片。
+      en:
+        name: Movies
+        purpose: The standard location for videos, which may include downloaded videos, exports from editing apps, or recordings saved by other apps.
+        if_deleted: Videos without a backup may not be recoverable.
+        advice: Videos taken with the camera are usually in DCIM, while this folder more often holds videos saved by other apps.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_MOVIES"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/shared/media"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1340"
+        accessed: "2026-12-30"
+
+  - id: android.music
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Music"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 音樂（Music）
+        purpose: 存放音樂檔的標準位置，播放器會從這裡找到使用者自行放入或由程式儲存的歌曲。
+        if_deleted: 自行放入或下載的音樂與播放清單檔會消失，沒有其他副本時可能無法找回。
+        advice: 串流音樂程式的離線內容常放在程式自己的資料區，不一定在這裡。
+      en:
+        name: Music
+        purpose: The standard location for music files, where players find songs added by the user or saved by apps.
+        if_deleted: Music and playlist files that were added or downloaded will be gone and may not be recoverable without another copy.
+        advice: Offline content from streaming apps is often kept in the app's own data area rather than here.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_MUSIC"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/shared/media"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1340"
+        accessed: "2026-12-30"
+
+  - id: android.download
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 下載項目（Download）
+        purpose: 存放使用者下載檔案的標準位置，瀏覽器、通訊與郵件程式常把文件、圖片或安裝檔存到這裡。
+        if_deleted: 下載的檔案會消失；原始連結失效或檔案只有這一份時，可能無法重新取得。
+        advice: 內容類型很雜，可能同時有可再次下載的安裝檔與僅存一份的文件或收據。
+      en:
+        name: Downloads (Download)
+        purpose: The standard location for files the user downloads. Browsers, messaging apps, and mail apps often save documents, images, or installers here.
+        if_deleted: Downloaded files will be gone. If the original link has expired or this is the only copy, they may not be obtainable again.
+        advice: The contents are varied and may mix installers that can be downloaded again with documents or receipts that exist only here.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_DOWNLOADS"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/shared/media"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1340"
+        accessed: "2026-12-30"
+
+  - id: android.documents
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Documents"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 文件（Documents）
+        purpose: 存放使用者建立之文件的標準位置，文書、筆記、掃描或 PDF 程式可能把檔案存到這裡。
+        if_deleted: 沒有備份的文件、筆記或程式匯出檔可能無法找回。
+        advice: 部分程式也會把備份檔或專案資料放在底下的子資料夾。
+      en:
+        name: Documents
+        purpose: The standard location for documents created by the user. Office, note-taking, scanning, or PDF apps may save files here.
+        if_deleted: Documents, notes, or app exports without a backup may not be recoverable.
+        advice: Some apps also keep backup files or project data in subfolders here.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_DOCUMENTS"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1340"
+        accessed: "2026-12-30"
+
+  - id: android.recordings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Recordings"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 錄音（Recordings）
+        purpose: 存放錄音程式所錄語音的標準位置，自 Android 12 起成為系統定義的標準資料夾。
+        if_deleted: 會議、訪談或語音備忘等錄音若沒有備份，可能無法找回。
+        advice: 不同品牌的錄音程式可能使用其他位置，通話錄音也不一定存放在這裡。
+      en:
+        name: Recordings
+        purpose: The standard location for audio captured by voice recorder apps, defined by the system as a standard folder since Android 12.
+        if_deleted: Recordings such as meetings, interviews, or voice memos may not be recoverable without a backup.
+        advice: Recorder apps from different brands may use other locations, and call recordings are not necessarily stored here.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_RECORDINGS"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/shared/media"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1340"
+        accessed: "2026-12-30"
+
+  - id: android.ringtones
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Ringtones"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 自訂鈴聲（Ringtones）
+        purpose: 存放可在系統設定中選作來電鈴聲的音訊檔，通常由使用者或鈴聲程式放入。
+        if_deleted: 自行加入的鈴聲會消失，使用這些檔案的來電鈴聲設定可能失效。
+        advice: 手機內建的鈴聲通常存放在系統區，不在這個資料夾。
+      en:
+        name: Custom Ringtones (Ringtones)
+        purpose: Holds audio files that can be selected as ringtones in system settings, usually added by the user or a ringtone app.
+        if_deleted: Ringtones that were added will be gone, and ringtone settings that use them may stop working.
+        advice: Ringtones built into the phone are usually stored in the system area rather than in this folder.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_RINGTONES"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/shared/media"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1340"
+        accessed: "2026-12-30"
+
+  - id: android.notifications
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Notifications"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 自訂通知音效（Notifications）
+        purpose: 存放可選作訊息或應用程式通知聲的音訊檔，部分程式也會把自己的提示音放在這裡。
+        if_deleted: 自行加入的通知音效會消失，使用這些檔案的通知聲設定可能失效。
+        advice: 這裡存放的是聲音檔，不是通知內容或通知紀錄。
+      en:
+        name: Custom Notification Sounds (Notifications)
+        purpose: Holds audio files that can be selected as message or app notification sounds. Some apps also place their own alert sounds here.
+        if_deleted: Notification sounds that were added will be gone, and notification settings that use them may stop working.
+        advice: This folder holds sound files, not notification content or history.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_NOTIFICATIONS"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/shared/media"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1340"
+        accessed: "2026-12-30"
+
+  - id: android.alarms
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Alarms"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 自訂鬧鐘音效（Alarms）
+        purpose: 存放可選作鬧鐘鈴聲的音訊檔，通常由使用者或相關程式放入。
+        if_deleted: 自行加入的鬧鐘音效會消失，使用這些檔案的鬧鐘可能需要重新選擇鈴聲。
+        advice: 這裡存放的是聲音檔，鬧鐘的時間設定由時鐘程式另外保存。
+      en:
+        name: Custom Alarm Sounds (Alarms)
+        purpose: Holds audio files that can be selected as alarm sounds, usually added by the user or a related app.
+        if_deleted: Alarm sounds that were added will be gone, and alarms that use them may need a new sound selected.
+        advice: This folder holds sound files. Alarm times are stored separately by the clock app.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_ALARMS"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/shared/media"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1340"
+        accessed: "2026-12-30"
+
+  - id: android.podcasts
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Podcasts"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Podcast 音訊（Podcasts）
+        purpose: 存放 Podcast（網路廣播節目）音訊檔的標準位置，可能包含使用者自行放入或程式下載的節目。
+        if_deleted: 已下載的節目會消失；節目若已從網路下架，可能無法再次取得。
+        advice: 許多 Podcast 程式會把離線節目放在自己的資料區，因此這裡可能是空的。
+      en:
+        name: Podcast Audio (Podcasts)
+        purpose: The standard location for podcast audio files, which may include episodes added by the user or downloaded by an app.
+        if_deleted: Downloaded episodes will be gone, and episodes no longer available online may not be obtainable again.
+        advice: Many podcast apps keep offline episodes in their own data area, so this folder may be empty.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_PODCASTS"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/shared/media"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1340"
+        accessed: "2026-12-30"
+
+  - id: android.audiobooks
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Audiobooks"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 有聲書（Audiobooks）
+        purpose: 存放有聲書音訊檔的標準位置，自 Android 10 起成為系統定義的標準資料夾。
+        if_deleted: 自行放入或下載的有聲書會消失，沒有其他副本時可能無法找回。
+        advice: 有聲書服務的離線內容可能存放在程式自己的資料區，不一定在這裡。
+      en:
+        name: Audiobooks
+        purpose: The standard location for audiobook files, defined by the system as a standard folder since Android 10.
+        if_deleted: Audiobooks that were added or downloaded will be gone and may not be recoverable without another copy.
+        advice: Offline content from audiobook services may be kept in the app's own data area rather than here.
+    sources:
+      - url: "https://developer.android.com/reference/android/os/Environment#DIRECTORY_AUDIOBOOKS"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/shared/media"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#1340"
+        accessed: "2026-12-30"
+
+  - id: android.media-transforms
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/.transforms"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 系統媒體處理暫存資料（.transforms）
+        purpose: Android 媒體服務用來存放影片相容轉檔副本，以及選取或分享媒體時使用的系統暫存與合成路徑資料。
+        if_deleted: 部分影片可能需要重新轉檔，媒體選取或分享功能也可能暫時受到影響。
+        advice: 系統會在媒體服務初始化等時機建立所需目錄，實際恢復時間依裝置與 Android 版本而異。
+      en:
+        name: System Media Processing Data (.transforms)
+        purpose: Android media services use this folder for compatible transcoded video copies as well as temporary and synthetic path data used when selecting or sharing media.
+        if_deleted: Some videos may need to be converted again, and media selection or sharing features may be temporarily affected.
+        advice: Required directories are created when media services initialize; actual recovery timing varies by device and Android version.
+    sources:
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/TranscodeHelperImpl.java#277"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/util/SyntheticPathUtils.java"
+        accessed: "2026-12-30"
+      - url: "https://android.googlesource.com/platform/packages/providers/MediaProvider/+/d3bb9ac8e6daab448635eaa30e85e2e8d8cbad8e/src/com/android/providers/media/MediaProvider.java#12071"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/media/platform/transcoding"
+        accessed: "2026-12-30"

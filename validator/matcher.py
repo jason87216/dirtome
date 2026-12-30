@@ -144,9 +144,11 @@ def _split_segments(norm_path: str) -> tuple[str, ...]:
 
 def _parent_of(norm_path: str) -> str | None:
     trimmed = norm_path.rstrip("/")
-    if "/" not in trimmed:
+    if not trimmed or "/" not in trimmed:
         return None
     parent = trimmed.rsplit("/", 1)[0]
+    if parent == "" and trimmed.startswith("/"):
+        return "/"
     if len(parent) == 2 and parent[1] == ":":
         return parent + "/"
     return parent or None
@@ -223,16 +225,19 @@ class RuleMatcher:
         rules: list[Rule],
         known_folders: dict[str, str],
         fs_view: FileSystemView | None = None,
+        *,
+        platform: str = "windows",
     ) -> None:
         self.rules = rules
         self.known_folders = known_folders
         self.fs_view = fs_view or RealFileSystemView()
-        self.hard_roots = build_hard_protected_roots(known_folders)
+        self.platform = platform
+        self.hard_roots = build_hard_protected_roots(known_folders, platform=platform)
         self._compiled: list[
             tuple[Rule, list[_CompiledPattern], list[_CompiledPattern]]
         ] = []
         for rule in rules:
-            if "windows" not in rule.platform:
+            if platform not in rule.platform:
                 continue
             inc = [
                 cp

@@ -1,0 +1,1316 @@
+schema: 1
+rules:
+  - id: minecraft-bedrock-android.shared-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/games/com.mojang"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Minecraft 基岩版共享資料（games/com.mojang）
+        purpose: Minecraft 基岩版（手機版使用的版本）在共享儲存空間使用的資料夾。微軟官方文件將 Android 內容錯誤記錄列於此處，其他平台的同名資料夾也用來放遊戲世界、資源包與行為包。
+        if_deleted: 裡面的記錄檔會消失；若實際上還留有舊版世界、資源包或行為包且未曾備份，也可能遺失。
+        advice: Android 上世界存檔的實際保存位置會因遊戲版本與儲存設定而不同，請先確認內容再決定是否保留。
+      en:
+        name: Minecraft Bedrock Shared Data (games/com.mojang)
+        purpose: A shared storage folder used by Minecraft Bedrock Edition, the version played on phones. Microsoft documentation lists this path for Android content logs, and the same-named folder on other platforms also holds worlds, resource packs, and behavior packs.
+        if_deleted: Log files inside will be lost, and any older worlds, resource packs, or behavior packs kept here without a backup may also be lost.
+        advice: Where worlds are actually stored on Android depends on the game version and storage setting; check the contents before deciding.
+    sources:
+      - url: "https://github.com/MicrosoftDocs/minecraft-creator/blob/67bfd04e123e2b55213520e7e255ebde67053067/creator/Documents/ContentErrorLog.md#L54-L62"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MicrosoftDocs/minecraft-creator/blob/67bfd04e123e2b55213520e7e255ebde67053067/creator/Documents/GettingStarted.md#L102-L119"
+        accessed: "2026-12-30"
+
+  - id: stardew-valley-android.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.chucklefish.stardewvalley/files/Saves"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 星露谷物語手機版存檔（Saves）
+        purpose: 星露谷物語 Android 版自 1.5 版起存放農場存檔的位置。
+        if_deleted: 農場進度會從遊戲的讀取清單消失，沒有另外備份的存檔可能無法找回。
+        advice: 開發者說明，解除安裝遊戲會一併移除這裡的存檔，因此解除安裝前需要先另存備份。
+      en:
+        name: Stardew Valley Mobile Saves (Saves)
+        purpose: Where the Android version of Stardew Valley has kept farm saves since version 1.5.
+        if_deleted: Farms disappear from the load menu, and saves without a separate backup may not be recoverable.
+        advice: The developer notes that uninstalling the game also removes the saves here, so a backup has to be made before uninstalling.
+    sources:
+      - url: "https://forums.stardewvalley.net/threads/1-5-android-save-file-guide-troubleshooting.15097/"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: stardew-valley-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.chucklefish.stardewvalley"
+        - "{InternalStorage}/Android/data/com.chucklefish.stardewvalley/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 星露谷物語手機版資料
+        purpose: 星露谷物語 Android 版的專屬資料夾，裡面有 1.5 版起的農場存檔（Saves）與農場地圖截圖（screenshots）。
+        if_deleted: 農場存檔與地圖截圖會一起遺失，沒有備份的內容可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。資料夾名稱中的 chucklefish 是手機版早期的發行商。
+      en:
+        name: Stardew Valley Mobile Data
+        purpose: The app-specific folder of the Android version of Stardew Valley. It holds farm saves since version 1.5 (Saves) and farm map screenshots (screenshots).
+        if_deleted: Farm saves and map screenshots would be lost together, and anything without a backup may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first. The chucklefish in the folder name refers to the early mobile publisher.
+    sources:
+      - url: "https://forums.stardewvalley.net/threads/1-5-android-save-file-guide-troubleshooting.15097/"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: stardew-valley-android.legacy-saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/StardewValley"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 星露谷物語舊版手機存檔（StardewValley）
+        purpose: 星露谷物語 Android 1.4 版存放農場存檔的位置。升級到 1.5 版後，遊戲會詢問是否把這裡的存檔搬到新位置。
+        if_deleted: 尚未搬到新位置的舊存檔可能無法找回；已順利搬移的農場則由新位置讀取。
+        advice: 遊戲內看不到舊農場時，原始存檔可能還留在這裡，應先確認新位置的存檔能正常開啟。
+      en:
+        name: Stardew Valley Legacy Mobile Saves (StardewValley)
+        purpose: Where version 1.4 of Stardew Valley for Android kept farm saves. After upgrading to 1.5, the game offers to transfer the saves from here to the new location.
+        if_deleted: Old saves that were not transferred may not be recoverable. Farms that were transferred are loaded from the new location instead.
+        advice: If an old farm does not show up in the game, its original save may still be here, so first confirm that the saves in the new location open correctly.
+    sources:
+      - url: "https://forums.stardewvalley.net/threads/1-5-android-save-file-guide-troubleshooting.15097/"
+        accessed: "2026-12-30"
+
+  - id: mindustry-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/io.anuke.mindustry"
+        - "{InternalStorage}/Android/data/io.anuke.mindustry/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mindustry 手機版資料
+        purpose: 工廠塔防遊戲 Mindustry 在 Android 上的資料夾，存放存檔（saves）、自製地圖（maps）、藍圖（schematics）、模組（mods）與設定。
+        if_deleted: 遊戲進度、自製地圖與藍圖會遺失，模組需要重新取得；沒有匯出或備份的內容可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Mindustry Mobile Data
+        purpose: The Android data folder of the factory and tower defense game Mindustry. It holds saves, custom maps (maps), blueprints (schematics), mods, and settings.
+        if_deleted: Game progress, custom maps, and blueprints would be lost and mods would have to be obtained again. Anything not exported or backed up may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/Anuken/Mindustry/blob/40da0047a1b78bd11d384ca5ea82e5722b84e0b5/android/build.gradle#L62"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Anuken/Mindustry/blob/40da0047a1b78bd11d384ca5ea82e5722b84e0b5/android/src/mindustry/android/AndroidLauncher.java#L229-L231"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Anuken/Mindustry/blob/40da0047a1b78bd11d384ca5ea82e5722b84e0b5/core/src/mindustry/Vars.java#L337-L345"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: unciv-android.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.unciv.app/files/SaveFiles"
+        - "{InternalStorage}/Android/data/com.unciv.app/files/MultiplayerGames"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Unciv 手機版存檔
+        purpose: 回合制策略遊戲 Unciv 在 Android 上的存檔位置：SaveFiles 放單人遊戲與自動存檔，MultiplayerGames 放多人對戰的本機存檔。
+        if_deleted: 單人遊戲進度可能無法找回；多人對戰能否重新取得，取決於對戰所用的伺服器是否仍保留資料。
+        advice: 遊戲啟動時會重新建立空的 SaveFiles 資料夾，但不會補回原本的存檔。
+      en:
+        name: Unciv Mobile Saves
+        purpose: Where the turn-based strategy game Unciv keeps saves on Android. SaveFiles holds single-player games and autosaves, and MultiplayerGames holds local copies of multiplayer games.
+        if_deleted: Single-player progress may not be recoverable. Whether multiplayer games can be obtained again depends on whether the server used for them still has the data.
+        advice: The game creates an empty SaveFiles folder again at startup, but that does not bring back previous saves.
+    sources:
+      - url: "https://github.com/yairm210/Unciv/blob/ce7b66c4bc77d532b433e7a969aa590a193bd8c8/buildSrc/src/main/kotlin/BuildConfig.kt#L8"
+        accessed: "2026-12-30"
+      - url: "https://github.com/yairm210/Unciv/blob/ce7b66c4bc77d532b433e7a969aa590a193bd8c8/android/src/com/unciv/app/AndroidLauncher.kt#L119-L126"
+        accessed: "2026-12-30"
+      - url: "https://github.com/yairm210/Unciv/blob/ce7b66c4bc77d532b433e7a969aa590a193bd8c8/core/src/com/unciv/logic/files/UncivFiles.kt#L36-L38"
+        accessed: "2026-12-30"
+      - url: "https://github.com/yairm210/Unciv/blob/ce7b66c4bc77d532b433e7a969aa590a193bd8c8/core/src/com/unciv/logic/files/UncivFiles.kt#L74-L101"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: unciv-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.unciv.app"
+        - "{InternalStorage}/Android/data/com.unciv.app/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Unciv 手機版資料
+        purpose: Unciv 的 Android 專屬資料夾，內含存檔（SaveFiles、MultiplayerGames），以及供使用者放入模組的 mods 資料夾。
+        if_deleted: 存檔與使用者放入的模組檔案可能遺失，沒有備份的遊戲進度可能無法找回。
+        advice: 遊戲啟動時會把 mods 的內容複製到程式內部使用，因此這裡的模組檔案與遊戲實際讀取的是兩份。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Unciv Mobile Data
+        purpose: The app-specific folder of Unciv on Android. It contains saves (SaveFiles and MultiplayerGames) and a mods folder where users can place mods.
+        if_deleted: Saves and mod files placed here may be lost, and game progress without a backup may not be recoverable.
+        advice: At startup the game copies the contents of mods into its internal storage, so the files here and the ones the game reads are separate copies. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/yairm210/Unciv/blob/ce7b66c4bc77d532b433e7a969aa590a193bd8c8/buildSrc/src/main/kotlin/BuildConfig.kt#L8"
+        accessed: "2026-12-30"
+      - url: "https://github.com/yairm210/Unciv/blob/ce7b66c4bc77d532b433e7a969aa590a193bd8c8/android/src/com/unciv/app/AndroidLauncher.kt#L99-L126"
+        accessed: "2026-12-30"
+      - url: "https://github.com/yairm210/Unciv/blob/ce7b66c4bc77d532b433e7a969aa590a193bd8c8/core/src/com/unciv/logic/files/UncivFiles.kt#L81-L101"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: retroarch-android.shared-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/RetroArch"
+        - "{InternalStorage}/Android/media/com.retroarch/RetroArch"
+        - "{InternalStorage}/Android/media/com.retroarch.aarch64/RetroArch"
+        - "{InternalStorage}/Android/media/com.retroarch.ra32/RetroArch"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RetroArch 使用者資料（RetroArch）
+        purpose: 多合一遊戲模擬器前端 RetroArch 的主要資料夾，存放遊戲存檔（saves）、即時存檔（states）、系統檔（system）、截圖、播放清單、按鍵設定與下載內容。
+        if_deleted: 遊戲進度、截圖與個人設定可能無法找回，自行放入的系統檔與下載內容需要重新準備。
+        advice: 取得完整檔案存取權時使用內部儲存空間最上層的位置；較新的 Android 上沒有該權限時，則改用 Android/media 底下的位置，兩處可能各有一份。
+      en:
+        name: RetroArch User Data (RetroArch)
+        purpose: The main folder of RetroArch, an all-in-one front end for game emulators. It holds game saves (saves), save states (states), system files (system), screenshots, playlists, control settings, and downloads.
+        if_deleted: Game progress, screenshots, and personal settings may not be recoverable, and system files or downloads placed here would have to be prepared again.
+        advice: With full file access, the app uses the location at the top of internal storage. On newer Android versions without that permission it uses the one under Android/media, so both may exist.
+    sources:
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/pkg/android/phoenix/build.gradle#L29"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/pkg/android/phoenix/build.gradle#L64-L90"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/frontend/drivers/platform_unix.c#L3165-L3227"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/pkg/android/phoenix-common/src/com/retroarch/browser/retroactivity/RetroActivityCommon.java#L834-L896"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalMediaDirs()"
+        accessed: "2026-12-30"
+
+  - id: retroarch-android.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/RetroArch/saves"
+        - "{InternalStorage}/RetroArch/states"
+        - "{InternalStorage}/Android/media/com.retroarch/RetroArch/saves"
+        - "{InternalStorage}/Android/media/com.retroarch/RetroArch/states"
+        - "{InternalStorage}/Android/media/com.retroarch.aarch64/RetroArch/saves"
+        - "{InternalStorage}/Android/media/com.retroarch.aarch64/RetroArch/states"
+        - "{InternalStorage}/Android/media/com.retroarch.ra32/RetroArch/saves"
+        - "{InternalStorage}/Android/media/com.retroarch.ra32/RetroArch/states"
+        - "{InternalStorage}/Android/data/com.retroarch/files/saves"
+        - "{InternalStorage}/Android/data/com.retroarch/files/states"
+        - "{InternalStorage}/Android/data/com.retroarch.aarch64/files/saves"
+        - "{InternalStorage}/Android/data/com.retroarch.aarch64/files/states"
+        - "{InternalStorage}/Android/data/com.retroarch.ra32/files/saves"
+        - "{InternalStorage}/Android/data/com.retroarch.ra32/files/states"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RetroArch 遊戲存檔（saves、states）
+        purpose: RetroArch 預設的存檔位置：saves 放遊戲本身的存檔，states 放模擬器在任意時間點記下的即時存檔。
+        if_deleted: 各遊戲的進度會遺失，沒有備份或雲端同步的存檔可能無法找回。
+        advice: 存檔位置可在 RetroArch 設定中更改，因此這裡不一定包含全部存檔。即時存檔可能只適用於建立它的模擬核心（負責執行某種主機遊戲的元件）。
+      en:
+        name: RetroArch Game Saves (saves and states)
+        purpose: The default save locations of RetroArch. The saves folder holds the games' own saves, and states holds snapshots that the emulator records at any moment.
+        if_deleted: Progress in the games would be lost, and saves without a backup or cloud sync may not be recoverable.
+        advice: Save locations can be changed in RetroArch settings, so not every save is necessarily here. Save states may only work with the emulator core (the component that runs games of a given console) that created them.
+    sources:
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/pkg/android/phoenix/build.gradle#L29"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/pkg/android/phoenix/build.gradle#L64-L90"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/frontend/drivers/platform_unix.c#L3165-L3196"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/pkg/android/phoenix-common/src/com/retroarch/browser/retroactivity/RetroActivityCommon.java#L834-L896"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: retroarch-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.retroarch"
+        - "{InternalStorage}/Android/data/com.retroarch/files"
+        - "{InternalStorage}/Android/data/com.retroarch.aarch64"
+        - "{InternalStorage}/Android/data/com.retroarch.aarch64/files"
+        - "{InternalStorage}/Android/data/com.retroarch.ra32"
+        - "{InternalStorage}/Android/data/com.retroarch.ra32/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RetroArch 應用程式專屬資料
+        purpose: RetroArch 的 Android 專屬資料夾，可能存放主要設定檔 retroarch.cfg；無法寫入共享儲存空間時，存檔、即時存檔與截圖也會改放在這裡。
+        if_deleted: 個人設定會遺失；若存檔也放在這裡，遊戲進度可能無法找回。
+        advice: 名稱結尾的 aarch64 與 ra32 分別代表 64 位元與 32 位元版本，各自使用獨立的資料夾。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: RetroArch App-Specific Data
+        purpose: The app-specific folder of RetroArch on Android. It may hold the main settings file, retroarch.cfg. When shared storage is not writable, saves, save states, and screenshots are kept here as well.
+        if_deleted: Personal settings would be lost. If saves are also kept here, game progress may not be recoverable.
+        advice: The endings aarch64 and ra32 mark the 64-bit and 32-bit versions, and each uses its own folder. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/pkg/android/phoenix/build.gradle#L29"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/pkg/android/phoenix/build.gradle#L64-L90"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/frontend/drivers/platform_unix.c#L1908-L1930"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/frontend/drivers/platform_unix.c#L3097-L3116"
+        accessed: "2026-12-30"
+      - url: "https://github.com/libretro/RetroArch/blob/2a3ef41f786fb326ada4457d2ace5fc23ee57b92/frontend/drivers/platform_unix.c#L3165-L3196"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: ppsspp-android.memory-stick
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/PSP"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppsspp/files/PSP"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppssppgold/files/PSP"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppsspplegacy/files/PSP"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PPSSPP 虛擬記憶卡（PSP）
+        purpose: PSP 模擬器 PPSSPP 用來模擬記憶卡的資料夾，存放遊戲存檔（SAVEDATA）、即時存檔（PPSSPP_STATE）、模擬器設定（SYSTEM）、材質包、外掛與截圖。
+        if_deleted: PSP 遊戲進度與模擬器設定可能無法找回，另外安裝的遊戲內容與材質包需要重新準備。
+        advice: 使用者可以自選記憶卡位置，因此資料也可能在其他資料夾。使用程式專屬位置時，解除安裝 PPSSPP 會一併移除內容。
+      en:
+        name: PPSSPP Virtual Memory Stick (PSP)
+        purpose: The folder that the PSP emulator PPSSPP uses as a memory stick. It holds game saves (SAVEDATA), save states (PPSSPP_STATE), emulator settings (SYSTEM), texture packs, plugins, and screenshots.
+        if_deleted: PSP game progress and emulator settings may not be recoverable, and installed game content or texture packs would have to be prepared again.
+        advice: Users can choose the memory stick location, so the data may be in another folder. If the app-specific location is used, uninstalling PPSSPP also removes the contents.
+    sources:
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/android/build.gradle.kts#L196"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/android/build.gradle.kts#L215"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/android/build.gradle.kts#L235"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/Core/Util/PathUtil.cpp#L97-L153"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/UI/NativeApp.cpp#L741-L748"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/UI/MemStickScreen.cpp#L67-L74"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: ppsspp-android.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/PSP/SAVEDATA"
+        - "{InternalStorage}/PSP/PPSSPP_STATE"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppsspp/files/PSP/SAVEDATA"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppsspp/files/PSP/PPSSPP_STATE"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppssppgold/files/PSP/SAVEDATA"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppssppgold/files/PSP/PPSSPP_STATE"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppsspplegacy/files/PSP/SAVEDATA"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppsspplegacy/files/PSP/PPSSPP_STATE"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PPSSPP 遊戲存檔
+        purpose: PPSSPP 虛擬記憶卡中的存檔資料夾：SAVEDATA 放 PSP 遊戲本身的存檔，PPSSPP_STATE 放模擬器的即時存檔（把遊戲當下狀態整個記下來）。
+        if_deleted: 各 PSP 遊戲的進度會遺失，沒有備份的存檔可能無法找回。
+        advice: 同一款遊戲在兩個資料夾中的存檔各自獨立，備份時應分別確認。
+      en:
+        name: PPSSPP Game Saves
+        purpose: Save folders on the PPSSPP virtual memory stick. SAVEDATA holds the PSP games' own saves, and PPSSPP_STATE holds save states, which capture the exact state of a game at one moment.
+        if_deleted: Progress in PSP games would be lost, and saves without a backup may not be recoverable.
+        advice: Saves of the same game in the two folders are separate, so check both when making a backup.
+    sources:
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/android/build.gradle.kts#L196"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/android/build.gradle.kts#L215"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/android/build.gradle.kts#L235"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/Core/Util/PathUtil.cpp#L97-L130"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/UI/NativeApp.cpp#L741-L748"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: ppsspp-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.ppsspp.ppsspp"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppsspp/files"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppssppgold"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppssppgold/files"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppsspplegacy"
+        - "{InternalStorage}/Android/data/org.ppsspp.ppsspplegacy/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PPSSPP 應用程式專屬資料
+        purpose: PSP 模擬器 PPSSPP 的 Android 專屬資料夾。選擇把虛擬記憶卡放在程式專屬位置時，遊戲存檔與設定會在裡面的 PSP 資料夾。
+        if_deleted: 若虛擬記憶卡放在這裡，遊戲進度與設定可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: PPSSPP App-Specific Data
+        purpose: The app-specific folder of the PSP emulator PPSSPP on Android. When the virtual memory stick is set to the app's own storage, game saves and settings are in the PSP folder inside.
+        if_deleted: If the virtual memory stick is kept here, game progress and settings may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/android/build.gradle.kts#L196"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/android/build.gradle.kts#L215"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/android/build.gradle.kts#L235"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/android/src/org/ppsspp/ppsspp/PpssppActivity.java#L481-L484"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hrydgard/ppsspp/blob/0dfe44b313d0b2c54d5ec82a7502b4b6492f6910/UI/MemStickScreen.cpp#L67-L74"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: dolphin-android.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.dolphinemu.dolphinemu/files/GC"
+        - "{InternalStorage}/Android/data/org.dolphinemu.dolphinemu/files/Wii"
+        - "{InternalStorage}/Android/data/org.dolphinemu.dolphinemu/files/StateSaves"
+        - "{InternalStorage}/dolphin-emu/GC"
+        - "{InternalStorage}/dolphin-emu/Wii"
+        - "{InternalStorage}/dolphin-emu/StateSaves"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Dolphin 遊戲存檔（GC、Wii、StateSaves）
+        purpose: GameCube 與 Wii 模擬器 Dolphin 的存檔資料夾：GC 放 GameCube 記憶卡，Wii 放模擬的 Wii 主機內部資料與存檔，StateSaves 放即時存檔。
+        if_deleted: GameCube 與 Wii 遊戲進度會遺失，安裝在模擬 Wii 主機內的內容也會消失；沒有備份的部分可能無法找回。
+        advice: 即時存檔可能受模擬器版本影響，更新後不一定能讀取，因此不適合當成唯一的長期備份。
+      en:
+        name: Dolphin Game Saves (GC, Wii, and StateSaves)
+        purpose: Save folders of Dolphin, an emulator for GameCube and Wii. GC holds GameCube memory cards, Wii holds the emulated Wii console's internal data and saves, and StateSaves holds save states.
+        if_deleted: GameCube and Wii game progress would be lost, along with content installed on the emulated Wii. Anything without a backup may not be recoverable.
+        advice: Save states may depend on the emulator version and might not load after an update, so they are not suitable as the only long-term backup.
+    sources:
+      - url: "https://github.com/dolphin-emu/dolphin/blob/eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0/Source/Android/app/build.gradle.kts#L39"
+        accessed: "2026-12-30"
+      - url: "https://github.com/dolphin-emu/dolphin/blob/eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0/Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/utils/DirectoryInitialization.kt#L88-L111"
+        accessed: "2026-12-30"
+      - url: "https://github.com/dolphin-emu/dolphin/blob/eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0/Source/Core/Common/CommonPaths.h#L46-L60"
+        accessed: "2026-12-30"
+      - url: "https://github.com/dolphin-emu/dolphin/blob/eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0/Source/Core/Common/FileUtil.cpp#L844-L857"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: dolphin-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.dolphinemu.dolphinemu"
+        - "{InternalStorage}/Android/data/org.dolphinemu.dolphinemu/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Dolphin 模擬器資料
+        purpose: GameCube 與 Wii 模擬器 Dolphin 在 Android 上的使用者資料夾，存放記憶卡、Wii 內部資料、即時存檔、設定、截圖與自訂材質。
+        if_deleted: 遊戲進度、模擬器設定與截圖可能無法找回，自訂材質需要重新準備。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Dolphin Emulator Data
+        purpose: The Android user folder of Dolphin, an emulator for GameCube and Wii. It holds memory cards, Wii internal data, save states, settings, screenshots, and custom textures.
+        if_deleted: Game progress, emulator settings, and screenshots may not be recoverable, and custom textures would have to be prepared again.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/dolphin-emu/dolphin/blob/eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0/Source/Android/app/build.gradle.kts#L39"
+        accessed: "2026-12-30"
+      - url: "https://github.com/dolphin-emu/dolphin/blob/eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0/Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/utils/DirectoryInitialization.kt#L93-L132"
+        accessed: "2026-12-30"
+      - url: "https://github.com/dolphin-emu/dolphin/blob/eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0/Source/Core/Common/CommonPaths.h#L46-L95"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: dolphin-android.legacy-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/dolphin-emu"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Dolphin 模擬器舊版資料（dolphin-emu）
+        purpose: GameCube 與 Wii 模擬器 Dolphin 舊版使用的使用者資料夾，內容包含記憶卡、Wii 資料、即時存檔與設定。新版改用 Android/data 底下的位置。
+        if_deleted: 仍留在這裡的遊戲進度與設定可能無法找回；若模擬器還在使用這個位置，存檔會從遊戲中消失。
+        advice: 部分裝置在特定條件下仍會沿用這個舊位置，應先確認目前的 Dolphin 讀取的是哪一處。
+      en:
+        name: Dolphin Legacy Emulator Data (dolphin-emu)
+        purpose: The user folder used by older versions of Dolphin, an emulator for GameCube and Wii. It contains memory cards, Wii data, save states, and settings. Newer versions use a location under Android/data.
+        if_deleted: Game progress and settings still kept here may not be recoverable. If the emulator still uses this location, saves would disappear from the games.
+        advice: Some devices keep using this older location under certain conditions, so first check which one the installed Dolphin reads.
+    sources:
+      - url: "https://github.com/dolphin-emu/dolphin/blob/eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0/Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/utils/DirectoryInitialization.kt#L88-L111"
+        accessed: "2026-12-30"
+      - url: "https://github.com/dolphin-emu/dolphin/blob/eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0/Source/Android/app/src/main/java/org/dolphinemu/dolphinemu/utils/DirectoryInitialization.kt#L320-L324"
+        accessed: "2026-12-30"
+      - url: "https://github.com/dolphin-emu/dolphin/blob/eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0/Source/Core/Common/CommonPaths.h#L18-L19"
+        accessed: "2026-12-30"
+
+  - id: duckstation-android.legacy-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/duckstation"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DuckStation 舊版模擬器資料（duckstation）
+        purpose: PlayStation 模擬器 DuckStation 早期 Android 版的使用者資料夾，存放記憶卡（memcards）、即時存檔（savestates）、主機系統檔（bios）、金手指、封面與截圖。
+        if_deleted: PlayStation 遊戲進度可能無法找回，自行放入的主機系統檔與封面需要重新準備。
+        advice: 這項資訊來自 2021 年移出公開版本庫前的 Android 版原始碼；之後版本的保存位置可能已經改變。
+      en:
+        name: DuckStation Legacy Emulator Data (duckstation)
+        purpose: The user folder of early Android versions of DuckStation, a PlayStation emulator. It holds memory cards (memcards), save states (savestates), console system files (bios), cheats, covers, and screenshots.
+        if_deleted: PlayStation game progress may not be recoverable, and console system files and covers placed here would have to be prepared again.
+        advice: This is based on the Android source code as it was before its removal from the public repository in 2021. Later versions may store data elsewhere.
+    sources:
+      - url: "https://github.com/stenzek/duckstation/blob/81da9be2d1040665ebfaf2db6d7fdb710a48a383/android/app/build.gradle#L7"
+        accessed: "2026-12-30"
+      - url: "https://github.com/stenzek/duckstation/blob/81da9be2d1040665ebfaf2db6d7fdb710a48a383/android/app/src/main/java/com/github/stenzek/duckstation/AndroidHostInterface.java#L186-L194"
+        accessed: "2026-12-30"
+      - url: "https://github.com/stenzek/duckstation/blob/81da9be2d1040665ebfaf2db6d7fdb710a48a383/src/frontend-common/common_host_interface.cpp#L141-L165"
+        accessed: "2026-12-30"
+
+  - id: melonds-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/me.magnum.melonds"
+        - "{InternalStorage}/Android/data/me.magnum.melonds/files"
+        - "{InternalStorage}/Android/data/me.magnum.melonds/files/saves"
+        - "{InternalStorage}/Android/data/me.magnum.melonds/files/savestates"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: melonDS 模擬器存檔
+        purpose: Nintendo DS 模擬器 melonDS 的 Android 專屬資料夾。無法判斷遊戲檔所在資料夾時，遊戲存檔會放在 saves；選擇把即時存檔放在程式內時，則放在 savestates。
+        if_deleted: 放在這裡的 DS 遊戲進度可能無法找回。
+        advice: melonDS 也能把存檔放在遊戲檔旁邊或自選資料夾，因此這裡可能是空的，也可能只有部分存檔。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: melonDS Emulator Saves
+        purpose: The app-specific folder of melonDS, a Nintendo DS emulator for Android. Game saves go to saves when the folder of the game file is unknown, and save states go to savestates when they are set to stay inside the app.
+        if_deleted: DS game progress kept here may not be recoverable.
+        advice: melonDS can also keep saves next to the game files or in a chosen folder, so this one may be empty or hold only some saves. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/rafaelvcaetano/melonDS-android/blob/909647ba95ce903797e0112fedae570732bfd9cc/app/build.gradle.kts#L32"
+        accessed: "2026-12-30"
+      - url: "https://github.com/rafaelvcaetano/melonDS-android/blob/909647ba95ce903797e0112fedae570732bfd9cc/app/src/main/java/me/magnum/melonds/impl/SharedPreferencesSettingsRepository.kt#L400-L417"
+        accessed: "2026-12-30"
+      - url: "https://github.com/rafaelvcaetano/melonDS-android/blob/909647ba95ce903797e0112fedae570732bfd9cc/app/src/main/java/me/magnum/melonds/impl/SharedPreferencesSettingsRepository.kt#L424-L437"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: melonds-android.cache
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/me.magnum.melonds/cache/extracted_roms"
+        - "{InternalStorage}/Android/data/me.magnum.melonds/cache/rom_icons"
+        - "{InternalStorage}/Android/data/me.magnum.melonds/cache/background_thumbnails"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: melonDS 模擬器快取
+        purpose: Nintendo DS 模擬器 melonDS 的暫存檔：extracted_roms 是從壓縮檔解開的遊戲檔，rom_icons 是遊戲圖示，background_thumbnails 是背景圖的縮圖。
+        if_deleted: 下次開啟遊戲或顯示清單時，會由原始檔重新產生；壓縮的遊戲檔需要重新解壓縮，開啟時間會變長。
+        advice: 重新產生的前提是原始遊戲檔與背景圖仍在原位。遊戲存檔不在這三個資料夾中。
+      en:
+        name: melonDS Emulator Cache
+        purpose: Temporary files of melonDS, a Nintendo DS emulator. The extracted_roms folder holds games unpacked from compressed files, rom_icons holds game icons, and background_thumbnails holds small previews of background images.
+        if_deleted: The files are generated again from the originals the next time a game is opened or a list is shown. Compressed games have to be unpacked again, so they take longer to open.
+        advice: This requires the original game files and background images to still be in place. Game saves are not kept in these three folders.
+    sources:
+      - url: "https://github.com/rafaelvcaetano/melonDS-android/blob/909647ba95ce903797e0112fedae570732bfd9cc/app/build.gradle.kts#L32"
+        accessed: "2026-12-30"
+      - url: "https://github.com/rafaelvcaetano/melonDS-android/blob/909647ba95ce903797e0112fedae570732bfd9cc/app/src/main/java/me/magnum/melonds/impl/NdsRomCache.kt#L42-L95"
+        accessed: "2026-12-30"
+      - url: "https://github.com/rafaelvcaetano/melonDS-android/blob/909647ba95ce903797e0112fedae570732bfd9cc/app/src/main/java/me/magnum/melonds/common/romprocessors/CompressedRomFileProcessor.kt#L85-L96"
+        accessed: "2026-12-30"
+      - url: "https://github.com/rafaelvcaetano/melonDS-android/blob/909647ba95ce903797e0112fedae570732bfd9cc/app/src/main/java/me/magnum/melonds/impl/RomIconProvider.kt#L66-L100"
+        accessed: "2026-12-30"
+      - url: "https://github.com/rafaelvcaetano/melonDS-android/blob/909647ba95ce903797e0112fedae570732bfd9cc/app/src/main/java/me/magnum/melonds/impl/BackgroundThumbnailProvider.kt#L20-L52"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalCacheDir()"
+        accessed: "2026-12-30"
+
+  - id: flycast-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.flycast.emulator"
+        - "{InternalStorage}/Android/data/com.flycast.emulator/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Flycast 模擬器資料
+        purpose: Dreamcast 模擬器 Flycast 在 Android 上的預設主資料夾，存放設定檔（emu.cfg），以及裡面 data 資料夾中的模擬器資料。
+        if_deleted: 模擬器設定會遺失，放在這裡的遊戲進度與其他資料可能無法找回。
+        advice: 主資料夾位置可以在程式中更改，因此實際資料也可能在別處。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Flycast Emulator Data
+        purpose: The default home folder of Flycast, a Dreamcast emulator, on Android. It holds the settings file (emu.cfg) and emulator data in the data folder inside.
+        if_deleted: Emulator settings would be lost, and game progress and other data kept here may not be recoverable.
+        advice: The home folder can be changed in the app, so the actual data may be elsewhere. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/flyinghead/flycast/blob/fca27f0acddac84e997ecf4bfb2e6e12a8df8ecc/shell/android-studio/flycast/build.gradle.kts#L19"
+        accessed: "2026-12-30"
+      - url: "https://github.com/flyinghead/flycast/blob/fca27f0acddac84e997ecf4bfb2e6e12a8df8ecc/shell/android-studio/flycast/src/main/java/com/flycast/emulator/BaseGLActivity.java#L94-L103"
+        accessed: "2026-12-30"
+      - url: "https://github.com/flyinghead/flycast/blob/fca27f0acddac84e997ecf4bfb2e6e12a8df8ecc/shell/android-studio/flycast/src/main/java/com/flycast/emulator/BaseGLActivity.java#L465-L470"
+        accessed: "2026-12-30"
+      - url: "https://github.com/flyinghead/flycast/blob/fca27f0acddac84e997ecf4bfb2e6e12a8df8ecc/shell/android-studio/flycast/src/main/java/com/flycast/emulator/RetroAchievementsHostOverrideReceiver.java#L78-L85"
+        accessed: "2026-12-30"
+      - url: "https://github.com/flyinghead/flycast/blob/fca27f0acddac84e997ecf4bfb2e6e12a8df8ecc/shell/android-studio/flycast/src/main/jni/src/Android.cpp#L149-L168"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: lemuroid-android.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.swordfish.lemuroid/files/saves"
+        - "{InternalStorage}/Android/data/com.swordfish.lemuroid/files/states"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Lemuroid 遊戲存檔（saves、states）
+        purpose: 多合一遊戲模擬器 Lemuroid 的存檔位置：saves 放遊戲本身的存檔，states 放即時存檔。
+        if_deleted: 各遊戲的進度會遺失，沒有備份或雲端同步的存檔可能無法找回。
+        advice: 程式會重新建立空的資料夾，但不會因此補回原本的存檔。
+      en:
+        name: Lemuroid Game Saves (saves and states)
+        purpose: Save locations of Lemuroid, an all-in-one game emulator. The saves folder holds the games' own saves, and states holds save states.
+        if_deleted: Progress in the games would be lost, and saves without a backup or cloud sync may not be recoverable.
+        advice: The app creates empty folders again, but that does not bring back previous saves.
+    sources:
+      - url: "https://github.com/Swordfish90/Lemuroid/blob/f101c0d55c52461ae956c6b7680b88092a8a92cb/lemuroid-app/build.gradle.kts#L18"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Swordfish90/Lemuroid/blob/f101c0d55c52461ae956c6b7680b88092a8a92cb/retrograde-app-shared/src/main/java/com/swordfish/lemuroid/lib/storage/DirectoriesManager.kt#L25-L38"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Swordfish90/Lemuroid/blob/f101c0d55c52461ae956c6b7680b88092a8a92cb/retrograde-app-shared/src/main/java/com/swordfish/lemuroid/lib/saves/SavesManager.kt#L53-L60"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: lemuroid-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.swordfish.lemuroid"
+        - "{InternalStorage}/Android/data/com.swordfish.lemuroid/files"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Lemuroid 模擬器資料
+        purpose: 多合一遊戲模擬器 Lemuroid 的 Android 專屬資料夾，存放遊戲存檔、即時存檔與其預覽圖、自訂封面；沒有另外指定遊戲資料夾時，也會從這裡的 roms 尋找遊戲檔。
+        if_deleted: 遊戲進度與自訂封面可能無法找回，放在 roms 的遊戲檔需要重新準備。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Lemuroid Emulator Data
+        purpose: The app-specific folder of Lemuroid, an all-in-one game emulator for Android. It holds game saves, save states and their previews, and custom covers. When no game folder is chosen, the app also looks for games in roms here.
+        if_deleted: Game progress and custom covers may not be recoverable, and game files placed in roms would have to be prepared again.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/Swordfish90/Lemuroid/blob/f101c0d55c52461ae956c6b7680b88092a8a92cb/lemuroid-app/build.gradle.kts#L18"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Swordfish90/Lemuroid/blob/f101c0d55c52461ae956c6b7680b88092a8a92cb/retrograde-app-shared/src/main/java/com/swordfish/lemuroid/lib/storage/DirectoriesManager.kt#L25-L43"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Swordfish90/Lemuroid/blob/f101c0d55c52461ae956c6b7680b88092a8a92cb/retrograde-app-shared/src/main/java/com/swordfish/lemuroid/lib/library/covers/CustomCoverManager.kt#L24-L28"
+        accessed: "2026-12-30"
+      - url: "https://github.com/Swordfish90/Lemuroid/blob/f101c0d55c52461ae956c6b7680b88092a8a92cb/retrograde-app-shared/src/main/java/com/swordfish/lemuroid/lib/storage/local/LocalStorageProvider.kt#L58"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: winlator-android.exported-profiles
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/Winlator"
+        - "{InternalStorage}/Download/Winlator/profiles"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Winlator 匯出的操作設定（Download/Winlator）
+        purpose: 在 Android 上執行 Windows 程式的工具 Winlator，會把使用者匯出的觸控按鍵設定檔（.icp）放在這裡的 profiles 資料夾。
+        if_deleted: 匯出的設定檔會消失；程式內若仍保留原本的設定，可以再匯出一次，否則可能無法找回。
+        advice: 這裡是匯出用的副本。使用者也可能自行把其他檔案放進這個資料夾。
+      en:
+        name: Winlator Exported Control Profiles (Download/Winlator)
+        purpose: Winlator, a tool for running Windows programs on Android, places touch control profiles (.icp) that users export in the profiles folder here.
+        if_deleted: Exported profiles would be gone. They can be exported again if the originals are still in the app, but otherwise may not be recoverable.
+        advice: These are exported copies. Users may also have placed other files in this folder themselves.
+    sources:
+      - url: "https://github.com/brunodev85/winlator-app/blob/6179f856dc9b16f6c632e4d9ca2691180af0d181/app/build.gradle#L8"
+        accessed: "2026-12-30"
+      - url: "https://github.com/brunodev85/winlator-app/blob/6179f856dc9b16f6c632e4d9ca2691180af0d181/app/src/main/java/com/winlator/inputcontrols/InputControlsManager.java#L186-L192"
+        accessed: "2026-12-30"
+
+  - id: winlator-android.exported-logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Documents/Winlator"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Winlator 匯出的記錄檔（Documents/Winlator）
+        purpose: 在 Android 上執行 Windows 程式的工具 Winlator，匯出執行記錄（logs.txt，用來查問題的文字紀錄）時使用的資料夾。
+        if_deleted: 已匯出的記錄檔會消失；能否再次匯出相同內容，取決於程式當時是否仍保留原本的記錄。
+        advice: 回報問題時可能需要附上這份記錄。每次匯出都會取代前一份 logs.txt。
+      en:
+        name: Winlator Exported Logs (Documents/Winlator)
+        purpose: The folder Winlator, a tool for running Windows programs on Android, uses when exporting its log (logs.txt, a text record used to investigate problems).
+        if_deleted: The exported log file disappears; whether the same contents can be exported again depends on whether the app still holds the original log in memory.
+        advice: The log may be needed when reporting a problem. Each export replaces the previous logs.txt.
+    sources:
+      - url: "https://github.com/brunodev85/winlator-app/blob/6179f856dc9b16f6c632e4d9ca2691180af0d181/app/build.gradle#L8"
+        accessed: "2026-12-30"
+      - url: "https://github.com/brunodev85/winlator-app/blob/6179f856dc9b16f6c632e4d9ca2691180af0d181/app/src/main/java/com/winlator/widget/LogView.java#L228-L240"
+        accessed: "2026-12-30"
+
+  - id: pojavlauncher-android.game-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/net.kdt.pojavlaunch/files/.minecraft"
+        - "{InternalStorage}/games/PojavLauncher/.minecraft"
+    stop_descend: false
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PojavLauncher 的 Minecraft 資料（.minecraft）
+        purpose: 在 Android 上執行 Minecraft Java 版的啟動器 PojavLauncher 所使用的遊戲資料夾，存放遊戲版本、程式庫、素材與啟動設定，也可能包含世界存檔與模組。
+        if_deleted: 已安裝的遊戲版本會無法啟動，需要重新下載；沒有備份的世界存檔可能無法找回。
+        advice: 遊戲版本與素材通常可由啟動器重新下載，但世界存檔與自行加入的模組不會隨之恢復。
+      en:
+        name: PojavLauncher Minecraft Data (.minecraft)
+        purpose: The game folder of PojavLauncher, a launcher that runs Minecraft Java Edition on Android. It holds game versions, libraries, assets, and launcher profiles, and may also contain worlds and mods.
+        if_deleted: Installed game versions would stop working until they are downloaded again, and worlds without a backup may not be recoverable.
+        advice: The launcher can usually download game versions and assets again, but that does not restore worlds or mods added by the user.
+    sources:
+      - url: "https://github.com/PojavLauncherTeam/PojavLauncher/blob/b12ad048157b3aa255d078c235dd4571e1900309/app_pojavlauncher/build.gradle#L115"
+        accessed: "2026-12-30"
+      - url: "https://github.com/PojavLauncherTeam/PojavLauncher/blob/b12ad048157b3aa255d078c235dd4571e1900309/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/Tools.java#L139-L145"
+        accessed: "2026-12-30"
+      - url: "https://github.com/PojavLauncherTeam/PojavLauncher/blob/b12ad048157b3aa255d078c235dd4571e1900309/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/Tools.java#L193-L204"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: pojavlauncher-android.launcher-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/net.kdt.pojavlaunch"
+        - "{InternalStorage}/Android/data/net.kdt.pojavlaunch/files"
+        - "{InternalStorage}/games/PojavLauncher"
+    stop_descend: false
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PojavLauncher 啟動器資料
+        purpose: PojavLauncher（在 Android 上執行 Minecraft Java 版的啟動器）的主資料夾，存放遊戲資料夾 .minecraft 與螢幕按鍵配置（controlmap）。Android 9 以前使用 games/PojavLauncher，之後改在 Android/data 底下。
+        if_deleted: 遊戲版本需要重新下載；世界存檔與自訂按鍵配置沒有備份時可能無法找回。
+        advice: 升級過 Android 的裝置可能同時留有新舊兩個位置，應先確認世界存檔在哪一處。放在 Android/data 的內容會隨程式解除安裝而移除。
+      en:
+        name: PojavLauncher Launcher Data
+        purpose: The main folder of PojavLauncher, a launcher that runs Minecraft Java Edition on Android. It holds the .minecraft game folder and on-screen control layouts (controlmap). Android 9 and earlier use games/PojavLauncher, and later versions use a location under Android/data.
+        if_deleted: Game versions would have to be downloaded again. Worlds and custom control layouts may not be recoverable without a backup.
+        advice: Devices upgraded from an older Android version may have both locations, so first check which one holds the worlds. Contents under Android/data are removed when the app is uninstalled.
+    sources:
+      - url: "https://github.com/PojavLauncherTeam/PojavLauncher/blob/b12ad048157b3aa255d078c235dd4571e1900309/app_pojavlauncher/build.gradle#L115"
+        accessed: "2026-12-30"
+      - url: "https://github.com/PojavLauncherTeam/PojavLauncher/blob/b12ad048157b3aa255d078c235dd4571e1900309/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/Tools.java#L139-L145"
+        accessed: "2026-12-30"
+      - url: "https://github.com/PojavLauncherTeam/PojavLauncher/blob/b12ad048157b3aa255d078c235dd4571e1900309/app_pojavlauncher/src/main/java/net/kdt/pojavlaunch/Tools.java#L193-L204"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: supertuxkart-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.supertuxkart.stk"
+        - "{InternalStorage}/Android/data/org.supertuxkart.stk/files"
+        - "{InternalStorage}/Android/data/org.supertuxkart.stk/files/supertuxkart"
+        - "{InternalStorage}/supertuxkart"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SuperTuxKart 手機版資料
+        purpose: 開源賽車遊戲 SuperTuxKart 在 Android 上的資料夾：data 放遊戲素材，home 放設定、遊戲進度與下載的附加內容。
+        if_deleted: 遊戲素材會重新解開，但遊戲進度與設定可能無法找回，附加的賽道與車手需要重新下載。
+        advice: 遊戲會依可用空間選擇存放位置，因此資料可能在程式專屬資料夾，也可能在內部儲存空間最上層。
+      en:
+        name: SuperTuxKart Mobile Data
+        purpose: The Android folder of the open source racing game SuperTuxKart. The data folder holds game assets, and home holds settings, game progress, and downloaded add-ons.
+        if_deleted: Game assets are unpacked again, but game progress and settings may not be recoverable, and added tracks and karts would have to be downloaded again.
+        advice: The game chooses a location based on available space, so its data may be in the app-specific folder or at the top level of internal storage.
+    sources:
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/android/make.sh#L31-L33"
+        accessed: "2026-12-30"
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/src/io/assets_android.cpp#L55-L83"
+        accessed: "2026-12-30"
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/src/io/assets_android.cpp#L160-L176"
+        accessed: "2026-12-30"
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/src/io/assets_android.cpp#L213-L221"
+        accessed: "2026-12-30"
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/src/io/assets_android.cpp#L495-L498"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: supertuxkart-android.assets
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.supertuxkart.stk/files/supertuxkart/data"
+        - "{InternalStorage}/supertuxkart/data"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SuperTuxKart 遊戲素材（data）
+        purpose: SuperTuxKart 存放賽道、車輛、音樂等遊戲素材的資料夾，一般安裝包啟動時會從安裝檔解開至此處。
+        if_deleted: 當安裝檔包含遊戲素材時，遊戲下次啟動若找不到目前版本的素材會重新解開（啟動時間較久）；若為不含內建素材的建置則可能無法自動補回。
+        advice: 遊戲更新時也可能替換這個資料夾的素材，不適合存放個人檔案。遊戲進度與設定放在旁邊的 home 資料夾。
+      en:
+        name: SuperTuxKart Game Assets (data)
+        purpose: Folder where SuperTuxKart keeps tracks, karts, music, and other game assets unpacked from packages that bundle them.
+        if_deleted: When the install package bundles game assets, the game unpacks them again at the next start (taking longer); builds without bundled assets may not automatically recreate them.
+        advice: Game updates may replace assets in this folder, so it is not suitable for personal files. Game progress and settings are kept in the home folder next to it.
+    sources:
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/android/make.sh#L31-L33"
+        accessed: "2026-12-30"
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/src/io/assets_android.cpp#L94-L152"
+        accessed: "2026-12-30"
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/src/io/assets_android.cpp#L223-L242"
+        accessed: "2026-12-30"
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/src/io/assets_android.cpp#L469-L515"
+        accessed: "2026-12-30"
+      - url: "https://github.com/supertuxkart/stk-code/blob/edc2278e2a02d5de7706a350239f95182783fce0/android/generate_assets.sh#L715"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: osu-lazer-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/sh.ppy.osulazer"
+        - "{InternalStorage}/Android/data/sh.ppy.osulazer/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: osu!lazer 手機版資料
+        purpose: 節奏遊戲 osu!（lazer 版）在 Android 上的資料夾，存放匯入的譜面、外觀、重播、設定，以及記錄這些內容的資料庫（client.realm）。
+        if_deleted: 本機成績、重播與自製內容可能無法找回，譜面與外觀需要重新下載或匯入。
+        advice: 遊戲以資料庫管理檔案，單獨移走其中一部分可能讓遊戲找不到對應內容。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: osu!lazer Mobile Data
+        purpose: The Android folder of the rhythm game osu! (lazer). It holds imported beatmaps, skins, replays, settings, and the database that keeps track of them (client.realm).
+        if_deleted: Local scores, replays, and self-made content may not be recoverable, and beatmaps and skins would have to be downloaded or imported again.
+        advice: The game manages its files through a database, so moving only part of them may leave it unable to find the matching content. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/ppy/osu/blob/fbbb469a0f91864804a1bd2b1f39a03b020a8add/osu.Android/AndroidManifest.xml#L2"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ppy/osu/blob/fbbb469a0f91864804a1bd2b1f39a03b020a8add/osu.Game/OsuGameBase.cs#L92"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ppy/osu/blob/fbbb469a0f91864804a1bd2b1f39a03b020a8add/osu.Game/OsuGameBase.cs#L287"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ppy/osu-framework/blob/5b63f685ccf45aaecb2bbd89d49f702ac2ffe022/osu.Framework.Android/AndroidGameHost.cs#L79-L83"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ppy/osu-framework/blob/5b63f685ccf45aaecb2bbd89d49f702ac2ffe022/osu.Framework/Platform/GameHost.cs#L1080-L1105"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: vcmi-android.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/is.xyz.vcmi/files/vcmi-data/Saves"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VCMI 遊戲存檔（Saves）
+        purpose: VCMI（《魔法門之英雄無敵 III》的開源遊戲引擎）在 Android 上的存檔資料夾。
+        if_deleted: 遊戲進度會遺失，沒有備份的存檔可能無法找回。
+        advice: 程式會重新建立空的資料夾，但不會補回原本的存檔。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: VCMI Game Saves (Saves)
+        purpose: The Android save folder of VCMI, an open source engine for Heroes of Might and Magic III.
+        if_deleted: Game progress would be lost, and saves without a backup may not be recoverable.
+        advice: The app creates an empty folder again, but that does not bring back previous saves. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/vcmi/vcmi/blob/c31613e50885340fad77fe459b0c6bebd2bd72c2/android/vcmi-app/build.gradle#L34"
+        accessed: "2026-12-30"
+      - url: "https://github.com/vcmi/vcmi/blob/c31613e50885340fad77fe459b0c6bebd2bd72c2/android/vcmi-app/src/main/java/eu/vcmi/vcmi/Storage.java#L9-L13"
+        accessed: "2026-12-30"
+      - url: "https://github.com/vcmi/vcmi/blob/c31613e50885340fad77fe459b0c6bebd2bd72c2/android/vcmi-app/src/main/java/eu/vcmi/vcmi/Const.java#L12"
+        accessed: "2026-12-30"
+      - url: "https://github.com/vcmi/vcmi/blob/c31613e50885340fad77fe459b0c6bebd2bd72c2/lib/VCMIDirs.cpp#L26"
+        accessed: "2026-12-30"
+      - url: "https://github.com/vcmi/vcmi/blob/c31613e50885340fad77fe459b0c6bebd2bd72c2/lib/VCMIDirs.cpp#L52-L56"
+        accessed: "2026-12-30"
+      - url: "https://github.com/vcmi/vcmi/blob/c31613e50885340fad77fe459b0c6bebd2bd72c2/lib/VCMIDirs.cpp#L395-L412"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: vcmi-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/is.xyz.vcmi"
+        - "{InternalStorage}/Android/data/is.xyz.vcmi/files"
+        - "{InternalStorage}/Android/data/is.xyz.vcmi/files/vcmi-data"
+    stop_descend: false
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VCMI 遊戲資料
+        purpose: VCMI（《魔法門之英雄無敵 III》的開源遊戲引擎）在 Android 上的資料夾，存放使用者匯入的原版遊戲檔案（Data、Maps、Mp3）、存檔與設定。
+        if_deleted: 缺少原版遊戲檔案時無法進行遊戲，需要重新匯入；沒有備份的存檔可能無法找回。
+        advice: 重新匯入時需要使用者自己擁有的那一份原版遊戲檔案。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: VCMI Game Data
+        purpose: The Android folder of VCMI, an open source engine for Heroes of Might and Magic III. It holds original game files imported by the user (Data, Maps, and Mp3), saves, and settings.
+        if_deleted: The game cannot be played without the original game files, which would have to be imported again. Saves without a backup may not be recoverable.
+        advice: Importing the original game files again requires the user's own copy. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/vcmi/vcmi/blob/c31613e50885340fad77fe459b0c6bebd2bd72c2/android/vcmi-app/build.gradle#L34"
+        accessed: "2026-12-30"
+      - url: "https://github.com/vcmi/vcmi/blob/c31613e50885340fad77fe459b0c6bebd2bd72c2/android/vcmi-app/src/main/java/eu/vcmi/vcmi/Storage.java#L9-L13"
+        accessed: "2026-12-30"
+      - url: "https://github.com/vcmi/vcmi/blob/c31613e50885340fad77fe459b0c6bebd2bd72c2/android/vcmi-app/src/main/java/eu/vcmi/vcmi/Const.java#L12"
+        accessed: "2026-12-30"
+      - url: "https://github.com/vcmi/vcmi/blob/c31613e50885340fad77fe459b0c6bebd2bd72c2/android/vcmi-app/src/main/java/eu/vcmi/vcmi/util/FileUtil.java#L42-L47"
+        accessed: "2026-12-30"
+      - url: "https://github.com/vcmi/vcmi/blob/c31613e50885340fad77fe459b0c6bebd2bd72c2/lib/VCMIDirs.cpp#L395-L412"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: easyrpg-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.easyrpg.player"
+        - "{InternalStorage}/Android/data/org.easyrpg.player/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: EasyRPG Player 應用程式資料
+        purpose: EasyRPG Player（執行 RPG Maker 2000／2003 遊戲的程式）的 Android 專屬資料夾，存放設定檔 config.ini；包成單一遊戲的版本也會把存檔放在裡面的 Save。
+        if_deleted: 顯示、音量等設定會恢復預設；單一遊戲版本放在這裡的存檔可能無法找回。
+        advice: 一般版本的遊戲與存檔放在使用者自選的資料夾，不在這裡。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: EasyRPG Player App Data
+        purpose: The app-specific folder of EasyRPG Player, which runs RPG Maker 2000 and 2003 games on Android. It holds the settings file config.ini. Versions packaged as a single game also keep saves in Save here.
+        if_deleted: Display, volume, and other settings return to their defaults. Saves that single-game versions keep here may not be recoverable.
+        advice: In the regular version, games and saves are in a folder the user chooses, not here. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/EasyRPG/Player/blob/49822362ff4fa3c9cae17d52625fdd8096e83498/builds/android/app/build.gradle#L11"
+        accessed: "2026-12-30"
+      - url: "https://github.com/EasyRPG/Player/blob/49822362ff4fa3c9cae17d52625fdd8096e83498/builds/android/app/src/main/java/org/easyrpg/player/InitActivity.java#L110-L144"
+        accessed: "2026-12-30"
+      - url: "https://github.com/EasyRPG/Player/blob/49822362ff4fa3c9cae17d52625fdd8096e83498/builds/android/app/src/main/java/org/easyrpg/player/settings/SettingsManager.java#L74"
+        accessed: "2026-12-30"
+      - url: "https://github.com/EasyRPG/Player/blob/49822362ff4fa3c9cae17d52625fdd8096e83498/builds/android/app/src/main/java/org/easyrpg/player/Helper.java#L135-L152"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: openttd-android.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.openttd.sdl"
+        - "{InternalStorage}/Android/data/org.openttd.sdl/files"
+    stop_descend: false
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenTTD 手機版資料
+        purpose: 運輸經營遊戲 OpenTTD 的 Android 移植版所使用的資料夾，存放下載的遊戲資料、設定、存檔與附加內容。
+        if_deleted: 遊戲需要重新下載資料才能執行；沒有備份的存檔可能無法找回。
+        advice: 裝置有記憶卡時，程式會選擇可用空間較大的位置，因此資料也可能在記憶卡上。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: OpenTTD Mobile Data
+        purpose: The folder used by the Android port of the transport management game OpenTTD. It holds downloaded game data, settings, saves, and add-on content.
+        if_deleted: The game would need to download its data again before it can run, and saves without a backup may not be recoverable.
+        advice: On devices with a memory card, the app picks the location with more free space, so the data may be on the card instead. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/pelya/commandergenius/blob/7c75c47045dc45531c4b3a0ff17ef7268f5b604d/project/jni/application/openttd/AndroidAppSettings.cfg#L7"
+        accessed: "2026-12-30"
+      - url: "https://github.com/pelya/commandergenius/blob/7c75c47045dc45531c4b3a0ff17ef7268f5b604d/project/jni/application/openttd/AndroidAppSettings.cfg#L25"
+        accessed: "2026-12-30"
+      - url: "https://github.com/pelya/commandergenius/blob/7c75c47045dc45531c4b3a0ff17ef7268f5b604d/project/java/Settings.java#L475-L501"
+        accessed: "2026-12-30"
+      - url: "https://github.com/pelya/commandergenius/blob/7c75c47045dc45531c4b3a0ff17ef7268f5b604d/project/java/Settings.java#L681-L684"
+        accessed: "2026-12-30"
+      - url: "https://github.com/pelya/commandergenius/blob/7c75c47045dc45531c4b3a0ff17ef7268f5b604d/project/java/Settings.java#L786-L795"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: openrct2-android.user-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/openrct2-user"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenRCT2 手機版使用者資料（openrct2-user）
+        purpose: 主題樂園遊戲 OpenRCT2 在 Android 上的使用者資料夾，存放樂園存檔（save）、設定、自訂物件、遊樂設施設計、外掛與截圖。
+        if_deleted: 樂園存檔、自製設計與設定可能無法找回，另外下載的物件與外掛需要重新取得。
+        advice: 這個資料夾在內部儲存空間最上層，不屬於程式專屬資料夾，解除安裝遊戲後可能仍會留下。
+      en:
+        name: OpenRCT2 Mobile User Data (openrct2-user)
+        purpose: The Android user folder of the theme park game OpenRCT2. It holds park saves (save), settings, custom objects, ride designs, plugins, and screenshots.
+        if_deleted: Park saves, self-made designs, and settings may not be recoverable, and downloaded objects and plugins would have to be obtained again.
+        advice: This folder is at the top level of internal storage rather than in the app-specific folder, so it may remain after the game is uninstalled.
+    sources:
+      - url: "https://github.com/OpenRCT2/OpenRCT2/blob/2a8856a249a9ac6cef0024b2619edf119020c5e4/src/openrct2/PlatformEnvironment.cpp#L381-L399"
+        accessed: "2026-12-30"
+      - url: "https://github.com/OpenRCT2/OpenRCT2/blob/2a8856a249a9ac6cef0024b2619edf119020c5e4/src/openrct2/PlatformEnvironment.cpp#L47-L69"
+        accessed: "2026-12-30"
+      - url: "https://github.com/OpenRCT2/OpenRCT2/blob/2a8856a249a9ac6cef0024b2619edf119020c5e4/src/openrct2/platform/Platform.Android.cpp#L49-L62"
+        accessed: "2026-12-30"
+
+  - id: openrct2-android.original-game-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/rct2"
+    stop_descend: false
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: OpenRCT2 使用的原版二代遊戲檔案（rct2）
+        purpose: OpenRCT2 在 Android 上尋找原版《模擬樂園 2》主程式與素材檔案的位置，檔案由使用者自行放入。
+        if_deleted: OpenRCT2 可能找不到原版二代遊戲檔案而無法正常執行，需要從自己擁有的遊戲重新複製。
+        advice: 若複製時連同原版遊戲的存檔與設計一起放入，這些內容也會在裡面。
+      en:
+        name: Original RCT2 Game Files Used by OpenRCT2 (rct2)
+        purpose: Where OpenRCT2 on Android looks for the original RollerCoaster Tycoon 2 game files. Users place the files here themselves.
+        if_deleted: OpenRCT2 may not find the original RCT2 files and may fail to run properly until they are copied again from the user's own copy of the game.
+        advice: If saves and designs from the original game were copied along with it, they are in here too.
+    sources:
+      - url: "https://github.com/OpenRCT2/OpenRCT2/blob/2a8856a249a9ac6cef0024b2619edf119020c5e4/src/openrct2/platform/Platform.Android.cpp#L474-L482"
+        accessed: "2026-12-30"
+      - url: "https://github.com/OpenRCT2/OpenRCT2/blob/2a8856a249a9ac6cef0024b2619edf119020c5e4/src/openrct2/config/Config.cpp#L805-L809"
+        accessed: "2026-12-30"
+
+  - id: openrct2-android.rct1-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/rct1"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: OpenRCT2 選用的原版一代遊戲檔案（rct1）
+        purpose: OpenRCT2 在 Android 上額外尋找原版《模擬樂園 1》關卡與素材檔案的選用目錄，檔案由使用者自行放入。
+        if_deleted: OpenRCT2 本身仍可依賴二代檔案執行，但一代的關卡、遊樂設施與素材將無法使用，需要重新複製原版一代檔案。
+        advice: 若複製時連同原版一代的存檔與設計一起放入，這些內容也會在裡面。
+      en:
+        name: Optional Original RCT1 Files Used by OpenRCT2 (rct1)
+        purpose: Optional folder where OpenRCT2 on Android looks for original RollerCoaster Tycoon 1 scenarios and assets placed there by the user.
+        if_deleted: OpenRCT2 can still run with RCT2 files, but RCT1 scenarios, rides, and assets will no longer be available until copied again.
+        advice: If saves and designs from the original game were copied along with it, they are in here too.
+    sources:
+      - url: "https://github.com/OpenRCT2/OpenRCT2/blob/2a8856a249a9ac6cef0024b2619edf119020c5e4/src/openrct2/platform/Platform.Android.cpp#L474-L482"
+        accessed: "2026-12-30"
+      - url: "https://github.com/OpenRCT2/OpenRCT2/blob/2a8856a249a9ac6cef0024b2619edf119020c5e4/src/openrct2/config/Config.cpp#L1047-L1058"
+        accessed: "2026-12-30"
+
+  - id: openmw-android.user-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/omw"
+        - "{InternalStorage}/omw_nightly"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenMW 手機版使用者資料（omw）
+        purpose: OpenMW（《上古卷軸 III：魔捲晨風》的開源遊戲引擎）的 Android 移植版所使用的使用者資料夾，裡面的 config 存放使用者設定（openmw.cfg）。omw_nightly 屬於測試版。
+        if_deleted: 個人設定會遺失；若遊戲進度也放在這裡，沒有備份時可能無法找回。
+        advice: 這個資料夾在內部儲存空間最上層，不屬於程式專屬資料夾，解除安裝後可能仍會留下。
+      en:
+        name: OpenMW Mobile User Data (omw)
+        purpose: "The user folder of the Android port of OpenMW, an open source engine for The Elder Scrolls III: Morrowind. The config folder inside holds user settings (openmw.cfg). The omw_nightly folder belongs to the test version."
+        if_deleted: Personal settings would be lost. If game progress is also kept here, it may not be recoverable without a backup.
+        advice: This folder is at the top level of internal storage rather than in the app-specific folder, so it may remain after the app is uninstalled.
+    sources:
+      - url: "https://github.com/xyzz/openmw-android/blob/bfd613230ebe57170cbe4966aa8938d54afa6efa/app/build.gradle#L29"
+        accessed: "2026-12-30"
+      - url: "https://github.com/xyzz/openmw-android/blob/bfd613230ebe57170cbe4966aa8938d54afa6efa/app/build.gradle#L71"
+        accessed: "2026-12-30"
+      - url: "https://github.com/xyzz/openmw-android/blob/bfd613230ebe57170cbe4966aa8938d54afa6efa/app/src/main/java/utils/MyApp.kt#L25-L30"
+        accessed: "2026-12-30"
+      - url: "https://github.com/xyzz/openmw-android/blob/bfd613230ebe57170cbe4966aa8938d54afa6efa/app/src/main/java/ui/activity/MainActivity.kt#L322-L325"
+        accessed: "2026-12-30"
+      - url: "https://github.com/xyzz/openmw-android/blob/bfd613230ebe57170cbe4966aa8938d54afa6efa/app/src/main/java/ui/activity/GameActivity.kt#L122"
+        accessed: "2026-12-30"

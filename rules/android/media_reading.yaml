@@ -1,0 +1,1160 @@
+schema: 1
+rules:
+  - id: android.vlc.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.videolan.vlc"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VLC 外部專屬資料
+        purpose: VLC 播放器在共享儲存空間的專屬資料夾，可看到影片縮圖、下載的字幕，以及供其他裝置下載時產生的暫存檔。
+        if_deleted: VLC 存在這裡的縮圖與字幕會消失；其他內容是否能補回，現有資料不足以判斷。
+        advice: 一般放在 Movies、Download 等處的影片不在這個資料夾裡。解除安裝 VLC 時，系統會一併移除這裡的內容。
+      en:
+        name: VLC App-Specific External Data
+        purpose: The VLC player's own folder in shared storage. It can hold video thumbnails, downloaded subtitles, and temporary files made when other devices download from VLC.
+        if_deleted: Thumbnails and subtitles that VLC keeps here disappear. There is not enough information to tell whether everything else can be restored.
+        advice: Videos kept in places such as Movies or Download are not stored in this folder. The system removes this content when VLC is uninstalled.
+    sources:
+      - url: "https://github.com/videolan/vlc-android/blob/1254d0d3737cf947b9eff849e014c9758e0b709d/build.gradle.kts#L24"
+        accessed: "2026-12-30"
+      - url: "https://github.com/videolan/vlc-android/blob/1254d0d3737cf947b9eff849e014c9758e0b709d/application/vlc-android/src/org/videolan/vlc/util/ThumbnailsProvider.kt#L64"
+        accessed: "2026-12-30"
+      - url: "https://github.com/videolan/vlc-android/blob/1254d0d3737cf947b9eff849e014c9758e0b709d/application/vlc-android/src/org/videolan/vlc/util/VLCDownloadManager.kt#L127"
+        accessed: "2026-12-30"
+      - url: "https://github.com/videolan/vlc-android/blob/1254d0d3737cf947b9eff849e014c9758e0b709d/application/remote-access-server/src/main/java/org/videolan/vlc/remoteaccessserver/RemoteAccessServer.kt#L220"
+        accessed: "2026-12-30"
+
+  - id: android.vlc.medialib-thumbnails
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.videolan.vlc/files/medialib"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VLC 影片縮圖
+        purpose: VLC 媒體庫存放影片縮圖（影片清單上的小預覽圖）的資料夾，圖檔以媒體庫中的編號命名。
+        if_deleted: 影片清單上的預覽圖可能暫時空白；VLC 會不會為每部影片重新產生，視媒體庫中的紀錄而定。
+        advice: 裡面是預覽圖，不是影片本身。VLC 在使用者清除媒體庫時，也會移除這裡的圖檔。
+      en:
+        name: VLC Video Thumbnails
+        purpose: Where the VLC media library keeps video thumbnails, the small previews shown in the video list. Files are named after each item's number in the library.
+        if_deleted: Previews in the video list may be blank for a while. Whether VLC makes a new one for every video depends on its media library records.
+        advice: It holds preview images, not the videos themselves. VLC also removes these images when the user clears the media library.
+    sources:
+      - url: "https://github.com/videolan/vlc-android/blob/1254d0d3737cf947b9eff849e014c9758e0b709d/medialibrary/src/org/videolan/medialibrary/interfaces/Medialibrary.java#L104"
+        accessed: "2026-12-30"
+      - url: "https://github.com/videolan/vlc-android/blob/1254d0d3737cf947b9eff849e014c9758e0b709d/application/vlc-android/src/org/videolan/vlc/util/ThumbnailsProvider.kt#L64"
+        accessed: "2026-12-30"
+      - url: "https://github.com/videolan/vlc-android/blob/1254d0d3737cf947b9eff849e014c9758e0b709d/application/vlc-android/src/org/videolan/vlc/gui/preferences/PreferencesAdvanced.kt#L175"
+        accessed: "2026-12-30"
+
+  - id: android.vlc.subtitles
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.videolan.vlc/files/subtitles"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: VLC 下載的字幕
+        purpose: VLC 替網路串流等非本機檔案的影片下載字幕時，預設存放字幕的資料夾。
+        if_deleted: 已下載的字幕會消失，相關影片播放時可能沒有字幕；能否再次下載取決於線上字幕服務是否仍有該檔案。
+        advice: 本機影片的字幕通常會存到影片旁邊，不一定在這裡。
+      en:
+        name: VLC Downloaded Subtitles
+        purpose: The default folder for subtitles that VLC downloads for videos that are not local files, such as network streams.
+        if_deleted: Downloaded subtitles disappear and the related videos may play without them. Getting them again depends on whether the online subtitle service still has the file.
+        advice: Subtitles for local videos are usually saved next to the video, so they are not always here.
+    sources:
+      - url: "https://github.com/videolan/vlc-android/blob/1254d0d3737cf947b9eff849e014c9758e0b709d/build.gradle.kts#L24"
+        accessed: "2026-12-30"
+      - url: "https://github.com/videolan/vlc-android/blob/1254d0d3737cf947b9eff849e014c9758e0b709d/application/vlc-android/src/org/videolan/vlc/util/VLCDownloadManager.kt#L127"
+        accessed: "2026-12-30"
+
+  - id: android.kodi.data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.xbmc.kodi"
+        - "{InternalStorage}/Android/data/org.xbmc.kodi/files/.kodi"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kodi 資料主目錄
+        purpose: Kodi 媒體中心在 Android 上的個人資料主目錄，實際內容位於 files 裡的 .kodi 資料夾，包含使用者設定與加裝的功能。
+        if_deleted: Kodi 的設定、媒體庫紀錄與加裝的功能可能一起遺失，再次開啟時可能像剛安裝一樣。
+        advice: 名稱以點開頭的資料夾屬於隱藏資料夾，檔案管理程式可能預設不顯示。解除安裝 Kodi 時，系統會一併移除這裡的內容。
+      en:
+        name: Kodi Data Folder
+        purpose: The main folder for personal data of the Kodi media center on Android. The actual content is in the .kodi folder inside files and includes user settings and installed extras.
+        if_deleted: Kodi settings, media library records, and installed extras may be lost together, and Kodi may open as if newly installed.
+        advice: Folders whose names start with a dot are hidden, so a file manager may not show them by default. The system removes this content when Kodi is uninstalled.
+    sources:
+      - url: "https://github.com/xbmc/xbmc/blob/996a73b3ba4f0da100201708fae79df657f67d66/version.txt#L15"
+        accessed: "2026-12-30"
+      - url: "https://github.com/xbmc/xbmc/blob/996a73b3ba4f0da100201708fae79df657f67d66/xbmc/platform/android/activity/XBMCApp.cpp#L1713"
+        accessed: "2026-12-30"
+      - url: "https://github.com/xbmc/xbmc/blob/996a73b3ba4f0da100201708fae79df657f67d66/xbmc/settings/SettingsComponent.cpp#L148"
+        accessed: "2026-12-30"
+
+  - id: android.kodi.userdata
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.xbmc.kodi/files/.kodi/userdata"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kodi 使用者設定與媒體庫
+        purpose: Kodi 主要使用者設定檔的資料夾，存放這位使用者的偏好設定與媒體庫相關資料。
+        if_deleted: 個人設定與媒體庫紀錄可能遺失，需要重新設定並重新加入媒體來源。
+        advice: 這裡記錄的是 Kodi 的設定與資料，影片與音樂檔案通常放在使用者指定的其他位置。
+      en:
+        name: Kodi User Settings and Library
+        purpose: The folder of Kodi's main user profile, holding that user's preferences and media library data.
+        if_deleted: Personal settings and library records may be lost, so Kodi may need to be set up again and media sources added again.
+        advice: This is Kodi's own settings and data. Video and music files are usually kept in other locations chosen by the user.
+    sources:
+      - url: "https://github.com/xbmc/xbmc/blob/996a73b3ba4f0da100201708fae79df657f67d66/version.txt#L15"
+        accessed: "2026-12-30"
+      - url: "https://github.com/xbmc/xbmc/blob/996a73b3ba4f0da100201708fae79df657f67d66/xbmc/platform/android/activity/XBMCApp.cpp#L1713"
+        accessed: "2026-12-30"
+      - url: "https://github.com/xbmc/xbmc/blob/996a73b3ba4f0da100201708fae79df657f67d66/xbmc/settings/SettingsComponent.cpp#L149"
+        accessed: "2026-12-30"
+
+  - id: android.newpipe.movies
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Movies/NewPipe"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NewPipe 下載的影片
+        purpose: NewPipe 影音播放程式的預設影片下載資料夾。
+        if_deleted: 使用者下載的影片會消失；原始影片若已下架或改為不公開，可能無法再次下載。
+        advice: 較新的 Android 版本會請使用者自行選擇下載位置，因此影片也可能存在別處。
+      en:
+        name: NewPipe Video Downloads
+        purpose: The default video download folder of the NewPipe media player.
+        if_deleted: Videos the user downloaded disappear. If the original was taken down or made private, it may not be possible to download it again.
+        advice: Newer Android versions ask the user to choose the download location, so videos may also be stored elsewhere.
+    sources:
+      - url: "https://github.com/TeamNewPipe/NewPipe/blob/06b03fd4f8df8d586a21b30e359d9353399c4333/buildSrc/src/main/kotlin/ProjectConfig.kt#L14"
+        accessed: "2026-12-30"
+      - url: "https://github.com/TeamNewPipe/NewPipe/blob/06b03fd4f8df8d586a21b30e359d9353399c4333/app/src/main/java/org/schabi/newpipe/settings/NewPipeSettings.java#L101"
+        accessed: "2026-12-30"
+      - url: "https://github.com/TeamNewPipe/NewPipe/blob/06b03fd4f8df8d586a21b30e359d9353399c4333/app/src/main/java/org/schabi/newpipe/settings/NewPipeSettings.java#L70"
+        accessed: "2026-12-30"
+
+  - id: android.newpipe.music
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Music/NewPipe"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NewPipe 下載的音訊
+        purpose: NewPipe 影音播放程式的預設音訊下載資料夾，存放只下載聲音的檔案。
+        if_deleted: 使用者下載的音訊會消失；原始內容若已下架或改為不公開，可能無法再次下載。
+        advice: 較新的 Android 版本會請使用者自行選擇下載位置，因此音訊也可能存在別處。
+      en:
+        name: NewPipe Audio Downloads
+        purpose: The default audio download folder of the NewPipe media player, for files downloaded as sound only.
+        if_deleted: Audio the user downloaded disappears. If the original was taken down or made private, it may not be possible to download it again.
+        advice: Newer Android versions ask the user to choose the download location, so audio may also be stored elsewhere.
+    sources:
+      - url: "https://github.com/TeamNewPipe/NewPipe/blob/06b03fd4f8df8d586a21b30e359d9353399c4333/buildSrc/src/main/kotlin/ProjectConfig.kt#L14"
+        accessed: "2026-12-30"
+      - url: "https://github.com/TeamNewPipe/NewPipe/blob/06b03fd4f8df8d586a21b30e359d9353399c4333/app/src/main/java/org/schabi/newpipe/settings/NewPipeSettings.java#L101"
+        accessed: "2026-12-30"
+      - url: "https://github.com/TeamNewPipe/NewPipe/blob/06b03fd4f8df8d586a21b30e359d9353399c4333/app/src/main/java/org/schabi/newpipe/settings/NewPipeSettings.java#L75"
+        accessed: "2026-12-30"
+
+  - id: android.antennapod.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/de.danoeh.antennapod"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AntennaPod 外部專屬資料
+        purpose: AntennaPod 播客程式（訂閱與收聽網路廣播節目）的專屬資料夾，預設存放已下載的節目，也可能有匯出檔或資料庫損壞時留下的備份。
+        if_deleted: 已下載的節目會消失，留在這裡的匯出檔或備份也可能無法找回。
+        advice: 使用者可以在程式內改用其他資料夾，節目不一定都在這裡。解除安裝時，系統會一併移除這裡的內容。
+      en:
+        name: AntennaPod App-Specific External Data
+        purpose: The folder of AntennaPod, an app for subscribing to and playing podcasts. By default it holds downloaded episodes, and it may contain exported files or a backup left after database damage.
+        if_deleted: Downloaded episodes disappear, and exported files or backups left here may not be recoverable.
+        advice: The user can choose another folder in the app, so episodes are not always here. The system removes this content when the app is uninstalled.
+    sources:
+      - url: "https://github.com/AntennaPod/AntennaPod/blob/2d9265905889aa49191478af89dc3a22fec03b49/app/build.gradle#L9"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AntennaPod/AntennaPod/blob/2d9265905889aa49191478af89dc3a22fec03b49/storage/preferences/src/main/java/de/danoeh/antennapod/storage/preferences/UserPreferences.java#L703"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AntennaPod/AntennaPod/blob/2d9265905889aa49191478af89dc3a22fec03b49/app/src/main/java/de/danoeh/antennapod/ui/screen/preferences/ImportExportPreferencesFragment.java#L305"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AntennaPod/AntennaPod/blob/2d9265905889aa49191478af89dc3a22fec03b49/storage/database/src/main/java/de/danoeh/antennapod/storage/database/PodDBAdapter.java#L1567"
+        accessed: "2026-12-30"
+
+  - id: android.antennapod.media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/de.danoeh.antennapod/files/media"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AntennaPod 已下載的節目
+        purpose: AntennaPod 存放已下載播客節目音訊的資料夾，每個訂閱節目各有一個子資料夾。
+        if_deleted: 離線收聽的節目會消失；節目來源仍提供檔案時可再次下載，已下架的集數則可能無法取得。
+        advice: 訂閱清單與收聽紀錄由程式另外保存，這個資料夾主要是節目檔案。
+      en:
+        name: AntennaPod Downloaded Episodes
+        purpose: Where AntennaPod stores the audio of downloaded podcast episodes, with one subfolder per subscribed show.
+        if_deleted: Episodes saved for offline listening disappear. They can be downloaded again while the publisher still offers them, but removed episodes may be unavailable.
+        advice: The subscription list and listening history are kept separately by the app. This folder mainly holds episode files.
+    sources:
+      - url: "https://github.com/AntennaPod/AntennaPod/blob/2d9265905889aa49191478af89dc3a22fec03b49/app/build.gradle#L9"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AntennaPod/AntennaPod/blob/2d9265905889aa49191478af89dc3a22fec03b49/storage/preferences/src/main/java/de/danoeh/antennapod/storage/preferences/UserPreferences.java#L703"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AntennaPod/AntennaPod/blob/2d9265905889aa49191478af89dc3a22fec03b49/net/download/service-interface/src/main/java/de/danoeh/antennapod/net/download/serviceinterface/DownloadRequestCreator.java#L92"
+        accessed: "2026-12-30"
+
+  - id: android.retro-music.backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Documents/RetroMusic"
+        - "{InternalStorage}/Documents/RetroMusic/Backups"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Retro Music 備份
+        purpose: Retro Music 音樂播放程式存放備份檔的位置，備份可包含播放清單、設定與自訂圖片。
+        if_deleted: 先前建立的備份會消失，之後無法用它們還原播放清單與設定。
+        advice: 備份檔的副檔名是 rmbak。這裡放的是備份資料，不是音樂檔案。
+      en:
+        name: Retro Music Backups
+        purpose: Where the Retro Music player stores its backup files, which can include playlists, settings, and custom images.
+        if_deleted: Earlier backups disappear and can no longer be used to restore playlists and settings.
+        advice: Backup files use the rmbak extension. This folder holds backup data, not music files.
+    sources:
+      - url: "https://github.com/RetroMusicPlayer/RetroMusicPlayer/blob/41af88df479c9571592327d0ccc53901f6a67b6e/app/build.gradle.kts#L13"
+        accessed: "2026-12-30"
+      - url: "https://github.com/RetroMusicPlayer/RetroMusicPlayer/blob/41af88df479c9571592327d0ccc53901f6a67b6e/app/src/main/java/code/name/monkey/retromusic/helper/BackupHelper.kt#L252"
+        accessed: "2026-12-30"
+
+  - id: android.mihon.storage
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Mihon"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mihon 漫畫資料夾
+        purpose: Mihon 漫畫閱讀程式的預設儲存位置，底下分成自動備份、已下載章節，以及使用者自己放入的漫畫。
+        if_deleted: 自動備份、已下載的章節與自行放入的漫畫會一起消失，沒有其他副本的內容可能無法找回。
+        advice: 使用者可以在程式內改選其他儲存位置，資料夾名稱與位置可能因此不同。
+      en:
+        name: Mihon Manga Folder
+        purpose: The default storage location of the Mihon manga reader. It is divided into automatic backups, downloaded chapters, and manga added by the user.
+        if_deleted: Automatic backups, downloaded chapters, and manga added by the user are lost together. Anything without another copy may not be recoverable.
+        advice: The user can choose another storage location in the app, so the folder name and place may differ.
+    sources:
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/app/build.gradle.kts#L38"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/core/common/src/main/kotlin/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L21"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L87"
+        accessed: "2026-12-30"
+
+  - id: android.mihon.autobackup
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Mihon/autobackup"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mihon 自動備份
+        purpose: Mihon 自動建立的備份檔，用來還原書庫等程式資料。
+        if_deleted: 既有的自動備份會消失，日後換手機或重新安裝時就無法用它們還原。
+        advice: 這裡的備份與原始資料在同一支手機上，手機遺失或損壞時可能一起不見。
+      en:
+        name: Mihon Automatic Backups
+        purpose: Backup files that Mihon creates automatically, used to restore app data such as the library.
+        if_deleted: Existing automatic backups disappear and cannot be used for restoring after changing phones or reinstalling.
+        advice: These backups are on the same phone as the original data, so both may be lost if the phone is lost or damaged.
+    sources:
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/core/common/src/main/kotlin/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L21"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L87"
+        accessed: "2026-12-30"
+
+  - id: android.mihon.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Mihon/downloads"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mihon 已下載章節
+        purpose: Mihon 存放已下載漫畫章節的資料夾，供沒有網路時閱讀。
+        if_deleted: 離線章節會消失；來源網站仍提供時可再次下載，已移除的章節則可能無法取得。
+        advice: 資料夾內有名為 .nomedia 的標記檔，用來避免漫畫頁面出現在相簿裡。
+      en:
+        name: Mihon Downloaded Chapters
+        purpose: Where Mihon keeps downloaded manga chapters for reading without a connection.
+        if_deleted: Offline chapters disappear. They can be downloaded again while the source still offers them, but removed chapters may be unavailable.
+        advice: A marker file named .nomedia in this folder keeps manga pages from showing up in gallery apps.
+    sources:
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/core/common/src/main/kotlin/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L21"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L88"
+        accessed: "2026-12-30"
+
+  - id: android.mihon.local
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Mihon/local"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mihon 自行放入的漫畫
+        purpose: Mihon 的本機漫畫資料夾，由使用者自己把漫畫檔案放進來，程式再從這裡讀取。
+        if_deleted: 使用者放入的漫畫會消失，程式無法替使用者重新取得這些檔案。
+        advice: 內容由使用者自行管理，是否另有副本需要自行確認。
+      en:
+        name: Mihon Local Manga
+        purpose: Mihon's folder for local manga. The user places manga files here and the app reads them from this location.
+        if_deleted: Manga placed here by the user disappears, and the app has no way to fetch those files again.
+        advice: The user manages this content, so whether another copy exists has to be checked individually.
+    sources:
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/core/common/src/main/kotlin/tachiyomi/core/common/storage/AndroidStorageFolderProvider.kt#L21"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/domain/src/main/java/tachiyomi/domain/storage/service/StorageManager.kt#L89"
+        accessed: "2026-12-30"
+
+  - id: android.mihon.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Mihon"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mihon 儲存的圖片
+        purpose: 使用者在 Mihon 中選擇儲存的漫畫頁面或封面圖片。
+        if_deleted: 已儲存的圖片會從手機與相簿中消失。
+        advice: 這些是使用者主動存下的圖片，與供離線閱讀的已下載章節分開存放。
+      en:
+        name: Mihon Saved Pictures
+        purpose: Manga pages or cover images that the user chose to save in Mihon.
+        if_deleted: Saved images disappear from the phone and from gallery apps.
+        advice: These are images the user saved on purpose, stored separately from chapters downloaded for offline reading.
+    sources:
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/app/build.gradle.kts#L38"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/app/src/main/java/eu/kanade/tachiyomi/data/saver/ImageSaver.kt#L194"
+        accessed: "2026-12-30"
+
+  - id: android.mihon.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/app.mihon"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mihon 外部專屬資料
+        purpose: Mihon 在共享儲存空間的專屬資料夾，存放漫畫封面，包含使用者自訂的封面。
+        if_deleted: 封面圖片會消失，其中使用者自訂的封面可能需要重新設定。
+        advice: 已下載的章節與備份預設在另一個名為 Mihon 的資料夾。解除安裝時，系統會一併移除這裡的內容。
+      en:
+        name: Mihon App-Specific External Data
+        purpose: Mihon's own folder in shared storage. It holds manga covers, including covers set by the user.
+        if_deleted: Cover images disappear, and covers set by the user may have to be chosen again.
+        advice: Downloaded chapters and backups are in a separate folder named Mihon by default. The system removes this content when the app is uninstalled.
+    sources:
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/app/build.gradle.kts#L38"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/app/src/main/java/eu/kanade/tachiyomi/data/cache/CoverCache.kt#L148"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/app/src/main/java/eu/kanade/tachiyomi/data/cache/CoverCache.kt#L33"
+        accessed: "2026-12-30"
+
+  - id: android.mihon.custom-covers
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/app.mihon/files/covers/custom"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Mihon 自訂封面
+        purpose: 使用者在 Mihon 中替漫畫另外指定的封面圖片。
+        if_deleted: 自訂封面會消失，需要使用者重新挑選圖片。
+        advice: 上一層的 covers 資料夾放的是一般封面，這裡只放使用者指定的封面。
+      en:
+        name: Mihon Custom Covers
+        purpose: Cover images that the user picked for manga in Mihon.
+        if_deleted: Custom covers disappear and the user would have to choose the images again.
+        advice: The covers folder one level up holds regular covers. This one only holds covers set by the user.
+    sources:
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/app/src/main/java/eu/kanade/tachiyomi/data/cache/CoverCache.kt#L33"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mihonapp/mihon/blob/2c2122124d5d33981833919a424ca022a1afdfce/app/src/main/java/eu/kanade/tachiyomi/data/cache/CoverCache.kt#L148"
+        accessed: "2026-12-30"
+
+  - id: android.kotatsu.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.koitharu.kotatsu"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kotatsu 外部專屬資料
+        purpose: Kotatsu 漫畫閱讀程式在共享儲存空間的專屬資料夾，可能有已儲存的漫畫、使用者自訂的封面與暫存內容。
+        if_deleted: 已儲存的漫畫與自訂封面可能遺失，來源已移除的內容可能無法再次取得。
+        advice: 使用者可以在程式內改用其他資料夾存放漫畫。解除安裝時，系統會一併移除這裡的內容。
+      en:
+        name: Kotatsu App-Specific External Data
+        purpose: The Kotatsu manga reader's own folder in shared storage. It may hold saved manga, covers set by the user, and temporary content.
+        if_deleted: Saved manga and custom covers may be lost, and content removed from its source may not be available again.
+        advice: The user can choose another folder for manga in the app. The system removes this content when the app is uninstalled.
+    sources:
+      - url: "https://github.com/KotatsuApp/Kotatsu/blob/34f6e5232bf7f0bcdf8f3fbddb986697518e82a4/app/build.gradle#L21"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KotatsuApp/Kotatsu/blob/34f6e5232bf7f0bcdf8f3fbddb986697518e82a4/app/src/main/kotlin/org/koitharu/kotatsu/local/data/LocalStorageManager.kt#L149"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KotatsuApp/Kotatsu/blob/34f6e5232bf7f0bcdf8f3fbddb986697518e82a4/app/src/main/kotlin/org/koitharu/kotatsu/settings/override/OverrideConfigViewModel.kt#L76"
+        accessed: "2026-12-30"
+
+  - id: android.kotatsu.manga
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.koitharu.kotatsu/files/manga"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Kotatsu 已儲存的漫畫
+        purpose: Kotatsu 存放漫畫檔案、供離線閱讀的資料夾。
+        if_deleted: 離線漫畫會消失；來源仍提供時可再次下載，已移除的內容則可能無法取得。
+        advice: 這是程式可用的儲存位置之一，漫畫也可能存在使用者另外指定的資料夾。
+      en:
+        name: Kotatsu Saved Manga
+        purpose: Where Kotatsu keeps manga files for offline reading.
+        if_deleted: Offline manga disappears. It can be downloaded again while the source still offers it, but removed content may be unavailable.
+        advice: This is one of the locations the app can use, so manga may also be in another folder chosen by the user.
+    sources:
+      - url: "https://github.com/KotatsuApp/Kotatsu/blob/34f6e5232bf7f0bcdf8f3fbddb986697518e82a4/app/build.gradle#L21"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KotatsuApp/Kotatsu/blob/34f6e5232bf7f0bcdf8f3fbddb986697518e82a4/app/src/main/kotlin/org/koitharu/kotatsu/local/data/LocalStorageManager.kt#L149"
+        accessed: "2026-12-30"
+
+  - id: android.koreader.data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/koreader"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: KOReader 資料主目錄
+        purpose: KOReader 電子書閱讀程式的資料主目錄，存放設定、螢幕截圖、匯出的畫線筆記、字典與外掛（額外加裝的功能）。
+        if_deleted: 設定、筆記匯出檔與自行加入的字典或外掛會一起遺失；程式再次啟動時只會建立空的子資料夾。
+        advice: 電子書本身通常放在使用者自己選的位置。閱讀進度可能存在書籍旁邊，也可能存在這裡。
+      en:
+        name: KOReader Data Folder
+        purpose: The main data folder of the KOReader e-book reader. It holds settings, screenshots, exported highlights, dictionaries, and plugins (added features).
+        if_deleted: Settings, exported notes, and dictionaries or plugins added by the user are lost together. The app only recreates empty subfolders the next time it starts.
+        advice: The books themselves are usually kept in a place chosen by the user. Reading progress may be stored next to the books or in here.
+    sources:
+      - url: "https://github.com/koreader/android-luajit-launcher/blob/8af95fffe88920ff84baf90ce974bdb44e084a11/app/build.gradle#L16"
+        accessed: "2026-12-30"
+      - url: "https://github.com/koreader/koreader/blob/efe768eaee61c6028456fdb847ee21bf310528a9/datastorage.lua#L22"
+        accessed: "2026-12-30"
+      - url: "https://github.com/koreader/koreader/blob/efe768eaee61c6028456fdb847ee21bf310528a9/datastorage.lua#L97"
+        accessed: "2026-12-30"
+
+  - id: android.koreader.settings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/koreader/settings"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: KOReader 設定
+        purpose: KOReader 存放各項功能設定的資料夾。
+        if_deleted: 相關功能的個人設定可能遺失，需要重新調整。
+        advice: 資料夾會在程式啟動時重新出現，但原本的設定內容不會跟著回來。
+      en:
+        name: KOReader Settings
+        purpose: Where KOReader keeps the settings of its various features.
+        if_deleted: Personal settings for those features may be lost and need to be adjusted again.
+        advice: The folder reappears when the app starts, but the previous settings do not come back with it.
+    sources:
+      - url: "https://github.com/koreader/koreader/blob/efe768eaee61c6028456fdb847ee21bf310528a9/datastorage.lua#L22"
+        accessed: "2026-12-30"
+      - url: "https://github.com/koreader/koreader/blob/efe768eaee61c6028456fdb847ee21bf310528a9/datastorage.lua#L60"
+        accessed: "2026-12-30"
+      - url: "https://github.com/koreader/koreader/blob/efe768eaee61c6028456fdb847ee21bf310528a9/datastorage.lua#L97"
+        accessed: "2026-12-30"
+
+  - id: android.koreader.docsettings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/koreader/docsettings"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: KOReader 書籍閱讀紀錄
+        purpose: KOReader 集中存放各本書個別資料的資料夾，例如閱讀進度、畫線與每本書的顯示設定。
+        if_deleted: 存放在這裡的閱讀進度與畫線可能遺失，書籍檔案本身不受影響。
+        advice: 這個資料夾在需要時才會建立；依使用者設定，這些資料也可能存在書籍旁邊。
+      en:
+        name: KOReader Per-Book Reading Data
+        purpose: Where KOReader collects data for individual books, such as reading progress, highlights, and display settings for each book.
+        if_deleted: Reading progress and highlights stored here may be lost. The book files themselves are not affected.
+        advice: This folder is only created when needed. Depending on the user's settings, the same data may be stored next to the books instead.
+    sources:
+      - url: "https://github.com/koreader/koreader/blob/efe768eaee61c6028456fdb847ee21bf310528a9/datastorage.lua#L22"
+        accessed: "2026-12-30"
+      - url: "https://github.com/koreader/koreader/blob/efe768eaee61c6028456fdb847ee21bf310528a9/datastorage.lua#L67"
+        accessed: "2026-12-30"
+
+  - id: android.koreader.clipboard
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/koreader/clipboard"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: KOReader 匯出的畫線與筆記
+        purpose: KOReader 匯出畫線與筆記時的預設存放位置。
+        if_deleted: 先前匯出的筆記檔會消失；原始畫線若仍保留在書籍資料中，可以重新匯出。
+        advice: 使用者可以改用其他匯出位置，匯出檔不一定在這裡。
+      en:
+        name: KOReader Exported Highlights and Notes
+        purpose: The default location for highlights and notes exported from KOReader.
+        if_deleted: Previously exported note files disappear. They can be exported again if the original highlights are still in the book data.
+        advice: The user can choose another export location, so exported files are not always here.
+    sources:
+      - url: "https://github.com/koreader/koreader/blob/efe768eaee61c6028456fdb847ee21bf310528a9/datastorage.lua#L22"
+        accessed: "2026-12-30"
+      - url: "https://github.com/koreader/koreader/blob/efe768eaee61c6028456fdb847ee21bf310528a9/plugins/exporter.koplugin/main.lua#L92"
+        accessed: "2026-12-30"
+
+  - id: android.koreader.screenshots
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/koreader/screenshots"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: KOReader 螢幕截圖
+        purpose: KOReader 內建截圖功能的預設存放位置。
+        if_deleted: 使用者在閱讀時擷取的畫面會消失。
+        advice: 手機系統本身的截圖存在別的資料夾，不在這裡。
+      en:
+        name: KOReader Screenshots
+        purpose: The default location for pictures taken with KOReader's built-in screenshot feature.
+        if_deleted: Screen captures the user took while reading disappear.
+        advice: Screenshots taken by the phone itself are stored in a different folder.
+    sources:
+      - url: "https://github.com/koreader/koreader/blob/efe768eaee61c6028456fdb847ee21bf310528a9/datastorage.lua#L22"
+        accessed: "2026-12-30"
+      - url: "https://github.com/koreader/koreader/blob/efe768eaee61c6028456fdb847ee21bf310528a9/frontend/ui/widget/screenshoter.lua#L16"
+        accessed: "2026-12-30"
+
+  - id: android.librera.data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Librera"
+        - "{InternalStorage}/Download/Librera"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Librera 閱讀資料
+        purpose: Librera 電子書閱讀程式的資料主目錄，依裝置存放設定、書籤、畫線註記、閱讀進度與最近開啟的書。依檔案權限不同，可能建立在最上層或 Download 裡。
+        if_deleted: 書籤、註記、閱讀進度與設定可能一起遺失。
+        advice: 子資料夾 Books 可能放有使用者的電子書，也會一併受影響。
+      en:
+        name: Librera Reading Data
+        purpose: The main data folder of the Librera e-book reader. For each device it holds settings, bookmarks, highlights, reading progress, and recently opened books. Depending on file permissions, it may be at the top level or inside Download.
+        if_deleted: Bookmarks, annotations, reading progress, and settings may be lost together.
+        advice: The Books subfolder may contain the user's e-books, which would be affected as well.
+    sources:
+      - url: "https://github.com/foobnix/LibreraReader/blob/38ac016e01d284c7933826068ce8bb0e4b13e9ec/app/build.gradle#L127"
+        accessed: "2026-12-30"
+      - url: "https://github.com/foobnix/LibreraReader/blob/38ac016e01d284c7933826068ce8bb0e4b13e9ec/app/src/main/java/com/foobnix/model/AppSP.java#L84"
+        accessed: "2026-12-30"
+      - url: "https://github.com/foobnix/LibreraReader/blob/38ac016e01d284c7933826068ce8bb0e4b13e9ec/app/src/main/java/com/foobnix/model/LibreraSafSync.java#L255"
+        accessed: "2026-12-30"
+      - url: "https://github.com/foobnix/LibreraReader/blob/38ac016e01d284c7933826068ce8bb0e4b13e9ec/app/src/main/java/com/foobnix/model/AppProfile.java#L145"
+        accessed: "2026-12-30"
+
+  - id: android.fbreader.books
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Books"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 電子書資料夾（Books）
+        purpose: 存放電子書檔案的資料夾，是早期 FBReader 開源版的預設書籍位置，也可能由使用者或其他閱讀程式建立。
+        if_deleted: 裡面的電子書檔案會消失，沒有其他副本或購買紀錄的書籍可能無法找回。
+        advice: Books 是很常見的名稱，內容不一定都來自 FBReader，需要看裡面的檔案才能判斷。
+      en:
+        name: E-Book Folder (Books)
+        purpose: A folder for e-book files. It was the default book location of earlier open-source versions of FBReader, and it may also have been created by the user or another reading app.
+        if_deleted: The e-book files inside disappear, and books without another copy or a purchase record may not be recoverable.
+        advice: Books is a very common name, so the contents may not all come from FBReader and have to be checked individually.
+    sources:
+      - url: "https://github.com/geometer/FBReaderJ/blob/e83aec9f94084aa59d39e33876bdb6fdc275c95e/AndroidManifest.xml#L4"
+        accessed: "2026-12-30"
+      - url: "https://github.com/geometer/FBReaderJ/blob/e83aec9f94084aa59d39e33876bdb6fdc275c95e/fbreader/app/src/main/java/org/geometerplus/fbreader/Paths.java#L180"
+        accessed: "2026-12-30"
+
+  - id: android.ankidroid.collection
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/AnkiDroid"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AnkiDroid 卡片資料
+        purpose: AnkiDroid 單字卡程式在共享儲存空間的資料主目錄，存放牌組、學習紀錄、卡片用到的圖片與聲音，以及自動備份。
+        if_deleted: 所有牌組、學習進度與備份可能一起遺失；沒有同步到 AnkiWeb（官方雲端服務）或另存副本的內容可能無法找回。
+        advice: 依安裝方式與權限，資料也可能改存在 Android/data 底下的專屬資料夾。
+      en:
+        name: AnkiDroid Collection
+        purpose: The main data folder of the AnkiDroid flashcard app in shared storage. It holds decks, study history, images and sounds used on cards, and automatic backups.
+        if_deleted: All decks, study progress, and backups may be lost together. Content that was not synced to AnkiWeb (the official cloud service) or copied elsewhere may not be recoverable.
+        advice: Depending on how the app was installed and its permissions, the data may be in its own folder under Android/data instead.
+    sources:
+      - url: "https://github.com/ankidroid/Anki-Android/blob/123506485baea46992e1a8cdb143fc7dd7942254/AnkiDroid/build.gradle.kts#L118"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ankidroid/Anki-Android/blob/123506485baea46992e1a8cdb143fc7dd7942254/AnkiDroid/src/main/java/com/ichi2/anki/startup/SetupStorage.kt#L145"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ankidroid/Anki-Android/blob/123506485baea46992e1a8cdb143fc7dd7942254/AnkiDroid/src/main/java/com/ichi2/anki/BackupManager.kt#L33"
+        accessed: "2026-12-30"
+
+  - id: android.ankidroid.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.ichi2.anki"
+        - "{InternalStorage}/Android/data/com.ichi2.anki/files/AnkiDroid"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AnkiDroid 專屬資料
+        purpose: AnkiDroid 單字卡程式的專屬資料夾。未取得完整檔案權限時，牌組、學習紀錄、卡片媒體與自動備份都存在裡面的 AnkiDroid 資料夾。
+        if_deleted: 牌組、學習進度與備份可能一起遺失；沒有同步或另存副本的內容可能無法找回。
+        advice: 解除安裝 AnkiDroid 時，系統會一併移除這裡的內容，包含自動備份。
+      en:
+        name: AnkiDroid App-Specific Data
+        purpose: The AnkiDroid flashcard app's own folder. When the app does not have full file access, decks, study history, card media, and automatic backups are kept in the AnkiDroid folder inside it.
+        if_deleted: Decks, study progress, and backups may be lost together. Content that was not synced or copied elsewhere may not be recoverable.
+        advice: When AnkiDroid is uninstalled, the system also removes this content, including the automatic backups.
+    sources:
+      - url: "https://github.com/ankidroid/Anki-Android/blob/123506485baea46992e1a8cdb143fc7dd7942254/AnkiDroid/build.gradle.kts#L118"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ankidroid/Anki-Android/blob/123506485baea46992e1a8cdb143fc7dd7942254/AnkiDroid/src/main/java/com/ichi2/anki/startup/SetupStorage.kt#L167"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ankidroid/Anki-Android/blob/123506485baea46992e1a8cdb143fc7dd7942254/AnkiDroid/src/main/java/com/ichi2/anki/BackupManager.kt#L33"
+        accessed: "2026-12-30"
+
+  - id: android.ankidroid.backup
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/AnkiDroid/backup"
+        - "{InternalStorage}/Android/data/com.ichi2.anki/files/AnkiDroid/backup"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AnkiDroid 自動備份
+        purpose: AnkiDroid 為卡片資料庫建立的備份檔。
+        if_deleted: 先前的備份會消失，卡片資料日後出問題時就少了可還原的版本。
+        advice: 備份與原始卡片資料放在同一處，整個 AnkiDroid 資料夾遺失時，備份也會一起不見。
+      en:
+        name: AnkiDroid Automatic Backups
+        purpose: Backup files that AnkiDroid makes of the card database.
+        if_deleted: Earlier backups disappear, leaving fewer versions to restore from if the card data is damaged later.
+        advice: Backups are stored alongside the original card data, so losing the whole AnkiDroid folder also loses the backups.
+    sources:
+      - url: "https://github.com/ankidroid/Anki-Android/blob/123506485baea46992e1a8cdb143fc7dd7942254/AnkiDroid/src/main/java/com/ichi2/anki/startup/SetupStorage.kt#L145"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ankidroid/Anki-Android/blob/123506485baea46992e1a8cdb143fc7dd7942254/AnkiDroid/src/main/java/com/ichi2/anki/startup/SetupStorage.kt#L167"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ankidroid/Anki-Android/blob/123506485baea46992e1a8cdb143fc7dd7942254/AnkiDroid/src/main/java/com/ichi2/anki/BackupManager.kt#L33"
+        accessed: "2026-12-30"
+
+  - id: android.ankidroid.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/AnkiDroid"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AnkiDroid 儲存的手寫圖片
+        purpose: AnkiDroid 儲存圖片的資料夾，例如使用者把複習時的手寫白板內容存成圖片。
+        if_deleted: 已儲存的圖片會從手機與相簿中消失。
+        advice: 這裡與卡片本身使用的圖片分開存放。
+      en:
+        name: AnkiDroid Saved Drawings
+        purpose: Where AnkiDroid saves images, such as whiteboard handwriting the user saved as a picture while studying.
+        if_deleted: Saved images disappear from the phone and from gallery apps.
+        advice: These are stored separately from the images used on the cards themselves.
+    sources:
+      - url: "https://github.com/ankidroid/Anki-Android/blob/123506485baea46992e1a8cdb143fc7dd7942254/AnkiDroid/build.gradle.kts#L118"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ankidroid/Anki-Android/blob/123506485baea46992e1a8cdb143fc7dd7942254/compat/src/main/java/com/ichi2/anki/compat/CompatV29.kt#L50"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ankidroid/Anki-Android/blob/123506485baea46992e1a8cdb143fc7dd7942254/AnkiDroid/src/main/java/com/ichi2/anki/Whiteboard.kt#L547"
+        accessed: "2026-12-30"
+
+  - id: android.markor.notebook
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Documents/markor"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Markor 筆記本
+        purpose: Markor 文字編輯程式的預設筆記本資料夾，存放使用者寫的筆記、快速筆記與待辦清單，都是一般文字檔。
+        if_deleted: 筆記與待辦清單會消失，沒有同步或另存副本的內容可能無法找回。
+        advice: 使用者可以在程式內改用其他資料夾，筆記不一定都在這裡。
+      en:
+        name: Markor Notebook
+        purpose: The default notebook folder of the Markor text editor. It holds the user's notes, quick notes, and to-do list as ordinary text files.
+        if_deleted: Notes and to-do lists disappear, and anything not synced or copied elsewhere may not be recoverable.
+        advice: The user can choose another folder in the app, so notes are not always here.
+    sources:
+      - url: "https://github.com/gsantner/markor/blob/7ed659425693887760bedcca62a0329ff7beac56/app/build.gradle#L24"
+        accessed: "2026-12-30"
+      - url: "https://github.com/gsantner/markor/blob/7ed659425693887760bedcca62a0329ff7beac56/app/src/main/java/net/gsantner/markor/model/AppSettings.java#L102"
+        accessed: "2026-12-30"
+
+  - id: android.aves.trash
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/deckers.thibault.aves/files/trash"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Aves 相簿資源回收筒
+        purpose: Aves 相簿程式的資源回收筒，存放使用者移到回收筒、還沒有永久移除的照片與影片。
+        if_deleted: 回收筒裡的照片與影片會消失，無法再從 Aves 還原。
+        advice: 解除安裝 Aves 時，系統會一併移除這裡的內容，包含還沒還原的照片。
+      en:
+        name: Aves Gallery Recycle Bin
+        purpose: The recycle bin of the Aves gallery app. It holds photos and videos the user moved to the bin that have not been permanently removed.
+        if_deleted: Photos and videos in the bin disappear and can no longer be restored from Aves.
+        advice: When Aves is uninstalled, the system also removes this content, including photos that were not restored.
+    sources:
+      - url: "https://github.com/deckerst/aves/blob/d9cf3ea321772c01a1049d02e2c6016b6e497018/android/app/build.gradle.kts#L12"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deckerst/aves/blob/d9cf3ea321772c01a1049d02e2c6016b6e497018/android/app/src/main/kotlin/deckers/thibault/aves/storage/StorageUtils.kt#L68"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deckerst/aves/blob/d9cf3ea321772c01a1049d02e2c6016b6e497018/android/app/src/main/kotlin/deckers/thibault/aves/model/provider/ImageProvider.kt#L363"
+        accessed: "2026-12-30"
+
+  - id: android.seal.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/Seal"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Seal 下載的影音
+        purpose: Seal 影音下載程式的預設下載資料夾，存放使用者下載的影片，聲音檔預設放在裡面的 Audio 子資料夾。
+        if_deleted: 使用者下載的影音會消失；原始內容若已下架，可能無法再次下載。
+        advice: 使用者可以在程式內改用其他資料夾，影音不一定都在這裡。
+      en:
+        name: Seal Media Downloads
+        purpose: The default download folder of the Seal media downloader. It holds videos the user downloaded, with audio files in the Audio subfolder by default.
+        if_deleted: Downloaded media disappears. If the original was taken down, it may not be possible to download it again.
+        advice: The user can choose another folder in the app, so media is not always here.
+    sources:
+      - url: "https://github.com/JunkFood02/Seal/blob/dc3ddca9115bb3ad86635d6fe1d58a41559670a6/app/build.gradle.kts#L47"
+        accessed: "2026-12-30"
+      - url: "https://github.com/JunkFood02/Seal/blob/dc3ddca9115bb3ad86635d6fe1d58a41559670a6/app/src/main/java/com/junkfood/seal/util/FileUtil.kt#L197"
+        accessed: "2026-12-30"
+      - url: "https://github.com/JunkFood02/Seal/blob/dc3ddca9115bb3ad86635d6fe1d58a41559670a6/app/src/main/java/com/junkfood/seal/App.kt#L105"
+        accessed: "2026-12-30"
+
+  - id: android.seal.audio
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/Seal/Audio"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Seal 下載的音訊
+        purpose: Seal 影音下載程式預設存放聲音檔的資料夾。
+        if_deleted: 使用者下載的音訊會消失；原始內容若已下架，可能無法再次下載。
+        advice: 使用者可以在程式內替音訊另外指定資料夾。
+      en:
+        name: Seal Audio Downloads
+        purpose: The default folder for audio files saved by the Seal media downloader.
+        if_deleted: Downloaded audio disappears. If the original was taken down, it may not be possible to download it again.
+        advice: The user can set a separate folder for audio in the app.
+    sources:
+      - url: "https://github.com/JunkFood02/Seal/blob/dc3ddca9115bb3ad86635d6fe1d58a41559670a6/app/src/main/java/com/junkfood/seal/util/FileUtil.kt#L197"
+        accessed: "2026-12-30"
+      - url: "https://github.com/JunkFood02/Seal/blob/dc3ddca9115bb3ad86635d6fe1d58a41559670a6/app/src/main/java/com/junkfood/seal/App.kt#L105"
+        accessed: "2026-12-30"
+
+  - id: android.seal.tmp
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/Seal/tmp"
+    stop_descend: true
+    facts:
+      required_by: none
+      user_data: false
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Seal 下載暫存區
+        purpose: Seal 下載過程中可能使用的暫存資料夾，放尚未處理完成的檔案。
+        if_deleted: 進行中或中斷的下載可能需要重新開始；已完成的影音存放在其他位置。
+        advice: Seal 的設定頁提供清除暫存檔的功能，會處理這個資料夾。
+      en:
+        name: Seal Temporary Download Area
+        purpose: A temporary folder Seal may use while downloading, for files that are not finished yet.
+        if_deleted: Downloads in progress or interrupted may have to start again. Finished media is stored elsewhere.
+        advice: Seal's settings page has a feature for clearing temporary files, and it covers this folder.
+    sources:
+      - url: "https://github.com/JunkFood02/Seal/blob/dc3ddca9115bb3ad86635d6fe1d58a41559670a6/app/src/main/java/com/junkfood/seal/util/FileUtil.kt#L184"
+        accessed: "2026-12-30"
+      - url: "https://github.com/JunkFood02/Seal/blob/dc3ddca9115bb3ad86635d6fe1d58a41559670a6/app/src/main/java/com/junkfood/seal/ui/page/settings/directory/DownloadDirectoryPreferences.kt#L411"
+        accessed: "2026-12-30"
+
+  - id: android.seal.private
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/.Seal"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Seal 私人下載資料夾
+        purpose: Seal 開啟私人資料夾選項後使用的下載位置，名稱以點開頭，內有標記檔讓相簿程式略過。
+        if_deleted: 以這個選項下載的影音會消失；原始內容若已下架，可能無法再次下載。
+        advice: 檔案只是不顯示在相簿中，沒有加密，能讀取共享儲存空間的程式仍可能看到。
+      en:
+        name: Seal Private Downloads
+        purpose: The download location Seal uses when its private directory option is on. The name starts with a dot, and a marker file makes gallery apps skip it.
+        if_deleted: Media downloaded with this option disappears. If the original was taken down, it may not be possible to download it again.
+        advice: The files are only hidden from gallery apps, not encrypted, so apps that can read shared storage may still see them.
+    sources:
+      - url: "https://github.com/JunkFood02/Seal/blob/dc3ddca9115bb3ad86635d6fe1d58a41559670a6/app/src/main/java/com/junkfood/seal/util/FileUtil.kt#L201"
+        accessed: "2026-12-30"
+      - url: "https://github.com/JunkFood02/Seal/blob/dc3ddca9115bb3ad86635d6fe1d58a41559670a6/app/src/main/java/com/junkfood/seal/App.kt#L163"
+        accessed: "2026-12-30"
+
+  - id: android.read-you.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Read You"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Read You 儲存的圖片
+        purpose: Read You 新聞訂閱閱讀程式存放圖片的資料夾，內容是使用者從文章中存下的圖片。
+        if_deleted: 已儲存的圖片會從手機與相簿中消失；原文章若已移除，可能無法再次取得。
+        advice: 這裡只有使用者另外存下的圖片，不是文章或訂閱清單。
+      en:
+        name: Read You Saved Pictures
+        purpose: Where the Read You feed reader stores pictures that the user saved from articles.
+        if_deleted: Saved pictures disappear from the phone and from gallery apps. If the original article was removed, they may not be available again.
+        advice: It only holds pictures the user saved, not articles or the subscription list.
+    sources:
+      - url: "https://github.com/ReadYouApp/ReadYou/blob/d2b979ccad9a3e54b9499929a9dc2824578b0fd9/app/build.gradle.kts#L42"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ReadYouApp/ReadYou/blob/d2b979ccad9a3e54b9499929a9dc2824578b0fd9/app/src/main/java/me/ash/reader/infrastructure/android/AndroidImageDownloader.kt#L44"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ReadYouApp/ReadYou/blob/d2b979ccad9a3e54b9499929a9dc2824578b0fd9/app/src/main/res/values/strings.xml#L3"
+        accessed: "2026-12-30"
+
+  - id: android.fossify-voice-recorder.recordings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Fossify Voice Recorder"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Fossify 錄音機的錄音（舊版目錄）
+        purpose: Fossify 錄音機在較舊 Android 版本上的預設錄音存放資料夾（以程式名稱命名）。
+        if_deleted: 錄音檔會消失，沒有備份的錄音可能無法找回。
+        advice: 使用者可以更改存放位置；較新 Android 版本則改存至 Music/Recordings 或其他指定資料夾。
+      en:
+        name: Fossify Voice Recorder Recordings (Legacy Folder)
+        purpose: The default save folder used by Fossify Voice Recorder on older Android versions, named after the app.
+        if_deleted: Recordings disappear, and anything without a backup may not be recoverable.
+        advice: The user can change the save location; newer Android versions default to Music/Recordings or another chosen folder.
+    sources:
+      - url: "https://github.com/FossifyOrg/Voice-Recorder/blob/73fa718d201e0c07344505d281cc9bc71a65a8b5/gradle.properties#L27"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FossifyOrg/Voice-Recorder/blob/73fa718d201e0c07344505d281cc9bc71a65a8b5/app/src/main/kotlin/org/fossify/voicerecorder/extensions/Context.kt#L86"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FossifyOrg/Voice-Recorder/blob/73fa718d201e0c07344505d281cc9bc71a65a8b5/app/src/main/kotlin/org/fossify/voicerecorder/helpers/Constants.kt#L107"
+        accessed: "2026-12-30"
+      - url: "https://github.com/FossifyOrg/Voice-Recorder/blob/73fa718d201e0c07344505d281cc9bc71a65a8b5/app/src/main/res/values/strings.xml"
+        accessed: "2026-12-30"
