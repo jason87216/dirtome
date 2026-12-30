@@ -33,6 +33,10 @@ jobs:
         shell: pwsh
         run: uv run --frozen --no-sync python -X utf8 -m validator validate-rules
 
+      - name: Validate Chinese display alias packs
+        shell: pwsh
+        run: uv run --frozen --no-sync python -X utf8 -m validator validate-aliases
+
       - name: Run unit and contract tests
         shell: pwsh
         run: uv run --frozen --no-sync pytest -v
@@ -46,7 +50,7 @@ jobs:
             $rev = [int]$Matches[1]
           }
           "revision=$rev" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-          uv run --frozen --no-sync python -X utf8 -m validator build --revision $rev
+          uv run --frozen --no-sync python -X utf8 -m validator build --revision $rev --aliases-dir aliases
           Get-ChildItem dist | Select-Object Name, Length
 
       - name: Sign manifest.json (Ed25519)
@@ -77,5 +81,7 @@ jobs:
             dist/manifest.json.sig `
             dist/rules.windows.zh-TW.v1.json.gz `
             dist/rules.windows.en.v1.json.gz `
+            dist/aliases.zh-TW.v1.json.gz `
+            dist/aliases.zh-CN.v1.json.gz `
             --title "DirTome ${{ github.ref_name }}" `
             --generate-notes

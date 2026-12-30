@@ -6,6 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from validator.aliases import load_aliases_from_dir
 from validator.builder import build_dist
 from validator.derive import LIGHT_EMOJI, derive_light
 from validator.matcher import RuleMatcher
@@ -82,9 +83,58 @@ def cmd_scan(rules_dir: Path, out_dir: Path) -> int:
     return 0
 
 
-def cmd_build(rules_dir: Path, out_dir: Path, revision: int) -> int:
+def cmd_validate_aliases(aliases_dir: Path) -> int:
     try:
-        manifest_path, bundles = build_dist(rules_dir, out_dir, revision=revision)
+        pack, errors = load_aliases_from_dir(aliases_dir)
+    except ImportError as exc:
+        print(f"FAILED: {exc}")
+        return 1
+    if errors:
+        print(f"FAILED: {len(errors)} alias schema error(s) found:")
+        for err in errors:
+            print(f"  - {err}")
+        return 1
+    print(
+        f"OK: {len(pack.folders)} folder aliases + {len(pack.files)} file aliases validated "
+        f"(total {len(pack.folders) + len(pack.files)}, glossary {len(pack.glossary)})"
+    )
+    return 0
+
+
+def cmd_build(
+    rules_dir: Path,
+    out_dir: Path,
+    revision: int,
+    aliases_dir: Path | None = None,
+    *,
+    no_aliases: bool = False,
+) -> int:
+    effective_aliases: Path | None = None
+    explicit_aliases = aliases_dir is not None
+    if not no_aliases:
+        if aliases_dir is not None:
+            effective_aliases = aliases_dir
+        else:
+            default_aliases = Path("aliases")
+            if default_aliases.is_dir():
+                effective_aliases = default_aliases
+
+    try:
+        manifest_path, bundles = build_dist(
+            rules_dir, out_dir, revision=revision, aliases_dir=effective_aliases
+        )
+    except ImportError as exc:
+        if explicit_aliases:
+            print(f"FAILED: {exc}")
+            return 1
+        print(f"NOTE: skipping alias bundles ({exc})")
+        try:
+            manifest_path, bundles = build_dist(
+                rules_dir, out_dir, revision=revision, aliases_dir=None
+            )
+        except ValueError as val_exc:
+            print(f"FAILED: {val_exc}")
+            return 1
     except ValueError as exc:
         print(f"FAILED: {exc}")
         return 1
@@ -114,8 +164,15 @@ def main(argv: list[str] | None = None) -> int:
     p_val = sub.add_parser("validate-rules", help="Validate all rule YAML files strictly")
     p_val.add_argument("--rules-dir", type=Path, default=Path("rules/windows"))
 
+    p_val_alias = sub.add_parser(
+        "validate-aliases", help="Validate all Chinese display alias YAML files strictly"
+    )
+    p_val_alias.add_argument("--aliases-dir", type=Path, default=Path("aliases"))
+
     p_build = sub.add_parser("build", help="Compile rules into .json.gz bundles + manifest.json")
     p_build.add_argument("--rules-dir", type=Path, default=Path("rules/windows"))
+    p_build.add_argument("--aliases-dir", type=Path, default=None)
+    p_build.add_argument("--no-aliases", action="store_true")
     p_build.add_argument("--out-dir", type=Path, default=Path("dist"))
     p_build.add_argument("--revision", type=int, default=1)
 
@@ -131,8 +188,16 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "validate-rules":
         return cmd_validate_rules(args.rules_dir)
+    if args.command == "validate-aliases":
+        return cmd_validate_aliases(args.aliases_dir)
     if args.command == "build":
-        return cmd_build(args.rules_dir, args.out_dir, args.revision)
+        return cmd_build(
+            args.rules_dir,
+            args.out_dir,
+            args.revision,
+            aliases_dir=args.aliases_dir,
+            no_aliases=args.no_aliases,
+        )
     if args.command == "scan":
         return cmd_scan(args.rules_dir, args.out_dir)
     if args.command == "sign-manifest":

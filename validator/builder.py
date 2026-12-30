@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from validator.aliases import ALIAS_LOCALES, AliasPack, load_aliases_from_dir
 from validator.schema import Rule, load_rules_from_dir
 
 SUPPORTED_LOCALES = ("zh-TW", "en")
@@ -90,6 +91,36 @@ def build_bundle_bytes(
     return raw_bytes, gz_bytes
 
 
+def build_alias_bundle_bytes(
+    pack: AliasPack,
+    *,
+    locale: str,
+    revision: int,
+) -> tuple[bytes, bytes]:
+    """Return (raw_json_bytes, deterministic_gzip_bytes) for one Chinese alias bundle."""
+    folders, files = pack.mapping_for_locale(locale)
+    bundle = {
+        "schema": 1,
+        "kind": "aliases",
+        "revision": revision,
+        "locale": locale,
+        "folders": folders,
+        "files": files,
+    }
+    raw_bytes = json.dumps(
+        bundle,
+        ensure_ascii=False,
+        separators=(",", ":"),
+        sort_keys=False,
+    ).encode("utf-8")
+
+    buf = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buf, mtime=0, compresslevel=9) as gz:
+        gz.write(raw_bytes)
+    gz_bytes = buf.getvalue()
+    return raw_bytes, gz_bytes
+
+
 def build_dist(
     rules_dir: Path,
     out_dir: Path,
@@ -97,11 +128,21 @@ def build_dist(
     platform: str = "windows",
     locales: tuple[str, ...] = SUPPORTED_LOCALES,
     revision: int = 1,
+    aliases_dir: Path | None = None,
+    alias_locales: tuple[str, ...] = ALIAS_LOCALES,
 ) -> tuple[Path, list[Path]]:
-    """Validate rules strictly and compile .json.gz bundles + single-track manifest.json."""
+    """Validate rules (and optional aliases) strictly and compile .json.gz bundles + manifest.json."""
     rules, errors = load_rules_from_dir(rules_dir, fail_closed=False)
     if errors:
         raise ValueError(f"Cannot build: {len(errors)} rule validation error(s): {errors[:3]}")
+
+    alias_pack: AliasPack | None = None
+    if aliases_dir is not None:
+        alias_pack, alias_errors = load_aliases_from_dir(aliases_dir)
+        if alias_errors:
+            raise ValueError(
+                f"Cannot build: {len(alias_errors)} alias validation error(s): {alias_errors[:3]}"
+            )
 
     out_dir.mkdir(parents=True, exist_ok=True)
     artifacts: list[dict[str, Any]] = []
@@ -125,6 +166,27 @@ def build_dist(
                 "sha256": hashlib.sha256(gz_bytes).hexdigest(),
             }
         )
+
+    if alias_pack is not None:
+        for locale in alias_locales:
+            raw_bytes, gz_bytes = build_alias_bundle_bytes(
+                alias_pack, locale=locale, revision=revision
+            )
+            filename = f"aliases.{locale}.v1.json.gz"
+            bundle_path = out_dir / filename
+            bundle_path.write_bytes(gz_bytes)
+            written_bundles.append(bundle_path)
+            artifacts.append(
+                {
+                    "kind": "aliases",
+                    "platform": "common",
+                    "locale": locale,
+                    "file": filename,
+                    "gzip_bytes": len(gz_bytes),
+                    "raw_bytes": len(raw_bytes),
+                    "sha256": hashlib.sha256(gz_bytes).hexdigest(),
+                }
+            )
 
     manifest = {
         "manifest_schema": 1,

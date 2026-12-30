@@ -1,0 +1,214 @@
+# 純中文顯示別名：專案文件、開發設定、網頁入口與 Windows 常見檔案
+# 非「.」開頭且具副檔名者，別名一律保留原副檔名。授權：CC BY 4.0（原創撰寫）
+schema: 1
+files:
+  # --- 專案說明與開源文件 ---
+  "README": "讀我說明"
+  "README.md": "讀我說明.md"
+  "README.txt": "讀我說明.txt"
+  "README.html": "讀我說明.html"
+  "README.pdf": "讀我說明.pdf"
+  "README.zh-TW.md": "繁體中文讀我說明.md"
+  "README.zh-CN.md": "簡體中文讀我說明.md"
+  "LICENSE": "授權條款"
+  "LICENSE.txt": "授權條款.txt"
+  "LICENSE.md": "授權條款.md"
+  "LICENSE-MIT": "MIT 授權條款"
+  "LICENSE-APACHE": "Apache 授權條款"
+  "COPYING": {zh-TW: "複製與授權條款", zh-CN: "复制与许可条款"}
+  "NOTICE": "法律聲明"
+  "NOTICE.txt": "法律聲明.txt"
+  "AUTHORS": "作者名單"
+  "CHANGELOG": "更新紀錄"
+  "CHANGELOG.md": "更新紀錄.md"
+  "HISTORY.md": "版本歷史.md"
+  "RELEASE_NOTES.md": {zh-TW: "發行說明.md", zh-CN: "发布说明.md"}
+  "CONTRIBUTING.md": "貢獻指南.md"
+  "CODE_OF_CONDUCT.md": "行為準則.md"
+  "SECURITY.md": "安全政策.md"
+  "SUPPORT.md": {zh-TW: "取得協助.md", zh-CN: "获取帮助.md"}
+  "CODEOWNERS": "程式碼負責人名單"
+  "VERSION": {zh-TW: "版本編號", zh-CN: "版本号"}
+  "TODO.md": "待辦事項.md"
+  "TODO.txt": "待辦事項.txt"
+  "NOTES.md": "筆記.md"
+  "NOTES.txt": "筆記.txt"
+  "PLAN.md": "規劃文件.md"
+  "ROADMAP.md": {zh-TW: "發展藍圖.md", zh-CN: "路线图.md"}
+  "HANDOFF.md": "交接文件.md"
+  "BACKLOG.md": "待處理清單.md"
+  "WORKFLOW.md": "工作流程.md"
+  "ARCHITECTURE.md": "架構說明.md"
+  "DESIGN.md": "設計文件.md"
+  "FAQ.md": "常見問題.md"
+  "INSTALL.md": "安裝說明.md"
+  "INSTALL.txt": "安裝說明.txt"
+
+  # --- AI 協作文件 ---
+  "AGENTS.md": "AI 代理規則.md"
+  "CLAUDE.md": "Claude 指示.md"
+  "GEMINI.md": "Gemini 指示.md"
+  "SKILL.md": "AI 技能說明.md"
+  "MEMORY.md": "AI 記憶筆記.md"
+  "copilot-instructions.md": "Copilot 指示.md"
+  "llms.txt": "AI 讀取指引.txt"
+  ".cursorrules": "Cursor 規則"
+  ".mcp.json": {zh-TW: "AI 工具連線設定", zh-CN: "AI 工具连接配置"}
+  ".claudeignore": "Claude 忽略清單"
+
+  # --- Git 與編輯器 ---
+  ".gitignore": "Git 忽略清單"
+  ".gitattributes": "Git 檔案屬性設定"
+  ".gitmodules": "Git 子模組設定"
+  ".gitconfig": "Git 使用者設定"
+  ".gitkeep": {zh-TW: "Git 空資料夾標記", zh-CN: "Git 空文件夹占位"}
+  ".gitlab-ci.yml": "GitLab 自動化流程"
+  ".editorconfig": "編輯器格式設定"
+  ".pre-commit-config.yaml": "提交前檢查設定"
+  "dependabot.yml": "相依套件更新設定.yml"
+  "launch.json": {zh-TW: "啟動除錯設定.json", zh-CN: "启动调试配置.json"}
+  "tasks.json": {zh-TW: "工作設定.json", zh-CN: "任务配置.json"}
+  "extensions.json": "擴充功能清單.json"
+
+  # --- 環境與通用設定 ---
+  ".env": "環境變數設定"
+  ".env.local": "本機環境變數設定"
+  ".env.example": "環境變數範例"
+  ".env.sample": "環境變數範例"
+  ".env.development": "開發環境變數設定"
+  ".env.production": {zh-TW: "正式環境變數設定", zh-CN: "生产环境变量配置"}
+  ".env.test": "測試環境變數設定"
+  "settings.json": "程式設定.json"
+  "settings.local.json": "本機程式設定.json"
+  "settings.ini": "程式設定.ini"
+  "config.json": {zh-TW: "組態設定.json", zh-CN: "配置文件.json"}
+  "config.yaml": {zh-TW: "組態設定.yaml", zh-CN: "配置文件.yaml"}
+  "config.yml": {zh-TW: "組態設定.yml", zh-CN: "配置文件.yml"}
+  "config.toml": {zh-TW: "組態設定.toml", zh-CN: "配置文件.toml"}
+  "config.ini": {zh-TW: "組態設定.ini", zh-CN: "配置文件.ini"}
+  "manifest.json": "資訊清單.json"
+  "secrets.json": "機密設定.json"
+  "metadata.json": {zh-TW: "描述資訊.json", zh-CN: "元数据.json"}
+  "schema.json": "結構定義.json"
+  "data.json": "資料.json"
+
+  # --- JavaScript、TypeScript 與前端 ---
+  "package.json": "套件設定.json"
+  "package-lock.json": "套件版本鎖定.json"
+  "pnpm-lock.yaml": "pnpm 版本鎖定.yaml"
+  "pnpm-workspace.yaml": "pnpm 工作區設定.yaml"
+  "yarn.lock": "Yarn 版本鎖定.lock"
+  "bun.lock": "Bun 版本鎖定.lock"
+  "tsconfig.json": "TypeScript 設定.json"
+  "vite.config.ts": "Vite 設定.ts"
+  "vite.config.js": "Vite 設定.js"
+  "webpack.config.js": "Webpack 打包設定.js"
+  "next.config.js": "Next.js 設定.js"
+  "tailwind.config.js": "Tailwind 樣式設定.js"
+  "eslint.config.js": "ESLint 檢查設定.js"
+  "jest.config.js": "Jest 測試設定.js"
+  "playwright.config.ts": "Playwright 測試設定.ts"
+  ".npmrc": "npm 設定"
+  ".nvmrc": "Node 版本指定"
+  ".eslintrc.json": "ESLint 檢查設定"
+  ".eslintignore": "ESLint 忽略清單"
+  ".prettierrc": "Prettier 排版設定"
+  ".prettierignore": "Prettier 忽略清單"
+
+  # --- Python ---
+  "requirements.txt": "Python 套件清單.txt"
+  "requirements-dev.txt": "Python 開發套件清單.txt"
+  "pyproject.toml": "Python 專案設定.toml"
+  "setup.py": "Python 安裝腳本.py"
+  "setup.cfg": "Python 專案設定.cfg"
+  "Pipfile": "Python 套件清單"
+  "Pipfile.lock": "Python 套件版本鎖定.lock"
+  "poetry.lock": "Poetry 版本鎖定.lock"
+  "uv.lock": "uv 版本鎖定.lock"
+  ".python-version": "Python 版本指定"
+  "pytest.ini": "pytest 測試設定.ini"
+  "tox.ini": "tox 測試設定.ini"
+  "__init__.py": {zh-TW: "套件初始化.py", zh-CN: "包初始化.py"}
+  "__main__.py": "主程式入口.py"
+  "main.py": "主程式.py"
+  "manage.py": "Django 管理工具.py"
+  "environment.yml": "Conda 環境設定.yml"
+
+  # --- Rust、Go、Java、.NET 與 C/C++ ---
+  "Cargo.toml": "Rust 專案設定.toml"
+  "Cargo.lock": "Rust 版本鎖定.lock"
+  "go.mod": "Go 模組設定.mod"
+  "go.sum": {zh-TW: "Go 模組校驗碼.sum", zh-CN: "Go 模块校验和.sum"}
+  "pom.xml": "Maven 專案設定.xml"
+  "build.gradle": "Gradle 建置設定.gradle"
+  "build.gradle.kts": "Gradle 建置設定.kts"
+  "settings.gradle": "Gradle 專案設定.gradle"
+  "gradle.properties": {zh-TW: "Gradle 屬性設定.properties", zh-CN: "Gradle 属性配置.properties"}
+  "gradlew": "Gradle 啟動腳本"
+  "gradlew.bat": "Gradle 啟動腳本.bat"
+  "AndroidManifest.xml": "Android 應用清單.xml"
+  "appsettings.json": {zh-TW: "應用程式設定.json", zh-CN: "应用配置.json"}
+  "app.config": {zh-TW: "應用程式設定.config", zh-CN: "应用配置.config"}
+  "web.config": {zh-TW: "網站設定.config", zh-CN: "网站配置.config"}
+  "nuget.config": "NuGet 套件來源設定.config"
+  "Directory.Build.props": ".NET 共用建置設定.props"
+  "CMakeLists.txt": "CMake 建置設定.txt"
+  "Makefile": "建置腳本"
+
+  # --- Ruby、PHP、Flutter、Nix ---
+  "Gemfile": "Ruby 套件清單"
+  "Gemfile.lock": "Ruby 套件版本鎖定.lock"
+  "Rakefile": {zh-TW: "Ruby 工作腳本", zh-CN: "Ruby 任务脚本"}
+  "composer.json": "PHP 套件設定.json"
+  "composer.lock": "PHP 套件版本鎖定.lock"
+  "pubspec.yaml": "Flutter 專案設定.yaml"
+  "pubspec.lock": "Flutter 套件版本鎖定.lock"
+  "flake.nix": "Nix 專案設定.nix"
+  "flake.lock": "Nix 版本鎖定.lock"
+
+  # --- 容器與部署 ---
+  "Dockerfile": "容器建置檔"
+  ".dockerignore": "Docker 忽略清單"
+  "docker-compose.yml": "容器組合設定.yml"
+  "docker-compose.yaml": "容器組合設定.yaml"
+  "compose.yaml": "容器組合設定.yaml"
+  "nginx.conf": "Nginx 設定.conf"
+  "Jenkinsfile": "Jenkins 自動化流程"
+
+  # --- 網頁 ---
+  "index.html": "首頁網頁.html"
+  "index.php": "首頁程式.php"
+  "404.html": {zh-TW: "找不到網頁.html", zh-CN: "页面不存在.html"}
+  "style.css": "樣式表.css"
+  "robots.txt": "搜尋爬蟲規則.txt"
+  "sitemap.xml": "網站地圖.xml"
+  "favicon.ico": {zh-TW: "網站小圖示.ico", zh-CN: "网站图标.ico"}
+  ".htaccess": "Apache 網站規則"
+
+  # --- Windows、Mac 系統檔案 ---
+  "desktop.ini": "資料夾外觀設定.ini"
+  "thumbs.db": "縮圖快取.db"
+  ".DS_Store": "Mac 資料夾顯示設定"
+  "autorun.inf": "自動播放設定.inf"
+  "hosts": {zh-TW: "網域名稱對照表", zh-CN: "域名对照表"}
+  "ntuser.dat": "使用者登錄檔.dat"
+  "pagefile.sys": "虛擬記憶體.sys"
+  "hiberfil.sys": "休眠資料.sys"
+  "swapfile.sys": "系統交換檔.sys"
+
+  # --- 安裝、解除安裝與記錄檔 ---
+  "setup.exe": "安裝程式.exe"
+  "setup.msi": "安裝程式.msi"
+  "install.exe": "安裝程式.exe"
+  "uninstall.exe": "解除安裝程式.exe"
+  "unins000.exe": "解除安裝程式.exe"
+  "unins000.dat": "解除安裝資料.dat"
+  "update.exe": "更新程式.exe"
+  "updater.exe": "更新程式.exe"
+  "launcher.exe": "啟動程式.exe"
+  "install.log": "安裝記錄檔.log"
+  "setup.log": "安裝記錄檔.log"
+  "error.log": "錯誤記錄檔.log"
+  "debug.log": "除錯記錄檔.log"
+  "access.log": "存取記錄檔.log"
+  "npm-debug.log": "npm 除錯記錄檔.log"

@@ -1,0 +1,123 @@
+# 純中文顯示別名：遊戲、影音圖像創作、瀏覽器與桌面軟體常見子資料夾
+# 僅供介面顯示，不代表磁碟上的真實名稱。授權：CC BY 4.0（原創撰寫）
+schema: 1
+folders:
+  # --- 遊戲平台 ---
+  "Games": "遊戲"
+  "My Games": "我的遊戲"
+  "Steam": "Steam 遊戲平台"
+  "SteamLibrary": "Steam 遊戲庫"
+  "steamapps": "Steam 遊戲檔案"
+  "Epic Games": "Epic 遊戲"
+  "Riot Games": "Riot 遊戲"
+  ".minecraft": "Minecraft 遊戲資料"
+  "Emulators": "模擬器"
+  "ROMs": "遊戲映像檔"
+
+  # --- 遊戲存檔與模組 ---
+  "Saves": "存檔"
+  "SaveGames": "遊戲存檔"
+  "SaveData": "存檔資料"
+  "Mods": "遊戲模組"
+  "Workshop": "創意工坊"
+  "DLC": {zh-TW: "追加內容", zh-CN: "扩展内容"}
+  "ResourcePacks": "資源包"
+  "TexturePacks": "材質包"
+  "ShaderPacks": "光影包"
+  "Worlds": "遊戲世界"
+  "Maps": "地圖"
+  "Levels": "關卡"
+  "Characters": "角色"
+  "Achievements": "成就"
+  "Replays": "遊戲回放"
+
+  # --- 遊戲引擎素材 ---
+  "Textures": "材質貼圖"
+  "Materials": "材質"
+  "Meshes": "3D 網格模型"
+  "Sprites": {zh-TW: "2D 精靈圖", zh-CN: "精灵图"}
+  "Prefabs": {zh-TW: "預製物件", zh-CN: "预制体"}
+  "Scenes": "場景"
+  "Animations": "動畫素材"
+  "Shaders": "著色器"
+  "Localization": "在地化"
+
+  # --- 截圖與錄製 ---
+  "Screenshots": "螢幕截圖"
+  "Recordings": "錄製內容"
+  "Captures": {zh-TW: "擷取畫面", zh-CN: "截屏录屏"}
+  "Clips": "短片"
+
+  # --- 影音創作 ---
+  "Media": "媒體"
+  "Audio": "音訊"
+  "Video": {zh-TW: "視訊", zh-CN: "视频素材"}
+  "Footage": "原始影片素材"
+  "Sounds": "聲音素材"
+  "SFX": "音效"
+  "Voiceover": "旁白"
+  "MIDI": "MIDI 音樂"
+  "VST": "VST 音訊外掛"
+  "Transitions": "轉場效果"
+  "LUTs": "調色檔"
+  "Renders": "算圖成品"
+  "Exports": "匯出檔案"
+  "Imports": "匯入檔案"
+  "Previews": "預覽檔"
+  "Thumbnails": "縮圖"
+
+  # --- 圖像與設計 ---
+  "Brushes": "筆刷"
+  "Presets": {zh-TW: "預設集", zh-CN: "预设"}
+  "Filters": "濾鏡"
+  "Effects": "特效"
+  "Palettes": "調色盤"
+  "Gradients": "漸層"
+  "Patterns": {zh-TW: "圖樣", zh-CN: "图案"}
+  "Layers": "圖層"
+  "Watermarks": "浮水印"
+  "Vectors": "向量圖"
+  "Illustrations": "插畫"
+  "Backgrounds": "背景圖"
+  "Logos": "標誌圖"
+  "Avatars": "頭像"
+  "Stickers": {zh-TW: "貼圖", zh-CN: "表情贴纸"}
+  "Emojis": "表情符號"
+  "Fonts": "字型"
+
+  # --- 軟體功能資料 ---
+  "Templates": "範本"
+  "Themes": "佈景主題"
+  "Skins": {zh-TW: "外觀樣式", zh-CN: "皮肤"}
+  "Plugins": "外掛程式"
+  "Extensions": "擴充功能"
+  "Addons": "附加元件"
+  "AddIns": "增益集"
+  "Macros": "巨集"
+  "Widgets": {zh-TW: "桌面小工具", zh-CN: "桌面小组件"}
+  "Signatures": "簽名檔"
+  "AutoSave": "自動存檔"
+  "AutoRecover": "自動復原檔"
+  "Profiles": {zh-TW: "設定檔", zh-CN: "配置档案"}
+
+  # --- 瀏覽器與 Electron 軟體 ---
+  "User Data": "使用者資料"
+  "Sessions": "工作階段"
+  "Cookies": "網站 Cookie"
+  "Bookmarks": "書籤"
+  "History": "歷史紀錄"
+  "Code Cache": "程式碼快取"
+  "GPUCache": "顯示卡快取"
+  "ShaderCache": "著色器快取"
+  "GrShaderCache": "繪圖著色器快取"
+  "DXCache": "DirectX 著色器快取"
+  "Service Worker": {zh-TW: "網頁背景服務", zh-CN: "网页后台服务"}
+  "IndexedDB": "網站資料庫"
+  "Local Storage": "網站本機儲存"
+  "Session Storage": "網站工作階段儲存"
+  "Safe Browsing": "安全瀏覽資料"
+  "Crashpad": "當機回報資料"
+
+  # --- 通訊軟體 ---
+  "WeChat Files": "微信檔案"
+  "Telegram Desktop": "Telegram 下載檔案"

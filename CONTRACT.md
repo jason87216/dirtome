@@ -11,6 +11,8 @@
 - `dist/manifest.json`
 - `dist/rules.windows.zh-TW.v1.json.gz`
 - `dist/rules.windows.en.v1.json.gz`
+- `dist/aliases.zh-TW.v1.json.gz`（純中文顯示別名對照包，繁體中文；`aliases/` 存在且安裝 OpenCC 時自動產出，可用 `--aliases-dir aliases` 強制產出或 `--no-aliases` 略過；僅安裝 `PyYAML` 的降級環境未指定 `--aliases-dir` 時僅產出規則包）
+- `dist/aliases.zh-CN.v1.json.gz`（純中文顯示別名對照包，由 `zh-TW` 經 OpenCC `tw2sp`＋術語表自動編譯）
 
 ---
 
@@ -114,3 +116,52 @@
 1. `truth_table_cases`：全部 48 組 `(required_by, user_data, recovery)` 推導結果（含 `light` 與 `reason_code`）。
 2. `match_cases`：真實規則包的正例、反例、排除、繼承、父層提示、硬保護根與 ReparsePoint 略過測試。
 3. `fail_closed_cases`：未知鍵停用與權限拒絕阻擋較寬鬆綠燈規則之安全測試。
+
+---
+
+## 5. 純中文顯示別名對照包契約（`aliases.<locale>.v1.json.gz`）
+
+供支援「純中文資料夾／常見檔案顯示（趣味模式）」的相容客戶端（如 `dirtome-desktop`）載入，**僅作介面顯示別名，絕不修改磁碟上的真實檔名與路徑**。
+
+### `manifest.json` 對應項目
+
+別名包與規則包共用同一份 `manifest.json` 與 `manifest.json.sig`（Ed25519 簽章）。每筆別名包項目保留既有 `platform`、`locale`、`file`、`gzip_bytes`、`raw_bytes`、`sha256` 鍵（其中 `platform` 固定為 `"common"`、`kind` 固定為 `"aliases"`），確保舊版只篩選 `platform == "windows"` 的規則更新器可安全忽略、不中斷相容性：
+
+```json
+{
+  "kind": "aliases",
+  "platform": "common",
+  "locale": "zh-TW",
+  "file": "aliases.zh-TW.v1.json.gz",
+  "gzip_bytes": 4567,
+  "raw_bytes": 12345,
+  "sha256": "<64-char lowercase hex of .json.gz>"
+}
+```
+
+### 解壓後 UTF-8 JSON 格式
+
+```json
+{
+  "schema": 1,
+  "kind": "aliases",
+  "revision": 1,
+  "locale": "zh-TW",
+  "folders": {
+    "Downloads": "下載",
+    "node_modules": "Node 套件庫"
+  },
+  "files": {
+    "README.md": "讀我說明.md",
+    ".gitignore": "Git 忽略清單"
+  }
+}
+```
+
+### 強型別客戶端（C# / Kotlin）必守規格
+1. **唯讀顯示、不觸碰磁碟**：別名僅用於清單名稱、麵包屑、搜尋篩選等介面呈現；開啟、複製路徑、備註鍵值與刪除等一切操作必須一律使用磁碟上的真實名稱與路徑。
+2. **優先序與繼承邊界**：
+   - 資料夾直接命中本層規則且規則 `text.name` 含中文字元時，優先顯示規則名稱（繼承自父層 `subtree` 的規則名稱不覆蓋子資料夾名稱）。
+   - 其餘資料夾與檔案以不分大小寫（`OrdinalIgnoreCase`）查表 `folders`／`files`；查無時保留原名。
+3. **副檔名大小寫保留**：`files` 中非點開頭（不以 `.` 開頭）且具副檔名的項目，別名皆保留原副檔名（例如 `README.md` → `讀我說明.md`）；客戶端顯示時應套用磁碟原檔名的副檔名大小寫（例如 `readme.MD` → `讀我說明.MD`）。
+4. **繁簡同源編譯**：原始資料以 `aliases/*.yaml` 的 `zh-TW` 為主來源，編譯時透過 OpenCC `tw2sp` 搭配 `aliases/glossary_zh_cn.yaml` 與逐條選配 `zh-CN` 覆寫自動產出 `aliases.zh-CN.v1.json.gz`。
