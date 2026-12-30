@@ -1,0 +1,1365 @@
+schema: 1
+rules:
+  - id: android.openkeychain.legacy-backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/OpenKeychain"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenKeychain 舊版金鑰備份（OpenKeychain）
+        purpose: 加密金鑰管理程式 OpenKeychain 在 Android 4.3 以前的裝置上，用來存放使用者匯出之金鑰備份的資料夾。金鑰是用來解開加密郵件與檔案的憑證。
+        if_deleted: 存在這裡的金鑰備份會消失；若程式內的金鑰也已不在，又沒有其他備份，以這些金鑰加密的內容可能無法再解開。
+        advice: 在 Android 4.4 以後的裝置上，備份改由使用者自行選擇儲存位置，因此這裡通常只會有舊裝置留下的檔案。備份檔關係到加密內容的存取，不宜隨意分享。
+      en:
+        name: OpenKeychain Legacy Key Backups (OpenKeychain)
+        purpose: The folder where OpenKeychain, an encryption key manager, stored key backups exported by the user on devices running Android 4.3 or earlier. Keys are the credentials used to open encrypted mail and files.
+        if_deleted: Key backups stored here are lost. If the keys are no longer in the app and no other backup exists, content encrypted with them may no longer be readable.
+        advice: On Android 4.4 and later the user picks where a backup is saved, so this folder usually only holds files left over from an older device. Backup files give access to encrypted content and should not be shared casually.
+    sources:
+      - url: "https://github.com/open-keychain/open-keychain/blob/8d0bd1f8537fb3a795fda8161f730a313ef7b01c/OpenKeychain/src/main/java/org/sufficientlysecure/keychain/Constants.java#L98-L100"
+        accessed: "2026-12-30"
+      - url: "https://github.com/open-keychain/open-keychain/blob/8d0bd1f8537fb3a795fda8161f730a313ef7b01c/OpenKeychain/src/main/java/org/sufficientlysecure/keychain/ui/BackupCodeFragment.java#L203-L233"
+        accessed: "2026-12-30"
+      - url: "https://github.com/open-keychain/open-keychain/blob/8d0bd1f8537fb3a795fda8161f730a313ef7b01c/OpenKeychain/src/main/java/org/sufficientlysecure/keychain/ui/BackupRestoreFragment.java#L218-L248"
+        accessed: "2026-12-30"
+
+  - id: android.userland.shared-files
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/tech.ula/files/storage"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: UserLAnd 共用檔案（storage）
+        purpose: 在手機上執行 Linux 環境的程式 UserLAnd，用來在 Linux 環境與 Android 之間交換檔案的資料夾。放進這裡的檔案，會出現在 Linux 環境的 /storage 位置。
+        if_deleted: 使用者放在這裡交換或保存的檔案會消失，沒有另存的內容可能無法找回。
+        advice: 官方說明指出，解除安裝 UserLAnd 時這裡的檔案會一併刪除，要保留的檔案需要先複製到其他位置。
+      en:
+        name: UserLAnd Shared Files (storage)
+        purpose: The folder UserLAnd, an app that runs a Linux environment on the phone, uses to exchange files between Linux and Android. Files placed here appear under /storage inside the Linux environment.
+        if_deleted: Files the user exchanged or kept here are lost, and anything not saved elsewhere may not be recoverable.
+        advice: The official documentation states that these files are deleted when UserLAnd is uninstalled, so files worth keeping have to be copied elsewhere first.
+    sources:
+      - url: "https://github.com/CypherpunkArmory/UserLAnd/wiki/Importing-and-exporting-files-in-UserLAnd/72c643c820be1d16bc67148f779844ffe91b7a24"
+        accessed: "2026-12-30"
+
+  - id: android.userland.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/tech.ula"
+        - "{InternalStorage}/Android/data/tech.ula/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: UserLAnd 專屬資料
+        purpose: 在手機上執行 Linux 環境的程式 UserLAnd 的專屬資料夾，內含與 Linux 環境交換檔案用的 storage 資料夾。
+        if_deleted: 放在 storage 裡的使用者檔案會一起消失，沒有另存的內容可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: UserLAnd App Data
+        purpose: The app-specific folder of UserLAnd, an app that runs a Linux environment on the phone. It contains the storage folder used to exchange files with that environment.
+        if_deleted: User files inside storage are lost as well, and anything not saved elsewhere may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/CypherpunkArmory/UserLAnd/wiki/Importing-and-exporting-files-in-UserLAnd/72c643c820be1d16bc67148f779844ffe91b7a24"
+        accessed: "2026-12-30"
+
+  - id: android.nekobox.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/moe.nb4a"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: NekoBox 專屬資料
+        purpose: 網路代理程式 NekoBox for Android 的專屬資料夾，主要存放分流規則用的資料檔（geoip.db、geosite.db，記錄 IP 位址與網站的分類），也可能有使用者自行匯入的同類檔案。
+        if_deleted: 分流資料檔會消失，自行匯入的檔案需要重新匯入；依賴這些檔案的分流規則可能暫時無法正常運作。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: NekoBox App Data
+        purpose: The app-specific folder of the proxy app NekoBox for Android. It mainly holds data files for routing rules (geoip.db and geosite.db, which classify IP addresses and websites) and may include similar files imported by the user.
+        if_deleted: The routing data files are lost and imported files have to be imported again. Routing rules that rely on them may not work properly in the meantime.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/MatsuriDayo/NekoBoxForAndroid/blob/5768494d8ae3c74a057bb6d46c0f8dc071b0d821/nb4a.properties#L1"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MatsuriDayo/NekoBoxForAndroid/blob/5768494d8ae3c74a057bb6d46c0f8dc071b0d821/buildSrc/src/main/kotlin/Helpers.kt#L143-L151"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MatsuriDayo/NekoBoxForAndroid/blob/5768494d8ae3c74a057bb6d46c0f8dc071b0d821/app/src/main/java/io/nekohasekai/sagernet/SagerNet.kt#L49-L70"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MatsuriDayo/NekoBoxForAndroid/blob/5768494d8ae3c74a057bb6d46c0f8dc071b0d821/app/src/main/java/io/nekohasekai/sagernet/ui/AssetsActivity.kt#L98-L165"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.hiddify.profiles
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/app.hiddify.com/files/configs"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Hiddify 連線設定檔（configs）
+        purpose: 網路代理程式 Hiddify 存放各個連線設定檔的資料夾，每個設定檔各有一個 JSON 檔（一種純文字資料格式）。
+        if_deleted: 對應的連線設定會遺失；來自訂閱網址的設定有機會重新下載，手動加入的設定若沒有備份，可能無法找回。
+        advice: 設定檔可能含有伺服器位址與連線憑證，不宜隨意分享。
+      en:
+        name: Hiddify Connection Profiles (configs)
+        purpose: Where the proxy app Hiddify keeps its connection profiles, one JSON file (a plain-text data format) per profile.
+        if_deleted: The matching connection settings are lost. Profiles that come from a subscription link may be downloadable again, but manually added ones may not be recoverable without a backup.
+        advice: Profiles may contain server addresses and connection credentials and should not be shared casually.
+    sources:
+      - url: "https://github.com/hiddify/hiddify-app/blob/64d871435f941ec1e3347af5b86e1c2f3f83fe27/android/app/build.gradle#L84"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hiddify/hiddify-app/blob/64d871435f941ec1e3347af5b86e1c2f3f83fe27/lib/core/directories/directories_provider.dart#L36-L61"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hiddify/hiddify-app/blob/64d871435f941ec1e3347af5b86e1c2f3f83fe27/lib/features/profile/data/profile_path_resolver.dart#L5-L20"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hiddify/hiddify-app/blob/64d871435f941ec1e3347af5b86e1c2f3f83fe27/lib/core/db/db_recovery.dart#L20-L50"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.hiddify.core-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/app.hiddify.com/files/data"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Hiddify 連線核心資料（data）
+        purpose: Hiddify 的連線核心（實際負責建立連線的元件）使用的資料夾，存放目前使用中的設定（current-config.json）、執行紀錄與錯誤紀錄等檔案。
+        if_deleted: 先前的執行與錯誤紀錄會消失；程式建立連線時會再寫出使用中的設定，其他內容是否都能重新產生尚未確認。
+        advice: 使用中的設定可能含有伺服器位址與連線憑證，不宜隨意分享。
+      en:
+        name: Hiddify Core Data (data)
+        purpose: A folder used by Hiddify's connection core, the component that actually makes connections. It holds the configuration in use (current-config.json), run records, and error logs.
+        if_deleted: Earlier run records and error logs are lost. The app writes the configuration in use again when it connects, but whether everything else is recreated has not been confirmed.
+        advice: The configuration in use may contain server addresses and connection credentials and should not be shared casually.
+    sources:
+      - url: "https://github.com/hiddify/hiddify-app/blob/64d871435f941ec1e3347af5b86e1c2f3f83fe27/android/app/src/main/kotlin/com/hiddify/hiddify/bg/BoxService.kt#L85-L104"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hiddify/hiddify-core/blob/9ef0b0b8653acc586de0b52ff0769b782b76490c/v2/hcore/start.go#L225-L230"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hiddify/hiddify-core/blob/9ef0b0b8653acc586de0b52ff0769b782b76490c/v2/hcore/diagnostics.go#L38-L57"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hiddify/hiddify-core/blob/9ef0b0b8653acc586de0b52ff0769b782b76490c/v2/hcore/heartbeat.go#L27-L72"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.hiddify.crash-reports
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/app.hiddify.com/files/app_crashes"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Hiddify 當機紀錄（app_crashes）
+        purpose: Hiddify 記錄程式異常結束原因的資料夾，每次事件各存成一個文字檔，供下次開啟程式時附在問題回報中。
+        if_deleted: 過去的當機紀錄會消失，之後回報問題時無法再附上這些內容；程式會重新建立空的資料夾。
+        advice: 程式只保留最近的少量紀錄，較舊的會自動移除。
+      en:
+        name: Hiddify Crash Records (app_crashes)
+        purpose: Where Hiddify records why the app ended unexpectedly. Each event is saved as a text file so it can be attached to a problem report the next time the app is opened.
+        if_deleted: Past crash records are lost and can no longer be attached to a problem report. The app creates an empty folder again.
+        advice: The app keeps only a small number of recent records and removes older ones by itself.
+    sources:
+      - url: "https://github.com/hiddify/hiddify-app/blob/64d871435f941ec1e3347af5b86e1c2f3f83fe27/lib/core/logger/crash/app_crash_store_io.dart#L5-L31"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hiddify/hiddify-app/blob/64d871435f941ec1e3347af5b86e1c2f3f83fe27/android/app/src/main/kotlin/com/hiddify/hiddify/AppCrashRecorder.kt#L264-L285"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.hiddify.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/app.hiddify.com"
+        - "{InternalStorage}/Android/data/app.hiddify.com/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Hiddify 專屬資料
+        purpose: 網路代理程式 Hiddify 的專屬資料夾，內含連線設定檔（configs）、連線核心資料（data）與當機紀錄（app_crashes）。
+        if_deleted: 連線設定檔會一起消失；手動加入且沒有備份的設定可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: Hiddify App Data
+        purpose: The app-specific folder of the proxy app Hiddify. It contains connection profiles (configs), core data (data), and crash records (app_crashes).
+        if_deleted: Connection profiles are lost as well, and manually added ones without a backup may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/hiddify/hiddify-app/blob/64d871435f941ec1e3347af5b86e1c2f3f83fe27/android/app/build.gradle#L84"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hiddify/hiddify-app/blob/64d871435f941ec1e3347af5b86e1c2f3f83fe27/lib/core/directories/directories_provider.dart#L36-L61"
+        accessed: "2026-12-30"
+      - url: "https://github.com/hiddify/hiddify-app/blob/64d871435f941ec1e3347af5b86e1c2f3f83fe27/lib/features/profile/data/profile_path_resolver.dart#L5-L20"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.sms-ie.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.github.tmo1.sms_ie"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: SMS Import / Export 專屬資料
+        purpose: 簡訊與通話紀錄備份程式 SMS Import / Export 的專屬資料夾。開啟「Save logcat」（儲存系統紀錄）選項後，程式會在這裡留下除錯用的紀錄檔 logcat.log。
+        if_deleted: 除錯紀錄會消失，之後回報問題時無法再附上；下次執行匯入或匯出時，若選項仍開啟，會產生新的紀錄檔。
+        advice: 匯出的簡訊與通話備份存放在使用者自行選擇的資料夾，不在這裡。紀錄檔可能含有裝置與程式活動資訊，分享前應先確認內容。
+      en:
+        name: SMS Import / Export App Data
+        purpose: The app-specific folder of SMS Import / Export, an app that backs up text messages and call logs. When the "Save logcat" (save system log) option is on, the app leaves a troubleshooting log named logcat.log here.
+        if_deleted: The troubleshooting log is lost and can no longer be attached to a problem report. A new one is written on the next import or export if the option is still on.
+        advice: Exported message and call backups go to a folder chosen by the user, not here. The log may contain information about device and app activity, so its contents should be checked before sharing.
+    sources:
+      - url: "https://github.com/tmo1/sms-ie/blob/a121b278cde6f8537e2873ee755fdf8689dc279c/app/build.gradle#L35"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tmo1/sms-ie/blob/a121b278cde6f8537e2873ee755fdf8689dc279c/app/src/main/java/com/github/tmo1/sms_ie/ImportExportWorker.kt#L103"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tmo1/sms-ie/blob/a121b278cde6f8537e2873ee755fdf8689dc279c/app/src/main/java/com/github/tmo1/sms_ie/ImportExportWorker.kt#L166-L189"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tmo1/sms-ie/blob/a121b278cde6f8537e2873ee755fdf8689dc279c/app/src/main/java/com/github/tmo1/sms_ie/SettingsActivity.kt#L175-L186"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.torrserve.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/ru.yourok.torrserve"
+        - "{InternalStorage}/Android/data/ru.yourok.torrserve/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TorrServe 專屬資料
+        purpose: 影音串流程式 TorrServe 的專屬資料夾。在 Android 13 以前的裝置上，內建伺服器的設定與已加入的種子清單（config.db 等檔案）以及紀錄檔存放在這裡。
+        if_deleted: 伺服器設定與已加入的種子清單可能遺失，需要重新設定並重新加入。
+        advice: 在 Android 14 以後的裝置上，設定改放在程式內部空間，這裡可能只留有舊檔案。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: TorrServe App Data
+        purpose: The app-specific folder of the media streaming app TorrServe. On devices running Android 13 or earlier it holds the built-in server's settings, the list of added torrents (files such as config.db), and logs.
+        if_deleted: Server settings and the list of added torrents may be lost and would have to be set up and added again.
+        advice: On Android 14 and later the settings are kept in the app's internal storage, so only old files may remain here. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/YouROK/TorrServe/blob/7f7aa509f6ee3e7634d572254226217a1bc48da8/app/build.gradle#L12"
+        accessed: "2026-12-30"
+      - url: "https://github.com/YouROK/TorrServe/blob/7f7aa509f6ee3e7634d572254226217a1bc48da8/app/src/main/java/ru/yourok/torrserve/settings/Settings.kt#L96-L132"
+        accessed: "2026-12-30"
+      - url: "https://github.com/YouROK/TorrServe/blob/7f7aa509f6ee3e7634d572254226217a1bc48da8/app/src/main/java/ru/yourok/torrserve/server/local/ServerFile.kt#L18-L54"
+        accessed: "2026-12-30"
+      - url: "https://github.com/YouROK/TorrServer/blob/e685e2c7a735814a969e19df9b4953ae887ecdab/server/settings/db.go#L20-L35"
+        accessed: "2026-12-30"
+      - url: "https://github.com/YouROK/TorrServer/blob/e685e2c7a735814a969e19df9b4953ae887ecdab/server/settings/torrent.go#L32-L54"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.torrserve.shared-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/TorrServe"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TorrServe 紀錄資料夾（TorrServe）
+        purpose: 影音串流程式 TorrServe 在專屬資料夾無法使用時，或在 Android 14 以後的裝置上，用來存放伺服器紀錄檔（torrserver.log）的資料夾。
+        if_deleted: 過去的伺服器紀錄會消失；程式需要時會重新建立這個資料夾。
+        advice: 程式的備援做法也可能把伺服器設定放在這裡，應先確認裡面是否有紀錄檔以外的檔案。
+      en:
+        name: TorrServe Log Folder (TorrServe)
+        purpose: The folder where the media streaming app TorrServe keeps its server log (torrserver.log) when its app-specific folder is not usable, or on Android 14 and later.
+        if_deleted: Past server logs are lost. The app creates the folder again when needed.
+        advice: As a fallback the app may also place server settings here, so check whether there are files other than logs.
+    sources:
+      - url: "https://github.com/YouROK/TorrServe/blob/7f7aa509f6ee3e7634d572254226217a1bc48da8/app/src/main/java/ru/yourok/torrserve/settings/Settings.kt#L96-L132"
+        accessed: "2026-12-30"
+      - url: "https://github.com/YouROK/TorrServe/blob/7f7aa509f6ee3e7634d572254226217a1bc48da8/app/src/main/java/ru/yourok/torrserve/server/local/ServerFile.kt#L18-L22"
+        accessed: "2026-12-30"
+
+  - id: android.gitnex.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.mian.gitnex"
+        - "{InternalStorage}/Android/data/org.mian.gitnex.pro"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GitNex 專屬資料
+        purpose: 程式碼託管服務 Gitea 與 Forgejo 的手機用戶端 GitNex 的專屬資料夾。製作備份時，程式會先在這裡放一份資料庫副本，再打包到使用者選擇的位置。
+        if_deleted: 製作備份時留下的暫時副本會消失；使用者自行選擇位置存放的備份檔不在這裡。
+        advice: 留下的資料庫副本可能含有帳號相關資料，不宜隨意分享。名稱結尾為 pro 的是另一個版本的 GitNex。
+      en:
+        name: GitNex App Data
+        purpose: The app-specific folder of GitNex, a mobile client for the code hosting services Gitea and Forgejo. When making a backup, the app first places a copy of its database here and then packs it into the location chosen by the user.
+        if_deleted: Temporary copies left over from making backups are lost. Backup files saved to a location chosen by the user are not stored here.
+        advice: A leftover database copy may contain account-related data and should not be shared casually. The folder name ending in pro belongs to a separate edition of GitNex.
+    sources:
+      - url: "https://codeberg.org/gitnex/GitNex/src/commit/f2be8c49655e10841fa2bd59599571ec44913c51/app/build.gradle#L28-L35"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/gitnex/GitNex/src/commit/f2be8c49655e10841fa2bd59599571ec44913c51/app/src/main/java/org/mian/gitnex/helpers/BackupUtil.java#L26-L29"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/gitnex/GitNex/src/commit/f2be8c49655e10841fa2bd59599571ec44913c51/app/src/main/java/org/mian/gitnex/bottomsheets/SettingsBackupRestoreBottomSheet.java#L86-L120"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.love.games
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.love2d.android/files/games"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LÖVE 遊戲資料夾（games）
+        purpose: 2D 遊戲引擎 LÖVE 的 Android 版讀取遊戲的資料夾。使用者把遊戲檔（.love）或遊戲專案資料夾放進來後，會出現在程式的遊戲清單中。
+        if_deleted: 放在這裡的遊戲會從清單中消失；從網路取得的遊戲需要重新下載，自己製作的專案若沒有備份，可能無法找回。
+        advice: 較新的 Android 限制手機上的檔案管理程式開啟這個位置，通常需要接上電腦才能存取。
+      en:
+        name: LÖVE Game Folder (games)
+        purpose: Where the Android version of the 2D game engine LÖVE looks for games. Game files (.love) or project folders placed here by the user show up in the app's game list.
+        if_deleted: Games kept here disappear from the list. Downloaded games have to be obtained again, and self-made projects without a backup may not be recoverable.
+        advice: Newer Android versions restrict file managers on the phone from opening this location, so a computer connection is usually needed to reach it.
+    sources:
+      - url: "https://github.com/love2d/love-android/blob/1c89bb0b2e35ac497e6b8f3f159c73df32cd5cb4/app/build.gradle#L13"
+        accessed: "2026-12-30"
+      - url: "https://github.com/love2d/love-android/blob/1c89bb0b2e35ac497e6b8f3f159c73df32cd5cb4/app/src/normal/java/org/love2d/android/MainActivity.java#L139-L175"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.love.saves
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.love2d.android/files/save"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LÖVE 遊戲存檔（save）
+        purpose: 以 LÖVE 引擎執行的遊戲，在設定為使用外部儲存空間時存放存檔的資料夾，每個遊戲通常各有一個子資料夾。
+        if_deleted: 存在這裡的遊戲進度與遊戲設定可能無法找回；引擎會重新建立空的資料夾，但不會補回存檔。
+        advice: 是否使用這個位置由各遊戲自行決定；沒有啟用外部儲存的遊戲，存檔會放在程式內部空間。
+      en:
+        name: LÖVE Game Saves (save)
+        purpose: Where games run by the LÖVE engine keep saves when they are set to use external storage. Each game usually has its own subfolder.
+        if_deleted: Game progress and settings stored here may not be recoverable. The engine creates an empty folder again but does not bring saves back.
+        advice: Each game decides whether to use this location. Games that do not enable external storage keep their saves in the app's internal storage.
+    sources:
+      - url: "https://github.com/love2d/love/blob/ef388d4371f5932491fbdcdd65ac7240e11c31a8/src/common/android.cpp#L194-L212"
+        accessed: "2026-12-30"
+      - url: "https://github.com/love2d/love/blob/ef388d4371f5932491fbdcdd65ac7240e11c31a8/src/modules/filesystem/physfs/Filesystem.cpp#L678-L697"
+        accessed: "2026-12-30"
+      - url: "https://github.com/love2d/love-android/blob/1c89bb0b2e35ac497e6b8f3f159c73df32cd5cb4/app/build.gradle#L13"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.love.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.love2d.android"
+        - "{InternalStorage}/Android/data/org.love2d.android/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LÖVE 專屬資料
+        purpose: 2D 遊戲引擎 LÖVE 的 Android 版專屬資料夾，內含使用者放入的遊戲（games）與部分遊戲的存檔（save）。
+        if_deleted: 放入的遊戲與存在這裡的進度會一起消失，沒有備份的內容可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: LÖVE App Data
+        purpose: The app-specific folder of the Android version of the 2D game engine LÖVE. It contains games added by the user (games) and saves of some games (save).
+        if_deleted: Added games and progress stored here are lost together, and anything without a backup may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/love2d/love-android/blob/1c89bb0b2e35ac497e6b8f3f159c73df32cd5cb4/app/build.gradle#L13"
+        accessed: "2026-12-30"
+      - url: "https://github.com/love2d/love-android/blob/1c89bb0b2e35ac497e6b8f3f159c73df32cd5cb4/app/src/normal/java/org/love2d/android/MainActivity.java#L139-L175"
+        accessed: "2026-12-30"
+      - url: "https://github.com/love2d/love/blob/ef388d4371f5932491fbdcdd65ac7240e11c31a8/src/common/android.cpp#L194-L212"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.classicube.maps
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.classicube.android.client/files/maps"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ClassiCube 地圖（maps）
+        purpose: 方塊建造遊戲 ClassiCube 存放地圖的資料夾，使用者在遊戲中儲存的地圖會放在這裡。
+        if_deleted: 自己建造並儲存的地圖可能無法找回。
+        advice: 遊戲啟動時會重新建立空的 maps 資料夾，但不會補回原本的地圖。
+      en:
+        name: ClassiCube Maps (maps)
+        purpose: Where the block-building game ClassiCube keeps maps, including those the user saves in the game.
+        if_deleted: Maps the user built and saved may not be recoverable.
+        advice: The game creates an empty maps folder again at startup, but that does not bring back previous maps.
+    sources:
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/misc/android/app/src/main/AndroidManifest.xml#L5"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/misc/android/app/src/main/java/com/classicube/MainActivity.java#L542-L545"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/android/Platform_Android.c#L151-L172"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/Game.c#L402"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/Menus.c#L1421"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.classicube.screenshots
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.classicube.android.client/files/screenshots"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ClassiCube 截圖（screenshots）
+        purpose: 使用者在方塊建造遊戲 ClassiCube 中，用遊戲內建功能拍下的畫面截圖。
+        if_deleted: 沒有另存或分享出去的截圖可能無法找回。
+      en:
+        name: ClassiCube Screenshots (screenshots)
+        purpose: Screenshots the user took with the built-in function of the block-building game ClassiCube.
+        if_deleted: Screenshots not saved or shared elsewhere may not be recoverable.
+    sources:
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/misc/android/app/src/main/AndroidManifest.xml#L5"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/misc/android/app/src/main/java/com/classicube/MainActivity.java#L542-L545"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/android/Platform_Android.c#L151-L172"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/Game.c#L577-L620"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.classicube.chat-logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.classicube.android.client/files/logs"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ClassiCube 聊天紀錄（logs）
+        purpose: 方塊建造遊戲 ClassiCube 保存遊戲內聊天內容的資料夾，依日期存成文字檔。
+        if_deleted: 過去的聊天紀錄可能無法找回；之後的聊天會寫入新的檔案。
+        advice: 內容可能包含與其他玩家的對話，分享前應先確認。
+      en:
+        name: ClassiCube Chat Logs (logs)
+        purpose: Where the block-building game ClassiCube keeps in-game chat as text files named by date.
+        if_deleted: Past chat logs may not be recoverable. Later chat is written to new files.
+        advice: The logs may contain conversations with other players, so check them before sharing.
+    sources:
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/misc/android/app/src/main/AndroidManifest.xml#L5"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/misc/android/app/src/main/java/com/classicube/MainActivity.java#L542-L545"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/android/Platform_Android.c#L151-L172"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/Chat.c#L100-L156"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.classicube.texture-packs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.classicube.android.client/files/texpacks"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ClassiCube 材質包（texpacks）
+        purpose: 方塊建造遊戲 ClassiCube 存放材質包的資料夾。材質包是決定方塊與介面外觀的圖片檔，使用者也可以加入自己的材質包。
+        if_deleted: 遊戲外觀可能改變，自行加入的材質包需要重新取得；自己製作且沒有備份的材質包可能無法找回。
+      en:
+        name: ClassiCube Texture Packs (texpacks)
+        purpose: Where the block-building game ClassiCube keeps texture packs, the image files that define how blocks and the interface look. Users can add their own.
+        if_deleted: The game's look may change and added texture packs have to be obtained again. Self-made ones without a backup may not be recoverable.
+    sources:
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/misc/android/app/src/main/AndroidManifest.xml#L5"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/misc/android/app/src/main/java/com/classicube/MainActivity.java#L542-L545"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/android/Platform_Android.c#L151-L172"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/TexturePack.c#L495-L523"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/TexturePack.c#L790"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.classicube.server-textures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.classicube.android.client/files/texturecache"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ClassiCube 伺服器材質紀錄（texturecache）
+        purpose: 方塊建造遊戲 ClassiCube 記錄伺服器材質包的資料夾，包括使用者同意或拒絕過的下載網址，有時也存放下載回來的材質檔。
+        if_deleted: 先前同意或拒絕下載的紀錄會消失，連上伺服器時可能需要重新選擇；已下載的材質可能要重新取得。
+      en:
+        name: ClassiCube Server Texture Records (texturecache)
+        purpose: Where the block-building game ClassiCube tracks server texture packs, including download addresses the user has accepted or declined. Downloaded texture files are sometimes kept here too.
+        if_deleted: Records of accepted and declined downloads are lost, so the choice may have to be made again when joining a server. Downloaded textures may have to be fetched again.
+    sources:
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/misc/android/app/src/main/AndroidManifest.xml#L5"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/misc/android/app/src/main/java/com/classicube/MainActivity.java#L542-L545"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/android/Platform_Android.c#L151-L172"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/TexturePack.c#L263-L291"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/TexturePack.c#L324-L359"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.classicube.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.classicube.android.client"
+        - "{InternalStorage}/Android/data/com.classicube.android.client/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ClassiCube 專屬資料
+        purpose: 方塊建造遊戲 ClassiCube 的專屬資料夾，內含地圖（maps）、截圖（screenshots）、聊天紀錄（logs）、材質包（texpacks）與遊戲設定（options.txt）。
+        if_deleted: 地圖、截圖、聊天紀錄與遊戲設定會一起消失，沒有備份的內容可能無法找回。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: ClassiCube App Data
+        purpose: The app-specific folder of the block-building game ClassiCube. It contains maps (maps), screenshots (screenshots), chat logs (logs), texture packs (texpacks), and game settings (options.txt).
+        if_deleted: Maps, screenshots, chat logs, and settings are lost together, and anything without a backup may not be recoverable.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/misc/android/app/src/main/AndroidManifest.xml#L5"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/misc/android/app/src/main/java/com/classicube/MainActivity.java#L542-L545"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/android/Platform_Android.c#L151-L172"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/Game.c#L402"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ClassiCube/ClassiCube/blob/74622c72624ab4b4418c0dfdb7c9a18b23cfb276/src/Options.c#L46-L66"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.gemrb.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/net.sourceforge.gemrb"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GemRB 專屬資料
+        purpose: 經典角色扮演遊戲引擎 GemRB 的 Android 版專屬資料夾，存放引擎本身的腳本，以及記錄遊戲位置等設定的 GemRB.cfg。
+        if_deleted: 自行修改過的設定會消失，需要重新指定遊戲檔案的位置；引擎腳本會在下次啟動時重新解壓縮。
+        advice: 使用者也可以把遊戲檔案與存檔設定在這個資料夾內，應先確認內容。解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: GemRB App Data
+        purpose: The app-specific folder of the Android version of GemRB, an engine for classic role-playing games. It holds the engine's own scripts and GemRB.cfg, which stores settings such as where the game is located.
+        if_deleted: Edited settings are lost and the location of the game files has to be set again. The engine scripts are unpacked again at the next start.
+        advice: Users can also set game files and saves to be inside this folder, so check its contents first. The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/gemrb/gemrb/blob/1f620e5b3b5676c7bcb2f3df31bae0ba6cff493f/platforms/android/GemRB.java#L36-L83"
+        accessed: "2026-12-30"
+      - url: "https://github.com/gemrb/gemrb/blob/1f620e5b3b5676c7bcb2f3df31bae0ba6cff493f/platforms/android/prep_env.sh#L158-L187"
+        accessed: "2026-12-30"
+      - url: "https://github.com/gemrb/gemrb/blob/1f620e5b3b5676c7bcb2f3df31bae0ba6cff493f/platforms/android/prep_env.sh#L229-L231"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.gemrb.engine-files
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/net.sourceforge.gemrb/files/GUIScripts"
+        - "{InternalStorage}/Android/data/net.sourceforge.gemrb/files/override"
+        - "{InternalStorage}/Android/data/net.sourceforge.gemrb/files/unhardcoded"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: GemRB 引擎檔案
+        purpose: GemRB 遊戲引擎隨程式附帶的介面腳本與規則資料。引擎每次啟動時，都會先移除這些資料夾，再從安裝檔重新解壓縮一份。
+        if_deleted: 下次啟動 GemRB 時會重新產生；遊戲正在執行時移除，可能造成當次執行出錯。
+        advice: 自行放在這裡的修改會在下次啟動時被覆蓋，不適合用來保存個人檔案。
+      en:
+        name: GemRB Engine Files
+        purpose: Interface scripts and rule data shipped with the GemRB game engine. Each time the engine starts, it removes these folders and unpacks a fresh copy from the installed app.
+        if_deleted: They are created again the next time GemRB starts. Removing them while a game is running may cause errors in that session.
+        advice: Changes placed here are overwritten at the next start, so this is not a suitable place for personal files.
+    sources:
+      - url: "https://github.com/gemrb/gemrb/blob/1f620e5b3b5676c7bcb2f3df31bae0ba6cff493f/platforms/android/GemRB.java#L36-L51"
+        accessed: "2026-12-30"
+      - url: "https://github.com/gemrb/gemrb/blob/1f620e5b3b5676c7bcb2f3df31bae0ba6cff493f/platforms/android/GemRB.java#L96-L138"
+        accessed: "2026-12-30"
+      - url: "https://github.com/gemrb/gemrb/blob/1f620e5b3b5676c7bcb2f3df31bae0ba6cff493f/platforms/android/prep_env.sh#L229-L231"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.gemrb.game-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/gemrb"
+        - "{InternalStorage}/gemrb/bg2"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GemRB 遊戲與存檔資料夾（gemrb）
+        purpose: 經典角色扮演遊戲引擎 GemRB 的 Android 版預設的遊戲位置。使用者把自己擁有的遊戲檔案放在 bg2 資料夾（名稱取自《柏德之門 II》），遊戲存檔預設也在同一處。
+        if_deleted: 遊戲進度可能無法找回，遊戲檔案需要從原本的光碟或數位版本重新複製。
+        advice: 實際位置由 GemRB.cfg 設定檔決定，使用者可能已改到其他資料夾。
+      en:
+        name: GemRB Game and Save Folder (gemrb)
+        purpose: The default game location of the Android version of GemRB, an engine for classic role-playing games. Users place game files they own in the bg2 folder (named after Baldur's Gate II), and saves go to the same place by default.
+        if_deleted: Game progress may not be recoverable, and the game files have to be copied again from the original discs or digital edition.
+        advice: The actual location is set in the GemRB.cfg settings file, so the user may have moved it to another folder.
+    sources:
+      - url: "https://github.com/gemrb/gemrb/blob/1f620e5b3b5676c7bcb2f3df31bae0ba6cff493f/platforms/android/prep_env.sh#L158-L187"
+        accessed: "2026-12-30"
+      - url: "https://github.com/gemrb/gemrb/blob/1f620e5b3b5676c7bcb2f3df31bae0ba6cff493f/gemrb/GemRB.cfg.sample.in#L247-L254"
+        accessed: "2026-12-30"
+
+  - id: android.gemrb.game-cache
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/gemrb/bg2/cache"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: automatic
+    text:
+      zh-TW:
+        name: GemRB 遊戲快取（cache）
+        purpose: GemRB 使用預設路徑執行遊戲時存放暫時檔案的資料夾。引擎啟動時若找不到這個資料夾會自行建立，預設也會在啟動與結束時清空內容（若設定保留快取則不會自動清空）。
+        if_deleted: 下次啟動遊戲時會重新建立；遊戲正在執行時移除，可能影響當次的遊戲進行。
+        advice: 在預設設定下，遊戲存檔不在這裡，而是放在上一層資料夾內。
+      en:
+        name: GemRB Game Cache (cache)
+        purpose: Where GemRB keeps temporary files when using the default paths. The engine creates this folder at startup if it is missing, and by default also empties it at startup and on exit (unless configured to keep cache).
+        if_deleted: It is created again the next time a game starts. Removing it while a game is running may affect that session.
+        advice: Under default settings, saved games are not kept here but inside the folder one level up.
+    sources:
+      - url: "https://github.com/gemrb/gemrb/blob/1f620e5b3b5676c7bcb2f3df31bae0ba6cff493f/platforms/android/prep_env.sh#L174-L175"
+        accessed: "2026-12-30"
+      - url: "https://github.com/gemrb/gemrb/blob/1f620e5b3b5676c7bcb2f3df31bae0ba6cff493f/gemrb/core/Interface.cpp#L305-L312"
+        accessed: "2026-12-30"
+      - url: "https://github.com/gemrb/gemrb/blob/1f620e5b3b5676c7bcb2f3df31bae0ba6cff493f/gemrb/core/Interface.cpp#L698"
+        accessed: "2026-12-30"
+      - url: "https://github.com/gemrb/gemrb/blob/1f620e5b3b5676c7bcb2f3df31bae0ba6cff493f/gemrb/core/InterfaceConfig.h#L95"
+        accessed: "2026-12-30"
+
+  - id: android.droidfish.shared-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DroidFish"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DroidFish 資料夾（DroidFish）
+        purpose: 西洋棋程式 DroidFish 的主要資料夾，存放棋譜（pgn）、局面檔（epd）、開局庫（book）、外加的棋力引擎與其設定（uci），以及殘局資料（gtb、rtb）。
+        if_deleted: 保存的棋譜與引擎設定可能無法找回，自行加入的開局庫、引擎與殘局資料需要重新準備。
+        advice: 程式取得儲存權限後會重新建立空的資料夾，但不會補回原本的內容。
+      en:
+        name: DroidFish Folder (DroidFish)
+        purpose: The main folder of the chess app DroidFish. It holds games (pgn), positions (epd), opening books (book), added chess engines and their settings (uci), and endgame data (gtb and rtb).
+        if_deleted: Saved games and engine settings may not be recoverable, and added opening books, engines, and endgame data have to be prepared again.
+        advice: With storage permission the app creates empty folders again, but it does not bring back their previous contents.
+    sources:
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L233-L239"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L726-L735"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/README.md#L47-L56"
+        accessed: "2026-12-30"
+
+  - id: android.droidfish.games
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DroidFish/pgn"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DroidFish 棋譜（pgn）
+        purpose: 西洋棋程式 DroidFish 存放棋譜的資料夾，包括使用者儲存或放入的對局，以及程式自動保存的最近棋局（.autosave.pgn）。PGN 是通用的西洋棋棋譜格式。
+        if_deleted: 保存的對局紀錄可能無法找回。
+        advice: 自動保存檔最多保留 20 局，更早的棋局會被移除；重要棋局適合另外存成棋譜檔。
+      en:
+        name: DroidFish Games (pgn)
+        purpose: Where the chess app DroidFish keeps games, including those saved or added by the user and recent games saved automatically (.autosave.pgn). PGN is a common format for recording chess games.
+        if_deleted: Saved game records may not be recoverable.
+        advice: The autosave file keeps at most 20 games and drops older ones, so important games are better saved to a separate file.
+    sources:
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L233-L239"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L726-L735"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L3583-L3587"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/README.md#L478-L484"
+        accessed: "2026-12-30"
+
+  - id: android.droidfish.positions
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DroidFish/epd"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DroidFish 局面檔（epd）
+        purpose: 西洋棋程式 DroidFish 讀取局面檔的資料夾。局面檔（FEN／EPD）記錄棋盤上某一刻的棋子位置，由使用者自行放入。
+        if_deleted: 放在這裡的局面檔會消失，需要從原本的來源重新取得；自己整理且沒有備份的檔案可能無法找回。
+      en:
+        name: DroidFish Positions (epd)
+        purpose: Where the chess app DroidFish reads position files from. These files (FEN/EPD) record where the pieces stand at a given moment and are added by the user.
+        if_deleted: Position files kept here are lost and have to be obtained again from their original source. Self-made ones without a backup may not be recoverable.
+    sources:
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L233-L239"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L726-L735"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/res/raw/about.html#L119"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/README.md#L474-L476"
+        accessed: "2026-12-30"
+
+  - id: android.droidfish.opening-books
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DroidFish/book"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DroidFish 開局庫（book）
+        purpose: 西洋棋程式 DroidFish 存放外加開局庫的資料夾。開局庫是整理常見開局走法的資料檔，由使用者自行放入。
+        if_deleted: 外加的開局庫會消失，需要重新取得；自己製作且沒有備份的開局庫可能無法找回。
+        advice: 程式本身內建小型開局庫，沒有外加檔案時仍可使用。
+      en:
+        name: DroidFish Opening Books (book)
+        purpose: Where the chess app DroidFish keeps added opening books, data files that list common opening moves. The files are placed here by the user.
+        if_deleted: Added opening books are lost and have to be obtained again. Self-made ones without a backup may not be recoverable.
+        advice: The app includes a small built-in opening book that remains available without added files.
+    sources:
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L233-L239"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L726-L735"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/README.md#L548-L584"
+        accessed: "2026-12-30"
+
+  - id: android.droidfish.engines
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DroidFish/uci"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DroidFish 棋力引擎與設定（uci）
+        purpose: 西洋棋程式 DroidFish 存放外加棋力引擎（負責計算棋步的程式）的資料夾，也保存各引擎的設定與使用者建立的網路引擎連線資料。
+        if_deleted: 調整過的引擎設定與網路引擎連線資料可能無法找回，外加的引擎需要重新取得。
+        advice: 程式內建的引擎不放在這裡，但其設定檔（stockfish.ini、cuckoochess.ini）會存在這個資料夾。
+      en:
+        name: DroidFish Engines and Settings (uci)
+        purpose: Where the chess app DroidFish keeps added chess engines, the programs that calculate moves. It also stores settings for each engine and connection details of network engines created by the user.
+        if_deleted: Adjusted engine settings and network engine details may not be recoverable, and added engines have to be obtained again.
+        advice: The built-in engines are not stored here, but their settings files (stockfish.ini and cuckoochess.ini) are.
+    sources:
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L233-L239"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L726-L735"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L3340-L3360"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/engine/InternalStockFish.java#L49-L52"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/engine/cuckoochess/CuckooChessEngine.java#L71-L74"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/README.md#L589-L630"
+        accessed: "2026-12-30"
+
+  - id: android.droidfish.engine-workdir
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DroidFish/uci/logs"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DroidFish 引擎工作資料夾（logs）
+        purpose: 西洋棋程式 DroidFish 執行棋力引擎時使用的工作資料夾，引擎可能在這裡寫入紀錄或讀取所需的資料檔。
+        if_deleted: 引擎留下的紀錄會消失；若使用者曾把引擎需要的資料檔放在這裡，該引擎可能需要重新準備檔案才能正常使用。
+        advice: 程式會重新建立空的資料夾。
+      en:
+        name: DroidFish Engine Working Folder (logs)
+        purpose: The working folder the chess app DroidFish uses when running chess engines. Engines may write logs here or read data files they need.
+        if_deleted: Logs left by engines are lost. If the user placed data files for an engine here, that engine may need them again to work properly.
+        advice: The app creates an empty folder again.
+    sources:
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L233-L239"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L726-L735"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L1179"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/README.md#L599-L601"
+        accessed: "2026-12-30"
+
+  - id: android.droidfish.tablebases
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DroidFish/gtb"
+        - "{InternalStorage}/DroidFish/rtb"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: DroidFish 殘局資料（gtb、rtb）
+        purpose: 西洋棋程式 DroidFish 存放殘局資料庫的資料夾，內容是棋子所剩不多時的標準解答。gtb 放 Gaviota 格式，rtb 放 Syzygy 格式，由使用者自行下載後放入。
+        if_deleted: 程式無法再查詢這些殘局解答，需要重新下載並放回檔案。
+        advice: 涵蓋棋子數越多的殘局資料，檔案越大，重新下載可能需要較長時間。
+      en:
+        name: DroidFish Endgame Data (gtb, rtb)
+        purpose: Where the chess app DroidFish keeps endgame databases, which contain solved results for positions with few pieces left. gtb is for the Gaviota format and rtb for Syzygy, and the user downloads and places the files.
+        if_deleted: The app can no longer look up these endgame results until the files are downloaded and put back.
+        advice: Databases covering more pieces are larger, so downloading them again may take a while.
+    sources:
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L233-L239"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/DroidFishApp/src/main/java/org/petero/droidfish/DroidFish.java#L726-L735"
+        accessed: "2026-12-30"
+      - url: "https://github.com/peterosterlund2/droidfish/blob/06948d542f5b354624a8d88fc5d6f3019669e539/README.md#L661-L688"
+        accessed: "2026-12-30"
+
+  - id: android.osu-droid.shared-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/osu!droid"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: osu!droid 遊戲資料夾（osu!droid）
+        purpose: 音樂節奏遊戲 osu!droid 的主要資料夾，存放譜面（Songs）、外觀（Skin）、成績資料（databases）、重播（Scores），以及匯出的設定備份（osudroid.cfg）。
+        if_deleted: 本機成績、重播與設定備份可能無法找回，譜面與外觀需要重新取得。
+        advice: 使用者可以在遊戲設定中改用其他資料夾，因此裝置上可能另有一份。
+      en:
+        name: osu!droid Game Folder (osu!droid)
+        purpose: The main folder of the rhythm game osu!droid. It holds beatmaps (Songs), skins (Skin), score data (databases), replays (Scores), and an exported settings backup (osudroid.cfg).
+        if_deleted: Local scores, replays, and the settings backup may not be recoverable, and beatmaps and skins have to be obtained again.
+        advice: The user can choose another folder in the game settings, so another copy may exist on the device.
+    sources:
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/Config.java#L198-L222"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/Config.java#L240-L246"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/ConfigBackup.java#L39-L43"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/com/osudroid/data/Database.kt#L81-L86"
+        accessed: "2026-12-30"
+
+  - id: android.osu-droid.beatmaps
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/osu!droid/Songs"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: osu!droid 譜面（Songs）
+        purpose: 音樂節奏遊戲 osu!droid 存放譜面的資料夾。譜面包含歌曲與對應的打擊節奏，由使用者下載或匯入。
+        if_deleted: 譜面會從遊戲中消失，需要重新下載或匯入；已下架或自己製作的譜面若沒有備份，可能無法找回。
+      en:
+        name: osu!droid Beatmaps (Songs)
+        purpose: Where the rhythm game osu!droid keeps beatmaps, which combine a song with its hit patterns. The user downloads or imports them.
+        if_deleted: Beatmaps disappear from the game and have to be downloaded or imported again. Ones no longer available or self-made ones without a backup may not be recoverable.
+    sources:
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/Config.java#L198-L222"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/Config.java#L240-L246"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/MainActivity.java#L226-L252"
+        accessed: "2026-12-30"
+
+  - id: android.osu-droid.skins
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/osu!droid/Skin"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: osu!droid 外觀（Skin）
+        purpose: 音樂節奏遊戲 osu!droid 存放外觀套件的資料夾。外觀套件會改變遊戲的圖示、音效與打擊畫面。
+        if_deleted: 自行加入的外觀會消失，需要重新匯入；自己製作或修改且沒有備份的外觀可能無法找回。
+        advice: 遊戲啟動時會重新建立空的資料夾。
+      en:
+        name: osu!droid Skins (Skin)
+        purpose: Where the rhythm game osu!droid keeps skins, packages that change the game's icons, sounds, and playfield look.
+        if_deleted: Added skins are lost and have to be imported again. Self-made or modified ones without a backup may not be recoverable.
+        advice: The game creates an empty folder again at startup.
+    sources:
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/Config.java#L198-L222"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/MainActivity.java#L254-L258"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/MainActivity.java#L492-L495"
+        accessed: "2026-12-30"
+
+  - id: android.osu-droid.replays
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/osu!droid/Scores"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: osu!droid 重播（Scores）
+        purpose: 音樂節奏遊戲 osu!droid 存放本機遊玩重播檔（.odr）的資料夾，用來重看過去的遊玩過程。
+        if_deleted: 本機成績對應的重播可能無法再觀看或找回。
+        advice: 成績數字另存在 databases 資料夾。
+      en:
+        name: osu!droid Replays (Scores)
+        purpose: Where the rhythm game osu!droid keeps replay files (.odr) of local plays, used to watch past plays again.
+        if_deleted: Replays of local scores may no longer be watchable or recoverable.
+        advice: The score figures themselves are kept in the databases folder.
+    sources:
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/Config.java#L198-L222"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/com/osudroid/data/Scores.kt#L139-L143"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/game/GameScene.java#L3479"
+        accessed: "2026-12-30"
+
+  - id: android.osu-droid.databases
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/osu!droid/databases"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: osu!droid 成績資料庫（databases）
+        purpose: 音樂節奏遊戲 osu!droid 的資料庫資料夾，記錄本機成績、譜面收藏與譜面清單等資料。
+        if_deleted: 本機成績與收藏可能無法找回；譜面檔案本身另存在 Songs 資料夾。
+      en:
+        name: osu!droid Score Database (databases)
+        purpose: The database folder of the rhythm game osu!droid. It records local scores, beatmap favorites, and the beatmap list.
+        if_deleted: Local scores and favorites may not be recoverable. The beatmap files themselves are kept separately in the Songs folder.
+    sources:
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/Config.java#L198-L222"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/com/osudroid/data/Database.kt#L81-L86"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/com/osudroid/data/Database.kt#L225-L340"
+        accessed: "2026-12-30"
+
+  - id: android.osu-droid.exports
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/osu!droid/export"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: osu!droid 匯出的重播（export）
+        purpose: 使用者從音樂節奏遊戲 osu!droid 的成績選單匯出之重播檔（.edr）的存放位置，方便分享給他人。
+        if_deleted: 匯出的檔案會消失；若遊戲內的原始成績與重播也已不在，可能無法重新匯出。
+      en:
+        name: osu!droid Exported Replays (export)
+        purpose: Where replay files (.edr) are saved when the user exports them from the score menu of the rhythm game osu!droid, for example to share them.
+        if_deleted: Exported files are lost. If the original score and replay are no longer in the game, they may not be exportable again.
+    sources:
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/com/edlplan/ui/fragment/ScoreMenuFragment.java#L46-L66"
+        accessed: "2026-12-30"
+
+  - id: android.osu-droid.logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/osu!droid/Log"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: osu!droid 紀錄檔（Log）
+        purpose: 音樂節奏遊戲 osu!droid 存放錯誤紀錄（errorlog.txt）與多人連線紀錄（multi_log.txt）的資料夾。
+        if_deleted: 過去的紀錄會消失，之後回報問題時無法再附上；遊戲需要時會重新建立這個資料夾。
+      en:
+        name: osu!droid Logs (Log)
+        purpose: Where the rhythm game osu!droid keeps its error log (errorlog.txt) and multiplayer log (multi_log.txt).
+        if_deleted: Past logs are lost and can no longer be attached to a problem report. The game creates the folder again when needed.
+    sources:
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/ru/nsu/ccfit/zuev/osu/Config.java#L198-L222"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/com/osudroid/CrashHandler.kt#L109-L123"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/com/osudroid/multiplayer/MultiplayerLogger.kt#L36-L43"
+        accessed: "2026-12-30"
+
+  - id: android.osu-droid.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/ru.nsu.ccfit.zuev.osuplus"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: osu!droid 專屬資料
+        purpose: 音樂節奏遊戲 osu!droid 的專屬資料夾，在遊戲內下載譜面時，下載的壓縮檔會先放在這裡，再解壓縮到譜面資料夾。
+        if_deleted: 尚未匯入的下載檔需要重新下載；已匯入的譜面、成績與重播預設放在內部儲存空間的 osu!droid 資料夾。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: osu!droid App Data
+        purpose: The app-specific folder of the rhythm game osu!droid. When a beatmap is downloaded inside the game, the archive is placed here first and then unpacked into the beatmap folder.
+        if_deleted: Downloads not yet imported have to be downloaded again. Imported beatmaps, scores, and replays are kept in the osu!droid folder in internal storage by default.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/build.gradle#L62-L78"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/com/osudroid/beatmaplisting/BeatmapDownloader.kt#L41-L48"
+        accessed: "2026-12-30"
+      - url: "https://github.com/osudroid/osu-droid/blob/c6db9b657e7d8a3afe07e3ed3b0d9bc0f8e1427b/src/com/osudroid/beatmaplisting/BeatmapDownloader.kt#L87-L107"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.openlierox.user-content
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/openlierox.net/files/OpenLieroX"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenLieroX 外加內容（OpenLieroX）
+        purpose: 多人對戰遊戲 OpenLieroX 額外讀取的資料夾，供使用者放入模組（修改遊戲內容的檔案）與關卡。
+        if_deleted: 放在這裡的模組與關卡會從遊戲中消失，需要重新取得；自己製作且沒有備份的內容可能無法找回。
+        advice: 遊戲本身附帶的檔案放在程式內部空間，不在這裡。
+      en:
+        name: OpenLieroX Added Content (OpenLieroX)
+        purpose: An extra folder the multiplayer action game OpenLieroX reads from, where users can place mods (files that change the game) and levels.
+        if_deleted: Mods and levels kept here disappear from the game and have to be obtained again. Self-made ones without a backup may not be recoverable.
+        advice: Files shipped with the game are kept in the app's internal storage, not here.
+    sources:
+      - url: "https://github.com/albertz/openlierox/blob/ba4eed1888501c8c5aa3df79f502c46cd7e63737/build/android/app/build.gradle#L44-L49"
+        accessed: "2026-12-30"
+      - url: "https://github.com/albertz/openlierox/blob/ba4eed1888501c8c5aa3df79f502c46cd7e63737/src/common/FindFile.cpp#L476-L489"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"
+
+  - id: android.openlierox.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/openlierox.net"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenLieroX 專屬資料
+        purpose: 多人對戰遊戲 OpenLieroX 的 Android 版專屬資料夾，可能含有使用者放入模組與關卡的 OpenLieroX 子資料夾。
+        if_deleted: 使用者放入的模組與關卡會消失，需要重新取得。
+        advice: 解除安裝程式時，系統會一併移除這個專屬資料夾；需要保留的內容應先另存。
+      en:
+        name: OpenLieroX App Data
+        purpose: The app-specific folder of the Android version of the multiplayer action game OpenLieroX. It may contain an OpenLieroX subfolder where users place mods and levels.
+        if_deleted: Mods and levels added by the user are lost and have to be obtained again.
+        advice: The system also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/albertz/openlierox/blob/ba4eed1888501c8c5aa3df79f502c46cd7e63737/build/android/app/build.gradle#L44-L49"
+        accessed: "2026-12-30"
+      - url: "https://github.com/albertz/openlierox/blob/ba4eed1888501c8c5aa3df79f502c46cd7e63737/src/common/FindFile.cpp#L476-L489"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
+        accessed: "2026-12-30"

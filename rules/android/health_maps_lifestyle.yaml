@@ -1,0 +1,1779 @@
+schema: 1
+rules:
+  - id: android.comaps.app-storage
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/app.comaps"
+        - "{InternalStorage}/Android/data/app.comaps.fdroid"
+        - "{InternalStorage}/Android/data/app.comaps.google"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: CoMaps 離線地圖資料夾
+        purpose: 離線地圖程式 CoMaps 在共享儲存空間的專屬資料夾，可用來存放下載的地圖檔，也可能有使用者自行加入的地圖樣式與記錄檔。名稱結尾的 fdroid、google 代表不同的發布版本。
+        if_deleted: 下載的離線地圖會消失，需要重新下載後才能離線使用；自行加入的樣式檔若沒有副本，也需要重新準備。
+        advice: 程式也可以把地圖放在內部私有空間或記憶卡，因此這裡不一定有地圖。解除安裝程式時，Android 會移除這個資料夾。
+      en:
+        name: CoMaps Offline Map Folder
+        purpose: The shared-storage folder that belongs to the offline map app CoMaps. It can hold downloaded map files, and may also contain map styles added by the user and log files. The fdroid and google endings mark different release channels.
+        if_deleted: Downloaded offline maps would be lost and must be downloaded again before offline use. Custom style files would have to be prepared again if there is no other copy.
+        advice: The app can also keep maps in private internal storage or on a memory card, so there may be no maps here. Android removes this folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/comaps/comaps/blob/3e87c465959f5b0e8f324d51cde129dd8949877e/android/sdk/src/main/java/app/organicmaps/sdk/settings/StoragePathManager.java#L251-L281"
+        accessed: "2026-12-30"
+      - url: "https://github.com/comaps/comaps/blob/3e87c465959f5b0e8f324d51cde129dd8949877e/libs/platform/local_country_file_utils.cpp#L407"
+        accessed: "2026-12-30"
+      - url: "https://github.com/comaps/comaps/blob/3e87c465959f5b0e8f324d51cde129dd8949877e/docs/STYLES.md#L110"
+        accessed: "2026-12-30"
+      - url: "https://github.com/comaps/comaps/blob/3e87c465959f5b0e8f324d51cde129dd8949877e/android/app/build.gradle.kts#L105-L144"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.brouter.app-media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/btools.routingapp"
+        - "{InternalStorage}/Android/media/btools.routingapp/brouter"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: BRouter 路線規劃資料
+        purpose: 離線路線規劃程式 BRouter 在 Android 10 以上使用的資料夾，存放路網資料、路線偏好設定檔，以及與其他地圖程式交換的檔案。
+        if_deleted: 離線規劃需要的路網資料會消失，必須重新下載；自行匯入的偏好設定檔或禁行區檔案若沒有副本，可能無法找回。
+        advice: 其他地圖程式若透過 BRouter 規劃路線，也會用到這裡的資料。程式允許改選其他位置，因此實際資料可能不在這裡。
+      en:
+        name: BRouter Routing Data
+        purpose: The folder used on Android 10 and later by BRouter, an offline route planner. It holds road network data, routing preference profiles, and files exchanged with other map apps.
+        if_deleted: The road network data needed for offline planning would be lost and must be downloaded again. Imported profiles or no-go area files may not be recoverable without another copy.
+        advice: Other map apps that plan routes through BRouter also depend on this data. The app lets the user pick another location, so the actual data may not be here.
+    sources:
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/brouter-routing-app/src/main/java/btools/routingapp/BRouterActivity.java#L615-L638"
+        accessed: "2026-12-30"
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/brouter-routing-app/src/main/java/btools/routingapp/BRouterView.java#L282-L301"
+        accessed: "2026-12-30"
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/docs/users/android_advanced.md#L7-L29"
+        accessed: "2026-12-30"
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/brouter-routing-app/build.gradle#L19"
+        accessed: "2026-12-30"
+
+  - id: android.brouter.routing-profiles
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/btools.routingapp/brouter/profiles2"
+        - "{InternalStorage}/brouter/profiles2"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: BRouter 路線偏好設定檔（profiles2）
+        purpose: 存放 BRouter 的路線偏好設定檔，例如自行車或步行要避開哪些道路。除了內建設定檔，使用者匯入的設定檔也存放在這裡。
+        if_deleted: 內建設定檔可由程式重新放入，但自行匯入或修改的設定檔若沒有副本，可能無法找回。
+        advice: 副檔名為 brf 的檔案就是路線偏好設定檔。
+      en:
+        name: BRouter Routing Profiles (profiles2)
+        purpose: Holds BRouter routing profiles, which describe preferences such as the roads to avoid when cycling or walking. Profiles imported by the user are stored here next to the built-in ones.
+        if_deleted: The app can put the built-in profiles back, but imported or edited profiles may not be recoverable without another copy.
+        advice: Files ending in brf are the routing profiles.
+    sources:
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/brouter-routing-app/src/main/java/btools/routingapp/BImportActivity.java#L150-L162"
+        accessed: "2026-12-30"
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/brouter-routing-app/src/main/java/btools/routingapp/BRouterView.java#L295-L296"
+        accessed: "2026-12-30"
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/docs/users/android_advanced.md#L7-L29"
+        accessed: "2026-12-30"
+
+  - id: android.brouter.routing-segments
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/btools.routingapp/brouter/segments4"
+        - "{InternalStorage}/brouter/segments4"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: BRouter 路網資料（segments4）
+        purpose: 存放 BRouter 離線規劃路線所需的分區路網資料，由 OpenStreetMap 開放地圖資料產生，檔案可能相當大。
+        if_deleted: 對應地區無法再離線規劃路線，需要重新下載該區資料；同資料夾內若有修改過的儲存設定檔，也需要重新設定。
+        advice: 副檔名為 rd5 的檔案各自涵蓋一塊地區，只有下載過的地區才能規劃路線。
+      en:
+        name: BRouter Road Network Data (segments4)
+        purpose: Holds the regional road network data BRouter needs for offline route planning. It is generated from the open map data of OpenStreetMap, and the files can be quite large.
+        if_deleted: Routes can no longer be planned offline for the affected regions until the data is downloaded again. A storage settings file edited by the user in this folder would also have to be set up again.
+        advice: Each file ending in rd5 covers one region, and routes can only be planned for regions that have been downloaded.
+    sources:
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/brouter-routing-app/src/main/java/btools/routingapp/DownloadWorker.java#L56-L57"
+        accessed: "2026-12-30"
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/docs/users/download_segments.md#L7-L31"
+        accessed: "2026-12-30"
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/docs/users/android_advanced.md#L7-L29"
+        accessed: "2026-12-30"
+
+  - id: android.brouter.legacy-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/brouter"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: BRouter 舊版資料夾（brouter）
+        purpose: BRouter 在較舊的 Android 版本，或取得儲存空間權限時使用的資料夾，內容包括路網資料、路線偏好設定檔與交換檔案。
+        if_deleted: 尚未搬到新位置的設定檔與禁行區檔案可能無法找回，路網資料則需要重新下載。
+        advice: 新版程式在 Android 10 以上會要求改用專屬媒體資料夾，並搬移這裡的內容。
+      en:
+        name: BRouter Legacy Folder (brouter)
+        purpose: The folder BRouter uses on older Android versions, or when it has storage permission. It holds road network data, routing profiles, and exchanged files.
+        if_deleted: Profiles and no-go area files that have not been moved to the new location may not be recoverable, and road network data must be downloaded again.
+        advice: On Android 10 and later, newer versions ask to switch to the app media folder and move the contents from here.
+    sources:
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/brouter-routing-app/src/main/java/btools/routingapp/BRouterActivity.java#L633-L659"
+        accessed: "2026-12-30"
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/brouter-routing-app/src/main/java/btools/routingapp/BRouterView.java#L107-L127"
+        accessed: "2026-12-30"
+      - url: "https://github.com/abrensch/brouter/blob/a53f122809b0db9ed0fae0487c1b4219b4f1886c/docs/users/android_advanced.md#L7-L29"
+        accessed: "2026-12-30"
+
+  - id: android.cgeo.shared-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/cgeo"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: c:geo 共享資料夾（cgeo）
+        purpose: 尋寶（Geocaching）程式 c:geo 預設的共享資料夾，底下分別存放備份、GPX 路線檔、田野筆記、離線地圖與路網資料。
+        if_deleted: 備份、匯出的路線與筆記會一起遺失，沒有其他副本的內容可能無法找回；離線地圖需要重新下載。
+        advice: 程式允許把各類資料改存到其他資料夾，因此實際位置以程式內的設定為準。
+      en:
+        name: c:geo Shared Folder (cgeo)
+        purpose: The default shared folder of c:geo, a geocaching app. Subfolders hold backups, GPX route files, field notes, offline maps, and road network data.
+        if_deleted: Backups, exported routes, and notes would be lost together and may not be recoverable without another copy. Offline maps must be downloaded again.
+        advice: The app lets each kind of data be stored in another folder, so the settings in the app show the actual location.
+    sources:
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/PersistableFolder.java#L27-L55"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/Folder.java#L64-L67"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/build.gradle#L53"
+        accessed: "2026-12-30"
+
+  - id: android.cgeo.backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/cgeo/backup"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: c:geo 備份（backup）
+        purpose: 存放 c:geo 的手動與自動備份，用來還原已儲存的寶藏清單與相關資料。
+        if_deleted: 無法再用這些備份還原；若程式內的資料也已遺失，內容可能無法找回。
+        advice: 自動備份放在其中的 auto 子資料夾。換手機或重裝程式時會用到這裡的檔案。
+      en:
+        name: c:geo Backups (backup)
+        purpose: Holds manual and automatic c:geo backups, used to restore stored geocache lists and related data.
+        if_deleted: These backups can no longer be used for restoring, and the contents may not be recoverable if the data in the app is also gone.
+        advice: Automatic backups are kept in the auto subfolder. These files are needed when changing phones or reinstalling the app.
+    sources:
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/PersistableFolder.java#L44-L45"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/utils/BackupUtils.java#L80-L81"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/utils/BackupUtils.java#L752"
+        accessed: "2026-12-30"
+
+  - id: android.cgeo.gpx
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/cgeo/gpx"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: c:geo 路線與寶藏匯出檔（gpx）
+        purpose: c:geo 匯出寶藏清單、自訂路線與行走軌跡時預設使用的資料夾。GPX 是地圖程式之間通用的座標與路線檔案格式。
+        if_deleted: 匯出的軌跡與路線檔會消失，沒有其他副本時可能無法找回。
+        advice: 使用者自行放入、準備匯入程式的 GPX 檔也可能在這裡。
+      en:
+        name: c:geo Route and Geocache Exports (gpx)
+        purpose: The default folder c:geo uses when exporting geocache lists, individual routes, and track history. GPX is a file format for coordinates and routes shared by many map apps.
+        if_deleted: Exported tracks and routes would be lost and may not be recoverable without another copy.
+        advice: GPX files placed here by the user for import may also be present.
+    sources:
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/PersistableFolder.java#L42-L43"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/export/GpxExportTask.java#L122"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/export/TrailHistoryExportTask.java#L158"
+        accessed: "2026-12-30"
+
+  - id: android.cgeo.field-notes
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/cgeo/field-notes"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: c:geo 田野筆記（field-notes）
+        purpose: 存放 c:geo 匯出的田野筆記，也就是在戶外記下的尋寶結果，可再上傳到尋寶網站。
+        if_deleted: 匯出的筆記檔會消失；尚未上傳且沒有其他副本的紀錄可能無法找回。
+        advice: 已成功上傳的紀錄另外保存在對應的尋寶網站。
+      en:
+        name: c:geo Field Notes (field-notes)
+        purpose: Holds field notes exported by c:geo, which are geocaching results recorded outdoors that can later be uploaded to a geocaching site.
+        if_deleted: The exported note files would be lost. Records that were not uploaded and have no other copy may not be recoverable.
+        advice: Records that were uploaded successfully are kept separately by the geocaching site.
+    sources:
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/PersistableFolder.java#L46-L47"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/export/FieldNoteExportTask.java#L150-L165"
+        accessed: "2026-12-30"
+
+  - id: android.cgeo.offline-maps
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/cgeo/maps"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: c:geo 離線地圖（maps）
+        purpose: c:geo 尋找離線地圖的預設資料夾，程式下載的地圖也放在這裡，另可包含使用者加入的地圖佈景主題與地形陰影資料。
+        if_deleted: 離線地圖需要重新下載後才能使用；自行加入的地圖或佈景主題若沒有副本，需要重新準備。
+        advice: 地圖檔可能占用較多空間。
+      en:
+        name: c:geo Offline Maps (maps)
+        purpose: The default folder where c:geo looks for offline maps and saves the maps it downloads. It can also contain map themes added by the user and terrain shading data.
+        if_deleted: Offline maps must be downloaded again before use. Maps or themes added by the user would have to be prepared again if there is no other copy.
+        advice: Map files can take up considerable space.
+    sources:
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/PersistableFolder.java#L30-L37"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/downloader/DownloaderUtils.java#L505-L518"
+        accessed: "2026-12-30"
+
+  - id: android.cgeo.routing-tiles
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/cgeo/routing/segments4"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: c:geo 路網資料（segments4）
+        purpose: c:geo 內建路線規劃功能使用的分區路網資料，由程式依需要的地區下載。
+        if_deleted: 對應地區暫時無法規劃沿路行走的路線，需要重新下載該區資料。
+        advice: 資料格式與路線規劃程式 BRouter 相同，副檔名為 rd5。
+      en:
+        name: c:geo Road Network Data (segments4)
+        purpose: Regional road network data used by the route planner built into c:geo, downloaded by the app for the regions needed.
+        if_deleted: Routes that follow roads cannot be planned for the affected regions until the data is downloaded again.
+        advice: The data format is the same as that of the route planner BRouter, with files ending in rd5.
+    sources:
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/PersistableFolder.java#L50-L53"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/downloader/BRouterTileDownloader.java#L36-L40"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/maps/routing/Routing.java#L370-L379"
+        accessed: "2026-12-30"
+
+  - id: android.cgeo.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/cgeo.geocaching"
+        - "{InternalStorage}/Android/data/cgeo.geocaching/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: c:geo 專屬資料
+        purpose: c:geo 的專屬資料夾，存放寶藏說明圖片與尚未送出的紀錄照片；若使用者設定把資料庫放在外部空間，寶藏清單的資料庫也會在這裡。
+        if_deleted: 尚未送出的紀錄照片與放在這裡的資料庫可能無法找回，寶藏圖片則需要重新載入。
+        advice: 解除安裝程式時，Android 會一併移除這個專屬資料夾，需要保留的內容應先另存。
+      en:
+        name: c:geo App Data
+        purpose: The app-specific folder of c:geo. It holds geocache description images and photos for logs that have not been sent. If the user chose to keep the database on external storage, the geocache list database is also here.
+        if_deleted: Photos for unsent logs and a database kept here may not be recoverable, and geocache images have to be loaded again.
+        advice: Android also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/LocalStorage.java#L99-L122"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/LocalStorage.java#L171-L209"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/DataStore.java#L1146"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/build.gradle#L53"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.cgeo.geocache-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/cgeo.geocaching/files/GeocacheData"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: c:geo 寶藏圖片與紀錄照片（GeocacheData）
+        purpose: 依寶藏編號分類的資料夾，存放寶藏說明圖片，以及使用者附在尚未送出紀錄中的照片副本。
+        if_deleted: 附在未送出紀錄中的照片可能無法找回；寶藏說明圖片則需要連線重新取得。
+        advice: 照片放在各寶藏資料夾內的 OfflineLogImages 子資料夾。
+      en:
+        name: c:geo Geocache Images and Log Photos (GeocacheData)
+        purpose: Folders sorted by geocache code. They hold geocache description images and copies of photos the user attached to logs that have not been sent.
+        if_deleted: Photos attached to unsent logs may not be recoverable, while description images have to be fetched online again.
+        advice: The photos are in the OfflineLogImages subfolder of each geocache folder.
+    sources:
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/LocalStorage.java#L186-L209"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/LocalStorage.java#L360-L362"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/utils/ImageUtils.java#L802-L823"
+        accessed: "2026-12-30"
+
+  - id: android.cgeo.background-maps
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/cgeo.geocaching"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: c:geo 背景地圖
+        purpose: c:geo 存放世界概覽背景地圖的專屬媒體資料夾，地圖可由程式內的下載功能取得。
+        if_deleted: 背景地圖會消失，需要重新下載；自行放入的檔案若沒有副本，需要重新準備。
+        advice: 一般離線地圖預設放在另一個名為 cgeo 的共享資料夾。
+      en:
+        name: c:geo Background Maps
+        purpose: The app media folder where c:geo keeps world overview background maps, which can be obtained with the download feature in the app.
+        if_deleted: Background maps would be lost and must be downloaded again. Files placed here by the user would have to be prepared again if there is no other copy.
+        advice: Regular offline maps are kept by default in a separate shared folder named cgeo.
+    sources:
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/storage/PersistableFolder.java#L38-L39"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/src/main/java/cgeo/geocaching/downloader/MapDownloaderOpenAndroMapsBackgroundMaps.java#L18-L30"
+        accessed: "2026-12-30"
+      - url: "https://github.com/cgeo/cgeo/blob/5a14b20f1771f77748b48f416284c77570dce7a5/main/build.gradle#L53"
+        accessed: "2026-12-30"
+
+  - id: android.aat.data-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/aat_data"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AAT 運動軌跡資料（aat_data）
+        purpose: 戶外活動記錄程式 AAT Activity Tracker 偏好的資料夾，存放記錄的運動軌跡、正在記錄的活動、疊加路線與地點搜尋結果。
+        if_deleted: 運動軌跡與自訂路線會消失，沒有其他副本時可能無法找回。
+        advice: 名稱為 activity 加上數字的子資料夾就是各類活動的軌跡。
+      en:
+        name: AAT Activity Tracks (aat_data)
+        purpose: The preferred folder of AAT Activity Tracker, an outdoor activity recorder. It holds recorded tracks, the activity being recorded, overlay routes, and place search results.
+        if_deleted: Activity tracks and custom routes would be lost and may not be recoverable without another copy.
+        advice: Subfolders named activity followed by a number contain the tracks for each activity type.
+    sources:
+      - url: "https://github.com/bailuk/AAT/blob/54476170c4c5510a7ed7eecb6f104b1a98da39a2/doc/manual.md#L60-L81"
+        accessed: "2026-12-30"
+      - url: "https://github.com/bailuk/AAT/blob/54476170c4c5510a7ed7eecb6f104b1a98da39a2/aat-android/src/main/kotlin/ch/bailu/aat/preferences/system/AndroidSolidDataDirectory.kt#L13-L47"
+        accessed: "2026-12-30"
+      - url: "https://github.com/bailuk/AAT/blob/54476170c4c5510a7ed7eecb6f104b1a98da39a2/aat-lib/src/main/java/ch/bailu/aat_lib/util/fs/AppDirectory.kt#L16-L49"
+        accessed: "2026-12-30"
+
+  - id: android.aat.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/ch.bailu.aat"
+        - "{InternalStorage}/Android/data/ch.bailu.aat/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AAT 專屬資料
+        purpose: AAT Activity Tracker 未取得完整儲存權限時使用的專屬資料夾，運動軌跡、疊加路線與搜尋結果都可能存放在這裡。
+        if_deleted: 運動軌跡與自訂路線會消失，沒有其他副本時可能無法找回。
+        advice: 解除安裝程式時，Android 會一併移除這個專屬資料夾，需要保留的內容應先另存。
+      en:
+        name: AAT App Data
+        purpose: The app-specific folder AAT Activity Tracker uses when it does not have full storage permission. Activity tracks, overlay routes, and search results may all be stored here.
+        if_deleted: Activity tracks and custom routes would be lost and may not be recoverable without another copy.
+        advice: Android also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/bailuk/AAT/blob/54476170c4c5510a7ed7eecb6f104b1a98da39a2/doc/manual.md#L60-L81"
+        accessed: "2026-12-30"
+      - url: "https://github.com/bailuk/AAT/blob/54476170c4c5510a7ed7eecb6f104b1a98da39a2/aat-android/src/main/kotlin/ch/bailu/aat/preferences/system/AndroidSolidDataDirectory.kt#L28-L37"
+        accessed: "2026-12-30"
+      - url: "https://github.com/bailuk/AAT/blob/54476170c4c5510a7ed7eecb6f104b1a98da39a2/gradle.properties#L17"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.aat.elevation-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/aat_data/dem3"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: AAT 地形高度資料（dem3）
+        purpose: AAT Activity Tracker 暫存的數值高程資料，也就是各地的地形高度，用來計算海拔與顯示地形陰影。
+        if_deleted: 海拔計算與地形陰影會缺少資料，需要重新下載。
+        advice: 這裡存放公開的地形資料，運動軌跡則在同層的其他資料夾。
+      en:
+        name: AAT Elevation Data (dem3)
+        purpose: Digital elevation data cached by AAT Activity Tracker, meaning terrain heights for each area. It is used to work out altitude and draw terrain shading.
+        if_deleted: Altitude calculation and terrain shading would lack data until it is downloaded again.
+        advice: This folder holds public terrain data, while activity tracks are in other folders at the same level.
+    sources:
+      - url: "https://github.com/bailuk/AAT/blob/54476170c4c5510a7ed7eecb6f104b1a98da39a2/doc/manual.md#L80"
+        accessed: "2026-12-30"
+      - url: "https://github.com/bailuk/AAT/blob/54476170c4c5510a7ed7eecb6f104b1a98da39a2/README.md#L69-L73"
+        accessed: "2026-12-30"
+      - url: "https://github.com/bailuk/AAT/blob/54476170c4c5510a7ed7eecb6f104b1a98da39a2/aat-android/src/main/kotlin/ch/bailu/aat/preferences/map/AndroidSolidDem3Directory.kt#L13-L47"
+        accessed: "2026-12-30"
+
+  - id: android.gadgetbridge.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/nodomain.freeyourgadget.gadgetbridge"
+        - "{InternalStorage}/Android/data/nodomain.freeyourgadget.gadgetbridge/files"
+        - "{InternalStorage}/Android/data/nodomain.freeyourgadget.gadgetbridge.nightly"
+        - "{InternalStorage}/Android/data/nodomain.freeyourgadget.gadgetbridge.nightly/files"
+        - "{InternalStorage}/Android/data/com.espruino.gadgetbridge.banglejs"
+        - "{InternalStorage}/Android/data/com.espruino.gadgetbridge.banglejs/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Gadgetbridge 穿戴裝置資料
+        purpose: 穿戴裝置管理程式 Gadgetbridge 的專屬資料夾，存放匯出的健康與活動資料庫、程式設定、GPX 路線，以及從手錶或手環取得的檔案。
+        if_deleted: 匯出的資料庫、設定與路線檔會消失；若手錶上也沒有原始資料，內容可能無法找回。
+        advice: 以裝置位址命名的子資料夾存放該裝置的檔案。解除安裝程式時，Android 會一併移除這個專屬資料夾，需要保留的內容應先另存。
+      en:
+        name: Gadgetbridge Wearable Data
+        purpose: The app-specific folder of Gadgetbridge, an app that manages wearable devices. It holds exported health and activity databases, app settings, GPX routes, and files fetched from watches or bands.
+        if_deleted: Exported databases, settings, and route files would be lost, and may not be recoverable if the watch no longer has the original data.
+        advice: Subfolders named after a device address hold the files of that device. Android also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://codeberg.org/Freeyourgadget/Gadgetbridge/src/commit/193ef78a84969a67674ba1c85e21d26403966f91/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/util/FileUtils.java#L67-L74"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/Freeyourgadget/Gadgetbridge/src/commit/193ef78a84969a67674ba1c85e21d26403966f91/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/util/FileUtils.java#L201-L215"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/Freeyourgadget/Gadgetbridge/src/commit/193ef78a84969a67674ba1c85e21d26403966f91/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/activities/DataManagementActivity.java#L168-L262"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/Freeyourgadget/Gadgetbridge/src/commit/193ef78a84969a67674ba1c85e21d26403966f91/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/devices/AbstractDeviceCoordinator.java#L669-L677"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/Freeyourgadget/Gadgetbridge/src/commit/193ef78a84969a67674ba1c85e21d26403966f91/app/build.gradle.kts#L79"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.gadgetbridge.gpx
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/nodomain.freeyourgadget.gadgetbridge/files/gpx"
+        - "{InternalStorage}/Android/data/nodomain.freeyourgadget.gadgetbridge.nightly/files/gpx"
+        - "{InternalStorage}/Android/data/com.espruino.gadgetbridge.banglejs/files/gpx"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Gadgetbridge 路線檔（gpx）
+        purpose: 存放 Gadgetbridge 收到的 GPX 路線檔，包括使用者從其他程式傳入的路線，以及由 OpenTracks 運動記錄程式傳來後儲存的軌跡。
+        if_deleted: 這些路線與軌跡檔會消失，沒有其他副本時可能無法找回。
+        advice: GPX 是地圖與運動程式通用的路線檔案格式。
+      en:
+        name: Gadgetbridge Route Files (gpx)
+        purpose: Holds GPX route files received by Gadgetbridge, including routes the user sent from other apps and tracks saved from the activity recorder OpenTracks.
+        if_deleted: These route and track files would be lost and may not be recoverable without another copy.
+        advice: GPX is a route file format shared by map and fitness apps.
+    sources:
+      - url: "https://codeberg.org/Freeyourgadget/Gadgetbridge/src/commit/193ef78a84969a67674ba1c85e21d26403966f91/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/activities/GpxReceiverActivity.java#L119-L134"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/Freeyourgadget/Gadgetbridge/src/commit/193ef78a84969a67674ba1c85e21d26403966f91/app/src/main/java/nodomain/freeyourgadget/gadgetbridge/externalevents/opentracks/OpenTracksController.java#L205-L212"
+        accessed: "2026-12-30"
+      - url: "https://codeberg.org/Freeyourgadget/Gadgetbridge/src/commit/193ef78a84969a67674ba1c85e21d26403966f91/app/build.gradle.kts#L79"
+        accessed: "2026-12-30"
+
+  - id: android.loop-habit-tracker.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.isoron.uhabits"
+        - "{InternalStorage}/Android/data/org.isoron.uhabits/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Loop 習慣追蹤器資料
+        purpose: 習慣記錄程式 Loop Habit Tracker 的專屬資料夾，存放習慣紀錄的備份、匯出的表格檔與錯誤報告記錄檔。
+        if_deleted: 存放在這裡的備份與匯出檔會消失，之後可能無法用來還原習慣紀錄。
+        advice: 程式平時使用的主資料庫放在內部私有空間。解除安裝程式時，Android 會一併移除這個專屬資料夾，需要保留的內容應先另存。
+      en:
+        name: Loop Habit Tracker Data
+        purpose: The app-specific folder of Loop Habit Tracker, a habit recording app. It holds backups of habit records, exported spreadsheet files, and bug report logs.
+        if_deleted: Backups and exports stored here would be lost and may no longer be available for restoring habit records.
+        advice: The main database in daily use is kept in private internal storage. Android also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/iSoron/uhabits/blob/82c1ff287a8ac05321bfa95b61399fa8a2d1da5b/uhabits-android/src/main/java/org/isoron/uhabits/AndroidDirFinder.kt#L29-L36"
+        accessed: "2026-12-30"
+      - url: "https://github.com/iSoron/uhabits/blob/82c1ff287a8ac05321bfa95b61399fa8a2d1da5b/uhabits-android/src/main/java/org/isoron/uhabits/database/AutoBackup.kt#L36-L69"
+        accessed: "2026-12-30"
+      - url: "https://github.com/iSoron/uhabits/blob/82c1ff287a8ac05321bfa95b61399fa8a2d1da5b/uhabits-android/src/main/java/org/isoron/uhabits/activities/HabitsDirFinder.kt#L34"
+        accessed: "2026-12-30"
+      - url: "https://github.com/iSoron/uhabits/blob/82c1ff287a8ac05321bfa95b61399fa8a2d1da5b/uhabits-android/build.gradle.kts#L58"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.loop-habit-tracker.backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.isoron.uhabits/files/Backups"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Loop 習慣追蹤器備份（Backups）
+        purpose: Loop Habit Tracker 未另外指定備份資料夾時，存放自動備份與手動匯出資料庫的位置。
+        if_deleted: 無法再用這些備份還原；若程式內的習慣紀錄也已遺失，內容可能無法找回。
+        advice: 自動備份只保留最近幾份。解除安裝程式時這裡會一併移除，長期保存的備份應另外存放。
+      en:
+        name: Loop Habit Tracker Backups (Backups)
+        purpose: Where Loop Habit Tracker keeps automatic backups and manually exported databases when no other backup folder has been chosen.
+        if_deleted: These backups can no longer be used for restoring, and the contents may not be recoverable if the habit records in the app are also gone.
+        advice: Only the most recent automatic backups are kept. This folder is removed when the app is uninstalled, so long-term backups should be kept elsewhere.
+    sources:
+      - url: "https://github.com/iSoron/uhabits/blob/82c1ff287a8ac05321bfa95b61399fa8a2d1da5b/uhabits-android/src/main/java/org/isoron/uhabits/database/AutoBackup.kt#L36-L69"
+        accessed: "2026-12-30"
+      - url: "https://github.com/iSoron/uhabits/blob/82c1ff287a8ac05321bfa95b61399fa8a2d1da5b/uhabits-android/build.gradle.kts#L58"
+        accessed: "2026-12-30"
+
+  - id: android.my-expenses.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.totschnig.myexpenses"
+        - "{InternalStorage}/Android/data/org.totschnig.myexpenses/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: My Expenses 記帳資料
+        purpose: 記帳程式 My Expenses 的專屬資料夾，未另外指定位置時，備份與匯出檔會存放在這裡，另有收據照片與記錄檔。
+        if_deleted: 備份、匯出檔與收據照片會消失，沒有其他副本時可能無法找回。
+        advice: 程式可在設定中改用其他資料夾存放備份。解除安裝程式時，Android 會一併移除這個專屬資料夾，需要保留的內容應先另存。
+      en:
+        name: My Expenses Data
+        purpose: The app-specific folder of the bookkeeping app My Expenses. Backups and exports are stored here when no other location has been chosen, along with receipt photos and logs.
+        if_deleted: Backups, exports, and receipt photos would be lost and may not be recoverable without another copy.
+        advice: Another folder for backups can be chosen in the settings. Android also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/mtotschnig/MyExpenses/blob/1d5debab88609e28624c01e20b0387952d391687/myExpenses/src/main/java/org/totschnig/myexpenses/util/AppDirHelper.kt#L52-L105"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mtotschnig/MyExpenses/blob/1d5debab88609e28624c01e20b0387952d391687/myExpenses/src/main/java/org/totschnig/myexpenses/util/PictureDirHelper.kt#L113-L130"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mtotschnig/MyExpenses/blob/1d5debab88609e28624c01e20b0387952d391687/myExpenses/src/main/java/org/totschnig/myexpenses/service/AutoBackupWorker.kt#L168-L183"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mtotschnig/MyExpenses/blob/1d5debab88609e28624c01e20b0387952d391687/myExpenses/build.gradle#L34"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.my-expenses.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.totschnig.myexpenses/files/Pictures"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: My Expenses 收據照片（Pictures）
+        purpose: 未啟用程式保護時，My Expenses 存放交易附件照片的位置，例如拍下的收據。
+        if_deleted: 交易紀錄仍在程式內，但對應的收據照片會無法開啟，沒有其他副本時可能無法找回。
+        advice: 啟用密碼或裝置鎖保護後，新照片會改存到內部私有空間。
+      en:
+        name: My Expenses Receipt Photos (Pictures)
+        purpose: Where My Expenses keeps photos attached to transactions, such as pictures of receipts, when app protection is not enabled.
+        if_deleted: Transaction records remain in the app, but the matching receipt photos can no longer be opened and may not be recoverable without another copy.
+        advice: Once password or device lock protection is enabled, new photos are stored in private internal storage instead.
+    sources:
+      - url: "https://github.com/mtotschnig/MyExpenses/blob/1d5debab88609e28624c01e20b0387952d391687/myExpenses/src/main/java/org/totschnig/myexpenses/util/PictureDirHelper.kt#L113-L130"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mtotschnig/MyExpenses/blob/1d5debab88609e28624c01e20b0387952d391687/myExpenses/src/main/java/org/totschnig/myexpenses/util/PictureDirHelper.kt#L52"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mtotschnig/MyExpenses/blob/1d5debab88609e28624c01e20b0387952d391687/myExpenses/build.gradle#L34"
+        accessed: "2026-12-30"
+
+  - id: android.my-expenses.ocr-language-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.totschnig.myexpenses/files/tesseract4"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: false
+      recovery: manual
+    text:
+      zh-TW:
+        name: My Expenses 收據文字辨識資料（tesseract4）
+        purpose: 存放 Tesseract 文字辨識功能的語言資料，讓 My Expenses 能從收據照片讀出文字。資料由程式從 Tesseract 專案下載。
+        if_deleted: 收據掃描暫時無法辨識文字，需要重新下載對應語言的資料。
+        advice: 只有使用 Tesseract 掃描收據功能時才會出現。
+      en:
+        name: My Expenses Receipt Text Recognition Data (tesseract4)
+        purpose: Holds language data for the Tesseract text recognition feature, which lets My Expenses read text from receipt photos. The app downloads it from the Tesseract project.
+        if_deleted: Receipt scanning cannot recognize text until the data for the language is downloaded again.
+        advice: It only appears when the Tesseract receipt scanning feature is used.
+    sources:
+      - url: "https://github.com/mtotschnig/MyExpenses/blob/1d5debab88609e28624c01e20b0387952d391687/tesseract/src/main/java/org/totschnig/tesseract/Engine.kt#L98-L143"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mtotschnig/MyExpenses/blob/1d5debab88609e28624c01e20b0387952d391687/tesseract/src/main/java/org/totschnig/tesseract/Engine.kt#L34"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mtotschnig/MyExpenses/blob/1d5debab88609e28624c01e20b0387952d391687/myExpenses/build.gradle#L34"
+        accessed: "2026-12-30"
+
+  - id: android.my-expenses.attachment-archive
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Documents/MyExpenses.Attachments.Archive"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: My Expenses 封存附件（MyExpenses.Attachments.Archive）
+        purpose: My Expenses 整理不再對應任何交易的附件時，將照片等檔案封存到文件資料夾的位置。
+        if_deleted: 封存的收據照片與附件會消失，沒有其他副本時可能無法找回。
+        advice: 這裡位於公用文件資料夾，不屬於程式的專屬資料夾。
+      en:
+        name: My Expenses Archived Attachments (MyExpenses.Attachments.Archive)
+        purpose: Where My Expenses archives photos and other attachments that no longer belong to any transaction, inside the Documents folder.
+        if_deleted: Archived receipt photos and attachments would be lost and may not be recoverable without another copy.
+        advice: This is in the public Documents folder, not in the app-specific folder.
+    sources:
+      - url: "https://github.com/mtotschnig/MyExpenses/blob/1d5debab88609e28624c01e20b0387952d391687/myExpenses/src/main/java/org/totschnig/myexpenses/viewmodel/StaleImagesViewModel.kt#L31-L48"
+        accessed: "2026-12-30"
+
+  - id: android.gnucash.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.gnucash.android"
+        - "{InternalStorage}/Android/data/org.gnucash.android/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GnuCash 記帳備份與匯出
+        purpose: GnuCash Android 版的專屬資料夾，每本帳簿各有一個子資料夾，分別存放備份（backups）與匯出檔（exports）。
+        if_deleted: 帳簿的備份與匯出檔會消失，沒有其他副本時可能無法用來還原帳目。
+        advice: 子資料夾名稱是帳簿的識別碼，不是帳簿名稱。解除安裝程式時，Android 會一併移除這個專屬資料夾，需要保留的內容應先另存。
+      en:
+        name: GnuCash Backups and Exports
+        purpose: The app-specific folder of GnuCash for Android. Each account book has its own subfolder for backups (backups) and exported files (exports).
+        if_deleted: Backups and exports of the account books would be lost and may not be available for restoring records without another copy.
+        advice: Subfolders are named after the identifier of the book, not its title. Android also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/codinguser/gnucash-android/blob/2ad44adf6dd846aabf8883d41be3719b723bf4f1/app/src/main/java/org/gnucash/android/util/BackupManager.java#L145-L161"
+        accessed: "2026-12-30"
+      - url: "https://github.com/codinguser/gnucash-android/blob/2ad44adf6dd846aabf8883d41be3719b723bf4f1/app/src/main/java/org/gnucash/android/export/Exporter.java#L69-L72"
+        accessed: "2026-12-30"
+      - url: "https://github.com/codinguser/gnucash-android/blob/2ad44adf6dd846aabf8883d41be3719b723bf4f1/app/src/main/java/org/gnucash/android/export/Exporter.java#L229-L241"
+        accessed: "2026-12-30"
+      - url: "https://github.com/codinguser/gnucash-android/blob/2ad44adf6dd846aabf8883d41be3719b723bf4f1/app/build.gradle#L26"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.gnucash.legacy-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/org.gnucash.android"
+        - "{InternalStorage}/gnucash"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GnuCash 舊版備份與匯出
+        purpose: GnuCash Android 舊版在共享儲存空間使用的資料夾，存放帳簿備份與匯出檔。更早的版本使用名為 gnucash 的資料夾。
+        if_deleted: 尚未移到新位置的帳簿備份與匯出檔可能無法找回。
+        advice: 名稱為 gnucash 的資料夾也可能由使用者自行建立，用來存放電腦版的帳簿檔。
+      en:
+        name: GnuCash Legacy Backups and Exports
+        purpose: Folders used in shared storage by older versions of GnuCash for Android for account book backups and exports. The earliest versions used a folder named gnucash.
+        if_deleted: Book backups and exports that have not been moved to the new location may not be recoverable.
+        advice: A folder named gnucash may also have been created by the user to hold account books from the desktop version.
+    sources:
+      - url: "https://github.com/codinguser/gnucash-android/blob/2ad44adf6dd846aabf8883d41be3719b723bf4f1/app/src/main/java/org/gnucash/android/export/Exporter.java#L62-L67"
+        accessed: "2026-12-30"
+      - url: "https://github.com/codinguser/gnucash-android/blob/2ad44adf6dd846aabf8883d41be3719b723bf4f1/app/src/main/java/org/gnucash/android/db/MigrationHelper.java#L190-L233"
+        accessed: "2026-12-30"
+      - url: "https://github.com/codinguser/gnucash-android/blob/2ad44adf6dd846aabf8883d41be3719b723bf4f1/app/build.gradle#L26"
+        accessed: "2026-12-30"
+
+  - id: android.moneywallet.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.oriondev.moneywallet"
+        - "{InternalStorage}/Android/data/com.oriondev.moneywallet/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MoneyWallet 記帳資料
+        purpose: 記帳程式 MoneyWallet 的專屬資料夾，主要存放交易附件，製作或還原備份時也會在這裡建立暫存檔。
+        if_deleted: 交易附件會消失，沒有備份時可能無法找回。
+        advice: 使用者選定位置的備份檔不在這裡。解除安裝程式時，Android 會一併移除這個專屬資料夾，需要保留的內容應先另存。
+      en:
+        name: MoneyWallet Data
+        purpose: The app-specific folder of the bookkeeping app MoneyWallet. It mainly holds transaction attachments, and temporary files are created here while making or restoring backups.
+        if_deleted: Transaction attachments would be lost and may not be recoverable without a backup.
+        advice: Backup files saved to a location chosen by the user are not here. Android also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/AndreAle94/moneywallet/blob/071be04b63359f061138ae57af15a4d0d04d3627/app/src/main/java/com/oriondev/moneywallet/service/BackupHandlerIntentService.java#L211-L264"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AndreAle94/moneywallet/blob/071be04b63359f061138ae57af15a4d0d04d3627/app/src/main/java/com/oriondev/moneywallet/service/AttachmentHandlerIntentService.java#L84-L92"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AndreAle94/moneywallet/blob/071be04b63359f061138ae57af15a4d0d04d3627/app/build.gradle#L25"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.moneywallet.attachments
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.oriondev.moneywallet/files/attachments"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MoneyWallet 交易附件（attachments）
+        purpose: 存放使用者加到 MoneyWallet 交易中的附件，例如收據照片或文件的副本。
+        if_deleted: 交易仍會保留，但附件會無法開啟；沒有備份或原始檔時可能無法找回。
+        advice: 程式製作備份時會把這裡的附件一起納入。
+      en:
+        name: MoneyWallet Transaction Attachments (attachments)
+        purpose: Holds copies of files the user attached to MoneyWallet transactions, such as receipt photos or documents.
+        if_deleted: Transactions remain, but their attachments can no longer be opened and may not be recoverable without a backup or the original files.
+        advice: The app includes these attachments when it creates a backup.
+    sources:
+      - url: "https://github.com/AndreAle94/moneywallet/blob/071be04b63359f061138ae57af15a4d0d04d3627/app/src/main/java/com/oriondev/moneywallet/service/AttachmentHandlerIntentService.java#L84-L105"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AndreAle94/moneywallet/blob/071be04b63359f061138ae57af15a4d0d04d3627/app/src/main/java/com/oriondev/moneywallet/model/Attachment.java#L158-L163"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AndreAle94/moneywallet/blob/071be04b63359f061138ae57af15a4d0d04d3627/app/src/main/java/com/oriondev/moneywallet/service/BackupHandlerIntentService.java#L245-L264"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AndreAle94/moneywallet/blob/071be04b63359f061138ae57af15a4d0d04d3627/app/build.gradle#L25"
+        accessed: "2026-12-30"
+
+  - id: android.grocy.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/xyz.zedler.patrick.grocy/files/Pictures"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Grocy 拍攝照片（Pictures）
+        purpose: 家庭庫存管理程式 Grocy Android 拍攝商品或食譜照片時建立影像檔的位置，照片會再縮小並上傳到使用者的 Grocy 伺服器。
+        if_deleted: 尚未上傳的照片可能會消失；已上傳的照片另外保存在伺服器上。
+        advice: 庫存、食譜等主要資料由 Grocy 伺服器保存。
+      en:
+        name: Grocy Captured Photos (Pictures)
+        purpose: Where Grocy Android, a household inventory app, creates image files when photos of products or recipes are taken. The photos are then scaled down and uploaded to the Grocy server of the user.
+        if_deleted: Photos that have not been uploaded may be lost. Uploaded photos are kept separately on the server.
+        advice: Main data such as inventory and recipes is kept by the Grocy server.
+    sources:
+      - url: "https://github.com/patzly/grocy-android/blob/15ff9b5440e495f1096e7cde788631c0f33f2592/app/src/main/java/xyz/zedler/patrick/grocy/viewmodel/RecipeEditViewModel.java#L365-L380"
+        accessed: "2026-12-30"
+      - url: "https://github.com/patzly/grocy-android/blob/15ff9b5440e495f1096e7cde788631c0f33f2592/app/src/main/java/xyz/zedler/patrick/grocy/viewmodel/MasterProductCatOptionalViewModel.java#L212-L217"
+        accessed: "2026-12-30"
+      - url: "https://github.com/patzly/grocy-android/blob/15ff9b5440e495f1096e7cde788631c0f33f2592/app/build.gradle#L31"
+        accessed: "2026-12-30"
+
+  - id: android.meshtastic.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Pictures/Meshtastic"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Meshtastic 畫面照片（Pictures/Meshtastic）
+        purpose: 無線電網狀通訊程式 Meshtastic 儲存照片的位置，內容是使用者在擴增實境（把節點標示疊在相機畫面上）等檢視中拍下的畫面。
+        if_deleted: 拍下的照片會從手機消失，沒有其他副本時可能無法找回。
+        advice: 在 Android 10 以上才會使用這個位置，照片也會出現在相簿程式中。
+      en:
+        name: Meshtastic View Photos (Pictures/Meshtastic)
+        purpose: Where the radio mesh messaging app Meshtastic saves photos taken by the user in views such as augmented reality, which overlays node markers on the camera image.
+        if_deleted: The photos would be removed from the phone and may not be recoverable without another copy.
+        advice: This location is only used on Android 10 and later, and the photos also appear in gallery apps.
+    sources:
+      - url: "https://github.com/meshtastic/Meshtastic-Android/blob/d196742d650a811087e1d326e68ee9090715528d/core/ui/src@android/org/meshtastic/core/ui/util/PicturesStore.kt#L30-L68"
+        accessed: "2026-12-30"
+      - url: "https://github.com/meshtastic/Meshtastic-Android/blob/d196742d650a811087e1d326e68ee9090715528d/feature/map/src@android/org/meshtastic/feature/map/hud/HudOverlayStill.kt#L140-L155"
+        accessed: "2026-12-30"
+      - url: "https://github.com/meshtastic/Meshtastic-Android/blob/d196742d650a811087e1d326e68ee9090715528d/config.properties#L22"
+        accessed: "2026-12-30"
+
+  - id: android.atak.shared-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/atak"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ATAK 任務地圖資料（atak）
+        purpose: 團隊態勢地圖程式 ATAK 的主要資料夾，存放地圖圖層、附件、匯出檔、連線憑證、工具資料與設定。
+        if_deleted: 標記附件、匯出檔與憑證會消失，沒有其他副本時可能無法找回；地圖資料與設定也需要重新準備。
+        advice: ATAK 的附加元件也可能把資料放在這裡的 tools 子資料夾。
+      en:
+        name: ATAK Map and Mission Data (atak)
+        purpose: The main folder of ATAK, a map app for sharing team situational information. It holds map layers, attachments, exports, connection certificates, tool data, and settings.
+        if_deleted: Marker attachments, exports, and certificates would be lost and may not be recoverable without another copy. Map data and settings would also have to be prepared again.
+        advice: ATAK plugins may also keep data in the tools subfolder here.
+    sources:
+      - url: "https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV/blob/889eee292c43d3d2eafdd1f2fbf378ad5cd89ecc/takkernel/engine/src/main/java/com/atakmap/coremap/filesystem/FileSystemUtils.java#L71-L96"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV/blob/889eee292c43d3d2eafdd1f2fbf378ad5cd89ecc/takkernel/engine/src/main/java/com/atakmap/coremap/filesystem/FileSystemUtils.java#L446-L450"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV/blob/889eee292c43d3d2eafdd1f2fbf378ad5cd89ecc/atak/ATAK/app/src/main/java/com/atakmap/android/data/ClearContentTask.java#L96-L105"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV/blob/889eee292c43d3d2eafdd1f2fbf378ad5cd89ecc/atak/ATAK/app/build.gradle#L234-L251"
+        accessed: "2026-12-30"
+
+  - id: android.atak.attachments
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/atak/attachments"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ATAK 標記附件（attachments）
+        purpose: 存放附加在 ATAK 地圖標記上的照片與檔案，每個標記各有一個子資料夾。
+        if_deleted: 地圖標記上的照片與檔案會無法開啟，沒有其他副本時可能無法找回。
+        advice: 子資料夾名稱是標記的識別碼。
+      en:
+        name: ATAK Marker Attachments (attachments)
+        purpose: Holds photos and files attached to map markers in ATAK, with one subfolder for each marker.
+        if_deleted: Photos and files on map markers can no longer be opened and may not be recoverable without another copy.
+        advice: Subfolders are named after the identifier of the marker.
+    sources:
+      - url: "https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV/blob/889eee292c43d3d2eafdd1f2fbf378ad5cd89ecc/atak/ATAK/app/src/main/java/com/atakmap/android/attachment/AttachFileTask.java#L201-L202"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV/blob/889eee292c43d3d2eafdd1f2fbf378ad5cd89ecc/takkernel/engine/src/main/java/com/atakmap/coremap/filesystem/FileSystemUtils.java#L71"
+        accessed: "2026-12-30"
+
+  - id: android.atak.exports
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/atak/export"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ATAK 匯出檔（export）
+        purpose: ATAK 匯出資料時使用的共用資料夾，例如聊天紀錄、地圖標記或附件的匯出檔。
+        if_deleted: 匯出檔會消失，若程式內的原始資料也已移除，可能無法找回。
+        advice: 使用者匯出時可以選擇其他位置，因此部分檔案可能不在這裡。
+      en:
+        name: ATAK Exports (export)
+        purpose: The common folder ATAK uses for exported data, such as chat history, map markers, or attachments.
+        if_deleted: The exported files would be lost and may not be recoverable if the original data in the app has also been removed.
+        advice: Another location can be chosen during export, so some files may not be here.
+    sources:
+      - url: "https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV/blob/889eee292c43d3d2eafdd1f2fbf378ad5cd89ecc/takkernel/engine/src/main/java/com/atakmap/coremap/filesystem/FileSystemUtils.java#L88-L91"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV/blob/889eee292c43d3d2eafdd1f2fbf378ad5cd89ecc/atak/ATAK/app/src/main/java/com/atakmap/android/importexport/ExportDialog.java#L99-L108"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV/blob/889eee292c43d3d2eafdd1f2fbf378ad5cd89ecc/atak/ATAK/app/src/main/java/com/atakmap/android/chat/ChatPrefsFragment.java#L86"
+        accessed: "2026-12-30"
+
+  - id: android.atak.certificates
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/atak/cert"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ATAK 連線憑證（cert）
+        purpose: 存放匯入 ATAK 的憑證檔，也就是連線到團隊伺服器時用來證明身分的檔案。
+        if_deleted: 憑證檔若沒有其他副本，日後重新設定伺服器連線時可能需要向管理者重新取得。
+        advice: 憑證屬於敏感資料，副檔名通常為 p12，不宜交給他人。
+      en:
+        name: ATAK Connection Certificates (cert)
+        purpose: Holds certificate files imported into ATAK, which prove the identity of the user when connecting to a team server.
+        if_deleted: Without another copy, a certificate may have to be requested again from the administrator when the server connection is next set up.
+        advice: Certificates are sensitive, usually end in p12, and should not be given to others.
+    sources:
+      - url: "https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV/blob/889eee292c43d3d2eafdd1f2fbf378ad5cd89ecc/atak/ATAK/app/src/main/java/com/atakmap/android/importfiles/sort/ImportCertSort.java#L44-L55"
+        accessed: "2026-12-30"
+      - url: "https://github.com/deptofdefense/AndroidTacticalAssaultKit-CIV/blob/889eee292c43d3d2eafdd1f2fbf378ad5cd89ecc/takkernel/engine/src/main/java/com/atakmap/coremap/filesystem/FileSystemUtils.java#L71"
+        accessed: "2026-12-30"
+
+  - id: android.qfield.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/ch.opengis.qfield"
+        - "{InternalStorage}/Android/data/ch.opengis.qfield/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: QField 野外調查資料
+        purpose: 野外測繪程式 QField 的專屬資料夾，存放匯入與新建的地圖專案、資料集，以及底圖、字型與附加元件。
+        if_deleted: 尚未匯出或同步的調查成果可能無法找回，專案與底圖也需要重新準備。
+        advice: 解除安裝程式時，Android 會一併移除這個專屬資料夾，需要保留的內容應先另存。
+      en:
+        name: QField Survey Data
+        purpose: The app-specific folder of the field mapping app QField. It holds imported and newly created map projects, datasets, base maps, fonts, and plugins.
+        if_deleted: Survey results that have not been exported or synchronized may not be recoverable, and projects and base maps would have to be prepared again.
+        advice: Android also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/opengisch/QField/blob/ee9c0a364ab69cf28c52b4fb0e7c1f48f58151cb/platform/android/src/ch/opengis/qfield/QFieldActivity.java#L481-L501"
+        accessed: "2026-12-30"
+      - url: "https://github.com/opengisch/QField/blob/ee9c0a364ab69cf28c52b4fb0e7c1f48f58151cb/platform/android/src/ch/opengis/qfield/QFieldActivity.java#L1373-L1381"
+        accessed: "2026-12-30"
+      - url: "https://github.com/opengisch/QField/blob/ee9c0a364ab69cf28c52b4fb0e7c1f48f58151cb/CMakeLists.txt#L17"
+        accessed: "2026-12-30"
+      - url: "https://github.com/opengisch/QField/blob/ee9c0a364ab69cf28c52b4fb0e7c1f48f58151cb/platform/android/AndroidManifest.xml.in#L2"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.qfield.projects
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/ch.opengis.qfield/files/Imported Projects"
+        - "{InternalStorage}/Android/data/ch.opengis.qfield/files/Created Projects"
+        - "{InternalStorage}/Android/data/ch.opengis.qfield/files/Imported Datasets"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: QField 調查專案與資料集
+        purpose: 存放使用者匯入 QField 的專案（Imported Projects）與資料集（Imported Datasets），以及在手機上新建的專案（Created Projects）。
+        if_deleted: 在手機上新增或修改的測量點、照片與屬性資料會消失，沒有匯出時可能無法找回。
+        advice: 電腦上的原始專案是另一份副本，不會自動包含在手機上所做的修改。
+      en:
+        name: QField Survey Projects and Datasets
+        purpose: Holds projects (Imported Projects) and datasets (Imported Datasets) the user imported into QField, and projects created on the phone (Created Projects).
+        if_deleted: Survey points, photos, and attributes added or changed on the phone would be lost and may not be recoverable if they were not exported.
+        advice: The original project on a computer is a separate copy and does not automatically include changes made on the phone.
+    sources:
+      - url: "https://github.com/opengisch/QField/blob/ee9c0a364ab69cf28c52b4fb0e7c1f48f58151cb/platform/android/src/ch/opengis/qfield/QFieldActivity.java#L481-L488"
+        accessed: "2026-12-30"
+      - url: "https://github.com/opengisch/QField/blob/ee9c0a364ab69cf28c52b4fb0e7c1f48f58151cb/platform/android/src/ch/opengis/qfield/QFieldActivity.java#L273-L281"
+        accessed: "2026-12-30"
+      - url: "https://github.com/opengisch/QField/blob/ee9c0a364ab69cf28c52b4fb0e7c1f48f58151cb/CMakeLists.txt#L17"
+        accessed: "2026-12-30"
+
+  - id: android.qfield.resources
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/QField"
+        - "{InternalStorage}/Android/data/ch.opengis.qfield/files/QField"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: QField 共用資源（QField）
+        purpose: QField 尋找底圖（basemaps）、字型（fonts）、座標轉換資料（proj）與登入設定（auth）的資料夾，記錄檔也放在這裡。
+        if_deleted: 自行放入的底圖、字型與登入設定若沒有副本，需要重新準備；依賴這些資源的專案可能無法正常顯示。
+        advice: 程式啟動時會建立這些子資料夾，因此裡面可能是空的。
+      en:
+        name: QField Shared Resources (QField)
+        purpose: The folder where QField looks for base maps (basemaps), fonts (fonts), coordinate conversion data (proj), and login settings (auth). Logs are also kept here.
+        if_deleted: Base maps, fonts, and login settings placed here by the user would have to be prepared again if there is no other copy, and projects that rely on them may not display correctly.
+        advice: The app creates these subfolders when it starts, so they may be empty.
+    sources:
+      - url: "https://github.com/opengisch/QField/blob/ee9c0a364ab69cf28c52b4fb0e7c1f48f58151cb/platform/android/src/ch/opengis/qfield/QFieldActivity.java#L490-L517"
+        accessed: "2026-12-30"
+      - url: "https://github.com/opengisch/QField/blob/ee9c0a364ab69cf28c52b4fb0e7c1f48f58151cb/CMakeLists.txt#L17"
+        accessed: "2026-12-30"
+
+  - id: android.odk-collect.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.odk.collect.android"
+        - "{InternalStorage}/Android/data/org.odk.collect.android/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ODK Collect 問卷調查資料
+        purpose: 問卷與資料收集程式 ODK Collect 的專屬資料夾，存放各專案的空白表單、填寫紀錄與離線地圖圖層。
+        if_deleted: 尚未送出的填寫紀錄可能無法找回，表單與地圖圖層則需要重新下載或匯入。
+        advice: 已送出的資料由調查單位的伺服器另外保存。解除安裝程式時，Android 會一併移除這個專屬資料夾，需要保留的內容應先另存。
+      en:
+        name: ODK Collect Survey Data
+        purpose: The app-specific folder of ODK Collect, a form and data collection app. It holds the blank forms, filled records, and offline map layers of each project.
+        if_deleted: Filled records that have not been sent may not be recoverable, and forms and map layers must be downloaded or imported again.
+        advice: Data that has been sent is kept separately by the server of the survey organization. Android also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/getodk/collect/blob/dce0f30d3a327fd599d92fa624cfc2b56748839b/collect_app/src/main/java/org/odk/collect/android/storage/StoragePathProvider.kt#L13-L64"
+        accessed: "2026-12-30"
+      - url: "https://github.com/getodk/collect/blob/dce0f30d3a327fd599d92fa624cfc2b56748839b/collect_app/src/main/java/org/odk/collect/android/storage/StorageSubdirectory.java#L3-L12"
+        accessed: "2026-12-30"
+      - url: "https://github.com/getodk/collect/blob/dce0f30d3a327fd599d92fa624cfc2b56748839b/collect_app/build.gradle#L57"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.odk-collect.projects
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.odk.collect.android/files/projects"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ODK Collect 專案（projects）
+        purpose: 依專案分類存放 ODK Collect 的表單（forms）與填寫紀錄（instances），填寫時附加的照片、錄音等檔案也屬於填寫紀錄。
+        if_deleted: 尚未送出的填寫紀錄與附加檔案可能無法找回，空白表單需要重新取得。
+        advice: 子資料夾以專案識別碼命名，裡面另有一個以專案名稱命名的空白檔方便辨認。
+      en:
+        name: ODK Collect Projects (projects)
+        purpose: Holds ODK Collect forms (forms) and filled records (instances) sorted by project. Photos, recordings, and other files attached while filling in a form belong to the record.
+        if_deleted: Records that have not been sent and their attachments may not be recoverable, and blank forms have to be obtained again.
+        advice: Subfolders are named after the project identifier, and each contains an empty file named after the project to help identify it.
+    sources:
+      - url: "https://github.com/getodk/collect/blob/dce0f30d3a327fd599d92fa624cfc2b56748839b/collect_app/src/main/java/org/odk/collect/android/storage/StoragePathProvider.kt#L21-L64"
+        accessed: "2026-12-30"
+      - url: "https://github.com/getodk/collect/blob/dce0f30d3a327fd599d92fa624cfc2b56748839b/collect_app/src/main/java/org/odk/collect/android/storage/StorageSubdirectory.java#L3-L12"
+        accessed: "2026-12-30"
+      - url: "https://github.com/getodk/collect/blob/dce0f30d3a327fd599d92fa624cfc2b56748839b/README.md#L123-L128"
+        accessed: "2026-12-30"
+      - url: "https://github.com/getodk/collect/blob/dce0f30d3a327fd599d92fa624cfc2b56748839b/collect_app/build.gradle#L57"
+        accessed: "2026-12-30"
+
+  - id: android.odk-collect.shared-layers
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.odk.collect.android/files/layers"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ODK Collect 離線地圖圖層（layers）
+        purpose: 存放 ODK Collect 各專案共用的離線地圖圖層，讓問卷中的地圖題目在沒有網路時也能顯示參考地圖。
+        if_deleted: 離線時可能看不到對應的參考地圖，需要重新匯入圖層檔；自行製作的圖層若沒有副本，需要重新產生。
+        advice: 只屬於單一專案的圖層放在該專案的資料夾內。
+      en:
+        name: ODK Collect Offline Map Layers (layers)
+        purpose: Holds offline map layers shared by all ODK Collect projects, so map questions in a form can show a reference map without a network connection.
+        if_deleted: The matching reference maps may not be visible offline until the layer files are imported again. Self-made layers would have to be generated again if there is no other copy.
+        advice: Layers that belong to a single project are kept in the folder of that project.
+    sources:
+      - url: "https://github.com/getodk/collect/blob/dce0f30d3a327fd599d92fa624cfc2b56748839b/collect_app/src/main/java/org/odk/collect/android/storage/StoragePathProvider.kt#L47-L64"
+        accessed: "2026-12-30"
+      - url: "https://github.com/getodk/collect/blob/dce0f30d3a327fd599d92fa624cfc2b56748839b/collect_app/src/main/java/org/odk/collect/android/storage/StorageSubdirectory.java#L3-L12"
+        accessed: "2026-12-30"
+      - url: "https://github.com/getodk/collect/blob/dce0f30d3a327fd599d92fa624cfc2b56748839b/collect_app/build.gradle#L57"
+        accessed: "2026-12-30"
+
+  - id: android.vespucci.public-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/Vespucci"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vespucci 地圖編輯資料（Download/Vespucci）
+        purpose: OpenStreetMap 開放地圖的編輯程式 Vespucci 自 16.0 版起使用的公開資料夾，存放拍攝的照片、GPX 軌跡、自動儲存的修改、自訂預設標籤與樣式。
+        if_deleted: 照片、軌跡與尚未上傳的修改備份可能無法找回，自訂標籤與樣式也需要重新準備。
+        advice: 已上傳到 OpenStreetMap 的修改另外保存在該網站。
+      en:
+        name: Vespucci Map Editing Data (Download/Vespucci)
+        purpose: The public folder used since version 16.0 by Vespucci, an editor for the open map OpenStreetMap. It holds photos taken, GPX tracks, automatically saved edits, custom presets, and styles.
+        if_deleted: Photos, tracks, and saved copies of edits not yet uploaded may not be recoverable, and custom presets and styles would have to be prepared again.
+        advice: Edits already uploaded to OpenStreetMap are kept separately by that site.
+    sources:
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/src/main/java/de/blau/android/util/FileUtil.java#L53-L61"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/src/main/java/de/blau/android/contract/Paths.java#L16-L29"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/documentation/docs/help/en/16.0.0%20Release%20notes.md#L9-L11"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/build.gradle#L314"
+        accessed: "2026-12-30"
+
+  - id: android.vespucci.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/Vespucci/Pictures"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vespucci 現場照片（Pictures）
+        purpose: 存放使用者透過 Vespucci 拍攝的現場照片，例如路牌或店面，用來在編輯地圖時參考。
+        if_deleted: 照片會從手機與程式的照片圖層中消失，沒有其他副本時可能無法找回。
+        advice: 照片可能含有拍攝地點的座標。
+      en:
+        name: Vespucci Site Photos (Pictures)
+        purpose: Holds photos taken by the user through Vespucci, such as street signs or shop fronts, for reference while editing the map.
+        if_deleted: The photos would disappear from the phone and from the photo layer of the app, and may not be recoverable without another copy.
+        advice: The photos may contain the coordinates of where they were taken.
+    sources:
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/src/main/java/de/blau/android/photos/TakePicture.java#L80-L97"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/src/main/java/de/blau/android/contract/Paths.java#L17"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/build.gradle#L314"
+        accessed: "2026-12-30"
+
+  - id: android.vespucci.autosave
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/Vespucci/Autosave"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vespucci 自動儲存（Autosave）
+        purpose: Vespucci 定時把尚未上傳的地圖修改另存一份到這裡，供意外中斷後找回編輯內容。
+        if_deleted: 若程式內的編輯內容也已遺失，尚未上傳的修改可能無法找回。
+        advice: 程式只保留最近幾份檔案；是否產生這些檔案取決於自動儲存設定。
+      en:
+        name: Vespucci Autosave (Autosave)
+        purpose: Vespucci periodically saves a copy of map edits not yet uploaded here, so editing work can be recovered after an unexpected interruption.
+        if_deleted: If the edits in the app are also gone, changes that were not uploaded may not be recoverable.
+        advice: Only the most recent files are kept, and whether they are created depends on the autosave settings.
+    sources:
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/src/main/java/de/blau/android/App.java#L985-L1000"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/src/main/java/de/blau/android/contract/Paths.java#L29"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/build.gradle#L314"
+        accessed: "2026-12-30"
+
+  - id: android.vespucci.legacy-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Vespucci"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vespucci 舊版資料夾（Vespucci）
+        purpose: Vespucci 16.0 版之前使用的公開資料夾，存放照片、匯出檔、自訂標籤與樣式。升級後，程式會把內容複製到下載資料夾內的新位置。
+        if_deleted: 未成功複製到新位置的照片與自訂檔案可能無法找回。
+        advice: 升級是複製而非搬移，因此新舊兩個資料夾可能有相同內容，需先確認新位置的檔案完整。
+      en:
+        name: Vespucci Legacy Folder (Vespucci)
+        purpose: The public folder used by Vespucci before version 16.0 for photos, exports, custom presets, and styles. After upgrading, the app copies the contents to a new location inside the Download folder.
+        if_deleted: Photos and custom files that were not copied successfully to the new location may not be recoverable.
+        advice: The upgrade copies rather than moves files, so both folders may have the same contents. Check that the files in the new location are complete first.
+    sources:
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/src/main/java/de/blau/android/util/FileUtil.java#L72-L80"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/src/main/java/de/blau/android/Splash.java#L273-L299"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/documentation/docs/help/en/16.0.0%20Release%20notes.md#L9-L11"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/build.gradle#L314"
+        accessed: "2026-12-30"
+
+  - id: android.vespucci.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/de.blau.android"
+        - "{InternalStorage}/Android/data/de.blau.android/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Vespucci 專屬資料
+        purpose: Vespucci 的專屬資料夾，存放地圖檢視書籤、自訂地圖樣式，以及下載的背景圖磚（組成地圖畫面的小圖片）。
+        if_deleted: 書籤與自訂樣式若沒有副本，可能無法找回；背景圖磚則需要連線重新下載。
+        advice: 解除安裝程式時，Android 會一併移除這個專屬資料夾，需要保留的內容應先另存。
+      en:
+        name: Vespucci App Data
+        purpose: The app-specific folder of Vespucci. It holds map view bookmarks, custom map styles, and downloaded background tiles, which are the small images that make up a map view.
+        if_deleted: Bookmarks and custom styles may not be recoverable without another copy, and background tiles have to be downloaded again.
+        advice: Android also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/src/main/java/de/blau/android/bookmarks/BookmarkStorage.java#L95-L104"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/documentation/docs/tutorials/data_styling.md#L8"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/src/main/java/de/blau/android/services/util/MapTileFilesystemProvider.java#L372-L428"
+        accessed: "2026-12-30"
+      - url: "https://github.com/MarcusWolschon/osmeditor4android/blob/1be054d26ef5f054fda8fd835391ecd398e34079/build.gradle#L279"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.xcsoar.app-media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/org.xcsoar"
+        - "{InternalStorage}/Android/media/org.xcsoar.play"
+        - "{InternalStorage}/Android/media/org.xcsoar.foss"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: XCSoar 飛行資料
+        purpose: 滑翔飛行導航程式 XCSoar 新安裝時使用的資料夾，存放飛行紀錄、設定檔、航點、任務、空域與地形地圖。名稱結尾的 play、foss 代表不同的發布版本。
+        if_deleted: 飛行紀錄、個人設定與自訂航點可能無法找回，地圖與空域資料需要重新下載。
+        advice: 其中 cache 子資料夾是下載或重新產生的資料，其他子資料夾則可能含有個人檔案。
+      en:
+        name: XCSoar Flight Data
+        purpose: The folder used by new installations of XCSoar, a glider flight navigation app. It holds flight logs, profiles, waypoints, tasks, airspace files, and terrain maps. The play and foss endings mark different release channels.
+        if_deleted: Flight logs, personal settings, and custom waypoints may not be recoverable, and maps and airspace data must be downloaded again.
+        advice: The cache subfolder holds data that is downloaded or regenerated, while the other subfolders may contain personal files.
+    sources:
+      - url: "https://github.com/XCSoar/XCSoar/blob/25079538fc575c57104a53723492034bbf0b0e2a/src/LocalPath.cpp#L236-L272"
+        accessed: "2026-12-30"
+      - url: "https://github.com/XCSoar/XCSoar/blob/25079538fc575c57104a53723492034bbf0b0e2a/doc/data_directory.rst#L82-L122"
+        accessed: "2026-12-30"
+      - url: "https://github.com/XCSoar/XCSoar/blob/25079538fc575c57104a53723492034bbf0b0e2a/build/android.mk#L46-L64"
+        accessed: "2026-12-30"
+
+  - id: android.xcsoar.flight-logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/media/org.xcsoar/logs"
+        - "{InternalStorage}/Android/media/org.xcsoar.play/logs"
+        - "{InternalStorage}/Android/media/org.xcsoar.foss/logs"
+        - "{InternalStorage}/XCSoarData/logs"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: XCSoar 飛行紀錄（logs）
+        purpose: 存放 XCSoar 記錄的飛行軌跡，包括滑翔飛行常用的 IGC 紀錄檔與儀器原始資料。
+        if_deleted: 飛行紀錄會消失，沒有上傳或其他副本時可能無法找回。
+        advice: 這種子資料夾分類自 7.45 版起使用，較舊版本把紀錄直接放在上層資料夾。
+      en:
+        name: XCSoar Flight Logs (logs)
+        purpose: Holds flight tracks recorded by XCSoar, including IGC files commonly used in gliding and raw instrument data.
+        if_deleted: The flight logs would be lost and may not be recoverable if they were not uploaded or copied elsewhere.
+        advice: These subfolders have been used since version 7.45. Older versions placed logs directly in the parent folder.
+    sources:
+      - url: "https://github.com/XCSoar/XCSoar/blob/25079538fc575c57104a53723492034bbf0b0e2a/doc/data_directory.rst#L15-L26"
+        accessed: "2026-12-30"
+      - url: "https://github.com/XCSoar/XCSoar/blob/25079538fc575c57104a53723492034bbf0b0e2a/doc/data_directory.rst#L90-L122"
+        accessed: "2026-12-30"
+      - url: "https://github.com/XCSoar/XCSoar/blob/25079538fc575c57104a53723492034bbf0b0e2a/build/android.mk#L46-L64"
+        accessed: "2026-12-30"
+
+  - id: android.xcsoar.legacy-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/XCSoarData"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: XCSoar 舊版飛行資料（XCSoarData）
+        purpose: XCSoar 在較舊的 Android 版本使用的共享資料夾，存放飛行紀錄、設定檔、航點、任務與地圖。
+        if_deleted: 尚未搬到新位置的飛行紀錄與個人設定可能無法找回。
+        advice: 程式仍可寫入這個資料夾時，會繼續使用裡面的資料。
+      en:
+        name: XCSoar Legacy Flight Data (XCSoarData)
+        purpose: The shared folder XCSoar uses on older Android versions for flight logs, profiles, waypoints, tasks, and maps.
+        if_deleted: Flight logs and personal settings that have not been moved to a new location may not be recoverable.
+        advice: The app continues to use the data in this folder as long as it can write to it.
+    sources:
+      - url: "https://github.com/XCSoar/XCSoar/blob/25079538fc575c57104a53723492034bbf0b0e2a/src/LocalPath.cpp#L273-L289"
+        accessed: "2026-12-30"
+      - url: "https://github.com/XCSoar/XCSoar/blob/25079538fc575c57104a53723492034bbf0b0e2a/src/ProductName.hpp#L49-L50"
+        accessed: "2026-12-30"
+      - url: "https://github.com/XCSoar/XCSoar/blob/25079538fc575c57104a53723492034bbf0b0e2a/doc/data_directory.rst#L67-L71"
+        accessed: "2026-12-30"
+
+  - id: android.xcsoar.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/org.xcsoar"
+        - "{InternalStorage}/Android/data/org.xcsoar/files"
+        - "{InternalStorage}/Android/data/org.xcsoar.play"
+        - "{InternalStorage}/Android/data/org.xcsoar.play/files"
+        - "{InternalStorage}/Android/data/org.xcsoar.foss"
+        - "{InternalStorage}/Android/data/org.xcsoar.foss/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: XCSoar 專屬資料
+        purpose: XCSoar 較早安裝時使用的專屬資料夾。若裡面已有程式記錄檔，升級後仍會繼續用它存放飛行紀錄、設定檔與地圖。
+        if_deleted: 飛行紀錄、個人設定與自訂航點可能無法找回，地圖需要重新下載。
+        advice: 新安裝的版本改用專屬媒體資料夾，因此這裡可能沒有內容。解除安裝程式時，Android 會一併移除這個專屬資料夾，需要保留的內容應先另存。
+      en:
+        name: XCSoar App Data
+        purpose: The app-specific folder used by earlier XCSoar installations. If the app log is already here, upgraded versions keep using it for flight logs, profiles, and maps.
+        if_deleted: Flight logs, personal settings, and custom waypoints may not be recoverable, and maps must be downloaded again.
+        advice: New installations use the app media folder instead, so this folder may have no contents. Android also removes this app-specific folder when the app is uninstalled, so anything worth keeping should be saved elsewhere first.
+    sources:
+      - url: "https://github.com/XCSoar/XCSoar/blob/25079538fc575c57104a53723492034bbf0b0e2a/src/LocalPath.cpp#L241-L262"
+        accessed: "2026-12-30"
+      - url: "https://github.com/XCSoar/XCSoar/blob/25079538fc575c57104a53723492034bbf0b0e2a/doc/data_directory.rst#L67-L71"
+        accessed: "2026-12-30"
+      - url: "https://github.com/XCSoar/XCSoar/blob/25079538fc575c57104a53723492034bbf0b0e2a/build/android.mk#L46-L64"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.rf-analyzer.recordings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/RFAnalyzer"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: RF Analyzer 無線電錄製檔（RFAnalyzer）
+        purpose: 無線電頻譜分析程式 RF Analyzer 1.x 舊版的資料夾，存放錄下的無線電原始訊號，記錄檔預設也在這裡。
+        if_deleted: 錄製的訊號會消失，沒有其他副本時可能無法找回。
+        advice: 原始訊號檔通常很大。這個位置依 1.13 版原始碼確認，2.x 版的儲存方式不同。
+      en:
+        name: RF Analyzer Radio Recordings (RFAnalyzer)
+        purpose: The folder used by the older 1.x versions of RF Analyzer, a radio spectrum analysis app. It holds recordings of raw radio signals, and the log file is also here by default.
+        if_deleted: The recorded signals would be lost and may not be recoverable without another copy.
+        advice: Raw signal files are usually large. This location was confirmed in the source code of version 1.13, and 2.x versions store files differently.
+    sources:
+      - url: "https://github.com/demantz/RFAnalyzer/blob/8f67fb746b720f172f791c7b52d4e58412eeaf27/app/src/main/java/com/mantz_it/rfanalyzer/MainActivity.java#L94"
+        accessed: "2026-12-30"
+      - url: "https://github.com/demantz/RFAnalyzer/blob/8f67fb746b720f172f791c7b52d4e58412eeaf27/app/src/main/java/com/mantz_it/rfanalyzer/MainActivity.java#L1478-L1479"
+        accessed: "2026-12-30"
+      - url: "https://github.com/demantz/RFAnalyzer/blob/8f67fb746b720f172f791c7b52d4e58412eeaf27/app/build.gradle#L8"
+        accessed: "2026-12-30"
+
+  - id: android.wigle.legacy-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/wiglewifi"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WiGLE 無線網路掃描資料（wiglewifi）
+        purpose: 無線網路掃描記錄程式 WiGLE WiFi Wardriving 舊版在 Android 10 以下使用的資料夾，存放掃描紀錄的主資料庫與匯出檔。
+        if_deleted: 已記錄的無線網路、位置與路線會消失，尚未上傳或備份的內容可能無法找回。
+        advice: 資料庫含有掃描時的位置資訊。Android 11 以上改用程式的內部私有空間，因此新手機上可能沒有這個資料夾。
+      en:
+        name: WiGLE Wireless Scan Data (wiglewifi)
+        purpose: The folder used on Android 10 and earlier by older versions of WiGLE WiFi Wardriving, an app that records wireless network scans. It holds the main scan database and exported files.
+        if_deleted: Recorded wireless networks, locations, and routes would be lost, and anything not uploaded or backed up may not be recoverable.
+        advice: The database contains location information from the scans. Android 11 and later use private internal storage instead, so newer phones may not have this folder.
+    sources:
+      - url: "https://github.com/wiglenet/wigle-wifi-wardriving/blob/bc7d5ddff4fb1dc080ba4fa4e7fd12e354f28429/wiglewifiwardriving/src/main/java/net/wigle/wigleandroid/db/DatabaseHelper.java#L430-L459"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wiglenet/wigle-wifi-wardriving/blob/bc7d5ddff4fb1dc080ba4fa4e7fd12e354f28429/wiglewifiwardriving/src/main/java/net/wigle/wigleandroid/util/FileUtility.java#L94-L113"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wiglenet/wigle-wifi-wardriving/blob/bc7d5ddff4fb1dc080ba4fa4e7fd12e354f28429/wiglewifiwardriving/build.gradle#L11"
+        accessed: "2026-12-30"
+
+  - id: android.activitywatch.sync
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/net.activitywatch.android/files/sync"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: ActivityWatch 同步資料（sync）
+        purpose: 使用時間記錄程式 ActivityWatch 存放同步資料庫的位置，依裝置分類，內容是手機與其他裝置的使用紀錄。
+        if_deleted: 同步用的使用紀錄副本會消失；若來源裝置上的紀錄也已不在，可能無法找回。
+        advice: 內容可能反映個人使用習慣。解除安裝程式時，Android 會一併移除這個資料夾。
+      en:
+        name: ActivityWatch Sync Data (sync)
+        purpose: Where the time tracking app ActivityWatch keeps its sync databases, sorted by device. They contain usage records from the phone and other devices.
+        if_deleted: The synchronized copies of usage records would be lost, and may not be recoverable if the records on the source device are also gone.
+        advice: The contents may reveal personal usage habits. Android also removes this folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/ActivityWatch/aw-android/blob/75aa7d0c6363154b1da848025fa584e88e0a4e9b/mobile/src/main/java/net/activitywatch/android/SyncInterface.kt#L260-L271"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ActivityWatch/aw-android/blob/75aa7d0c6363154b1da848025fa584e88e0a4e9b/mobile/src/main/java/net/activitywatch/android/SanitizedHostnameMigration.kt#L172-L230"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ActivityWatch/aw-android/blob/75aa7d0c6363154b1da848025fa584e88e0a4e9b/mobile/build.gradle#L9"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.gpstest.public-logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/GPSTest"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GPSTest 定位記錄副本（Download/GPSTest）
+        purpose: 衛星定位測試程式 GPSTest 在 Android 11 以上停止記錄時，把記錄檔複製到下載資料夾的位置，方便使用者取用。
+        if_deleted: 定位測試記錄的副本會消失；若專屬資料夾內的原始檔也已移除，可能無法找回。
+        advice: 記錄檔可能含有測試時的位置資訊。
+      en:
+        name: GPSTest Log Copies (Download/GPSTest)
+        purpose: Where GPSTest, a satellite positioning test app, copies its log files inside the Download folder when logging stops on Android 11 and later, so the user can reach them easily.
+        if_deleted: The copies of the positioning logs would be lost, and may not be recoverable if the originals in the app-specific folder have also been removed.
+        advice: Log files may contain location information from the test.
+    sources:
+      - url: "https://github.com/barbeau/gpstest/blob/a4d30e2116991f66fcfab4c3da373538238ba605/GPSTest/src/main/java/com/android/gpstest/io/BaseFileLogger.java#L35-L37"
+        accessed: "2026-12-30"
+      - url: "https://github.com/barbeau/gpstest/blob/a4d30e2116991f66fcfab4c3da373538238ba605/GPSTest/src/main/java/com/android/gpstest/io/BaseFileLogger.java#L193-L223"
+        accessed: "2026-12-30"
+
+  - id: android.gpstest.gnss-logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.android.gpstest/files/gnss_log"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GPSTest 定位記錄（gnss_log）
+        purpose: GPSTest 存放衛星定位記錄檔的位置，包括使用者開啟檔案記錄功能後收到的定位與衛星訊號資料。
+        if_deleted: 定位測試記錄會消失，沒有其他副本時可能無法找回。
+        advice: 只有開啟檔案記錄功能後才會出現。解除安裝程式時，Android 會一併移除這個資料夾。
+      en:
+        name: GPSTest Positioning Logs (gnss_log)
+        purpose: Where GPSTest keeps satellite positioning log files, containing position and satellite signal data received after the user turned on file logging.
+        if_deleted: The positioning logs would be lost and may not be recoverable without another copy.
+        advice: It only appears after file logging has been turned on. Android also removes this folder when the app is uninstalled.
+    sources:
+      - url: "https://github.com/barbeau/gpstest/blob/a4d30e2116991f66fcfab4c3da373538238ba605/GPSTest/src/main/java/com/android/gpstest/io/BaseFileLogger.java#L91-L96"
+        accessed: "2026-12-30"
+      - url: "https://github.com/barbeau/gpstest/blob/a4d30e2116991f66fcfab4c3da373538238ba605/GPSTest/build.gradle#L34"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"

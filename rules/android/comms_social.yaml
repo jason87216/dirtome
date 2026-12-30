@@ -1,6 +1,6 @@
 schema: 1
 rules:
-  - id: android.telegram-data
+  - id: android.telegram.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -31,7 +31,7 @@ rules:
       - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/gradle.properties#L18"
         accessed: "2026-12-30"
 
-  - id: android.telegram-media
+  - id: android.telegram.media
     platform: [android]
     status: active
     applies_to: self
@@ -62,7 +62,7 @@ rules:
       - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/gradle.properties#L18"
         accessed: "2026-12-30"
 
-  - id: android.telegram-legacy
+  - id: android.telegram.legacy-data
     platform: [android]
     status: active
     applies_to: self
@@ -91,7 +91,7 @@ rules:
       - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/FilesMigrationService.java#L90-L121"
         accessed: "2026-12-30"
 
-  - id: android.telegram-pictures
+  - id: android.telegram.pictures
     platform: [android]
     status: active
     applies_to: self
@@ -120,7 +120,7 @@ rules:
       - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/AndroidUtilities.java#L3787-L3797"
         accessed: "2026-12-30"
 
-  - id: android.telegram-movies
+  - id: android.telegram.movies
     platform: [android]
     status: active
     applies_to: self
@@ -147,7 +147,7 @@ rules:
       - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java#L6043-L6050"
         accessed: "2026-12-30"
 
-  - id: android.telegram-downloads
+  - id: android.telegram.downloads
     platform: [android]
     status: active
     applies_to: self
@@ -175,7 +175,7 @@ rules:
       - url: "https://github.com/DrKLO/Telegram/blob/6121048fa20114a8a44534ffad0758a5587be63d/TMessagesProj/src/main/java/org/telegram/messenger/MediaController.java#L6051-L6067"
         accessed: "2026-12-30"
 
-  - id: android.telegram-x-data
+  - id: android.telegram-x.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -206,7 +206,7 @@ rules:
       - url: "https://github.com/TGX-Android/Telegram-X/blob/ec7971cf821afc81822eb6e1bfb8d2e668f44e8a/README.md"
         accessed: "2026-12-30"
 
-  - id: android.signal-data
+  - id: android.signal.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -237,7 +237,7 @@ rules:
       - url: "https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/core/ui/src/main/java/org/signal/core/ui/util/StorageUtil.java#L29"
         accessed: "2026-12-30"
 
-  - id: android.signal-backups
+  - id: android.signal.backups
     platform: [android]
     status: active
     applies_to: self
@@ -269,7 +269,7 @@ rules:
       - url: "https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/app/src/main/java/org/thoughtcrime/securesms/util/BackupUtil.java#L57-L64"
         accessed: "2026-12-30"
 
-  - id: android.signal-saved-media
+  - id: android.signal.saved-media
     platform: [android]
     status: active
     applies_to: self
@@ -299,7 +299,7 @@ rules:
       - url: "https://github.com/signalapp/Signal-Android/blob/c05596c69b6af86bd7383ff32c30090f6d80d0d2/app/src/main/java/org/thoughtcrime/securesms/util/SaveAttachmentUtil.kt#L161-L169"
         accessed: "2026-12-30"
 
-  - id: android.line-pictures
+  - id: android.line.pictures
     platform: [android]
     status: active
     applies_to: self
@@ -328,7 +328,7 @@ rules:
       - url: "https://help.line.me/line/smartphone/sp?contentId=20008461&lang=zh-Hant"
         accessed: "2026-12-30"
 
-  - id: android.line-movies
+  - id: android.line.movies
     platform: [android]
     status: active
     applies_to: self
@@ -357,7 +357,7 @@ rules:
       - url: "https://help.line.me/line/smartphone/sp?contentId=20008461&lang=zh-Hant"
         accessed: "2026-12-30"
 
-  - id: android.firefox-data
+  - id: android.firefox.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -388,7 +388,7 @@ rules:
       - url: "https://github.com/mozilla-firefox/firefox/blob/a4659fd0471869d7cd890de346b90f9efad642bb/mobile/android/fenix/app/build.gradle#L146"
         accessed: "2026-12-30"
 
-  - id: android.chrome-data
+  - id: android.chrome.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -417,7 +417,7 @@ rules:
       - url: "https://github.com/chromium/chromium/blob/7d46e1a6006faa2014a47f442b5c78789beb010e/chrome/browser/util/android/java/src/org/chromium/chrome/browser/util/ChromePackageNameVariant.java#L19"
         accessed: "2026-12-30"
 
-  - id: android.brave-data
+  - id: android.brave.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -448,7 +448,7 @@ rules:
       - url: "https://github.com/brave/brave-core/blob/84048c83b5899d49818cd9e17ceafb53607bfba4/android/java/org/chromium/chrome/browser/bookmarks/BraveBookmarkManagerMediator.java#L296"
         accessed: "2026-12-30"
 
-  - id: android.duckduckgo-data
+  - id: android.duckduckgo.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -479,7 +479,7 @@ rules:
       - url: "https://github.com/duckduckgo/Android/blob/ff6560d7df27cbb24fd3677804e5cc58db506475/app/build.gradle#L25"
         accessed: "2026-12-30"
 
-  - id: android.duckduckgo-install-marker
+  - id: android.duckduckgo.install-marker
     platform: [android]
     status: active
     applies_to: self
@@ -510,7 +510,7 @@ rules:
       - url: "https://github.com/duckduckgo/Android/blob/ff6560d7df27cbb24fd3677804e5cc58db506475/app/src/main/java/com/duckduckgo/app/install/ReinstallDetector.kt#L346"
         accessed: "2026-12-30"
 
-  - id: android.fairemail-data
+  - id: android.fairemail.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -541,7 +541,7 @@ rules:
       - url: "https://github.com/M66B/FairEmail/blob/e9509bf326fedb2e070f338fd55bbacc2ed0c1b3/app/build.gradle#L27"
         accessed: "2026-12-30"
 
-  - id: android.fairemail-pictures
+  - id: android.fairemail.pictures
     platform: [android]
     status: active
     applies_to: self
@@ -570,7 +570,7 @@ rules:
       - url: "https://github.com/M66B/FairEmail/blob/e9509bf326fedb2e070f338fd55bbacc2ed0c1b3/app/src/main/res/values/strings.xml#L2"
         accessed: "2026-12-30"
 
-  - id: android.tusky-data
+  - id: android.tusky.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -601,7 +601,7 @@ rules:
       - url: "https://github.com/tuskyapp/Tusky/blob/43ae0bb4556392393a3d759ce42a93f3a003e83a/app/build.gradle#L19"
         accessed: "2026-12-30"
 
-  - id: android.mastodon-data
+  - id: android.mastodon.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -630,7 +630,7 @@ rules:
       - url: "https://github.com/mastodon/mastodon-android/blob/4f503d66bb5a67cd34895325ca41b5e5c6eb03dd/mastodon/build.gradle#L13"
         accessed: "2026-12-30"
 
-  - id: android.bluesky-pictures
+  - id: android.bluesky.pictures
     platform: [android]
     status: active
     applies_to: self

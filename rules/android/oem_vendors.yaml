@@ -1,0 +1,976 @@
+schema: 1
+rules:
+  - id: android.samsung-voice-recorder.recordings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Recordings/Voice Recorder"
+        - "{InternalStorage}/Voice Recorder"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 錄音機錄音檔（Voice Recorder）
+        purpose: 內建錄音機存放語音錄音的常見位置（例如三星 Galaxy 手機內建「錄音機」程式）。三星說明頁列出的位置有兩種：Recordings 裡的 Voice Recorder，以及直接放在內部儲存空間的 Voice Recorder。
+        if_deleted: 存放在這裡的錄音會消失；若沒有另外備份，可能無法找回。
+        advice: 實際位置會因廠牌、機型、系統與程式版本而不同。部分地區的三星說明頁指出，從這裡也能找到通話錄音。
+      en:
+        name: Voice Recorder Recordings (Voice Recorder)
+        purpose: Common locations where built-in voice recorder apps (such as Samsung Galaxy Voice Recorder) store recordings. Samsung's support pages list two locations, either Voice Recorder inside Recordings or Voice Recorder directly in internal storage.
+        if_deleted: Recordings stored here would be lost and may not be recoverable without a separate backup.
+        advice: The actual location varies by brand, model, system version, and app version. Samsung support pages for some regions say call recordings can also be found here.
+    sources:
+      - url: "https://www.samsung.com/ca/support/mobile-devices/how-to-record-play-back-and-share-voice-recordings-on-your-samsung-galaxy-phone/"
+        accessed: "2026-12-30"
+      - url: "https://www.samsung.com/uk/support/mobile-devices/how-do-i-use-the-voice-recorder/"
+        accessed: "2026-12-30"
+
+  - id: android.samsung.screen-recordings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DCIM/Screen recordings"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 螢幕錄影（Screen recordings）
+        purpose: 內建螢幕錄影功能（例如三星 Galaxy 手機與平板）存放錄製影片的預設位置。
+        if_deleted: 這裡的螢幕錄影會消失；若沒有備份到雲端或其他裝置，可能無法找回。
+        advice: 同一批影片通常也會顯示在相簿程式中，兩邊看到的是同一份檔案。儲存位置可依設定更改，資料夾名稱也可能因系統版本或語言而不同。
+      en:
+        name: Screen Recordings (Screen recordings)
+        purpose: Default location where built-in screen recorders (such as on Samsung Galaxy phones and tablets) store captured videos.
+        if_deleted: The screen recordings here would be lost and may not be recoverable unless they were backed up to a cloud service or another device.
+        advice: The same videos usually also appear in the gallery app; both views show the same files. The save location can be changed in settings, and the folder name may differ by system version or language.
+    sources:
+      - url: "https://www.samsung.com/latin_en/support/mobile-devices/how-to-record-the-screen/"
+        accessed: "2026-12-30"
+      - url: "https://www.samsung.com/us/support/answer/ANS10001616/"
+        accessed: "2026-12-30"
+
+  - id: android.xiaomi.miui-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/MIUI"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小米系統共用資料夾
+        purpose: 小米手機的內建程式共用的資料夾，底下依用途分成錄音、備份、雲端相簿、主題、音樂與系統紀錄等子資料夾。
+        if_deleted: 裡面的錄音、通話錄音、手機備份與相簿檔案會一併消失，其中有些可能只存在這支手機上。
+        advice: 各子資料夾的性質差異很大，需要分開看待。實際有哪些子資料夾，會因機型與系統版本而不同，平板也可能缺少其中幾項。
+      en:
+        name: Xiaomi System Shared Folder
+        purpose: A folder shared by the built-in apps on Xiaomi phones, with subfolders for recordings, backups, cloud album files, themes, music, and system logs.
+        if_deleted: Recordings, call recordings, phone backups, and album files inside would be lost together, and some of them may exist only on this phone.
+        advice: The subfolders serve very different purposes and should be considered separately. Which ones exist depends on the model and system version, and tablets may lack some of them.
+    sources:
+      - url: "https://www.mi.com/global/support/article/KA-07847/"
+        accessed: "2026-12-30"
+
+  - id: android.xiaomi.sound-recordings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/MIUI/sound_recorder"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小米錄音機的錄音檔
+        purpose: 小米手機內建錄音程式存放錄音的位置，裡面的 call_rec 子資料夾則存放通話錄音。
+        if_deleted: 這裡的錄音與通話錄音會消失；若沒有另外備份，可能無法找回。
+        advice: 小米說明頁指出，Android 11 起一般錄音改存到錄音程式的專屬資料夾，因此較新的手機在這裡可能只看得到舊錄音或通話錄音。
+      en:
+        name: Xiaomi Recorder Recordings
+        purpose: Where the built-in recorder app on Xiaomi phones stores recordings. Its call_rec subfolder holds call recordings.
+        if_deleted: Recordings and call recordings here would be lost and may not be recoverable without a separate backup.
+        advice: Xiaomi's support page says regular recordings moved to the recorder app's own folder starting with Android 11, so newer phones may only have older recordings or call recordings here.
+    sources:
+      - url: "https://www.mi.com/global/support/article/KA-07847/"
+        accessed: "2026-12-30"
+      - url: "https://www.mi.com/de/support/faq/details/KA-783913/"
+        accessed: "2026-12-30"
+
+  - id: android.xiaomi.call-recordings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/MIUI/sound_recorder/call_rec"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小米通話錄音
+        purpose: 小米手機的通話錄音檔案存放位置。
+        if_deleted: 已錄下的通話內容會消失；若沒有另外備份，可能無法找回。
+        advice: 通話錄音功能是否提供，取決於機型、國家或地區與電信業者。錄音可能包含他人的談話內容，分享前需要留意隱私。
+      en:
+        name: Xiaomi Call Recordings
+        purpose: Where call recordings are stored on Xiaomi phones.
+        if_deleted: Recorded calls would be lost and may not be recoverable without a separate backup.
+        advice: Whether call recording is available depends on the model, country or region, and carrier. Recordings may contain other people's conversations, so consider privacy before sharing them.
+    sources:
+      - url: "https://www.mi.com/de/support/faq/details/KA-783913/"
+        accessed: "2026-12-30"
+      - url: "https://www.mi.com/global/support/article/KA-07847/"
+        accessed: "2026-12-30"
+
+  - id: android.xiaomi.recorder-app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.android.soundrecorder"
+        - "{InternalStorage}/Android/data/com.android.soundrecorder/files"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小米錄音機專屬資料夾
+        purpose: 小米說明頁指出，Android 11 起，內建錄音程式的錄音檔改存放在這個程式專屬的位置。
+        if_deleted: 存放在這裡的錄音會消失；若沒有另外匯出或備份，可能無法找回。
+        advice: 較新的 Android 限制檔案管理程式開啟這個位置，小米建議改用電腦連線的檔案傳輸方式查看。其他品牌的手機若有同名資料夾，內容可能不同。
+      en:
+        name: Xiaomi Recorder App Folder
+        purpose: According to Xiaomi's support page, the built-in recorder app stores its recordings in this app-specific location starting with Android 11.
+        if_deleted: Recordings stored here would be lost and may not be recoverable unless they were exported or backed up.
+        advice: Newer Android versions restrict file managers from opening this location, and Xiaomi suggests viewing it through a computer file-transfer connection instead. A folder with the same name on another brand's phone may hold different content.
+    sources:
+      - url: "https://www.mi.com/global/support/article/KA-07847/"
+        accessed: "2026-12-30"
+
+  - id: android.xiaomi.local-backups
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/MIUI/Backup"
+        - "{InternalStorage}/MIUI/Backup/AllBackup"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小米本機備份
+        purpose: 小米裝置的內建備份功能把手機或平板的備份存放在這裡，備份檔位於 AllBackup 子資料夾。
+        if_deleted: 已建立的本機備份會消失，之後就無法用這些備份還原資料。
+        advice: 這些備份和原始資料放在同一台裝置上，裝置遺失、損壞或重設時可能一起消失。備份內容可能包含個人資料。
+      en:
+        name: Xiaomi Local Backups
+        purpose: The built-in backup feature on Xiaomi devices stores phone or tablet backups here, with the backup files in the AllBackup subfolder.
+        if_deleted: Existing local backups would be lost and could no longer be used to restore data.
+        advice: These backups sit on the same device as the original data, so both may be lost if the device is lost, damaged, or reset. Backups may contain personal data.
+    sources:
+      - url: "https://www.mi.com/global/support/article/KA-07847/"
+        accessed: "2026-12-30"
+
+  - id: android.xiaomi.cloud-album
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/MIUI/Gallery"
+        - "{InternalStorage}/MIUI/Gallery/cloud"
+        - "{InternalStorage}/MIUI/Gallery/cloud/owner"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小米雲端相簿與相簿資料夾
+        purpose: 小米相簿程式存放雲端相簿檔案的位置；使用者新建立的相簿則放在 cloud 底下的 owner 子資料夾。
+        if_deleted: 放在這裡的相片與影片會從手機消失。是否能從雲端取回，取決於雲端同步是否開啟以及是否已上傳完成。
+        advice: 新建相簿裡的相片可能只有這一份。雲端同步開啟時，在手機上的變動也可能影響雲端內容。
+      en:
+        name: Xiaomi Cloud Album and Gallery Folders
+        purpose: Where Xiaomi's Gallery app keeps cloud album files. Albums newly created by the user are placed in the owner subfolder under cloud.
+        if_deleted: Photos and videos here would disappear from the phone. Whether they can be retrieved from the cloud depends on whether cloud sync was on and the upload had finished.
+        advice: Photos in newly created albums may exist only here. When cloud sync is on, changes made on the phone may also affect the cloud copy.
+    sources:
+      - url: "https://www.mi.com/global/support/article/KA-07847/"
+        accessed: "2026-12-30"
+
+  - id: android.xiaomi.themes
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/MIUI/theme"
+        - "{InternalStorage}/Android/data/com.android.thememanager"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小米主題資料
+        purpose: 小米手機的主題程式存放主題相關檔案的位置。Android 11 之前放在 MIUI 裡的 theme，之後改到主題程式的專屬資料夾。
+        if_deleted: 已下載的主題檔案可能消失；官方說明沒有寫明目前套用的主題是否會受影響，也沒有寫明能否重新下載。
+        advice: 自行匯入或製作的主題可能沒有其他副本。較新的 Android 會限制檔案管理程式開啟程式專屬資料夾。
+      en:
+        name: Xiaomi Theme Data
+        purpose: Where the Themes app on Xiaomi phones keeps theme-related files. Before Android 11 this was the theme folder inside MIUI; later versions use the Themes app's own folder.
+        if_deleted: Downloaded theme files may be lost. The official page does not say whether the theme currently in use would be affected or whether themes can be downloaded again.
+        advice: Themes that were imported or made by the user may have no other copy. Newer Android versions restrict file managers from opening app-specific folders.
+    sources:
+      - url: "https://www.mi.com/global/support/article/KA-07847/"
+        accessed: "2026-12-30"
+
+  - id: android.xiaomi.music
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/MIUI/music"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小米音樂的線上音樂檔案
+        purpose: 小米手機內建音樂程式存放線上音樂檔案的位置。
+        if_deleted: 已存到手機的線上音樂可能無法離線播放；能否重新下載，取決於音樂服務與帳號狀態。
+        advice: 若曾自行把音樂檔放進這裡，那些檔案可能沒有其他副本。
+      en:
+        name: Xiaomi Music Online Tracks
+        purpose: Where the built-in music app on Xiaomi phones keeps files for online music.
+        if_deleted: Online music saved to the phone may no longer play offline. Whether it can be downloaded again depends on the music service and account status.
+        advice: Music files that the user placed here manually may have no other copy.
+    sources:
+      - url: "https://www.mi.com/global/support/article/KA-07847/"
+        accessed: "2026-12-30"
+
+  - id: android.xiaomi.debug-logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/MIUI/debug_log"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小米系統紀錄與問題回報檔
+        purpose: 小米手機存放系統運作紀錄的位置。使用者手動產生問題回報（供工程人員查找故障原因的壓縮檔）時，檔案也會存在這裡。
+        if_deleted: 已產生的紀錄與問題回報檔會消失；若正準備提供給客服或開發人員，就需要重新產生，但不一定能重現當時的情況。
+        advice: 這類檔案可能記錄手機近期的使用狀況與程式資訊，提供給他人前需要留意隱私。
+      en:
+        name: Xiaomi System Logs and Bug Reports
+        purpose: Where Xiaomi phones keep system activity logs. Bug reports generated by the user (archives that help engineers find the cause of a fault) are also saved here.
+        if_deleted: Existing logs and bug reports would be lost. If one was about to be sent to support or a developer, it would need to be generated again and might not capture the same situation.
+        advice: These files may record recent phone activity and app information, so consider privacy before giving them to others.
+    sources:
+      - url: "https://www.mi.com/global/support/article/KA-07847/"
+        accessed: "2026-12-30"
+      - url: "https://dev.mi.com/docs/appsmarket/technical_docs/attain_bug_report/"
+        accessed: "2026-12-30"
+
+  - id: android.xiaomi.video-cache
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/MIUI/video"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小米內建影片程式的暫存檔
+        purpose: 小米手機內建影片程式存放快取（為了播放而暫時保存的檔案）的位置。
+        if_deleted: 暫存的影片內容會消失，再次觀看時可能需要重新載入。官方說明沒有寫明是否會自動重建。
+        advice: 官方只說明這裡是影片快取位置，未說明離線下載的影片是否也放在這裡，因此內容需要自行確認。
+      en:
+        name: Xiaomi Built-in Video App Cache
+        purpose: Where the built-in video app on Xiaomi phones keeps its cache (files saved temporarily for playback).
+        if_deleted: Temporarily saved video content would be lost and may need to load again when watched. The official page does not say whether it is rebuilt automatically.
+        advice: The official page only describes this as the video cache location and does not say whether videos downloaded for offline viewing are also kept here, so the contents need to be checked.
+    sources:
+      - url: "https://www.mi.com/global/support/article/KA-07847/"
+        accessed: "2026-12-30"
+
+  - id: android.xiaomi.system-updates
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download_rom"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 小米系統更新檔
+        purpose: 小米說明頁列出的系統更新檔下載位置，裡面是手機更新系統時使用的安裝檔。
+        if_deleted: 已下載的更新檔會消失，之後可能需要重新下載。若更新正在進行，影響則沒有官方說明。
+        advice: 更新檔通常體積較大。實際的資料夾名稱可能因機型與系統版本而略有不同。
+      en:
+        name: Xiaomi System Update Packages
+        purpose: The download location for system updates listed on Xiaomi's support page. It holds the installation packages used to update the phone's system.
+        if_deleted: Downloaded update packages would be lost and may need to be downloaded again. The official page does not describe the effect while an update is in progress.
+        advice: Update packages are usually large. The actual folder name may differ slightly by model and system version.
+    sources:
+      - url: "https://www.mi.com/global/support/article/KA-07847/"
+        accessed: "2026-12-30"
+      - url: "https://www.mi.com/fr/support/article/KA-18170/"
+        accessed: "2026-12-30"
+
+  - id: android.xiaomi.bluetooth-received
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/bluetooth"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 藍牙接收檔案（Bluetooth）
+        purpose: 透過藍牙接收檔案的常見存放位置（例如較舊的小米系統；小米說明頁指出，MIUI 12 之後改存到 Download）。
+        if_deleted: 過去用藍牙收到的檔案會消失；若傳送的一方也沒有保留，可能無法找回。
+        advice: 其他品牌的手機也可能使用同名資料夾。系統升級後，舊檔案不一定會自動移到新位置。
+      en:
+        name: Bluetooth Received Files (Bluetooth)
+        purpose: Common location for files received over Bluetooth (for example on older Xiaomi systems; Xiaomi's support page says the location changed to Download after MIUI 12).
+        if_deleted: Files previously received over Bluetooth would be lost and may not be recoverable if the sender did not keep them.
+        advice: Phones from other brands may also use a folder with the same name. Old files are not necessarily moved to the new location after a system upgrade.
+    sources:
+      - url: "https://www.mi.com/global/support/article/KA-07847/"
+        accessed: "2026-12-30"
+
+  - id: android.dji.shared-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DJI"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DJI 程式共用資料夾
+        purpose: DJI 空拍機與相機程式在內部儲存空間的共用資料夾，底下依程式分成 dji.go.v4（DJI GO 4）、dji.pilot（DJI GO）與舊版 DJI Fly 的 dji.go.v5 等子資料夾。
+        if_deleted: 各程式的飛行紀錄與其他檔案會一併消失，其中有些可能只存在這支手機上。
+        advice: 較新的 DJI Fly 已改用 Android/data 底下的專屬資料夾，因此這裡可能只剩舊版程式留下的內容。
+      en:
+        name: DJI Apps Shared Folder
+        purpose: A folder in internal storage shared by DJI drone and camera apps, with subfolders per app such as dji.go.v4 (DJI GO 4), dji.pilot (DJI GO), and dji.go.v5 from older DJI Fly versions.
+        if_deleted: Flight records and other files from each app would be lost together, and some may exist only on this phone.
+        advice: Newer DJI Fly versions use their own folder under Android/data, so this folder may only hold content left by older apps.
+    sources:
+      - url: "https://support.dji.com/help/content?customId=en-us03400007242&spaceId=34&re=GB&lang=en"
+        accessed: "2026-12-30"
+      - url: "https://support.dji.com/help/content?customId=en-us03400006894&spaceId=34&re=NZ&lang=en"
+        accessed: "2026-12-30"
+
+  - id: android.dji-fly.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/dji.go.v5"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DJI Fly 專屬資料夾
+        purpose: 空拍機操控程式 DJI Fly 在共享儲存空間的專屬資料夾，裡面包含飛行紀錄與程式運作紀錄。
+        if_deleted: 手機上的飛行紀錄會消失；若沒有同步到 DJI 帳號或另外匯出，可能無法找回。
+        advice: 發生事故或需要維修時，DJI 可能會要求提供這裡的飛行紀錄。解除安裝程式時，Android 也會移除應用程式專屬資料夾。
+      en:
+        name: DJI Fly App Folder
+        purpose: The shared-storage folder that belongs to the drone control app DJI Fly. It contains flight records and app logs.
+        if_deleted: Flight records on the phone would be lost and may not be recoverable unless they were synced to a DJI account or exported.
+        advice: DJI may ask for the flight records kept here after an accident or for a repair. Android also removes app-specific folders when the app is uninstalled.
+    sources:
+      - url: "https://support.dji.com/help/content?customId=en-us03400006894&spaceId=34&re=NZ&lang=en"
+        accessed: "2026-12-30"
+      - url: "https://support.dji.com/help/content?customId=en-us03400007242&spaceId=34&re=GB&lang=en"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.dji-fly.flight-records
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/dji.go.v5/files/FlightRecord"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DJI Fly 飛行紀錄
+        purpose: DJI Fly 記錄每次飛行過程的資料夾，內容包含飛行紀錄與簡化的飛行控制資料，可用來分析事故原因。
+        if_deleted: 這支手機上的飛行紀錄會消失；若沒有同步到 DJI 帳號或另外匯出，可能無法找回。
+        advice: DJI 技術支援可能會要求提供整個資料夾來判斷事故原因。紀錄可能包含飛行地點等個人資訊，分享前需要留意。
+      en:
+        name: DJI Fly Flight Records
+        purpose: The folder where DJI Fly records each flight. It contains flight records and simplified flight controller data that can help determine the cause of an accident.
+        if_deleted: Flight records on this phone would be lost and may not be recoverable unless they were synced to a DJI account or exported.
+        advice: DJI Support may ask for the whole folder to investigate an accident. Records may include personal information such as flight locations, so take care before sharing them.
+    sources:
+      - url: "https://support.dji.com/help/content?customId=en-us03400006894&spaceId=34&re=NZ&lang=en"
+        accessed: "2026-12-30"
+
+  - id: android.dji-fly.logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/dji.go.v5/files/LOG"
+        - "{InternalStorage}/DJI/dji.go.v5/LOG"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DJI Fly 運作紀錄
+        purpose: DJI Fly 的程式運作紀錄，供 DJI 技術支援查找程式問題。1.4.12 版起放在程式專屬資料夾，更早的版本則放在 DJI 資料夾底下。
+        if_deleted: 過去的程式運作紀錄會消失；若正在向 DJI 回報問題，可能會缺少判斷原因所需的資料。
+        advice: 這裡和存放飛行過程的 FlightRecord 是不同的資料夾。
+      en:
+        name: DJI Fly App Logs
+        purpose: App activity logs from DJI Fly, used by DJI Support to look into app problems. Version 1.4.12 and later keep them in the app's own folder, while earlier versions use the DJI folder.
+        if_deleted: Past app logs would be lost. If a problem is being reported to DJI, information needed to find the cause may be missing.
+        advice: This is separate from the FlightRecord folder, which stores flight data.
+    sources:
+      - url: "https://support.dji.com/help/content?customId=en-us03400007242&spaceId=34&re=GB&lang=en"
+        accessed: "2026-12-30"
+
+  - id: android.dji-go4.app-folder
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DJI/dji.go.v4"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DJI GO 4 資料夾
+        purpose: 空拍機操控程式 DJI GO 4 在內部儲存空間的資料夾，裡面包含飛行紀錄與程式運作紀錄。
+        if_deleted: 手機上的飛行紀錄會消失；若沒有同步到 DJI 帳號或另外匯出，可能無法找回。
+        advice: 這個資料夾不在 Android/data 底下，解除安裝程式後可能仍會留在手機中。
+      en:
+        name: DJI GO 4 Folder
+        purpose: The internal storage folder of the drone control app DJI GO 4. It contains flight records and app logs.
+        if_deleted: Flight records on the phone would be lost and may not be recoverable unless they were synced to a DJI account or exported.
+        advice: This folder is not under Android/data, so it may remain on the phone after the app is uninstalled.
+    sources:
+      - url: "https://support.dji.com/help/content?customId=en-us03400006894&spaceId=34&re=NZ&lang=en"
+        accessed: "2026-12-30"
+      - url: "https://support.dji.com/help/content?customId=en-us03400007242&spaceId=34&re=GB&lang=en"
+        accessed: "2026-12-30"
+
+  - id: android.dji-go4.flight-records
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DJI/dji.go.v4/FlightRecord"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DJI GO 4 飛行紀錄
+        purpose: DJI GO 4 記錄每次飛行過程的資料夾，內容包含飛行紀錄與簡化的飛行控制資料。
+        if_deleted: 這支手機上的飛行紀錄會消失；若沒有同步到 DJI 帳號或另外匯出，可能無法找回。
+        advice: 發生事故時，DJI 技術支援可能會要求提供整個資料夾。紀錄可能包含飛行地點等個人資訊。
+      en:
+        name: DJI GO 4 Flight Records
+        purpose: The folder where DJI GO 4 records each flight. It contains flight records and simplified flight controller data.
+        if_deleted: Flight records on this phone would be lost and may not be recoverable unless they were synced to a DJI account or exported.
+        advice: DJI Support may ask for the whole folder after an accident. Records may include personal information such as flight locations.
+    sources:
+      - url: "https://support.dji.com/help/content?customId=en-us03400006894&spaceId=34&re=NZ&lang=en"
+        accessed: "2026-12-30"
+
+  - id: android.dji-go.logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DJI/dji.go.v4/LOG"
+        - "{InternalStorage}/DJI/dji.pilot/LOG"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DJI GO 與 DJI GO 4 運作紀錄
+        purpose: DJI GO 4（dji.go.v4）與較早的 DJI GO（dji.pilot）存放程式運作紀錄的位置，供 DJI 技術支援查找程式問題。
+        if_deleted: 過去的程式運作紀錄會消失；若正在向 DJI 回報問題，可能會缺少判斷原因所需的資料。
+        advice: 這裡和存放飛行過程的 FlightRecord 是不同的資料夾。
+      en:
+        name: DJI GO and DJI GO 4 App Logs
+        purpose: Where DJI GO 4 (dji.go.v4) and the earlier DJI GO (dji.pilot) keep app activity logs, used by DJI Support to look into app problems.
+        if_deleted: Past app logs would be lost. If a problem is being reported to DJI, information needed to find the cause may be missing.
+        advice: This is separate from the FlightRecord folder, which stores flight data.
+    sources:
+      - url: "https://support.dji.com/help/content?customId=en-us03400007242&spaceId=34&re=GB&lang=en"
+        accessed: "2026-12-30"
+
+  - id: android.dji-mimo.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/dji.mimo"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DJI Mimo 專屬資料夾
+        purpose: 手持雲台與運動相機程式 DJI Mimo 在共享儲存空間的專屬資料夾，官方說明可確認裡面有程式運作紀錄。
+        if_deleted: 運作紀錄會消失。官方說明沒有列出這裡的其他內容，因此無法確定是否還有影片或編輯中的作品。
+        advice: 解除安裝程式時，Android 會移除應用程式專屬資料夾。
+      en:
+        name: DJI Mimo App Folder
+        purpose: The shared-storage folder that belongs to DJI Mimo, the app for handheld gimbals and action cameras. The official page confirms that it contains app logs.
+        if_deleted: App logs would be lost. The official page does not list other contents, so it is unclear whether videos or unfinished edits are also stored here.
+        advice: Android removes app-specific folders when the app is uninstalled.
+    sources:
+      - url: "https://support.dji.com/help/content?customId=en-us03400007242&spaceId=34&re=GB&lang=en"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.dji-mimo.logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/dji.mimo/files/LOG"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DJI Mimo 運作紀錄
+        purpose: DJI Mimo 的程式運作紀錄，供 DJI 技術支援查找程式問題。
+        if_deleted: 過去的程式運作紀錄會消失；若正在向 DJI 回報問題，可能會缺少判斷原因所需的資料。
+        advice: 官方說明建議回報問題時提供整個資料夾。
+      en:
+        name: DJI Mimo App Logs
+        purpose: App activity logs from DJI Mimo, used by DJI Support to look into app problems.
+        if_deleted: Past app logs would be lost. If a problem is being reported to DJI, information needed to find the cause may be missing.
+        advice: The official page suggests providing the entire folder when reporting a problem.
+    sources:
+      - url: "https://support.dji.com/help/content?customId=en-us03400007242&spaceId=34&re=GB&lang=en"
+        accessed: "2026-12-30"
+
+  - id: android.dji-rc.album
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DCIM/DJI Album"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DJI 遙控器相簿
+        purpose: DJI RC 系列附螢幕遙控器把相片與影片存到內部儲存空間時使用的資料夾。
+        if_deleted: 這裡的相片與影片會消失；若空拍機的記憶卡已清空，也沒有另外備份，可能無法找回。
+        advice: 記憶卡上也可能有同名資料夾，兩邊的內容不一定相同。
+      en:
+        name: DJI Remote Controller Album
+        purpose: The folder used by DJI RC series remote controllers with built-in screens when photos and videos are saved to internal storage.
+        if_deleted: Photos and videos here would be lost and may not be recoverable if the drone's memory card was cleared and no other backup exists.
+        advice: A memory card may have a folder with the same name, and the two do not necessarily hold the same content.
+    sources:
+      - url: "https://support.dji.com/help/content?customId=en-us03400006852&spaceId=34&re=ID&lang=en&documentType=artical&paperDocType=paper"
+        accessed: "2026-12-30"
+
+  - id: android.dji-pilot.video-cache
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DJI/com.dji.industry.pilot/CACHE_VIDEO"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: DJI 遙控器錄影快取
+        purpose: 使用 DJI Pilot 2 的部分遙控器在開啟「錄影時快取」後，會把拍攝畫面同時存一份影片到這裡。
+        if_deleted: 遙控器上的這份影片會消失。原始影片若仍在空拍機的儲存裝置中，不會因此一起移除。
+        advice: 若原始素材已遺失或損壞，這裡的影片可能是僅存的畫面。
+      en:
+        name: DJI Remote Controller Video Cache
+        purpose: On some remote controllers running DJI Pilot 2, the controller saves a copy of the footage here as video when caching during recording is turned on.
+        if_deleted: This copy on the remote controller would be lost. Original footage still on the drone's storage is not removed along with it.
+        advice: If the original footage was lost or damaged, the videos here may be the only remaining copy.
+    sources:
+      - url: "https://support.dji.com/help/content?customId=en-us03400006743&spaceId=34&re=us&lang=en"
+        accessed: "2026-12-30"
+
+  - id: android.insta360.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.arashivision.insta360akiko"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Insta360 專屬資料夾
+        purpose: 全景與運動相機程式 Insta360 在共享儲存空間的專屬資料夾，從相機下載到手機的原始影片與相片也放在裡面。
+        if_deleted: 已下載到程式相簿的影片與相片會消失；若相機記憶卡或電腦沒有副本，可能無法找回。
+        advice: 解除安裝程式時，Android 會移除應用程式專屬資料夾，因此移除前需要先確認素材是否已另外保存。
+      en:
+        name: Insta360 App Folder
+        purpose: The shared-storage folder that belongs to Insta360, an app for 360-degree and action cameras. Original videos and photos downloaded from the camera are also kept inside.
+        if_deleted: Videos and photos downloaded to the app's album would be lost and may not be recoverable without a copy on the camera's memory card or a computer.
+        advice: Android removes app-specific folders when the app is uninstalled, so check that footage has been saved elsewhere beforehand.
+    sources:
+      - url: "https://onlinemanual.insta360.com/app/en-us/operation-tutorial/file-transfer/file-transfer-with-computer"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.insta360.gallery-originals
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/com.arashivision.insta360akiko/files/Insta360*/galleryOriginal"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Insta360 程式相簿原始檔
+        purpose: Insta360 程式相簿的原始影片與相片。官方手冊說明，上層資料夾以 Insta360 加上相機型號命名，素材則放在裡面的 galleryOriginal。
+        if_deleted: 程式相簿裡的素材會消失；若相機記憶卡或電腦沒有副本，可能無法找回。
+        advice: 官方手冊以這個位置作為手機與電腦之間搬移素材的途徑。已匯出到手機相簿的成品是另外的檔案。
+      en:
+        name: Insta360 App Album Originals
+        purpose: Original videos and photos in the Insta360 app album. The official manual says the parent folder is named Insta360 plus the camera model, with the footage in galleryOriginal inside it.
+        if_deleted: Footage in the app album would be lost and may not be recoverable without a copy on the camera's memory card or a computer.
+        advice: The official manual uses this location for moving footage between a phone and a computer. Finished clips exported to the phone's album are separate files.
+    sources:
+      - url: "https://onlinemanual.insta360.com/app/en-us/operation-tutorial/file-transfer/file-transfer-with-computer"
+        accessed: "2026-12-30"
+      - url: "https://onlinemanual.insta360.com/x3/en-us/camera/filetransfer"
+        accessed: "2026-12-30"
+
+  - id: android.nikon-snapbridge.pictures
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DCIM/Nikon"
+        - "{InternalStorage}/DCIM/Nikon/SnapBridge"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Nikon SnapBridge 相片
+        purpose: Nikon 相機連線程式 SnapBridge 選擇存到內部儲存空間時，從相機傳到手機的相片會放在這裡。
+        if_deleted: 已傳到手機的相片會消失。相機記憶卡若仍保留原始檔，可以再次傳送；否則可能無法找回。
+        advice: 存放位置可以在 Android 版程式中改成其他資料夾，因此相片也可能放在別處。
+      en:
+        name: Nikon SnapBridge Pictures
+        purpose: When Nikon's camera connection app SnapBridge is set to save to internal storage, pictures transferred from the camera to the phone are placed here.
+        if_deleted: Pictures transferred to the phone would be lost. They can be transferred again if the camera's memory card still has the originals; otherwise they may not be recoverable.
+        advice: The destination can be changed to another folder in the Android app, so pictures may also be stored elsewhere.
+    sources:
+      - url: "https://nikonimglib.com/snbr/onlinehelp/en/choose_save_destination_29.html"
+        accessed: "2026-12-30"
+
+  - id: android.fujifilm-camera-application.received-media
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/fujifilm"
+        - "{InternalStorage}/fujifilm/Photo Receiver"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 富士舊版相機程式接收的影片
+        purpose: 富士（FUJIFILM）較早期的相機連線程式 Camera Application，把從相機傳來的影片存放在 fujifilm 裡的 Photo Receiver。
+        if_deleted: 已傳到手機的影片會消失。相機記憶卡若仍保留原始檔，可以再次傳送；否則可能無法找回。
+        advice: 這是舊版程式使用的位置，富士較新的程式可能存到其他資料夾。
+      en:
+        name: Fujifilm Legacy Camera App Received Videos
+        purpose: Fujifilm's older camera connection app, Camera Application, stores movies received from the camera in Photo Receiver inside the fujifilm folder.
+        if_deleted: Movies transferred to the phone would be lost. They can be transferred again if the camera's memory card still has the originals; otherwise they may not be recoverable.
+        advice: This location is used by the older app, and Fujifilm's newer apps may save to other folders.
+    sources:
+      - url: "https://fujifilm-dsc.com/en/camera_app/index.html"
+        accessed: "2026-12-30"
+
+  - id: android.mega.downloads
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Download/MEGA Downloads"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MEGA 下載檔案
+        purpose: 雲端硬碟程式 MEGA 的預設下載位置，存放從 MEGA 下載到手機的檔案。
+        if_deleted: 下載到手機的副本會消失。MEGA 雲端仍有的檔案可以重新下載；若雲端已移除或分享連結已失效，可能無法找回。
+        advice: 下載位置可以在程式中更改，因此檔案也可能放在其他資料夾。
+      en:
+        name: MEGA Downloads
+        purpose: The default download location of the MEGA cloud storage app, holding files downloaded from MEGA to the phone.
+        if_deleted: Downloaded copies would be lost. Files still in MEGA cloud storage can be downloaded again, but they may not be recoverable if they were removed from the cloud or a shared link has expired.
+        advice: The download location can be changed in the app, so files may also be in other folders.
+    sources:
+      - url: "https://github.com/meganz/android/blob/e60eff186ae7997e005d9befa8c52719bc5a5d59/data/src/main/java/mega/privacy/android/data/facade/FileFacade.kt#L168-L173"
+        accessed: "2026-12-30"
+      - url: "https://github.com/meganz/android/blob/e60eff186ae7997e005d9befa8c52719bc5a5d59/data/src/main/java/mega/privacy/android/data/facade/FileFacade.kt#L2122"
+        accessed: "2026-12-30"
+
+  - id: android.mega.photos
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/DCIM/MEGA Photos"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MEGA 內建相機的相片與影片
+        purpose: 使用雲端硬碟程式 MEGA 內建的相機功能拍攝時，相片與影片會存放在這裡。
+        if_deleted: 拍下的相片與影片會從手機消失；若沒有傳送或上傳到其他地方，可能無法找回。
+        advice: 這裡與手機相機程式的相簿分開存放，較舊的 Android 版本可能使用其他位置。
+      en:
+        name: MEGA In-App Camera Photos and Videos
+        purpose: Photos and videos taken with the camera feature built into the MEGA cloud storage app are stored here.
+        if_deleted: The photos and videos would disappear from the phone and may not be recoverable unless they were sent or uploaded elsewhere.
+        advice: They are kept separately from the phone's regular camera album, and older Android versions may use a different location.
+    sources:
+      - url: "https://github.com/meganz/android/blob/e60eff186ae7997e005d9befa8c52719bc5a5d59/data/src/main/java/mega/privacy/android/data/facade/FileFacade.kt#L520-L551"
+        accessed: "2026-12-30"
+      - url: "https://github.com/meganz/android/blob/e60eff186ae7997e005d9befa8c52719bc5a5d59/data/src/main/java/mega/privacy/android/data/facade/FileFacade.kt#L2123"
+        accessed: "2026-12-30"
+      - url: "https://github.com/meganz/android/blob/e60eff186ae7997e005d9befa8c52719bc5a5d59/app/src/main/java/mega/privacy/android/app/camera/CameraViewModel.kt#L141-L153"
+        accessed: "2026-12-30"
+
+  - id: android.mega.app-data
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/mega.privacy.android.app"
+    stop_descend: false
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MEGA 專屬資料夾
+        purpose: 雲端硬碟程式 MEGA 在共享儲存空間的專屬資料夾，原始碼可確認裡面會存放程式運作紀錄，以及預覽檔案時的暫存內容。
+        if_deleted: 運作紀錄與預覽暫存會消失。離線檔案預設放在另外的內部私有空間，不在這個資料夾。
+        advice: 其他內容會因程式版本而不同。解除安裝程式時，Android 會移除應用程式專屬資料夾。
+      en:
+        name: MEGA App Folder
+        purpose: The shared-storage folder that belongs to the MEGA cloud storage app. Its source code confirms that app logs and temporary files for previews are kept inside.
+        if_deleted: App logs and temporary preview files would be lost. Offline files are kept by default in separate private internal storage, not in this folder.
+        advice: Other contents depend on the app version. Android removes app-specific folders when the app is uninstalled.
+    sources:
+      - url: "https://github.com/meganz/android/blob/e60eff186ae7997e005d9befa8c52719bc5a5d59/data/src/main/java/mega/privacy/android/data/di/FileModule.kt#L20-L40"
+        accessed: "2026-12-30"
+      - url: "https://github.com/meganz/android/blob/e60eff186ae7997e005d9befa8c52719bc5a5d59/app/src/main/java/mega/privacy/android/app/utils/FileUtil.java#L395-L400"
+        accessed: "2026-12-30"
+      - url: "https://github.com/meganz/android/blob/e60eff186ae7997e005d9befa8c52719bc5a5d59/data/src/main/java/mega/privacy/android/data/facade/FileFacade.kt#L517-L518"
+        accessed: "2026-12-30"
+      - url: "https://github.com/meganz/android/blob/e60eff186ae7997e005d9befa8c52719bc5a5d59/app/app.gradle.kts#L42"
+        accessed: "2026-12-30"
+      - url: "https://developer.android.com/training/data-storage/app-specific"
+        accessed: "2026-12-30"
+
+  - id: android.mega.logs
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Android/data/mega.privacy.android.app/files/MEGA Logs"
+        - "{InternalStorage}/Android/data/mega.privacy.android.app/files/MEGA Logs Zip"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MEGA 運作紀錄
+        purpose: MEGA 存放程式運作紀錄的資料夾，名稱帶有 Zip 的則放置壓縮後的紀錄檔。
+        if_deleted: 過去的運作紀錄會消失；程式再次使用時會重新建立資料夾，但舊紀錄不會回來。
+        advice: 若正在向 MEGA 回報問題，這些紀錄可能有助於查找原因。
+      en:
+        name: MEGA App Logs
+        purpose: Folders where MEGA keeps app activity logs. The one with Zip in its name is for compressed log files.
+        if_deleted: Past logs would be lost. The app creates the folders again when it is next used, but old logs do not return.
+        advice: If a problem is being reported to MEGA, these logs may help find the cause.
+    sources:
+      - url: "https://github.com/meganz/android/blob/e60eff186ae7997e005d9befa8c52719bc5a5d59/data/src/main/java/mega/privacy/android/data/di/FileModule.kt#L20-L40"
+        accessed: "2026-12-30"
+      - url: "https://github.com/meganz/android/blob/e60eff186ae7997e005d9befa8c52719bc5a5d59/app/app.gradle.kts#L42"
+        accessed: "2026-12-30"
+
+  - id: android.lineageos-dialer.call-recordings
+    platform: [android]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{InternalStorage}/Recordings/Call recordings"
+    stop_descend: false
+    facts:
+      required_by: none
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 通話錄音（Call recordings）
+        purpose: 存放通話錄音的標準子資料夾，例如手機系統 LineageOS 內建電話程式就會把通話錄音存在這裡。
+        if_deleted: 已錄下的通話內容會消失；若沒有另外備份，可能無法找回。
+        advice: 通話錄音功能是否提供，會因國家或地區而不同。錄音可能包含他人的談話內容，分享前需要留意隱私。其他系統的同名資料夾也可能存放通話錄音。
+      en:
+        name: Call Recordings (Call recordings)
+        purpose: Subfolder used to store call recordings, such as by the built-in phone app in the LineageOS mobile operating system.
+        if_deleted: Recorded calls would be lost and may not be recoverable without a separate backup.
+        advice: Availability of call recording varies by country or region. Recordings may contain other people's conversations, so consider privacy before sharing them. A folder with the same name on other systems may also hold call recordings.
+    sources:
+      - url: "https://github.com/LineageOS/android_packages_apps_Dialer/blob/2ef6b575d85f33217522b6eac1c71ce9c6bba126/java/com/android/dialer/callrecord/CallRecording.java#L64-L79"
+        accessed: "2026-12-30"
+      - url: "https://github.com/LineageOS/android_packages_apps_Dialer/blob/2ef6b575d85f33217522b6eac1c71ce9c6bba126/java/com/android/dialer/callrecord/impl/CallRecorderService.java#L141-L150"
+        accessed: "2026-12-30"
+      - url: "https://github.com/LineageOS/android_packages_apps_Dialer/blob/2ef6b575d85f33217522b6eac1c71ce9c6bba126/java/com/android/dialer/callrecord/res/xml/call_record_states.xml"
+        accessed: "2026-12-30"

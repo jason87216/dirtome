@@ -1,6 +1,6 @@
 schema: 1
 rules:
-  - id: termux.external-dirs
+  - id: android.termux.external-dirs
     platform: [android]
     status: active
     applies_to: self
@@ -32,7 +32,7 @@ rules:
       - url: "https://developer.android.com/training/data-storage/app-specific"
         accessed: "2026-12-30"
 
-  - id: syncthing-fork.config-backup
+  - id: android.syncthing-fork.config-backup
     platform: [android]
     status: active
     applies_to: self
@@ -61,7 +61,7 @@ rules:
       - url: "https://github.com/researchxxl/syncthing-android/blob/fc574dbf56161b00ea523295bdeaadf2ae3bd22a/wiki/tips-and-tricks/Access-Syncthing-config-and-key-files.md#L3"
         accessed: "2026-12-30"
 
-  - id: syncthing-fork.app-media
+  - id: android.syncthing-fork.app-media
     platform: [android]
     status: active
     applies_to: self
@@ -94,7 +94,7 @@ rules:
       - url: "https://github.com/researchxxl/syncthing-android/blob/fc574dbf56161b00ea523295bdeaadf2ae3bd22a/wiki/Important-News.md#L11"
         accessed: "2026-12-30"
 
-  - id: syncthing-fork.camera-pictures
+  - id: android.syncthing-fork.camera-pictures
     platform: [android]
     status: active
     applies_to: self
@@ -125,7 +125,7 @@ rules:
       - url: "https://github.com/researchxxl/syncthing-android/blob/fc574dbf56161b00ea523295bdeaadf2ae3bd22a/app/build.gradle.kts#L61"
         accessed: "2026-12-30"
 
-  - id: nextcloud-android.app-storage
+  - id: android.nextcloud.app-storage
     platform: [android]
     status: active
     applies_to: self
@@ -161,7 +161,7 @@ rules:
       - url: "https://developer.android.com/training/data-storage/app-specific"
         accessed: "2026-12-30"
 
-  - id: nextcloud-android.synced-files
+  - id: android.nextcloud.synced-files
     platform: [android]
     status: active
     applies_to: self
@@ -195,7 +195,7 @@ rules:
       - url: "https://github.com/nextcloud/android/blob/2dc819f73b081f8a6b27f7534899f73ec976fef4/app/build.gradle.kts#L110"
         accessed: "2026-12-30"
 
-  - id: owncloud-android.legacy-folder
+  - id: android.owncloud.legacy-folder
     platform: [android]
     status: active
     applies_to: self
@@ -226,7 +226,7 @@ rules:
       - url: "https://github.com/owncloud/android/blob/8b212b6c0d9e05bf974c6e28a4239418b6e99408/owncloudApp/src/main/res/values/setup.xml#L12"
         accessed: "2026-12-30"
 
-  - id: owncloud-android.thumbnail-cache
+  - id: android.owncloud.thumbnail-cache
     platform: [android]
     status: active
     applies_to: self
@@ -257,7 +257,7 @@ rules:
       - url: "https://github.com/owncloud/android/blob/8b212b6c0d9e05bf974c6e28a4239418b6e99408/owncloudApp/build.gradle#L185"
         accessed: "2026-12-30"
 
-  - id: amaze-file-manager.trash-bin
+  - id: android.amaze-file-manager.trash-bin
     platform: [android]
     status: active
     applies_to: self
@@ -291,7 +291,7 @@ rules:
       - url: "https://github.com/TeamAmaze/AmazeTrashBin/blob/a657fdc33647853c565ea7377b3ed238fec4e9db/trashbin/src/main/java/com/amaze/trashbin/TrashBin.kt#L137-L202"
         accessed: "2026-12-30"
 
-  - id: material-files.open-cache
+  - id: android.material-files.open-cache
     platform: [android]
     status: active
     applies_to: self
@@ -320,7 +320,7 @@ rules:
       - url: "https://github.com/zhanghai/MaterialFiles/blob/93c333960aa897836ba3f215a19d0cb0de494db1/app/build.gradle#L33"
         accessed: "2026-12-30"
 
-  - id: obtainium.app-data
+  - id: android.obtainium.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -354,7 +354,7 @@ rules:
       - url: "https://developer.android.com/training/data-storage/app-specific"
         accessed: "2026-12-30"
 
-  - id: obtainium.export
+  - id: android.obtainium.export
     platform: [android]
     status: active
     applies_to: self
@@ -383,7 +383,7 @@ rules:
       - url: "https://github.com/ImranR98/Obtainium/blob/6d104b8a485e03a9c6d9ef8b6986f55b5291cc2e/lib/providers/apps_provider_import_export.dart#L186"
         accessed: "2026-12-30"
 
-  - id: neo-backup.logs
+  - id: android.neo-backup.logs
     platform: [android]
     status: active
     applies_to: self
@@ -416,7 +416,7 @@ rules:
       - url: "https://github.com/NeoApplications/Neo-Backup/blob/09dabfc761a72aedb1fe7f659ae938ed951c423f/FAQ.md#L417"
         accessed: "2026-12-30"
 
-  - id: neo-backup.user-plugins
+  - id: android.neo-backup.user-plugins
     platform: [android]
     status: active
     applies_to: self
@@ -445,7 +445,7 @@ rules:
       - url: "https://github.com/NeoApplications/Neo-Backup/blob/09dabfc761a72aedb1fe7f659ae938ed951c423f/build.gradle.kts#L58"
         accessed: "2026-12-30"
 
-  - id: seedvault.backup-repository
+  - id: android.seedvault.backup-repository
     platform: [android]
     status: active
     applies_to: subtree
@@ -476,7 +476,7 @@ rules:
       - url: "https://github.com/seedvault-app/seedvault/blob/aa69b2bf3f2441dc9b0eb47fdf56f558e62b22ac/app/src/main/res/values/strings.xml#L283-L286"
         accessed: "2026-12-30"
 
-  - id: keepass2android.default-database
+  - id: android.keepass2android.default-database
     platform: [android]
     status: active
     applies_to: self
@@ -508,7 +508,7 @@ rules:
       - url: "https://developer.android.com/training/data-storage/app-specific"
         accessed: "2026-12-30"
 
-  - id: ente-auth.local-backups
+  - id: android.ente-auth.local-backups
     platform: [android]
     status: active
     applies_to: self
@@ -539,7 +539,7 @@ rules:
       - url: "https://github.com/ente-io/ente/blob/3ab10441a14d6a05d98fc9b30828b3f1e7d0e932/mobile/apps/auth/lib/services/local_backup_service.dart#L200-L224"
         accessed: "2026-12-30"
 
-  - id: sing-box-android.working-directory
+  - id: android.sing-box.working-directory
     platform: [android]
     status: active
     applies_to: self
@@ -573,7 +573,7 @@ rules:
       - url: "https://github.com/SagerNet/sing-box-for-android/blob/39bf57001c4e5567c160b6eda9c0695c69ea5f00/app/build.gradle.kts#L71"
         accessed: "2026-12-30"
 
-  - id: sing-box-android.taildrop
+  - id: android.sing-box.taildrop
     platform: [android]
     status: active
     applies_to: self
@@ -604,7 +604,7 @@ rules:
       - url: "https://developer.android.com/training/data-storage/app-specific"
         accessed: "2026-12-30"
 
-  - id: osmand.shared-folder
+  - id: android.osmand.shared-folder
     platform: [android]
     status: active
     applies_to: self
@@ -635,7 +635,7 @@ rules:
       - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/res/values/strings.xml#L2484-L2486"
         accessed: "2026-12-30"
 
-  - id: osmand.app-storage
+  - id: android.osmand.app-storage
     platform: [android]
     status: active
     applies_to: self
@@ -675,7 +675,7 @@ rules:
       - url: "https://osmand.net/docs/user/personal/import-export/"
         accessed: "2026-12-30"
 
-  - id: osmand.tracks
+  - id: android.osmand.tracks
     platform: [android]
     status: active
     applies_to: self
@@ -714,7 +714,7 @@ rules:
       - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/build.gradle#L127-L144"
         accessed: "2026-12-30"
 
-  - id: osmand.favorites
+  - id: android.osmand.favorites
     platform: [android]
     status: active
     applies_to: self
@@ -755,7 +755,7 @@ rules:
       - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/build.gradle#L127-L144"
         accessed: "2026-12-30"
 
-  - id: osmand.media-notes
+  - id: android.osmand.media-notes
     platform: [android]
     status: active
     applies_to: self
@@ -804,7 +804,7 @@ rules:
       - url: "https://github.com/osmandapp/OsmAnd/blob/1fcef0f7c09e9bb9fe72ee249bbda446334cbf4d/OsmAnd/build.gradle#L127-L144"
         accessed: "2026-12-30"
 
-  - id: organic-maps.app-storage
+  - id: android.organic-maps.app-storage
     platform: [android]
     status: active
     applies_to: self

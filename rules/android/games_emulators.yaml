@@ -1,6 +1,6 @@
 schema: 1
 rules:
-  - id: minecraft-bedrock-android.shared-data
+  - id: android.minecraft-bedrock.shared-data
     platform: [android]
     status: active
     applies_to: self
@@ -29,7 +29,7 @@ rules:
       - url: "https://github.com/MicrosoftDocs/minecraft-creator/blob/67bfd04e123e2b55213520e7e255ebde67053067/creator/Documents/GettingStarted.md#L102-L119"
         accessed: "2026-12-30"
 
-  - id: stardew-valley-android.saves
+  - id: android.stardew-valley.saves
     platform: [android]
     status: active
     applies_to: self
@@ -58,7 +58,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: stardew-valley-android.app-data
+  - id: android.stardew-valley.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -88,7 +88,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: stardew-valley-android.legacy-saves
+  - id: android.stardew-valley.legacy-saves
     platform: [android]
     status: active
     applies_to: self
@@ -115,7 +115,7 @@ rules:
       - url: "https://forums.stardewvalley.net/threads/1-5-android-save-file-guide-troubleshooting.15097/"
         accessed: "2026-12-30"
 
-  - id: mindustry-android.app-data
+  - id: android.mindustry.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -149,7 +149,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: unciv-android.saves
+  - id: android.unciv.saves
     platform: [android]
     status: active
     applies_to: self
@@ -185,7 +185,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: unciv-android.app-data
+  - id: android.unciv.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -219,7 +219,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: retroarch-android.shared-data
+  - id: android.retroarch.shared-data
     platform: [android]
     status: active
     applies_to: self
@@ -257,7 +257,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalMediaDirs()"
         accessed: "2026-12-30"
 
-  - id: retroarch-android.saves
+  - id: android.retroarch.saves
     platform: [android]
     status: active
     applies_to: self
@@ -305,7 +305,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: retroarch-android.app-data
+  - id: android.retroarch.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -347,7 +347,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: ppsspp-android.memory-stick
+  - id: android.ppsspp.memory-stick
     platform: [android]
     status: active
     applies_to: self
@@ -389,7 +389,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: ppsspp-android.saves
+  - id: android.ppsspp.saves
     platform: [android]
     status: active
     applies_to: self
@@ -433,7 +433,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: ppsspp-android.app-data
+  - id: android.ppsspp.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -475,7 +475,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: dolphin-android.saves
+  - id: android.dolphin.saves
     platform: [android]
     status: active
     applies_to: self
@@ -515,7 +515,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: dolphin-android.app-data
+  - id: android.dolphin.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -549,7 +549,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: dolphin-android.legacy-data
+  - id: android.dolphin.legacy-data
     platform: [android]
     status: active
     applies_to: self
@@ -580,7 +580,7 @@ rules:
       - url: "https://github.com/dolphin-emu/dolphin/blob/eb282819b2cf1a1fe8dcfa58a36354a777b3c0d0/Source/Core/Common/CommonPaths.h#L18-L19"
         accessed: "2026-12-30"
 
-  - id: duckstation-android.legacy-data
+  - id: android.duckstation.legacy-data
     platform: [android]
     status: active
     applies_to: self
@@ -611,7 +611,7 @@ rules:
       - url: "https://github.com/stenzek/duckstation/blob/81da9be2d1040665ebfaf2db6d7fdb710a48a383/src/frontend-common/common_host_interface.cpp#L141-L165"
         accessed: "2026-12-30"
 
-  - id: melonds-android.app-data
+  - id: android.melonds.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -647,7 +647,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: melonds-android.cache
+  - id: android.melonds.cache
     platform: [android]
     status: active
     applies_to: self
@@ -686,7 +686,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalCacheDir()"
         accessed: "2026-12-30"
 
-  - id: flycast-android.app-data
+  - id: android.flycast.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -724,7 +724,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: lemuroid-android.saves
+  - id: android.lemuroid.saves
     platform: [android]
     status: active
     applies_to: self
@@ -758,7 +758,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: lemuroid-android.app-data
+  - id: android.lemuroid.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -794,7 +794,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: winlator-android.exported-profiles
+  - id: android.winlator.exported-profiles
     platform: [android]
     status: active
     applies_to: self
@@ -824,7 +824,7 @@ rules:
       - url: "https://github.com/brunodev85/winlator-app/blob/6179f856dc9b16f6c632e4d9ca2691180af0d181/app/src/main/java/com/winlator/inputcontrols/InputControlsManager.java#L186-L192"
         accessed: "2026-12-30"
 
-  - id: winlator-android.exported-logs
+  - id: android.winlator.exported-logs
     platform: [android]
     status: active
     applies_to: self
@@ -853,7 +853,7 @@ rules:
       - url: "https://github.com/brunodev85/winlator-app/blob/6179f856dc9b16f6c632e4d9ca2691180af0d181/app/src/main/java/com/winlator/widget/LogView.java#L228-L240"
         accessed: "2026-12-30"
 
-  - id: pojavlauncher-android.game-data
+  - id: android.pojavlauncher.game-data
     platform: [android]
     status: active
     applies_to: self
@@ -887,7 +887,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: pojavlauncher-android.launcher-data
+  - id: android.pojavlauncher.launcher-data
     platform: [android]
     status: active
     applies_to: self
@@ -922,7 +922,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: supertuxkart-android.app-data
+  - id: android.supertuxkart.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -962,7 +962,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: supertuxkart-android.assets
+  - id: android.supertuxkart.assets
     platform: [android]
     status: active
     applies_to: self
@@ -1000,7 +1000,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: osu-lazer-android.app-data
+  - id: android.osu-lazer.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -1038,7 +1038,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: vcmi-android.saves
+  - id: android.vcmi.saves
     platform: [android]
     status: active
     applies_to: self
@@ -1077,7 +1077,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: vcmi-android.app-data
+  - id: android.vcmi.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -1116,7 +1116,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: easyrpg-android.app-data
+  - id: android.easyrpg.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -1152,7 +1152,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: openttd-android.app-data
+  - id: android.openttd.app-data
     platform: [android]
     status: active
     applies_to: self
@@ -1190,7 +1190,7 @@ rules:
       - url: "https://developer.android.com/reference/android/content/Context#getExternalFilesDir(java.lang.String)"
         accessed: "2026-12-30"
 
-  - id: openrct2-android.user-data
+  - id: android.openrct2.user-data
     platform: [android]
     status: active
     applies_to: self
@@ -1221,7 +1221,7 @@ rules:
       - url: "https://github.com/OpenRCT2/OpenRCT2/blob/2a8856a249a9ac6cef0024b2619edf119020c5e4/src/openrct2/platform/Platform.Android.cpp#L49-L62"
         accessed: "2026-12-30"
 
-  - id: openrct2-android.original-game-data
+  - id: android.openrct2.original-game-data
     platform: [android]
     status: active
     applies_to: self
@@ -1250,7 +1250,7 @@ rules:
       - url: "https://github.com/OpenRCT2/OpenRCT2/blob/2a8856a249a9ac6cef0024b2619edf119020c5e4/src/openrct2/config/Config.cpp#L805-L809"
         accessed: "2026-12-30"
 
-  - id: openrct2-android.rct1-data
+  - id: android.openrct2.rct1-data
     platform: [android]
     status: active
     applies_to: self
@@ -1279,7 +1279,7 @@ rules:
       - url: "https://github.com/OpenRCT2/OpenRCT2/blob/2a8856a249a9ac6cef0024b2619edf119020c5e4/src/openrct2/config/Config.cpp#L1047-L1058"
         accessed: "2026-12-30"
 
-  - id: openmw-android.user-data
+  - id: android.openmw.user-data
     platform: [android]
     status: active
     applies_to: self

@@ -210,6 +210,10 @@ def test_real_android_rules_and_cross_language_fixture(tmp_path: Path) -> None:
     rules, errors = load_rules_from_dir(ANDROID_RULES_DIR, fail_closed=False)
     assert errors == [], f"Android rule schema errors: {errors}"
     assert len(rules) >= 20, f"Expected at least 20 Wave A1 Android rules, got {len(rules)}"
+    for r in rules:
+        assert r.id.startswith("android."), f"Android rule ID must start with 'android.': {r.id}"
+        if Path(r.source_file).name != "system.yaml":
+            assert r.id.count(".") >= 2, f"Non-system Android rule ID must use android.<app>.<purpose>: {r.id}"
 
     _, bundles = build_dist(ANDROID_RULES_DIR, tmp_path / "dist", platform="android", revision=1)
     zh_bundle_path = next(p for p in bundles if "android.zh-TW" in p.name)
