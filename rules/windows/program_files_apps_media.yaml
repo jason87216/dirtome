@@ -1,0 +1,645 @@
+schema: 1
+rules:
+  - id: google.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Google"
+        - "{ProgramFilesX86}/Google"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Google 程式安裝資料夾
+        purpose: Google 桌面程式的共用上層資料夾。為整台電腦安裝的 Chrome 瀏覽器預設放在「Program Files」這一側的子資料夾；負責更新 Google 程式的 Google 更新程式，以及公司或學校下載的管理政策（由管理員統一設定的規則），則放在「Program Files (x86)」這一側。
+        if_deleted: 安裝在這裡的 Chrome 或其他 Google 程式會無法開啟；若移除的是更新程式所在的資料夾，Google 程式可能不再自動更新。其他 Google 程式放在這裡的內容是否能復原，尚未確認。
+        advice: 兩個位置可能同時存在，用途不同。只為目前使用者安裝的 Chrome 會放在使用者的本機應用程式資料夾，不在這裡。
+      en:
+        name: Google Program Files Folder
+        purpose: A shared parent folder for Google desktop programs. Chrome installed for the whole computer goes by default into a subfolder on the "Program Files" side. The updater that keeps Google programs up to date, and management policies (rules set centrally by an administrator) downloaded for a company or school, are kept on the "Program Files (x86)" side.
+        if_deleted: Chrome or other Google programs installed here can no longer be opened. If the folder holding the updater is removed, Google programs may stop updating automatically. Whether content placed here by other Google programs can be recovered is unconfirmed.
+        advice: Both locations can exist at the same time and serve different purposes. Chrome installed only for the current user is kept in that user's local application data folder, not here.
+    sources:
+      - url: "https://github.com/chromium/chromium/blob/6f8ba8e2ac6d04e11292e7544f7b1818e3bfd3f4/chrome/install_static/google_chrome_install_modes.h#L18-L24"
+        accessed: "2026-12-30"
+      - url: "https://github.com/chromium/chromium/blob/6f8ba8e2ac6d04e11292e7544f7b1818e3bfd3f4/chrome/installer/util/helper.cc#L99-L107"
+        accessed: "2026-12-30"
+      - url: "https://github.com/chromium/chromium/blob/6f8ba8e2ac6d04e11292e7544f7b1818e3bfd3f4/docs/updater/functional_spec.md?plain=1#L1123-L1127"
+        accessed: "2026-12-30"
+      - url: "https://github.com/chromium/chromium/blob/6f8ba8e2ac6d04e11292e7544f7b1818e3bfd3f4/docs/updater/functional_spec.md?plain=1#L1729-L1733"
+        accessed: "2026-12-30"
+
+  - id: onlyoffice.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/ONLYOFFICE"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: ONLYOFFICE 安裝資料夾
+        purpose: ONLYOFFICE 桌面編輯器（可編輯文件、試算表、簡報與 PDF 的辦公軟體）的預設安裝位置，主程式放在其中的 DesktopEditors 子資料夾。
+        if_deleted: ONLYOFFICE 桌面編輯器會無法開啟，需要重新安裝。自行放進這裡或修改過的檔案若沒有備份，也會遺失。
+        advice: ONLYOFFICE 也會在使用者的本機應用程式資料夾中保存資料。實際安裝位置可能因版本與安裝方式而異。
+      en:
+        name: ONLYOFFICE Installation Folder
+        purpose: The default installation location of ONLYOFFICE Desktop Editors, an office suite for documents, spreadsheets, presentations, and PDFs. The program itself is in the DesktopEditors subfolder.
+        if_deleted: ONLYOFFICE Desktop Editors can no longer be opened and must be installed again. Files the user added here or modified are also lost if there is no backup.
+        advice: ONLYOFFICE also stores data under the user's local application data folder. The installation location may vary by version and installation method.
+    sources:
+      - url: "https://github.com/ONLYOFFICE/desktop-apps/blob/332c1905a5361dd4139481827b7ad4f4a9facd85/package/inno/defines.iss#L3-L17"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ONLYOFFICE/desktop-apps/blob/332c1905a5361dd4139481827b7ad4f4a9facd85/package/inno/common.iss#L64-L68"
+        accessed: "2026-12-30"
+      - url: "https://helpcenter.onlyoffice.com/desktop/configuration/desktop-flags"
+        accessed: "2026-12-30"
+      - url: "https://helpcenter.onlyoffice.com/desktop/installation/windows-version/desktop-install-windows"
+        accessed: "2026-12-30"
+
+  - id: mpc-hc.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/MPC-HC"
+        - "{ProgramFilesX86}/MPC-HC"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MPC-HC 安裝資料夾
+        purpose: MPC-HC（影音播放器）的預設安裝位置，存放主程式、介面語言檔與播放所需的元件。64 位元版通常在「Program Files」，32 位元版在 64 位元 Windows 上通常在「Program Files (x86)」。
+        if_deleted: MPC-HC 可能無法開啟，需要重新安裝。若播放器把設定與收藏等資料存在程式旁邊（INI 檔模式），這些資料也會消失，重新安裝未必能找回。
+        advice: 沒有使用 INI 檔（純文字設定檔）時，設定存在 Windows 登錄檔（系統集中存放設定的資料庫），其他資料則放在漫遊應用程式資料夾的 MPC-HC 裡。
+      en:
+        name: MPC-HC Installation Folder
+        purpose: The default installation location of MPC-HC, a video and audio player. It holds the main program, interface language files, and components needed for playback. The 64-bit edition is normally in "Program Files"; the 32-bit edition on 64-bit Windows is normally in "Program Files (x86)".
+        if_deleted: MPC-HC may stop working and need to be reinstalled. Settings and favorites stored alongside the program (INI file mode) may also be lost and may not be recovered by reinstalling.
+        advice: When no INI file (plain-text settings file) is used, settings are kept in the Windows registry (the system's central settings database), and other data is kept in the MPC-HC folder under roaming application data.
+    sources:
+      - url: "https://github.com/clsid2/mpc-hc/blob/8cdedb801cb68d259916f7126d8dd79d5396b97f/distrib/mpc-hc_setup.iss#L422-L438"
+        accessed: "2026-12-30"
+      - url: "https://github.com/clsid2/mpc-hc/blob/8cdedb801cb68d259916f7126d8dd79d5396b97f/src/mpc-hc/mplayerc.cpp#L1138-L1208"
+        accessed: "2026-12-30"
+
+  - id: adobe.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Adobe"
+        - "{ProgramFilesX86}/Adobe"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Adobe 程式安裝資料夾
+        purpose: Adobe 桌面程式的共用上層資料夾，各項產品（例如繪圖軟體 Illustrator）在裡面有自己的子資料夾，存放程式與外掛（擴充功能的附加元件）。在 64 位元 Windows 上，部分產品會放在「Program Files (x86)」這一側。
+        if_deleted: 安裝在這裡的 Adobe 程式會無法開啟，需要重新安裝；自行加裝在程式資料夾裡的外掛也會消失。各產品是否還有其他無法復原的內容，尚未確認。
+        advice: 這個資料夾通常由多個 Adobe 產品共用，內容依安裝的產品而不同。產品解除安裝後，這裡可能仍留有它的子資料夾。
+      en:
+        name: Adobe Program Files Folder
+        purpose: A shared parent folder for Adobe desktop programs. Each product, such as the drawing program Illustrator, has its own subfolder with the program and its plug-ins (add-on components that extend it). On 64-bit Windows, some products are on the "Program Files (x86)" side.
+        if_deleted: Adobe programs installed here can no longer be opened and must be installed again. Plug-ins the user added to a program's folder are lost as well. Whether individual products keep other unrecoverable content here is unconfirmed.
+        advice: This folder is often shared by several Adobe products, and its contents depend on what is installed. A product's subfolder may remain here after the product is uninstalled.
+    sources:
+      - url: "https://github.com/AdobeDocs/analytics.en/blob/8baed1b0df6ff33ee17d7862afd0a9767184f04c/help/analyze/legacy-report-builder/setup/t-uninstall-arb.md?plain=1#L35-L38"
+        accessed: "2026-12-30"
+      - url: "https://github.com/AdobeDocs/dynamic-media-classic.en/blob/30ca96973586a26a6a827adbebfb358641aed3a3/help/using/personal-setup.md?plain=1#L76-L78"
+        accessed: "2026-12-30"
+
+  - id: mozilla-firefox.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Mozilla Firefox"
+        - "{ProgramFilesX86}/Mozilla Firefox"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Firefox 安裝資料夾
+        purpose: Firefox 瀏覽器在 Windows 上的預設安裝位置，存放瀏覽器執行所需的程式檔案。64 位元版在「Program Files」，32 位元版在 64 位元 Windows 上則在「Program Files (x86)」。
+        if_deleted: Firefox 會無法開啟，需要重新安裝。自行放進這裡或修改過的檔案若沒有備份，也會遺失。
+        advice: 書籤、密碼等個人資料的設定檔資料夾，另有本資料庫的獨立條目說明。安裝時可以選擇其他位置。
+      en:
+        name: Firefox Installation Folder
+        purpose: The default installation location of the Firefox browser on Windows. It holds the program files the browser needs to run. The 64-bit edition is in "Program Files"; the 32-bit edition on 64-bit Windows is in "Program Files (x86)".
+        if_deleted: Firefox can no longer be opened and must be installed again. Files the user added here or modified are also lost if there is no backup.
+        advice: The profile folder that holds personal data such as bookmarks and passwords is described in a separate entry in this database. Another location can be chosen during installation.
+    sources:
+      - url: "https://github.com/mozilla-firefox/firefox/blob/8afc9fca075bc49997797979259f4752d5fb6672/browser/installer/windows/nsis/installer.nsi#L160-L166"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mozilla-firefox/firefox/blob/8afc9fca075bc49997797979259f4752d5fb6672/browser/branding/official/branding.nsi#L12"
+        accessed: "2026-12-30"
+
+  - id: mozilla-thunderbird.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Mozilla Thunderbird"
+        - "{ProgramFilesX86}/Mozilla Thunderbird"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Thunderbird 安裝資料夾
+        purpose: Thunderbird（電子郵件與行事曆軟體）在 Windows 上的預設安裝位置，存放執行所需的程式檔案。64 位元版在「Program Files」，32 位元版在 64 位元 Windows 上則在「Program Files (x86)」。
+        if_deleted: Thunderbird 會無法開啟，需要重新安裝。自行放進這裡或修改過的檔案若沒有備份，也會遺失。
+        advice: 郵件、通訊錄與帳號設定的設定檔資料夾，另有本資料庫的獨立條目說明。安裝時可以選擇其他位置。
+      en:
+        name: Thunderbird Installation Folder
+        purpose: The default installation location on Windows of Thunderbird, an email and calendar program. It holds the program files needed to run it. The 64-bit edition is in "Program Files"; the 32-bit edition on 64-bit Windows is in "Program Files (x86)".
+        if_deleted: Thunderbird can no longer be opened and must be installed again. Files the user added here or modified are also lost if there is no backup.
+        advice: The profile folder that holds mail, address books, and account settings is described in a separate entry in this database. Another location can be chosen during installation.
+    sources:
+      - url: "https://github.com/thunderbird/thunderbird-desktop/blob/a41b645a9a0fd4aa37c6c5341fd19f97b7652810/mail/installer/windows/nsis/installer.nsi#L127-L133"
+        accessed: "2026-12-30"
+      - url: "https://github.com/thunderbird/thunderbird-desktop/blob/a41b645a9a0fd4aa37c6c5341fd19f97b7652810/mail/installer/windows/nsis/defines.nsi.in#L44"
+        accessed: "2026-12-30"
+      - url: "https://github.com/thunderbird/thunderbird-desktop/blob/a41b645a9a0fd4aa37c6c5341fd19f97b7652810/mail/branding/thunderbird/branding.nsi#L43-L44"
+        accessed: "2026-12-30"
+
+  - id: brave.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/BraveSoftware"
+        - "{ProgramFilesX86}/BraveSoftware"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Brave 瀏覽器安裝資料夾
+        purpose: Brave 瀏覽器為整台電腦安裝時使用的資料夾，瀏覽器本身在「Program Files」這一側的子資料夾；依 Brave 的更新疑難排解說明，「Program Files (x86)」這一側也可能有 Brave 的檔案。
+        if_deleted: Brave 可能無法開啟或無法自動更新，需要重新安裝。
+        advice: 只為目前使用者安裝的 Brave 會放在使用者的本機應用程式資料夾，不在這裡。解除安裝後，這裡可能仍留有檔案。
+      en:
+        name: Brave Browser Installation Folder
+        purpose: The folder used when the Brave browser is installed for the whole computer. The browser itself is in a subfolder on the "Program Files" side. According to Brave's update troubleshooting page, the "Program Files (x86)" side may also contain Brave files.
+        if_deleted: Brave may no longer open or update automatically, and must be installed again.
+        advice: Brave installed only for the current user is kept in that user's local application data folder, not here. Files may remain here after uninstalling.
+    sources:
+      - url: "https://github.com/brave/brave-core/blob/84048c83b5899d49818cd9e17ceafb53607bfba4/chromium_src/chrome/install_static/chromium_install_modes.h#L24-L37"
+        accessed: "2026-12-30"
+      - url: "https://github.com/chromium/chromium/blob/6f8ba8e2ac6d04e11292e7544f7b1818e3bfd3f4/chrome/installer/util/helper.cc#L99-L107"
+        accessed: "2026-12-30"
+      - url: "https://support.brave.app/hc/en-us/articles/360042816611-Why-isn-t-Brave-updating-automatically-on-Windows"
+        accessed: "2026-12-30"
+
+  - id: vlc.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/VideoLAN"
+        - "{ProgramFilesX86}/VideoLAN"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: VLC 安裝資料夾
+        purpose: VLC 影音播放器的預設安裝位置（VideoLAN 是開發 VLC 的組織）。播放器放在其中的 VLC 子資料夾，包含主程式與負責讀取各種影音格式的外掛（擴充元件）。
+        if_deleted: VLC 會無法開啟，需要重新安裝。自行加進這裡的外掛或其他檔案若沒有備份，也會遺失。
+        advice: 64 位元版在「Program Files」，32 位元版在 64 位元 Windows 上則在「Program Files (x86)」。安裝時可以選擇其他位置。
+      en:
+        name: VLC Installation Folder
+        purpose: The default installation location of the VLC media player (VideoLAN is the organization that develops VLC). The player is in the VLC subfolder, with the main program and the plug-ins (add-on components) that read various audio and video formats.
+        if_deleted: VLC can no longer be opened and must be installed again. Plug-ins or other files the user added here are also lost if there is no backup.
+        advice: The 64-bit edition is in "Program Files"; the 32-bit edition on 64-bit Windows is in "Program Files (x86)". Another location can be chosen during installation.
+    sources:
+      - url: "https://github.com/videolan/vlc/blob/0299ae9af2c2691cbee4c5984bba80e42222ac6e/extras/package/win32/NSIS/vlc.win32.nsi.in#L10"
+        accessed: "2026-12-30"
+      - url: "https://github.com/videolan/vlc/blob/0299ae9af2c2691cbee4c5984bba80e42222ac6e/extras/package/win32/NSIS/vlc.win32.nsi.in#L55"
+        accessed: "2026-12-30"
+      - url: "https://github.com/videolan/vlc/blob/0299ae9af2c2691cbee4c5984bba80e42222ac6e/extras/package/win32/msi/product.wxs#L89-L93"
+        accessed: "2026-12-30"
+      - url: "https://github.com/videolan/vlc/blob/0299ae9af2c2691cbee4c5984bba80e42222ac6e/extras/package/win32/msi/config.wxi.in#L5"
+        accessed: "2026-12-30"
+      - url: "https://github.com/videolan/vlc/blob/0299ae9af2c2691cbee4c5984bba80e42222ac6e/extras/package/win32/msi/config.wxi.in#L33-L44"
+        accessed: "2026-12-30"
+
+  - id: obs.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/obs-studio"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: OBS Studio 安裝資料夾
+        purpose: OBS Studio（螢幕錄影與直播軟體）的預設安裝位置，存放主程式、執行所需的資料檔與外掛（擴充功能的附加元件）。
+        if_deleted: OBS Studio 會無法開啟，需要重新安裝。以舊方式手動裝在這裡的外掛也會消失，需要另外重新安裝。
+        advice: 官方說明把這裡的外掛位置列為舊式做法，並建議改放在共用應用程式資料夾的 obs-studio 裡。場景與錄影設定另有本資料庫的獨立條目說明。
+      en:
+        name: OBS Studio Installation Folder
+        purpose: The default installation location of OBS Studio, a screen recording and live streaming program. It holds the main program, data files needed to run it, and plug-ins (add-on components that extend it).
+        if_deleted: OBS Studio can no longer be opened and must be installed again. Plug-ins installed here by hand in the older way are also lost and must be installed again separately.
+        advice: The official guide lists the plug-in location here as legacy and recommends the obs-studio folder under shared application data instead. Scenes and recording settings are described in a separate entry in this database.
+    sources:
+      - url: "https://github.com/obsproject/bouf/blob/0c74f10c17e81ae9df5d459eb754e192d465aae9/extra/nsis/mp-installer.nsi#L43"
+        accessed: "2026-12-30"
+      - url: "https://obsproject.com/kb/plugins-guide"
+        accessed: "2026-12-30"
+
+  - id: blender.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Blender Foundation"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Blender 安裝資料夾
+        purpose: 使用安裝程式安裝 Blender（3D 建模與動畫軟體）時的預設位置，裡面依版本分成子資料夾，存放各版本的程式檔案。
+        if_deleted: 安裝在這裡的所有 Blender 版本都會無法開啟，需要重新安裝。自行放進這裡或修改過的檔案若沒有備份，也會遺失。
+        advice: 同一台電腦可能安裝多個版本。壓縮檔版本由使用者自行選擇解壓位置，因此不一定放在這裡。
+      en:
+        name: Blender Installation Folder
+        purpose: The default location when Blender, a 3D modeling and animation program, is installed with its installer. It is divided into subfolders by version, each holding that version's program files.
+        if_deleted: Every Blender version installed here can no longer be opened and must be installed again. Files the user added here or modified are also lost if there is no backup.
+        advice: Several versions may be installed on the same computer. A copy extracted from a ZIP file can be placed in a folder chosen by the user and may be elsewhere.
+    sources:
+      - url: "https://github.com/blender/blender/blob/ae6115cbca7fd281f4afde8886911429ca8a5030/build_files/cmake/packaging.cmake#L88-L90"
+        accessed: "2026-12-30"
+      - url: "https://docs.blender.org/manual/en/latest/getting_started/installing/windows.html"
+        accessed: "2026-12-30"
+      - url: "https://docs.blender.org/manual/en/latest/advanced/command_line/launch/windows.html"
+        accessed: "2026-12-30"
+
+  - id: libreoffice.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/LibreOffice"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LibreOffice 安裝資料夾
+        purpose: LibreOffice（可編輯文件、試算表與簡報的辦公軟體）在 Windows 上常見的安裝位置，主程式放在其中的 program 子資料夾。
+        if_deleted: LibreOffice 會無法開啟，文件、試算表與簡報等各個程式都會受影響。這裡是否還有其他無法復原的內容，尚未確認。
+        advice: 個人設定檔另有本資料庫的獨立條目說明。實際安裝位置可能因安裝時的選擇而不同。
+      en:
+        name: LibreOffice Installation Folder
+        purpose: A common installation location on Windows for LibreOffice, an office suite for documents, spreadsheets, and presentations. The main program is in the program subfolder.
+        if_deleted: LibreOffice can no longer be opened, which affects all of its document, spreadsheet, and presentation programs. Whether other unrecoverable content is kept here is unconfirmed.
+        advice: The personal profile is described in a separate entry in this database. The actual location may differ depending on the choices made during installation.
+    sources:
+      - url: "https://github.com/LibreOffice/help/blob/b13443f66dff7e7caca08c243f8395ceb7614341/source/text/shared/guide/pdf_params.xhp#L31-L37"
+        accessed: "2026-12-30"
+
+  - id: calibre.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Calibre2"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: calibre 安裝資料夾
+        purpose: calibre（電子書管理與轉檔軟體）64 位元版的預設安裝位置，存放主程式、電子書閱讀器與編輯器等程式檔案。
+        if_deleted: calibre 可能無法開啟，需要重新安裝。官方說明指出，正常解除安裝會保留書籍與設定；自行存入這個資料夾的檔案則可能遺失。
+        advice: 書庫與設定另有本資料庫的獨立條目說明。安裝時可以選擇其他位置。
+      en:
+        name: calibre Installation Folder
+        purpose: The default installation location of the 64-bit edition of calibre, an e-book management and conversion program. It holds the main program and tools such as the e-book viewer and editor.
+        if_deleted: calibre may stop working and need to be reinstalled. The official documentation says that normal uninstallation preserves books and settings. Files added to this folder separately may be lost.
+        advice: The book library and settings are described in separate entries in this database. Another location can be chosen during installation.
+    sources:
+      - url: "https://github.com/kovidgoyal/calibre/blob/29c35d6c0c671d47f3019594de90243fbf1055a9/bypy/windows/wix-template.xml#L72-L74"
+        accessed: "2026-12-30"
+      - url: "https://manual.calibre-ebook.com/faq.html"
+        accessed: "2026-12-30"
+
+  - id: gimp.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/GIMP 2"
+        - "{ProgramFiles}/GIMP 3"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: GIMP 安裝資料夾
+        purpose: GIMP（影像編輯軟體）為整台電腦安裝時的預設位置，資料夾名稱中的數字是主要版本：GIMP 2 屬於 2.x 正式版，GIMP 3 屬於 3.x 正式版。
+        if_deleted: 該主要版本的 GIMP 會無法開啟，需要重新安裝。自行放進這裡的外掛、筆刷或其他檔案若沒有備份，也會遺失。
+        advice: 兩個主要版本的資料夾不同，可能同時存在。測試中的開發版會使用帶有次版本號的其他資料夾名稱；只為目前使用者安裝時，位置也不在這裡。
+      en:
+        name: GIMP Installation Folder
+        purpose: 'The default location when GIMP, an image editor, is installed for the whole computer. The number in the folder name is the major version: GIMP 2 is for stable 2.x releases and GIMP 3 is for stable 3.x releases.'
+        if_deleted: That major version of GIMP can no longer be opened and must be installed again. Plug-ins, brushes, or other files the user added here are also lost if there is no backup.
+        advice: The two major versions use different folders and may both be present. Development versions use other folder names that include a minor version number, and an installation for the current user only is not here either.
+    sources:
+      - url: "https://github.com/GNOME/gimp/blob/2681ca324f31a6dc3de400b754071ff1acf6c5ce/build/windows/installer/gimp3264.iss#L128-L134"
+        accessed: "2026-12-30"
+      - url: "https://github.com/GNOME/gimp/blob/c648c510b2c7593feefa317564d93eaa85d83ac9/build/windows/installer/gimp-setup.iss#L165-L166"
+        accessed: "2026-12-30"
+      - url: "https://github.com/GNOME/gimp/blob/c648c510b2c7593feefa317564d93eaa85d83ac9/meson.build#L112-L125"
+        accessed: "2026-12-30"
+
+  - id: inkscape.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Inkscape"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Inkscape 安裝資料夾
+        purpose: Inkscape（向量繪圖軟體，畫出的圖形放大不會模糊）的預設安裝位置，存放主程式，以及全電腦共用的資源與翻譯檔。
+        if_deleted: Inkscape 會無法開啟，需要重新安裝。自行放進這裡的共用資源檔若沒有備份，也會遺失。
+        advice: 使用者個人的設定與資源另有本資料庫的獨立條目說明。安裝時可以選擇其他位置。
+      en:
+        name: Inkscape Installation Folder
+        purpose: The default installation location of Inkscape, a vector drawing program whose graphics stay sharp when enlarged. It holds the main program along with resources and translation files shared by the whole computer.
+        if_deleted: Inkscape can no longer be opened and must be installed again. Shared resource files the user added here are also lost if there is no backup.
+        advice: The user's personal settings and resources are described in a separate entry in this database. Another location can be chosen during installation.
+    sources:
+      - url: "https://gitlab.com/inkscape/inkscape/-/blob/af2b87f5ec933b246a547c01cbe9bc74975c0a75/CMakeScripts/ConfigCPack.cmake#L26-L28"
+        accessed: "2026-12-30"
+      - url: "https://wiki.inkscape.org/wiki/Environment_variables"
+        accessed: "2026-12-30"
+
+  - id: audacity.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Audacity"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Audacity 安裝資料夾
+        purpose: Audacity（錄音與聲音編輯軟體）3.x 系列安裝程式的預設位置，存放主程式與執行所需的檔案。
+        if_deleted: Audacity 可能無法開啟，需要重新安裝。若這裡有自行加入的外掛（擴充功能的附加元件），或使用 Portable Settings 資料夾保存個人設定，這些內容也可能遺失。
+        advice: 個人設定另有本資料庫的獨立條目說明。其他版本系列的資料夾名稱可能不同，安裝時也可以選擇其他位置。
+      en:
+        name: Audacity Installation Folder
+        purpose: The default location used by the installer for the 3.x series of Audacity, an audio recording and editing program. It holds the main program and the files needed to run it.
+        if_deleted: Audacity may stop working and need to be reinstalled. Added plug-ins (add-on components that extend it) and personal settings kept in a Portable Settings folder may also be lost.
+        advice: Personal settings are described in a separate entry in this database. Other version series may use a different folder name, and another location can be chosen during installation.
+    sources:
+      - url: "https://github.com/audacity/audacity/blob/997a7061bd6dfc947125a8637b5a9fdbae9cd2da/au3/win/Inno_Setup_Wizard/audacity.iss.in#L47-L49"
+        accessed: "2026-12-30"
+      - url: "https://manual.audacityteam.org/man/portable_audacity.html"
+        accessed: "2026-12-30"
+
+  - id: handbrake.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/HandBrake"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: HandBrake 安裝資料夾
+        purpose: HandBrake（影片轉檔軟體）的預設安裝位置，存放主程式與說明文件。
+        if_deleted: HandBrake 會無法開啟，需要重新安裝。自行放進這裡或修改過的檔案若沒有備份，也會遺失。
+        advice: 轉檔預設組合與佇列等使用者資料，另有本資料庫的獨立條目說明。安裝時可以選擇其他位置。
+      en:
+        name: HandBrake Installation Folder
+        purpose: The default installation location of HandBrake, a video conversion program. It holds the main program and documentation.
+        if_deleted: HandBrake can no longer be opened and must be installed again. Files the user added here or modified are also lost if there is no backup.
+        advice: User data such as conversion presets and the queue is described in a separate entry in this database. Another location can be chosen during installation.
+    sources:
+      - url: "https://github.com/HandBrake/HandBrake/blob/7599beea4bd8aa113a341935c799de4a4b4e84a5/win/CS/HandBrake.Nsis.Installer/Installer64.nsi#L63"
+        accessed: "2026-12-30"
+      - url: "https://github.com/HandBrake/HandBrake/blob/7599beea4bd8aa113a341935c799de4a4b4e84a5/win/CS/HandBrake.Nsis.Installer/Installer64.nsi#L114-L128"
+        accessed: "2026-12-30"
+
+  - id: krita.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Krita (x64)"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Krita 安裝資料夾
+        purpose: Krita（數位繪畫軟體）64 位元版安裝程式的預設位置，存放主程式與執行所需的程式庫（供程式呼叫的共用元件）。
+        if_deleted: Krita 會無法開啟，需要重新安裝。自行放進這裡或修改過的檔案若沒有備份，也會遺失。
+        advice: 自訂筆刷等個人資源預設放在漫遊應用程式資料夾的 krita 裡。從 Microsoft Store 安裝的版本不使用這個位置。
+      en:
+        name: Krita Installation Folder
+        purpose: The default location used by the 64-bit installer of Krita, a digital painting program. It holds the main program and the libraries (shared components the program calls) needed to run it.
+        if_deleted: Krita can no longer be opened and must be installed again. Files the user added here or modified are also lost if there is no backup.
+        advice: Personal resources such as custom brushes are kept by default in the krita folder under roaming application data. The Microsoft Store edition does not use this location.
+    sources:
+      - url: "https://github.com/KDE/krita/blob/dcf3ca9a43a0472107643b88bd220d1e02533cf2/packaging/windows/installer/installer_krita.nsi#L62-L66"
+        accessed: "2026-12-30"
+      - url: "https://github.com/KDE/krita/blob/dcf3ca9a43a0472107643b88bd220d1e02533cf2/packaging/windows/installer/installer_krita.nsi#L235-L236"
+        accessed: "2026-12-30"
+      - url: "https://docs.krita.org/en/reference_manual/resource_management.html"
+        accessed: "2026-12-30"
+
+  - id: irfanview.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/IrfanView"
+        - "{ProgramFilesX86}/IrfanView"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: IrfanView 安裝資料夾
+        purpose: IrfanView（圖片檢視與簡易編輯軟體）的安裝位置，存放主程式與外掛（擴充功能的附加元件）。官方建議 64 位元版放在「Program Files」，32 位元版放在「Program Files (x86)」。
+        if_deleted: IrfanView 與外掛可能需要重新安裝。若這裡存有個人設定、共用設定或授權資訊，重新安裝未必能找回。
+        advice: 兩種版本可以同時安裝在不同資料夾，外掛也要各自對應。設定檔的位置可以在安裝時選擇，也可能在漫遊應用程式資料夾。
+      en:
+        name: IrfanView Installation Folder
+        purpose: The installation location of IrfanView, an image viewer with basic editing features. It holds the main program and plug-ins (add-on components that extend it). The developer suggests "Program Files" for the 64-bit edition and "Program Files (x86)" for the 32-bit edition.
+        if_deleted: IrfanView and its plug-ins may need to be reinstalled. Personal settings, shared settings, or license information stored here may not be recovered by reinstalling.
+        advice: Both editions can be installed side by side in different folders, each with its own matching plug-ins. The settings file location can be chosen during installation and may be under roaming application data instead.
+    sources:
+      - url: "https://www.irfanview.com/64bit.htm"
+        accessed: "2026-12-30"
+      - url: "https://www.irfanview.net/faq.htm"
+        accessed: "2026-12-30"
+
+  - id: foxit.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Foxit Software"
+        - "{ProgramFilesX86}/Foxit Software"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Foxit 程式安裝資料夾
+        purpose: Foxit 的 PDF 軟體（用來閱讀或編輯 PDF 文件）的上層資料夾，每項產品各有子資料夾，存放程式、外掛（擴充功能的附加元件）與介面語言檔。
+        if_deleted: Foxit PDF 軟體可能無法開啟，需要修復或重新安裝。自行加裝的外掛、語言檔及管理員建立的設定檔，若沒有備份，可能無法找回。
+        advice: 依產品與版本不同，可能在「Program Files」或「Program Files (x86)」。安裝時可以指定其他位置。
+      en:
+        name: Foxit Program Files Folder
+        purpose: A parent folder for Foxit's PDF software, used to read or edit PDF documents. Each product has its own subfolder with the program, plug-ins (add-on components that extend it), and interface language files.
+        if_deleted: Foxit PDF software may stop working and require repair or reinstallation. Added plug-ins, language files, and administrator-created settings may be unrecoverable without a backup.
+        advice: Depending on the product and version, it may be in "Program Files" or "Program Files (x86)". Another location can be specified during installation.
+    sources:
+      - url: "https://cdn01.foxitsoftware.com/pub/foxit/manual/phantom/en_us/pdf-editor-deployment-and-configuration-2026.2.pdf"
+        accessed: "2026-12-30"
+      - url: "https://cdn01.foxitsoftware.com/pub/foxit/manual/reader/en_us/FoxitReaderDeploymentAndConfiguration10.1_Manual.pdf"
+        accessed: "2026-12-30"
+
+  - id: zoom.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Zoom"
+        - "{ProgramFilesX86}/Zoom"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Zoom 安裝資料夾
+        purpose: 以 MSI 安裝檔（多由公司或學校的管理員使用）為整台電腦安裝 Zoom 視訊會議軟體時，程式所在的位置。
+        if_deleted: 這台電腦上的所有使用者都會無法開啟這份 Zoom，需要重新安裝。
+        advice: 一般使用者自行下載的 EXE 安裝檔，會把 Zoom 裝在各使用者的應用程式資料夾，不在這裡。由公司或學校安裝的版本，更新方式可能由管理員控制。
+      en:
+        name: Zoom Installation Folder
+        purpose: Where the Zoom video meeting program is located when it is installed for the whole computer with the MSI installer, which is mostly used by company or school administrators.
+        if_deleted: No user on this computer can open this copy of Zoom, and it must be installed again.
+        advice: The EXE installer that individuals usually download places Zoom in each user's application data folder, not here. When a company or school installed it, updates may be controlled by the administrator.
+    sources:
+      - url: "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0057974"
+        accessed: "2026-12-30"
+
+  - id: sublime-text.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Sublime Text"
+        - "{ProgramFilesX86}/Sublime Text"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Sublime Text 安裝資料夾
+        purpose: Sublime Text（文字與程式碼編輯器）常見的安裝位置，存放主程式與可從命令列（以輸入文字操作電腦的視窗）開啟檔案的輔助工具。
+        if_deleted: Sublime Text 會無法開啟，從命令列開啟檔案的功能也會失效。這裡是否還有其他無法復原的內容，尚未確認。
+        advice: 64 位元版通常在「Program Files」，32 位元版在 64 位元 Windows 上則在「Program Files (x86)」。使用者設定與套件另有本資料庫的獨立條目說明。
+      en:
+        name: Sublime Text Installation Folder
+        purpose: A common installation location of Sublime Text, a text and code editor. It holds the main program and a helper tool that opens files from the command line (a window where the computer is operated by typing text).
+        if_deleted: Sublime Text can no longer be opened, and opening files from the command line stops working. Whether other unrecoverable content is kept here is unconfirmed.
+        advice: The 64-bit edition is typically in "Program Files"; the 32-bit edition on 64-bit Windows is in "Program Files (x86)". User settings and packages are described in a separate entry in this database.
+    sources:
+      - url: "https://www.sublimetext.com/docs/command_line.html"
+        accessed: "2026-12-30"
+
+  - id: jetbrains.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/JetBrains"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: JetBrains 開發工具安裝資料夾
+        purpose: JetBrains 的程式開發工具（例如 IntelliJ IDEA）以獨立安裝檔安裝時的預設位置，每項工具依名稱與版本各有子資料夾。
+        if_deleted: 安裝在這裡的 JetBrains 開發工具會無法開啟，需要重新安裝。自行放進這裡或修改過的檔案若沒有備份，也會遺失。
+        advice: 同一台電腦可能有多項工具或多個版本。透過 JetBrains Toolbox（集中管理這些工具的程式）安裝時，預設不在這裡。設定與快取另有本資料庫的獨立條目說明。
+      en:
+        name: JetBrains Development Tools Installation Folder
+        purpose: The default location for JetBrains programming tools, such as IntelliJ IDEA, when they are installed with a standalone installer. Each tool has its own subfolder named after the tool and its version.
+        if_deleted: JetBrains tools installed here can no longer be opened and must be installed again. Files the user added here or modified are also lost if there is no backup.
+        advice: Several tools or versions may be installed on the same computer. Tools installed through JetBrains Toolbox (a program that manages these tools in one place) are not here by default. Settings and caches are described in separate entries in this database.
+    sources:
+      - url: "https://support.jetbrains.com/hc/en-us/articles/40254075696146-How-to-find-where-IntellIJ-IDE-is-installed"
+        accessed: "2026-12-30"

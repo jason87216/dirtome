@@ -3042,3 +3042,317 @@ rules:
     sources:
       - url: "https://github.com/razerofficial/Cortex-PC-Remote-Play-Host/blob/336e7fe11f4130d7379a33ace986439e7cd2b92e/src/nvhttp.cpp#L1525-L1536"
         accessed: "2026-12-29"
+
+  - id: hollow-knight.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppDataLow}/Team Cherry/Hollow Knight"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 空洞騎士存檔
+        purpose: 動作冒險遊戲《空洞騎士》（Hollow Knight）電腦版在 Windows 上存放遊戲存檔的資料夾。
+        if_deleted: 保存在這裡的遊戲進度會消失。若沒有其他存檔副本，原有進度可能無法找回。
+        advice: 續作《空洞騎士：絲綢之歌》的存檔在隔壁名為 Hollow Knight Silksong 的資料夾，兩款遊戲的進度分開存放。
+      en:
+        name: Hollow Knight Saves
+        purpose: The folder where the PC version of Hollow Knight, an action adventure game, keeps its saved games on Windows.
+        if_deleted: Game progress stored here is lost. If no other copy of the saves exists, the original progress may not be recoverable.
+        advice: Saves for the sequel, Hollow Knight Silksong, are in the neighboring folder named Hollow Knight Silksong; progress for the two games is stored separately.
+    sources:
+      - url: "https://www.hollowknight.com/help"
+        accessed: "2026-12-30"
+      - url: "https://hollowknightsilksong.com/help"
+        accessed: "2026-12-30"
+
+  - id: hollow-knight-silksong.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppDataLow}/Team Cherry/Hollow Knight Silksong"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 空洞騎士：絲綢之歌存檔
+        purpose: 動作冒險遊戲《空洞騎士：絲綢之歌》（Hollow Knight Silksong）電腦版在 Windows 上存放遊戲存檔的資料夾。Steam 版會依每位使用者的 Steam 使用者編號各建立一個子資料夾，非 Steam 版則使用名為 default 的子資料夾。
+        if_deleted: 存在這裡的遊戲進度會消失；如果這個 Windows 帳號用過多個 Steam 帳號遊玩，各帳號的存檔都會受影響。沒有另外備份的存檔可能無法找回。
+        advice: 遊戲的選擇存檔畫面可以還原先前的自動存檔，但官方說明沒有交代這些自動存檔放在哪裡，不能確定它們會在這個資料夾消失後保留下來。
+      en:
+        name: Hollow Knight Silksong Saves
+        purpose: The folder where the PC version of Hollow Knight Silksong, an action adventure game, keeps its saved games on Windows. The Steam version uses one subfolder per user, named after the Steam user ID, while non-Steam versions use a subfolder named default.
+        if_deleted: Game progress stored here is lost. If several Steam accounts have played under this Windows account, the saves of each are affected. Saves without a separate backup may not be recoverable.
+        advice: The game's profile selection screen can restore earlier auto saves, but the official help page does not say where those are stored, so it is not certain that they would survive the loss of this folder.
+    sources:
+      - url: "https://hollowknightsilksong.com/help"
+        accessed: "2026-12-30"
+
+  - id: valheim.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppDataLow}/IronGate/Valheim"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Valheim 本機角色、世界存檔與伺服器名單
+        purpose: 維京生存遊戲 Valheim 在 Windows 上預設存放本機角色與世界存檔的資料夾，也可能包含舊版存檔及搬移存檔時建立的備份。專用伺服器（供多人連線、單獨執行的遊戲主機程式）預設也在這裡保存世界與玩家權限名單（adminlist.txt、bannedlist.txt、permittedlist.txt）。
+        if_deleted: 存在這裡的角色、世界、備份及伺服器名單會消失。沒有其他副本的遊戲進度可能無法找回。
+        advice: Steam 雲端存檔另有存放位置，本機存檔不一定有雲端副本。架設伺服器的人也可以另行指定存檔位置。
+      en:
+        name: Valheim Local Characters, Worlds and Server Lists
+        purpose: The default Windows location for Valheim's local character and world saves. It may also contain older saves and backups created when saves are moved. Dedicated servers (separately run programs that host multiplayer games) also store worlds and player permission lists (adminlist.txt, bannedlist.txt and permittedlist.txt) here by default.
+        if_deleted: Characters, worlds, backups and server lists stored here are lost. Game progress without another copy may not be recoverable.
+        advice: Steam Cloud saves use a separate location. Local saves may have no cloud copy. Server operators can also choose a different save location.
+    sources:
+      - url: "https://www.valheimgame.com/support/a-guide-to-dedicated-servers/"
+        accessed: "2026-12-30"
+      - url: "https://steamcommunity.com/app/892970/discussions/0/4615641483004444994/"
+        accessed: "2026-12-30"
+
+  - id: project-zomboid.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{UserProfile}/Zomboid"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Project Zomboid 存檔與遊戲紀錄
+        purpose: 殭屍生存遊戲 Project Zomboid 在 Windows 使用者資料夾下建立的個人資料夾，存放遊戲存檔，以及用來回報問題的執行紀錄，例如 console.txt 和 Logs.zip。
+        if_deleted: 存在這裡的遊戲世界與進度會消失，執行紀錄也會一併消失。沒有另外備份的存檔可能無法找回。
+        advice: 官方請參加測試版的玩家自行備份這裡的重要存檔，因為測試版的錯誤可能造成進度或世界遺失。
+      en:
+        name: Project Zomboid Saves and Game Logs
+        purpose: A personal data folder that Project Zomboid, a zombie survival game, creates under the Windows user folder. It holds saved games and the logs used for reporting problems, such as console.txt and Logs.zip.
+        if_deleted: Game worlds and progress stored here are lost, along with the logs. Saves without a separate backup may not be recoverable.
+        advice: The developers ask players who join test versions to back up important saves from here themselves, because bugs in test versions may cause progress or worlds to be lost.
+    sources:
+      - url: "https://theindiestone.com/forums/topic/4183-iwbums-the-i-will-backup-my-save-branch/"
+        accessed: "2026-12-30"
+      - url: "https://theindiestone.com/forums/topic/43261-b42-stable-bug-report-guide-2026/"
+        accessed: "2026-12-30"
+
+  - id: helldivers-2.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{RoamingAppData}/Arrowhead/Helldivers2"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 絕地戰兵 2 本機設定
+        purpose: 多人合作射擊遊戲《絕地戰兵 2》（HELLDIVERS 2）在 Windows 上保存本機設定的資料夾。其中的 user_settings.config 記錄遊戲設定，包含與畫面顯示有關的選項。
+        if_deleted: 存在這台電腦上的遊戲設定會消失，可能需要重新調整。官方說明沒有交代遊戲會不會自動重建這些檔案，也沒有說明遊戲進度是否受影響。
+        advice: 官方在處理部分啟動與當機問題時會重設這裡的資料。這些排錯說明沒有交代原有設定能否還原，或資料夾內是否還有其他個人資料。
+      en:
+        name: HELLDIVERS 2 Local Settings
+        purpose: The folder where HELLDIVERS 2, a cooperative multiplayer shooter, stores local settings on Windows. Its user_settings.config file contains game settings, including display-related options.
+        if_deleted: Game settings stored on this computer are lost and may need to be adjusted again. Official documentation does not say whether the game recreates these files automatically or whether game progress is affected.
+        advice: Official troubleshooting for some startup and crash issues involves resetting data in this folder. The instructions do not establish whether previous settings can be recovered or whether the folder contains other personal data.
+    sources:
+      - url: "https://arrowhead.zendesk.com/hc/en-us/articles/15979848896540-The-game-starts-to-a-black-screen-but-I-still-hear-the-audio-of-the-opening-cinematic"
+        accessed: "2026-12-30"
+      - url: "https://arrowhead.zendesk.com/hc/en-us/articles/31212403173532-My-game-is-crashing-after-the-switch-to-EAC"
+        accessed: "2026-12-30"
+      - url: "https://arrowhead.zendesk.com/hc/en-us/articles/12517881123996-General-Tech-troubleshooting-tips"
+        accessed: "2026-12-30"
+
+  - id: baldurs-gate-3.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/Larian Studios/Baldur's Gate 3"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 柏德之門 3 存檔與設定
+        purpose: 角色扮演遊戲《柏德之門 3》（Baldur's Gate 3）在 Windows 上保存個人資料的資料夾。PlayerProfiles 存放玩家資料與遊戲存檔，Mods 可存放模組（玩家製作的擴充內容），另有遊戲設定與關卡快取（暫存的關卡資料）。
+        if_deleted: 這裡的遊戲進度、設定和模組會消失。遊戲下次啟動時會重新建立資料夾。若 Steam 或 GOG Galaxy 已啟用雲端存檔，可能會下載先前同步的資料，沒有其他副本的內容可能無法找回。
+        advice: 早期搶先體驗版本曾把資料放在「文件」中的 Larian Studios 資料夾。如果目前的個人資料夾不存在，遊戲啟動時可能會把舊資料複製過來。
+      en:
+        name: Baldur's Gate 3 Saves and Settings
+        purpose: The personal data folder for Baldur's Gate 3, a role-playing game, on Windows. PlayerProfiles holds player profiles and saved games, while Mods can hold mods (add-on content made by players). The folder also contains game settings and a level cache (temporary level data).
+        if_deleted: Game progress, settings and mods stored here are lost. The game recreates the folder on its next launch. Steam or GOG Galaxy may download previously synced data if cloud saves are enabled. Content without another copy may not be recoverable.
+        advice: Early access versions previously stored data in the Larian Studios folder under Documents. If the current personal data folder is missing, the game may copy the older data over at startup.
+    sources:
+      - url: "https://forums.larian.com/ubbthreads.php?ubb=showthreaded&Number=818950"
+        accessed: "2026-12-30"
+      - url: "https://forums.larian.com/ubbthreads.php?ubb=showflat&Number=950885#Post950934"
+        accessed: "2026-12-30"
+      - url: "https://larian.com/support/faqs/mod-issues_112"
+        accessed: "2026-12-30"
+
+  - id: beamng-drive.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/BeamNG/BeamNG.drive"
+        - "{LocalAppData}/BeamNG/BeamNG.drive/current"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: BeamNG.drive 模組、設定與自製內容
+        purpose: 車輛物理模擬遊戲 BeamNG.drive 從 0.37 版起在 Windows 上預設的個人資料位置。實際資料在 current 子資料夾，包含模組（玩家製作的擴充內容）、遊戲設定、操作按鍵、自訂車輛配置、重播、截圖、場景編輯器存檔，以及加快載入的快取。
+        if_deleted: 保存在這裡的模組、個人設定、自訂車輛配置、重播、截圖與自製場景會消失。沒有其他副本的自製內容可能無法找回。
+        advice: 使用者可以透過遊戲啟動器變更資料位置。0.22 至 0.36 版預設使用 LocalAppData 下另一個名為 BeamNG.drive 的資料夾。
+      en:
+        name: BeamNG.drive Mods, Settings and Custom Content
+        purpose: The default personal data location on Windows, since version 0.37, for BeamNG.drive, a vehicle physics simulation game. The data itself is in the current subfolder and includes mods (add-on content made by players), game settings, control assignments, custom vehicle configurations, replays, screenshots, World Editor saves and a cache that speeds up loading.
+        if_deleted: Mods, personal settings, custom vehicle configurations, replays, screenshots and custom levels stored here are lost. Custom content without another copy may not be recoverable.
+        advice: Users can change the data location through the game launcher. Versions 0.22 through 0.36 used a separate BeamNG.drive folder directly under LocalAppData by default.
+    sources:
+      - url: "https://support.beamng.com/drive/pc/technical/user-data/userfolder/"
+        accessed: "2026-12-30"
+      - url: "https://support.beamng.com/drive/pc/technical/user-data/change-user-folder-location/"
+        accessed: "2026-12-30"
+      - url: "https://beamng.com/game/news/announce/user-folder-migration-changes/"
+        accessed: "2026-12-30"
+
+  - id: beamng-drive.legacy-user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppData}/BeamNG.drive"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: BeamNG.drive 舊版個人資料
+        purpose: 車輛物理模擬遊戲 BeamNG.drive 在 0.22 至 0.36 版使用的預設個人資料夾。底下依版本號碼分開保存模組（玩家製作的擴充內容）、設定與自製內容。更早版本預設使用「文件」中的 BeamNG.drive 資料夾。
+        if_deleted: 仍留在這裡的舊版模組、設定、自訂車輛配置與其他個人內容會消失，沒有另外備份時可能無法找回。如果還在使用舊版遊戲，該版本的個人資料也會受影響。
+        advice: 舊版遊戲升級時，部分內容會移到新版本的資料夾，可能不相容的檔案則會留在原處。從 0.37 版起，預設位置改到 BeamNG 資料夾底下的 BeamNG.drive。
+      en:
+        name: BeamNG.drive Personal Data from Older Versions
+        purpose: The default personal data folder used by BeamNG.drive, a vehicle physics simulation game, from versions 0.22 through 0.36. Version-numbered subfolders hold mods (add-on content made by players), settings and custom content. Earlier versions used the BeamNG.drive folder under Documents by default.
+        if_deleted: Mods, settings, custom vehicle configurations and other personal content still left here are lost and may not be recoverable without a separate backup. If an older version of the game is still in use, its personal data is affected too.
+        advice: Earlier game updates moved some content to the new version's folder and left potentially incompatible files behind. Starting with version 0.37, the default location changed to BeamNG.drive inside the BeamNG folder.
+    sources:
+      - url: "https://beamng.com/game/news/announce/user-folder-migration-changes/"
+        accessed: "2026-12-30"
+      - url: "https://www.beamng.com/game/news/patch/beamng-drive-v0-22/"
+        accessed: "2026-12-30"
+      - url: "https://support.beamng.com/drive/pc/technical/user-data/userfolder/"
+        accessed: "2026-12-30"
+
+  - id: farming-simulator.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/My Games/FarmingSimulator2017"
+        - "{Documents}/My Games/FarmingSimulator2019"
+        - "{Documents}/My Games/FarmingSimulator2022"
+        - "{Documents}/My Games/FarmingSimulator2025"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 模擬農場個人資料夾
+        purpose: 農場經營遊戲《模擬農場》（Farming Simulator）在 Windows「文件」中建立的資料夾，名稱結尾的年份對應遊戲版本，例如 2025 是模擬農場 25。目前可確認其中有執行紀錄 log.txt，官方客服會用它來了解問題。
+        if_deleted: 執行紀錄會消失。這裡也可能有遊戲進度、模組（玩家製作的擴充內容）等個人資料，影響範圍尚未確認。
+        advice: 存檔與模組是否放在這裡，尚未查得可核對的官方說明；在確認內容之前，宜當作可能含有遊戲進度的資料夾看待。每個版本的遊戲各有自己的資料夾。
+      en:
+        name: Farming Simulator Personal Folder
+        purpose: A folder that Farming Simulator, a farm management game, creates under Documents on Windows. The year at the end of the name matches the game version; for example, 2025 is Farming Simulator 25. What is confirmed so far is that it holds the log file log.txt, which official support uses to understand problems.
+        if_deleted: The log is lost. Personal data such as game progress and mods (add-on content made by players) may also be here, and the full effect is unconfirmed.
+        advice: No verifiable official statement has been found on whether saves and mods are kept here; until the contents are checked, it is best treated as a folder that may hold game progress. Each version of the game has its own folder.
+    sources:
+      - url: "https://www.farming-simulator.com/support.php?categoryId=4&articleId=53"
+        accessed: "2026-12-30"
+
+  - id: assetto-corsa-evo.user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SavedGames}/ACE"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Assetto Corsa EVO 設定與紀錄
+        purpose: 賽車模擬遊戲 Assetto Corsa EVO 從 0.5.2 版起在 Windows「已儲存的遊戲」中使用的個人資料夾，存放遊戲設定檔與執行紀錄。
+        if_deleted: 存在這裡的遊戲設定與執行紀錄會消失，設定可能需要重新調整。官方說明沒有交代遊戲會不會自動重建，也沒有說明是否影響其他個人資料。
+        advice: 0.5.2 版以前的設定放在「文件」中的 ACE 資料夾。ACE 也是其他軟體或使用者可能採用的名稱，僅憑資料夾名稱無法確認內容屬於這款遊戲。
+      en:
+        name: Assetto Corsa EVO Settings and Logs
+        purpose: The personal data folder that Assetto Corsa EVO, a racing simulation game, has used under Saved Games on Windows since version 0.5.2. It holds game settings files and logs.
+        if_deleted: Game settings and logs stored here are lost, and settings may need to be adjusted again. Official documentation does not say whether the game recreates them automatically or whether other personal data is affected.
+        advice: Before version 0.5.2, settings were stored in the ACE folder under Documents. Other software or users may also use the name ACE, so the folder name alone does not establish that its contents belong to this game.
+    sources:
+      - url: "https://support.505games.com/hc/en/assetto-corsa-evo/articles/assetto-corsa-evo-0-5-2-update-steam-34"
+        accessed: "2026-12-30"
+      - url: "https://support.505games.com/hc/en/assetto-corsa-evo/articles/assetto-corsa-evo-steam-launch-issues-19"
+        accessed: "2026-12-30"
+
+  - id: assetto-corsa-evo.legacy-user-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{Documents}/ACE"
+    facts:
+      required_by: unknown
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Assetto Corsa EVO 舊版設定位置
+        purpose: 賽車模擬遊戲 Assetto Corsa EVO 在 0.5.2 版以前使用的個人資料夾，存放遊戲設定檔。更新到 0.5.2 版後第一次啟動時，遊戲會把既有設定轉移到「已儲存的遊戲」中的 ACE 資料夾。
+        if_deleted: 如果遊戲還沒更新並啟動過，尚未轉移的設定會消失，可能需要重新調整。設定轉移後，留在這裡的檔案是否還有用途，官方沒有說明。
+        advice: ACE 是很短的名稱，這個資料夾也可能是其他軟體或使用者自己建立的，內容不一定與這款遊戲有關。
+      en:
+        name: Assetto Corsa EVO Former Settings Location
+        purpose: The personal data folder that Assetto Corsa EVO, a racing simulation game, used before version 0.5.2 to hold its settings files. On the first launch after updating to version 0.5.2, the game transfers existing settings to the ACE folder under Saved Games.
+        if_deleted: If the game has not yet been updated and launched, settings that have not been transferred are lost and may need to be adjusted again. Official documentation does not say whether files left here after the transfer still serve a purpose.
+        advice: ACE is a very short name, so this folder may also have been created by other software or by the user, and its contents may be unrelated to this game.
+    sources:
+      - url: "https://support.505games.com/hc/en/assetto-corsa-evo/articles/assetto-corsa-evo-0-5-2-update-steam-34"
+        accessed: "2026-12-30"

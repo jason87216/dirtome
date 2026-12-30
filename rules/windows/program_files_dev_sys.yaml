@@ -1,0 +1,803 @@
+schema: 1
+rules:
+  - id: 7-zip.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/7-Zip"
+        - "{ProgramFilesX86}/7-Zip"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 7-Zip 壓縮軟體程式
+        purpose: 壓縮與解壓縮軟體 7-Zip 的預設安裝位置，存放主程式、檔案總管右鍵選單用的元件與說明檔。
+        if_deleted: 7-Zip 會無法開啟，右鍵選單中的 7-Zip 功能也可能失效，需要重新安裝。放在其他位置的壓縮檔不在這個資料夾內。
+        advice: 64 位元 Windows 上安裝 32 位元版時，會放在 Program Files (x86)。安裝時可以改選其他位置，因此不一定在這裡。
+      en:
+        name: 7-Zip Program
+        purpose: The default install location of 7-Zip, software for packing and unpacking compressed files. It holds the main program, the components behind its right-click menu in File Explorer, and the help file.
+        if_deleted: 7-Zip can no longer be opened, and its right-click menu entries may stop working until it is reinstalled. Compressed files kept elsewhere are not stored in this folder.
+        advice: The 32-bit version goes to Program Files (x86) on 64-bit Windows. A different location can be chosen during setup, so it is not necessarily here.
+    sources:
+      - url: "https://www.7-zip.org/faq.html"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ip7z/7zip/blob/d3296e39e1f1f92c7b41c0c3848e65640428d42d/DOC/7zip.wxs#L17-L35"
+        accessed: "2026-12-30"
+      - url: "https://github.com/ip7z/7zip/blob/d3296e39e1f1f92c7b41c0c3848e65640428d42d/DOC/7zip.wxs#L125-L127"
+        accessed: "2026-12-30"
+
+  - id: git.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Git"
+        - "{ProgramFilesX86}/Git"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Git for Windows 程式與共用設定
+        purpose: Git（記錄檔案修改歷史的版本管理工具）Windows 版的預設安裝位置，存放 Git 程式與隨附工具。底下的 etc 資料夾另有 gitconfig 設定檔，內容會套用到這台電腦的所有使用者。
+        if_deleted: Git 指令以及依賴這套 Git 的程式會無法運作，需要重新安裝。改過的全電腦共用設定也會消失，沒有備份時可能無法取回。各專案自己的修改歷史存放在專案資料夾內，不在這裡。
+        advice: 個人設定通常放在使用者自己的資料夾。舊版 32 位元 Git 在 64 位元 Windows 上可能安裝在 Program Files (x86)。有些開發軟體也會自帶另一套 Git。
+      en:
+        name: Git for Windows Program & Shared Settings
+        purpose: The default install location of the Windows version of Git, a version control tool that records the change history of files. It holds the Git programs and bundled tools. The etc folder inside also has a gitconfig settings file that applies to every user of this computer.
+        if_deleted: Git commands and programs that rely on this copy of Git stop working until it is reinstalled. Customized computer-wide settings are also lost and may be unrecoverable without a backup. Each project's change history is kept in the project folder, not here.
+        advice: Personal settings are usually kept in the user's own folder. Older 32-bit versions of Git may be installed in Program Files (x86) on 64-bit Windows. Some development tools include their own copy of Git.
+    sources:
+      - url: "https://github.com/git-for-windows/build-extra/blob/3fb69e9a24b8399075d9cd5086cdbf9e6b0c8a44/installer/install.iss#L65"
+        accessed: "2026-12-30"
+      - url: "https://github.com/git-for-windows/build-extra/blob/3fb69e9a24b8399075d9cd5086cdbf9e6b0c8a44/installer/install.iss#L3199-L3204"
+        accessed: "2026-12-30"
+      - url: "https://github.com/git-for-windows/build-extra/blob/41e8b833b16347377a5174a28b897985ac30f7b6/installer/install.iss#L56-L75"
+        accessed: "2026-12-30"
+      - url: "https://gitforwindows.org/32-bit.html"
+        accessed: "2026-12-30"
+      - url: "https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup"
+        accessed: "2026-12-30"
+      - url: "https://git-scm.com/docs/git-config"
+        accessed: "2026-12-30"
+
+  - id: github.cli-program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/GitHub CLI"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: GitHub CLI 程式
+        purpose: GitHub CLI（以輸入指令的方式操作 GitHub 網站的官方工具，指令名稱為 gh）的預設安裝位置。
+        if_deleted: gh 指令會無法使用，依賴它的自動化工具也可能中斷，需要重新安裝。放在 GitHub 網站上的專案內容不在這個資料夾內。
+        advice: 這裡是使用 Windows 安裝檔時的位置；改用免安裝版或其他安裝方式時，程式可能在別處。
+      en:
+        name: GitHub CLI Program
+        purpose: The default install location of GitHub CLI, the official tool for working with the GitHub website by typing commands. Its command is named gh.
+        if_deleted: The gh command stops working, and automation that relies on it may break until it is reinstalled. Project content hosted on the GitHub website is not stored in this folder.
+        advice: This is the location used by the Windows installer. With the no-install version or another installation method, the program may be elsewhere.
+    sources:
+      - url: "https://github.com/cli/cli/blob/960767c64680acbbe65c36e9c5bc742ef035048f/build/windows/gh.wxs#L39-L43"
+        accessed: "2026-12-30"
+
+  - id: nodejs.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/nodejs"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Node.js 程式
+        purpose: Node.js（讓 JavaScript 程式能在電腦上直接執行的平台）的預設安裝位置，包含主程式 node.exe，以及放在 node_modules 子資料夾、隨附的 npm 套件管理工具（用來下載與管理程式元件）。
+        if_deleted: Node.js 與 npm 會無法使用，依賴它們的開發工具或程式也可能無法啟動，需要重新安裝。
+        advice: 透過 npm 安裝、可在不同專案使用的工具，Windows 預設放在目前使用者 AppData 下的 npm 資料夾。變更設定後也可能放在這裡。透過版本切換工具安裝的 Node.js 通常位於別處。
+      en:
+        name: Node.js Program
+        purpose: The default install location of Node.js, a platform for running JavaScript programs directly on a computer. It includes the main program, node.exe, and the bundled npm package manager (used to download and manage program components) in the node_modules subfolder.
+        if_deleted: Node.js and npm stop working, and developer tools or programs that rely on them may fail to start until it is reinstalled.
+        advice: Tools installed globally with npm for use across projects are stored by default in the current user's npm folder under AppData on Windows. A different setting may place them here. Copies of Node.js installed through a version switcher are usually elsewhere.
+    sources:
+      - url: "https://github.com/nodejs/node/blob/ff3476cae8c6f2b1bd40dc6e196156275b8e94a5/tools/msvs/msi/nodemsi/product.wxs#L121-L124"
+        accessed: "2026-12-30"
+      - url: "https://github.com/nodejs/node/blob/ff3476cae8c6f2b1bd40dc6e196156275b8e94a5/tools/msvs/msi/nodemsi/product.wxs#L228"
+        accessed: "2026-12-30"
+      - url: "https://docs.npmjs.com/cli/v11/configuring-npm/folders/"
+        accessed: "2026-12-30"
+
+  - id: tightvnc.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/TightVNC"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: TightVNC 遠端操作程式
+        purpose: TightVNC（透過網路查看並操作另一台電腦畫面的軟體）的預設安裝位置，依安裝時的選擇，包含讓別人連進來的伺服器程式與連到其他電腦的檢視程式。
+        if_deleted: TightVNC 會無法使用；如果這台電腦靠它提供遠端操作，之後將無法從其他電腦連入，需要重新安裝。
+        advice: 公司或共用電腦上的 TightVNC 可能由管理人員安裝，用於遠端維護。這個位置係核對官方 2.8.85 版原始碼封裝檔得知，其他版本可能不同。
+      en:
+        name: TightVNC Remote Control Program
+        purpose: The default install location of TightVNC, software for viewing and controlling another computer's screen over a network. Depending on the choices made during setup, it includes the server program that accepts incoming connections and the viewer that connects to other computers.
+        if_deleted: TightVNC stops working. If this computer relies on it for remote control, other computers can no longer connect to it until it is reinstalled.
+        advice: On work or shared computers, TightVNC may have been installed by an administrator for remote maintenance. This location was verified from the official 2.8.85 source archive; other versions may differ.
+    sources:
+      - url: "https://www.tightvnc.com/download/2.8.85/tightvnc-2.8.85-src-gpl.zip"
+        accessed: "2026-12-30"
+
+  - id: withsecure.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFilesX86}/F-Secure"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: F-Secure／WithSecure 防護軟體程式
+        purpose: 防護軟體使用的程式資料夾。WithSecure 官方文件列出這個位置，部分防護程式會在這裡存放執行檔。
+        if_deleted: 防護功能可能無法正常運作，電腦可能失去這套軟體提供的保護。官方頁面未說明缺少的內容會不會自動補回。
+        advice: 公司電腦上的防護軟體通常由資訊管理人員統一管理。另一部分程式檔案放在 ProgramData 底下的 F-Secure 資料夾。
+      en:
+        name: F-Secure / WithSecure Security Software
+        purpose: A program folder used by security software. WithSecure documentation identifies it as one of the locations containing its executable files.
+        if_deleted: Protection may stop working properly, and the computer may lose the security this software provides. The official page does not say whether missing content is restored automatically.
+        advice: Security software on work computers is usually managed centrally by IT administrators. Other program files are kept in the F-Secure folder under ProgramData.
+    sources:
+      - url: "https://support.withsecure.com/en/support-articles/list-of-all-withsecure-processes-and-the-folders-they-are-located-in-a-windows-system/"
+        accessed: "2026-12-30"
+
+  - id: amd.program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/AMD"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AMD 軟體程式資料夾
+        purpose: AMD 顯示卡軟體的預設安裝位置，也可能包含 ROCm 子資料夾，存放讓開發者使用 AMD 顯示卡進行運算的工具。
+        if_deleted: 安裝在這裡的 AMD 軟體會無法使用，依賴它的程式也可能無法執行，需要重新安裝。
+        advice: 實際內容取決於這台電腦安裝的 AMD 軟體與版本。
+      en:
+        name: AMD Software Program Folder
+        purpose: The default installation location for AMD graphics software. It may also contain a ROCm subfolder with tools that let developers use AMD graphics cards for computing.
+        if_deleted: AMD software installed here stops working, and programs that rely on it may fail to run until it is reinstalled.
+        advice: The contents depend on the AMD software and versions installed on this computer.
+    sources:
+      - url: "https://rocm.docs.amd.com/projects/install-on-windows/en/latest/install/install.html"
+        accessed: "2026-12-30"
+      - url: "https://www.amd.com/en/resources/support-articles/faqs/rsx2-install.html"
+        accessed: "2026-12-30"
+      - url: "https://developer.amd.com/playbooks/zenith-getting-started/"
+        accessed: "2026-12-30"
+
+  - id: amd.chipset-program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFilesX86}/AMD"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AMD 晶片組軟體資料夾
+        purpose: AMD 軟體使用的資料夾。官方版本說明提到裡面的 Chipset_Software 子資料夾，與晶片組驅動程式（讓 Windows 正確使用主機板功能的軟體）的安裝程式有關。
+        if_deleted: 完整影響尚未確認。與 AMD 晶片組軟體的安裝、更新或移除有關的功能可能受到影響。
+        advice: 官方只在說明安裝程式的已知問題時提到這個位置，未列出全部內容。其他 AMD 軟體也可能在這裡建立子資料夾。
+      en:
+        name: AMD Chipset Software Folder
+        purpose: A folder used by AMD software. Official release notes mention the Chipset_Software subfolder inside it, which is related to the installer for chipset drivers (software that lets Windows use the motherboard's features properly).
+        if_deleted: The full effect has not been confirmed. Installing, updating or removing AMD chipset software may be affected.
+        advice: The official notes mention this location only when describing a known installer issue and do not list all its contents. Other AMD software may also create subfolders here.
+    sources:
+      - url: "https://www.amd.com/en/resources/support-articles/release-notes/RN-RYZEN-CHIPSET-8-09-28-1124.html"
+        accessed: "2026-12-30"
+
+  - id: amd.local-low-data
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppDataLow}/AMD"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: AMD 低權限程式資料
+        purpose: 位於 LocalLow（供權限受限的程式存放資料的位置）的 AMD 資料夾。單一電腦上觀察到名為 DxCache 的空子資料夾，名稱可能與著色器快取（預先準備好的繪圖資料）有關。此次查閱的 AMD 官方文件未說明這個位置。
+        if_deleted: 影響尚未確認，也沒有官方文件說明是否會自動重建。
+        advice: AMD 另有一個同名資料夾位於 AppData 的 Local 中，兩者是不同的位置。這裡的說明來自單一電腦的觀察，其他電腦的內容可能不同。
+      en:
+        name: AMD Low-Privilege Program Data
+        purpose: An AMD folder in LocalLow, a location where programs running with restricted permissions keep data. An empty subfolder named DxCache was observed on one computer. Its name suggests a possible shader cache (prepared graphics data). The AMD documentation reviewed did not describe this location.
+        if_deleted: The effect has not been confirmed, and no official documentation says whether the folder is re-created automatically.
+        advice: AMD also has a folder of the same name under Local in AppData, which is a different location. This description comes from observing a single computer, and the contents may differ on others.
+    sources:
+      - url: "https://www.amd.com/en/resources/support-articles/faqs/DH3-012.html"
+        accessed: "2026-12-30"
+      - url: "https://gpuopen.com/learn/ryzen-performance/"
+        accessed: "2026-12-30"
+
+  - id: oracle.program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Oracle"
+        - "{ProgramFilesX86}/Oracle"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Oracle 軟體程式資料夾
+        purpose: Oracle（甲骨文公司）軟體的共用安裝位置。已知內容包括 VirtualBox（在電腦裡模擬另一台電腦的軟體）的程式，以及 Inventory 子資料夾，後者是 Oracle 安裝程式用來登記這台電腦裝了哪些 Oracle 產品的清單。
+        if_deleted: 安裝在這裡的 Oracle 軟體會無法使用。缺少 Inventory 清單時，Oracle 產品之後的更新或移除可能無法正常進行。
+        advice: Oracle 資料庫等產品可能安裝在其他位置，只把安裝清單留在這裡。在 64 位元 Windows 上使用 32 位元安裝程式時，清單會放在 Program Files (x86)。
+      en:
+        name: Oracle Software Program Folder
+        purpose: A shared install location for software from Oracle. Known contents include the program files of VirtualBox, which simulates another computer inside this one, and the Inventory subfolder, a list the Oracle installer uses to record which Oracle products are on this computer.
+        if_deleted: Oracle software installed here stops working. Without the Inventory list, later updates or removal of Oracle products may not work properly.
+        advice: Oracle products such as databases may be installed elsewhere, with only their installation inventory kept here. On 64-bit Windows, a 32-bit installer places the inventory in Program Files (x86).
+    sources:
+      - url: "https://docs.oracle.com/middleware/1212/core/OUIRF/overview.htm"
+        accessed: "2026-12-30"
+      - url: "https://docs.oracle.com/en/middleware/fusion-middleware/12.2.1.4/ouirf/using-oracle-universal-installer.html"
+        accessed: "2026-12-30"
+      - url: "https://docs.oracle.com/en/virtualization/virtualbox/7.1/user/vboxmanage.html"
+        accessed: "2026-12-30"
+      - url: "https://github.com/VirtualBox/virtualbox/blob/ef93649c6efd5db409bb089931c680ee87aab1ea/src/VBox/Installer/win/VirtualBox.wxs#L454-L456"
+        accessed: "2026-12-30"
+
+  - id: docker.desktop-program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Docker"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Docker Desktop 程式
+        purpose: Docker Desktop（把程式連同執行環境包在一起、在隔離空間中執行的工具，這種包裝稱為容器）安裝給所有使用者時建立的程式資料夾。主程式預設位於裡面另一個名為 Docker 的子資料夾。
+        if_deleted: Docker Desktop 會無法啟動，依賴它的容器與開發工具也無法運作，需要重新安裝。
+        advice: 選擇只為目前使用者安裝時，程式會改放在 AppData 的 Local 中。官方文件指出，解除安裝後這個資料夾可能會殘留。
+      en:
+        name: Docker Desktop Program
+        purpose: A program folder created when Docker Desktop (a tool that runs programs in isolated spaces called containers together with everything they need) is installed for all users. The main program is installed by default in another Docker subfolder inside it.
+        if_deleted: Docker Desktop can no longer start, and containers and developer tools that rely on it stop working until it is reinstalled.
+        advice: When installed only for the current user, the program goes under Local in AppData instead. The official documentation notes that this folder may remain after uninstalling.
+    sources:
+      - url: "https://docs.docker.com/desktop/setup/install/windows-install/"
+        accessed: "2026-12-30"
+      - url: "https://docs.docker.com/desktop/uninstall/"
+        accessed: "2026-12-30"
+
+  - id: notepad-plus-plus.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Notepad++"
+        - "{ProgramFilesX86}/Notepad++"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Notepad++ 程式
+        purpose: 文字編輯軟體 Notepad++ 的預設安裝位置，存放主程式，以及供這台電腦所有使用者共用的設定檔。
+        if_deleted: Notepad++ 會無法開啟，需要重新安裝。直接在這裡修改過的共用設定也可能消失。
+        advice: 一般安裝時，個人設定放在 AppData 的 Roaming 中。Notepad++ 安裝在 Program Files 時，通常會忽略啟用可攜模式的 doLocalConf.xml 檔案。
+      en:
+        name: Notepad++ Program
+        purpose: The default install location of the text editor Notepad++. It holds the main program and settings files shared by all users of this computer.
+        if_deleted: Notepad++ can no longer be opened and must be reinstalled. Shared settings edited directly here may also be lost.
+        advice: Personal settings are normally kept under Roaming in AppData. When installed in Program Files, Notepad++ normally ignores the doLocalConf.xml file used to enable portable mode.
+    sources:
+      - url: "https://npp-user-manual.org/docs/config-files/"
+        accessed: "2026-12-30"
+      - url: "https://npp-user-manual.org/docs/getting-started/"
+        accessed: "2026-12-30"
+      - url: "https://github.com/notepad-plus-plus/notepad-plus-plus/blob/89d99ca709cc0f9bc1092f220bc1841bd4d6d7d3/PowerEditor/src/Parameters.cpp#L1315-L1333"
+        accessed: "2026-12-30"
+      - url: "https://github.com/notepad-plus-plus/notepad-plus-plus/blob/89d99ca709cc0f9bc1092f220bc1841bd4d6d7d3/PowerEditor/installer/nsisInclude/globalDef.nsh#L70"
+        accessed: "2026-12-30"
+      - url: "https://github.com/notepad-plus-plus/notepad-plus-plus/blob/89d99ca709cc0f9bc1092f220bc1841bd4d6d7d3/PowerEditor/installer/nppSetup.nsi#L265-L273"
+        accessed: "2026-12-30"
+
+  - id: powershell.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/PowerShell"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PowerShell 7 程式與共用模組
+        purpose: PowerShell 7（以輸入指令操作 Windows 並執行自動化腳本的工具）的安裝位置，程式依版本放在 7 之類的子資料夾。Modules 子資料夾存放安裝給所有使用者的模組（擴充功能），程式資料夾內也可能有管理者撰寫的共用啟動設定。
+        if_deleted: PowerShell 7 會無法使用，依賴它的腳本與排程工作可能失敗。安裝給所有使用者的模組與自行撰寫的共用啟動設定也會消失，沒有備份時可能無法取回。
+        advice: Windows 內建的 Windows PowerShell 是另一套程式，不在這個資料夾。從 Microsoft Store 安裝的 PowerShell 7 也放在別處。
+      en:
+        name: PowerShell 7 Program & Shared Modules
+        purpose: The install location of PowerShell 7, a tool for operating Windows by typing commands and for running automation scripts. The program is in a version subfolder such as 7. The Modules subfolder holds modules (add-on features) installed for all users, and the program folder may also contain shared startup settings written by an administrator.
+        if_deleted: PowerShell 7 stops working, and scripts and scheduled tasks that rely on it may fail. Modules installed for all users and self-written shared startup settings are also lost and may be unrecoverable without a backup.
+        advice: Windows PowerShell, which is built into Windows, is a separate program and is not in this folder. PowerShell 7 installed from the Microsoft Store is also kept elsewhere.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath"
+        accessed: "2026-12-30"
+
+  - id: microsoft-powertoys.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/PowerToys"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft PowerToys 程式
+        purpose: Microsoft PowerToys（微軟推出的 Windows 小工具合集，例如視窗排列與快速搜尋）選擇安裝給整台電腦使用時的預設位置。
+        if_deleted: PowerToys 的各項小工具會無法使用，需要重新安裝。
+        advice: 選擇只為目前使用者安裝時，程式會放在 AppData 的 Local 中，而不在這裡。
+      en:
+        name: Microsoft PowerToys Program
+        purpose: The default location of Microsoft PowerToys when it is installed for the whole computer. PowerToys is Microsoft's collection of small Windows utilities, such as window arrangement and quick search.
+        if_deleted: The PowerToys utilities stop working until it is reinstalled.
+        advice: When installed only for the current user, the program goes under Local in AppData instead of here.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/powertoys/install"
+        accessed: "2026-12-30"
+      - url: "https://github.com/microsoft/PowerToys/blob/2497df127931d6b9a668f0107304669b0e257580/installer/PowerToysSetupVNext/Common.wxi#L37-L54"
+        accessed: "2026-12-30"
+      - url: "https://github.com/microsoft/PowerToys/blob/2497df127931d6b9a668f0107304669b0e257580/installer/PowerToysSetupVNext/Product.wxs#L282-L283"
+        accessed: "2026-12-30"
+
+  - id: putty.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/PuTTY"
+        - "{ProgramFilesX86}/PuTTY"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: PuTTY 遠端連線程式
+        purpose: PuTTY（透過網路連到其他電腦並輸入指令操作的工具）的預設安裝位置，也包含傳送檔案與產生金鑰（用來證明身分的檔案）的附屬工具。
+        if_deleted: PuTTY 與附屬工具會無法使用，依賴它們連線的其他程式也可能中斷，需要重新安裝。
+        advice: 連線清單等設定主要存在 Windows 的登錄檔（系統集中存放設定的地方），不在這裡。使用者產生的金鑰檔由使用者自行選擇存放位置，仍可能剛好存放於此。
+      en:
+        name: PuTTY Remote Connection Program
+        purpose: The default install location of PuTTY, a tool for connecting to other computers over a network and operating them by typing commands. It also includes companion tools for transferring files and creating keys (files that prove identity).
+        if_deleted: PuTTY and its companion tools stop working, and other programs that connect through them may break until it is reinstalled.
+        advice: Settings such as the list of saved connections are kept mainly in the Windows registry, where the system stores settings centrally, not here. Users choose where to save the key files they create, so some could still happen to be here.
+    sources:
+      - url: "https://the.earth.li/~sgtatham/putty/0.85/putty-src.zip"
+        accessed: "2026-12-30"
+      - url: "https://the.earth.li/~sgtatham/putty/0.85/htmldoc/Chapter7.html"
+        accessed: "2026-12-30"
+      - url: "https://the.earth.li/~sgtatham/putty/0.85/htmldoc/AppendixA.html"
+        accessed: "2026-12-30"
+
+  - id: wireshark.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Wireshark"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Wireshark 網路分析程式
+        purpose: Wireshark（擷取並檢視網路傳輸內容的分析工具）的預設安裝位置。這裡同時是全電腦共用的設定資料夾，可放置套用到所有使用者的設定檔。
+        if_deleted: Wireshark 會無法開啟，需要重新安裝。如果管理者曾在這裡放置共用設定，那些設定也會消失。
+        advice: 每位使用者自己的設定放在 AppData 的 Roaming 中。擷取下來的網路紀錄檔由使用者選擇存放位置，不一定在這裡。
+      en:
+        name: Wireshark Network Analyzer Program
+        purpose: The default install location of Wireshark, an analysis tool that captures and displays network traffic. It is also the computer-wide settings folder and can hold settings files that apply to all users.
+        if_deleted: Wireshark can no longer be opened and must be reinstalled. If an administrator placed shared settings here, those are lost as well.
+        advice: Each user's own settings are kept under Roaming in AppData. Users choose where to save captured network data, so it is not necessarily here.
+    sources:
+      - url: "https://www.wireshark.org/docs/wsug_html_chunked/ChAppFilesConfigurationSection.html"
+        accessed: "2026-12-30"
+      - url: "https://github.com/wireshark/wireshark/blob/0d0fdb7ce7f4d049bb6d24926a09626b0c165a64/packaging/nsis/wireshark.nsi#L258"
+        accessed: "2026-12-30"
+
+  - id: openvpn.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/OpenVPN"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: OpenVPN 程式與共用連線設定
+        purpose: OpenVPN（建立 VPN，也就是加密網路連線的程式）的預設安裝位置。底下的 config 與 config-auto 資料夾可存放供所有使用者使用或開機時自動啟動的連線設定檔。
+        if_deleted: OpenVPN 會無法使用，透過它建立的連線會中斷。存放在這裡的連線設定檔也會消失，沒有備份時可能需要重新向網路管理者索取。
+        advice: 連線設定檔可能包含憑證或私密金鑰。私密金鑰是用來證明身分的重要資料，含有這類資料的備份需要妥善保管。個人連線設定通常另存於使用者資料夾下的 OpenVPN 資料夾。
+      en:
+        name: OpenVPN Program & Shared Connection Settings
+        purpose: The default install location of OpenVPN, which creates VPNs (encrypted network connections). Its config and config-auto folders can hold connection files available to all users or started automatically with the computer.
+        if_deleted: OpenVPN stops working and connections made through it drop. Connection files stored here are also lost, and without a backup they may have to be requested again from the network administrator.
+        advice: Connection profiles may contain certificates or private keys. Private keys help prove identity, so backups containing them should be kept confidential. Personal profiles are normally stored in the OpenVPN folder under the user's own folder.
+    sources:
+      - url: "https://github.com/OpenVPN/openvpn-gui/blob/d0a31b51ae2ab2d18d88c6e94cf6e38922ea1ba5/README.rst?plain=1#L59-L76"
+        accessed: "2026-12-30"
+      - url: "https://github.com/OpenVPN/openvpn-gui/blob/d0a31b51ae2ab2d18d88c6e94cf6e38922ea1ba5/README.rst?plain=1#L243-L251"
+        accessed: "2026-12-30"
+      - url: "https://community.openvpn.net/Pages/OpenVPN-GUI-New"
+        accessed: "2026-12-30"
+      - url: "https://openvpn.net/community-docs/community-articles/openvpn-2-6-manual.html"
+        accessed: "2026-12-30"
+
+  - id: tailscale.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Tailscale"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Tailscale 程式
+        purpose: Tailscale（把多台裝置連成同一個私人加密網路的軟體）的預設安裝位置。
+        if_deleted: Tailscale 會無法運作，這台電腦與私人網路中其他裝置的連線會中斷，需要重新安裝。
+        advice: 如果正透過 Tailscale 從遠端操作這台電腦，程式停止後可能無法再從遠端連入。裝置的登入狀態存放在 ProgramData 底下的 Tailscale 資料夾。
+      en:
+        name: Tailscale Program
+        purpose: The default install location of Tailscale, software that joins several devices into one private encrypted network.
+        if_deleted: Tailscale stops working, and this computer loses its connection to the other devices on the private network until it is reinstalled.
+        advice: If this computer is being controlled remotely through Tailscale, remote access may be lost once the program stops. The device's sign-in state is kept in the Tailscale folder under ProgramData.
+    sources:
+      - url: "https://tailscale.com/docs/install/windows/msi"
+        accessed: "2026-12-30"
+      - url: "https://github.com/tailscale/tailscale/blob/71dd0c84df5ff1b85cbe07bf5bdcef1a51b48238/paths/paths.go#L104-L115"
+        accessed: "2026-12-30"
+
+  - id: winscp.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFilesX86}/WinSCP"
+        - "{ProgramFiles}/WinSCP"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: WinSCP 檔案傳輸程式
+        purpose: WinSCP（在自己的電腦與遠端伺服器之間傳送檔案的軟體）安裝給所有使用者時的預設位置，64 位元 Windows 上通常在 Program Files (x86)。
+        if_deleted: WinSCP 會無法開啟，使用它自動傳檔的排程或腳本也會失敗，需要重新安裝。
+        advice: 安裝版預設把連線設定存在 Windows 的登錄檔（系統集中存放設定的地方）。若資料夾內有 WinSCP.ini 檔案，連線設定可能存在該檔案中，會隨資料夾一起消失。
+      en:
+        name: WinSCP File Transfer Program
+        purpose: The default location of WinSCP when it is installed for all users, usually in Program Files (x86) on 64-bit Windows. WinSCP transfers files between this computer and remote servers.
+        if_deleted: WinSCP can no longer be opened, and scheduled jobs or scripts that use it to transfer files fail until it is reinstalled.
+        advice: The installed version keeps connection settings in the Windows registry by default, where the system stores settings centrally. If the folder contains a WinSCP.ini file, connection settings may be in that file and would be lost along with the folder.
+    sources:
+      - url: "https://winscp.net/eng/docs/guide_ssis"
+        accessed: "2026-12-30"
+      - url: "https://winscp.net/eng/docs/ui_installer_selectdir"
+        accessed: "2026-12-30"
+      - url: "https://winscp.net/eng/docs/config"
+        accessed: "2026-12-30"
+      - url: "https://github.com/winscp/winscp/blob/75955d70a09cbf682d79804412e002578f8e482a/deployment/winscpsetup.iss#L106"
+        accessed: "2026-12-30"
+
+  - id: filezilla-client.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/FileZilla FTP Client"
+        - "{ProgramFilesX86}/FileZilla FTP Client"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: FileZilla 用戶端程式
+        purpose: FileZilla 用戶端（在自己的電腦與遠端伺服器之間傳送檔案的軟體）的預設安裝位置。
+        if_deleted: FileZilla 會無法開啟，需要重新安裝。已經傳到遠端伺服器的檔案不在這個資料夾內。
+        advice: 站台清單等個人設定通常放在 AppData 的 Roaming 中。若主程式旁有 fzdefaults.xml 檔案，代表有自訂的預設值，設定也可能被指定到其他位置。
+      en:
+        name: FileZilla Client Program
+        purpose: The default install location of FileZilla Client, software that transfers files between this computer and remote servers.
+        if_deleted: FileZilla can no longer be opened and must be reinstalled. Files already transferred to a remote server are not stored in this folder.
+        advice: Personal settings such as the site list are usually kept under Roaming in AppData. A file named fzdefaults.xml next to the main program means custom defaults are in use, and settings may have been directed to another location.
+    sources:
+      - url: "https://wiki.filezilla-project.org/Client_Installation"
+        accessed: "2026-12-30"
+      - url: "https://wiki.filezilla-project.org/FAQ"
+        accessed: "2026-12-30"
+
+  - id: voidtools-everything.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Everything"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Everything 搜尋程式
+        purpose: voidtools Everything（依檔名快速搜尋整台電腦的軟體）的預設安裝位置。
+        if_deleted: Everything 會無法使用，隨 Windows 啟動的背景搜尋服務也可能失效，需要重新安裝。
+        advice: 安裝版預設把設定和檔名索引（事先整理好的檔名清單）放在 AppData。若關閉這項選項，兩者預設會與主程式放在一起。免安裝版通常採用後一種設定。
+      en:
+        name: Everything Search Program
+        purpose: The default install location of voidtools Everything, software that quickly searches the whole computer by file name.
+        if_deleted: Everything stops working, and its background search service that starts with Windows may also fail until it is reinstalled.
+        advice: The installed version stores settings and the file name index (a prepared list of file names) in AppData by default. When that option is disabled, both are normally kept next to the program. The portable version uses the latter setting by default.
+    sources:
+      - url: "https://www.voidtools.com/support/everything/ini/"
+        accessed: "2026-12-30"
+      - url: "https://www.voidtools.com/support/everything/options/"
+        accessed: "2026-12-30"
+      - url: "https://www.voidtools.com/support/everything/everything_service/"
+        accessed: "2026-12-30"
+
+  - id: keepassxc.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/KeePassXC"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: KeePassXC 密碼管理程式
+        purpose: KeePassXC（把帳號密碼存進加密檔案的管理軟體）的預設安裝位置，也包含讓瀏覽器外掛與它溝通的輔助程式。
+        if_deleted: KeePassXC 會無法開啟，由 KeePassXC 提供的瀏覽器自動填入密碼功能也會中斷，需要重新安裝。
+        advice: 密碼資料庫（副檔名為 .kdbx）由使用者選擇存放位置，若剛好存放在這裡會一併遺失。程式旁若有可寫入的 .portable 檔案，KeePassXC 會採用可攜模式，將設定保存在這裡的 config 子資料夾。
+      en:
+        name: KeePassXC Password Manager Program
+        purpose: The default install location of KeePassXC, a manager that keeps account passwords in an encrypted file. It also includes the helper program that lets browser extensions communicate with it.
+        if_deleted: KeePassXC can no longer be opened, and browser password autofill provided by KeePassXC stops working until it is reinstalled.
+        advice: Users choose where to keep the password database (a .kdbx file); if it happens to be here, it is lost as well. If a writable .portable file is present next to the program, KeePassXC uses portable mode and keeps its settings in the config subfolder here.
+    sources:
+      - url: "https://github.com/keepassxreboot/keepassxc/blob/e34978152a4acb1952a666ea03c28c6f1e996f96/src/CMakeLists.txt#L506-L512"
+        accessed: "2026-12-30"
+      - url: "https://cmake.org/cmake/help/latest/cpack_gen/wix.html"
+        accessed: "2026-12-30"
+      - url: "https://keepassxc.org/docs/KeePassXC_UserGuide"
+        accessed: "2026-12-30"
+      - url: "https://github.com/keepassxreboot/keepassxc/blob/e34978152a4acb1952a666ea03c28c6f1e996f96/src/core/Config.cpp#L658-L677"
+        accessed: "2026-12-30"
+
+  - id: cmake.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/CMake"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: CMake 開發工具程式
+        purpose: CMake（協助開發者把原始碼組建成可執行程式的工具）的預設安裝位置。
+        if_deleted: CMake 會無法使用，需要它才能組建的開發專案也無法繼續組建，需要重新安裝。
+        advice: 有些開發軟體會自帶另一套 CMake，位置不在這裡。開發專案的原始碼存放在使用者自己選擇的位置。
+      en:
+        name: CMake Developer Tool Program
+        purpose: The default install location of CMake, a tool that helps developers build source code into runnable programs.
+        if_deleted: CMake stops working, and development projects that need it can no longer be built until it is reinstalled.
+        advice: Some developer software ships its own separate copy of CMake elsewhere. Project source code is kept wherever the user chose.
+    sources:
+      - url: "https://github.com/Kitware/CMake/blob/8d04380193ca48f3ff18681dcb892b006bee7e80/CMakeCPack.cmake#L25-L41"
+        accessed: "2026-12-30"
+      - url: "https://cmake.org/cmake/help/latest/cpack_gen/wix.html"
+        accessed: "2026-12-30"
+
+  - id: llvm.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/LLVM"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: LLVM 編譯工具程式
+        purpose: LLVM（把原始碼轉換成可執行程式的編譯工具組，包含 Clang 編譯器）的 Windows 安裝程式預設位置。
+        if_deleted: 這套編譯工具會無法使用，設定成使用它的開發專案也無法編譯，需要重新安裝。
+        advice: 有些開發軟體會自帶另一套 LLVM 或 Clang，位置不在這裡。安裝時也可以改選其他位置。
+      en:
+        name: LLVM Compiler Tools Program
+        purpose: The default location used by the Windows installer for LLVM, a set of compiler tools that turn source code into runnable programs and that includes the Clang compiler.
+        if_deleted: These compiler tools stop working, and development projects set up to use them can no longer be compiled until they are reinstalled.
+        advice: Some developer software ships its own separate copy of LLVM or Clang elsewhere. A different location can also be chosen during setup.
+    sources:
+      - url: "https://github.com/llvm/llvm-project/blob/ade14855ceb5a48f0b53a15c594f9edbb336b7f8/llvm/CMakeLists.txt#L430-L459"
+        accessed: "2026-12-30"
+
+  - id: go.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Go"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Go 程式語言工具
+        purpose: Go 程式語言的預設安裝位置，存放編譯器（把原始碼轉換成可執行程式的工具）與隨附的標準程式庫。
+        if_deleted: Go 指令會無法使用，Go 專案也無法編譯，需要重新安裝。已經編譯好的程式通常不受影響。
+        advice: 下載的套件與自行安裝的 Go 工具，預設放在使用者資料夾底下的 go 資料夾，與這裡不同。
+      en:
+        name: Go Programming Language Tools
+        purpose: The default install location of the Go programming language. It holds the compiler (the tool that turns source code into runnable programs) and the bundled standard library.
+        if_deleted: The go command stops working and Go projects can no longer be compiled until it is reinstalled. Programs that have already been compiled usually still run.
+        advice: Downloaded packages and Go tools installed by the user go to the go folder under the user's own folder by default, which is a different location.
+    sources:
+      - url: "https://go.dev/doc/install"
+        accessed: "2026-12-30"
+      - url: "https://go.dev/wiki/GOPATH"
+        accessed: "2026-12-30"
+      - url: "https://github.com/golang/build/blob/02c4775c1478317616e8a48a64052f46015811f1/internal/installer/windowsmsi/windowsmsi.go#L383-L387"
+        accessed: "2026-12-30"
+
+  - id: java.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Java"
+        - "{ProgramFilesX86}/Java"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Java 執行與開發環境
+        purpose: Oracle 版 Java 的預設安裝位置，依版本分成 jdk 或 jre 開頭的子資料夾。JRE 用來執行以 Java 撰寫的程式，JDK 則另外包含開發工具。
+        if_deleted: 依賴這裡的 Java 程式與開發工具會無法執行，需要重新安裝對應的版本。
+        advice: 不同軟體可能需要不同版本，看起來較舊的子資料夾仍可能有程式在使用。其他廠商提供的 Java 通常裝在別處，有些軟體也會自帶一套。
+      en:
+        name: Java Runtime & Development Kit
+        purpose: The default install location of Oracle's Java, with subfolders for each version whose names start with jdk or jre. The JRE runs programs written in Java, and the JDK adds developer tools.
+        if_deleted: Java programs and developer tools that rely on this copy stop running until the matching version is reinstalled.
+        advice: Different software may need different versions, so an older-looking subfolder may still be in use. Java from other vendors is usually installed elsewhere, and some software ships its own copy.
+    sources:
+      - url: "https://docs.oracle.com/en/java/javase/21/install/installation-jdk-microsoft-windows-platforms.html"
+        accessed: "2026-12-30"
+      - url: "https://docs.oracle.com/javase/8/docs/technotes/guides/install/windows_jre_install.html"
+        accessed: "2026-12-30"
+
+  - id: mysql.program
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/MySQL"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: MySQL 資料庫伺服器程式
+        purpose: MySQL（存放與查詢資料的資料庫伺服器）的預設程式安裝位置，依版本分成 MySQL Server 開頭的子資料夾。使用 Windows 安裝程式設定時，資料庫內容通常放在 ProgramData 下的 MySQL 資料夾。自行解壓縮安裝且未另行指定資料位置時，資料也可能存在這裡的版本資料夾內。
+        if_deleted: 對應版本的資料庫伺服器與工具會無法使用，依賴它的網站或程式也會中斷。若資料庫內容存放在這裡，也會一併遺失；重新安裝可以取回程式，但資料庫內容需要另有備份才能還原。
+        advice: 資料庫內容的實際位置可由設定檔指定，因此不一定在這裡。升級後留下的舊版資料夾，仍可能存有尚未轉移的資料庫。
+      en:
+        name: MySQL Database Server Program
+        purpose: The default program installation location for MySQL, a database server that stores and retrieves data, with a subfolder for each version whose name starts with MySQL Server. Windows installer configurations normally keep databases under MySQL in ProgramData. A ZIP installation without a separately configured data directory may instead keep them inside the version folder here.
+        if_deleted: The database server and tools of that version stop working, and websites or programs that rely on it break. Database content stored here is lost as well; reinstalling can bring back the programs, but restoring database content requires a separate backup.
+        advice: A settings file can specify where database content is actually kept, so it is not necessarily here. An older version's folder left after an upgrade may still hold databases that were not moved.
+    sources:
+      - url: "https://github.com/mysql/mysql-server/blob/4573da3722ad8cb3395b032b06f990226dd2db4d/packaging/WiX/mysql_server.wxs.in#L163-L168"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mysql/mysql-server/blob/4573da3722ad8cb3395b032b06f990226dd2db4d/CMakeLists.txt#L1560-L1581"
+        accessed: "2026-12-30"
+      - url: "https://github.com/mysql/mysql-server/blob/4573da3722ad8cb3395b032b06f990226dd2db4d/cmake/install_layout.cmake#L166"
+        accessed: "2026-12-30"

@@ -14562,6 +14562,1378 @@
       "expected_light": "white",
       "expected_reason_code": "NO_RULE",
       "expected_rule_id": null
+    },
+    {
+      "name": "hollow_knight_user_data_positive",
+      "path": "C:/Users/TestUser/AppData/LocalLow/Team Cherry/Hollow Knight",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "hollow-knight.user-data"
+    },
+    {
+      "name": "hollow_knight_user_data_negative",
+      "path": "C:/Users/TestUser/AppData/LocalLow/Team Cherry/Hollow Knight_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "hollow_knight_silksong_user_data_positive",
+      "path": "C:/Users/TestUser/AppData/LocalLow/Team Cherry/Hollow Knight Silksong",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "hollow-knight-silksong.user-data"
+    },
+    {
+      "name": "hollow_knight_silksong_user_data_negative",
+      "path": "C:/Users/TestUser/AppData/LocalLow/Team Cherry/Hollow Knight Silksong_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "valheim_user_data_positive",
+      "path": "C:/Users/TestUser/AppData/LocalLow/IronGate/Valheim",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "valheim.user-data"
+    },
+    {
+      "name": "valheim_user_data_negative",
+      "path": "C:/Users/TestUser/AppData/LocalLow/IronGate/Valheim_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "project_zomboid_user_data_positive",
+      "path": "C:/Users/TestUser/Zomboid",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "project-zomboid.user-data"
+    },
+    {
+      "name": "project_zomboid_user_data_negative",
+      "path": "C:/Users/TestUser/Zomboid_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "helldivers_2_user_data_positive",
+      "path": "C:/Users/TestUser/AppData/Roaming/Arrowhead/Helldivers2",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "helldivers-2.user-data"
+    },
+    {
+      "name": "helldivers_2_user_data_negative",
+      "path": "C:/Users/TestUser/AppData/Roaming/Arrowhead/Helldivers2_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "baldurs_gate_3_user_data_positive",
+      "path": "C:/Users/TestUser/AppData/Local/Larian Studios/Baldur's Gate 3",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "baldurs-gate-3.user-data"
+    },
+    {
+      "name": "baldurs_gate_3_user_data_negative",
+      "path": "C:/Users/TestUser/AppData/Local/Larian Studios/Baldur's Gate 3_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "beamng_drive_user_data_root_positive",
+      "path": "C:/Users/TestUser/AppData/Local/BeamNG/BeamNG.drive",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "beamng-drive.user-data"
+    },
+    {
+      "name": "beamng_drive_user_data_current_positive",
+      "path": "C:/Users/TestUser/AppData/Local/BeamNG/BeamNG.drive/current",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "beamng-drive.user-data"
+    },
+    {
+      "name": "beamng_drive_top_level_negative",
+      "path": "C:/Users/TestUser/AppData/Local/BeamNG",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "beamng_drive_legacy_user_data_positive",
+      "path": "C:/Users/TestUser/AppData/Local/BeamNG.drive",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "beamng-drive.legacy-user-data"
+    },
+    {
+      "name": "beamng_drive_legacy_user_data_negative",
+      "path": "C:/Users/TestUser/AppData/Local/BeamNG.drive_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "farming_simulator_2017_positive",
+      "path": "D:/OneDrive/Documents/My Games/FarmingSimulator2017",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "farming-simulator.user-data"
+    },
+    {
+      "name": "farming_simulator_2019_positive",
+      "path": "D:/OneDrive/Documents/My Games/FarmingSimulator2019",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "farming-simulator.user-data"
+    },
+    {
+      "name": "farming_simulator_2022_positive",
+      "path": "D:/OneDrive/Documents/My Games/FarmingSimulator2022",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "farming-simulator.user-data"
+    },
+    {
+      "name": "farming_simulator_2025_positive",
+      "path": "D:/OneDrive/Documents/My Games/FarmingSimulator2025",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "farming-simulator.user-data"
+    },
+    {
+      "name": "farming_simulator_2023_negative",
+      "path": "D:/OneDrive/Documents/My Games/FarmingSimulator2023",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "assetto_corsa_evo_user_data_positive",
+      "path": "C:/Users/TestUser/Saved Games/ACE",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "assetto-corsa-evo.user-data"
+    },
+    {
+      "name": "assetto_corsa_evo_user_data_negative",
+      "path": "C:/Users/TestUser/ACE",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "assetto_corsa_evo_legacy_user_data_positive",
+      "path": "D:/OneDrive/Documents/ACE",
+      "expected_light": "red",
+      "expected_reason_code": "USER_DATA_LOSS",
+      "expected_rule_id": "assetto-corsa-evo.legacy-user-data"
+    },
+    {
+      "name": "assetto_corsa_evo_legacy_user_data_negative",
+      "path": "C:/Users/TestUser/AppData/Local/ACE",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_defender_program_files_positive_1",
+      "path": "C:/Program Files/Windows Defender",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM",
+      "expected_rule_id": "windows.defender-program-files"
+    },
+    {
+      "name": "windows_defender_program_files_positive_2",
+      "path": "C:/Program Files (x86)/Windows Defender",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM",
+      "expected_rule_id": "windows.defender-program-files"
+    },
+    {
+      "name": "windows_defender_program_files_negative",
+      "path": "C:/Program Files/Windows Defender_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_defender_endpoint_sensor_positive",
+      "path": "C:/Program Files/Windows Defender Advanced Threat Protection",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM",
+      "expected_rule_id": "windows.defender-endpoint-sensor"
+    },
+    {
+      "name": "windows_defender_endpoint_sensor_negative",
+      "path": "C:/Program Files/Windows Defender Advanced Threat Protection_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_powershell_program_files_positive_1",
+      "path": "C:/Program Files/WindowsPowerShell",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "windows.powershell-program-files"
+    },
+    {
+      "name": "windows_powershell_program_files_positive_2",
+      "path": "C:/Program Files (x86)/WindowsPowerShell",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "windows.powershell-program-files"
+    },
+    {
+      "name": "windows_powershell_program_files_negative",
+      "path": "C:/Program Files/WindowsPowerShell_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_internet_explorer_program_files_positive_1",
+      "path": "C:/Program Files/Internet Explorer",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "windows.internet-explorer-program-files"
+    },
+    {
+      "name": "windows_internet_explorer_program_files_positive_2",
+      "path": "C:/Program Files (x86)/Internet Explorer",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "windows.internet-explorer-program-files"
+    },
+    {
+      "name": "windows_internet_explorer_program_files_negative",
+      "path": "C:/Program Files/Internet Explorer_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_media_player_program_files_positive_1",
+      "path": "C:/Program Files/Windows Media Player",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "windows.media-player-program-files"
+    },
+    {
+      "name": "windows_media_player_program_files_positive_2",
+      "path": "C:/Program Files (x86)/Windows Media Player",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "windows.media-player-program-files"
+    },
+    {
+      "name": "windows_media_player_program_files_negative",
+      "path": "C:/Program Files/Windows Media Player_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_mail_program_files_positive_1",
+      "path": "C:/Program Files/Windows Mail",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "windows.mail-program-files"
+    },
+    {
+      "name": "windows_mail_program_files_positive_2",
+      "path": "C:/Program Files (x86)/Windows Mail",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "windows.mail-program-files"
+    },
+    {
+      "name": "windows_mail_program_files_negative",
+      "path": "C:/Program Files/Windows Mail_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_windows_nt_accessories_positive_1",
+      "path": "C:/Program Files/Windows NT",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "windows.windows-nt-accessories"
+    },
+    {
+      "name": "windows_windows_nt_accessories_positive_2",
+      "path": "C:/Program Files (x86)/Windows NT",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "windows.windows-nt-accessories"
+    },
+    {
+      "name": "windows_windows_nt_accessories_negative",
+      "path": "C:/Program Files/Windows NT_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_photo_viewer_program_files_positive_1",
+      "path": "C:/Program Files/Windows Photo Viewer",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "windows.photo-viewer-program-files"
+    },
+    {
+      "name": "windows_photo_viewer_program_files_positive_2",
+      "path": "C:/Program Files (x86)/Windows Photo Viewer",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "windows.photo-viewer-program-files"
+    },
+    {
+      "name": "windows_photo_viewer_program_files_negative",
+      "path": "C:/Program Files/Windows Photo Viewer_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_sidebar_program_files_positive_1",
+      "path": "C:/Program Files/Windows Sidebar",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "windows.sidebar-program-files"
+    },
+    {
+      "name": "windows_sidebar_program_files_positive_2",
+      "path": "C:/Program Files (x86)/Windows Sidebar",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "windows.sidebar-program-files"
+    },
+    {
+      "name": "windows_sidebar_program_files_negative",
+      "path": "C:/Program Files/Windows Sidebar_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_modifiable_windows_apps_positive",
+      "path": "C:/Program Files/ModifiableWindowsApps",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "windows.modifiable-windows-apps"
+    },
+    {
+      "name": "windows_modifiable_windows_apps_negative",
+      "path": "C:/Program Files/ModifiableWindowsApps_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_uninstall_information_positive",
+      "path": "C:/Program Files/Uninstall Information",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "windows.uninstall-information"
+    },
+    {
+      "name": "windows_uninstall_information_negative",
+      "path": "C:/Program Files/Uninstall Information_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "microsoft_office_installation_positive_1",
+      "path": "C:/Program Files/Microsoft Office",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "microsoft-office.installation"
+    },
+    {
+      "name": "microsoft_office_installation_positive_2",
+      "path": "C:/Program Files (x86)/Microsoft Office",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "microsoft-office.installation"
+    },
+    {
+      "name": "microsoft_office_installation_negative",
+      "path": "C:/Program Files/Microsoft Office_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "visual_studio_installation_positive_1",
+      "path": "C:/Program Files/Microsoft Visual Studio",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "visual-studio.installation"
+    },
+    {
+      "name": "visual_studio_installation_positive_2",
+      "path": "C:/Program Files (x86)/Microsoft Visual Studio",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "visual-studio.installation"
+    },
+    {
+      "name": "visual_studio_installation_negative",
+      "path": "C:/Program Files/Microsoft Visual Studio_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "dotnet_program_files_x86_microsoft_net_positive",
+      "path": "C:/Program Files (x86)/Microsoft.NET",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "dotnet.program-files-x86-microsoft-net"
+    },
+    {
+      "name": "dotnet_program_files_x86_microsoft_net_negative",
+      "path": "C:/Program Files (x86)/Microsoft.NET_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "dotnet_installation_positive",
+      "path": "C:/Program Files/dotnet",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "dotnet.installation"
+    },
+    {
+      "name": "dotnet_installation_negative",
+      "path": "C:/Program Files/dotnet_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "microsoft_edge_program_files_x86_microsoft_positive",
+      "path": "C:/Program Files (x86)/Microsoft",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "microsoft-edge.program-files-x86-microsoft"
+    },
+    {
+      "name": "microsoft_edge_program_files_x86_microsoft_negative",
+      "path": "C:/Program Files (x86)/Microsoft_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "microsoft_works_program_files_positive",
+      "path": "C:/Program Files (x86)/Microsoft Works",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "microsoft-works.program-files"
+    },
+    {
+      "name": "microsoft_works_program_files_negative",
+      "path": "C:/Program Files (x86)/Microsoft Works_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_inetpub_positive",
+      "path": "C:/inetpub",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_SYSTEM",
+      "expected_rule_id": "windows.inetpub"
+    },
+    {
+      "name": "windows_inetpub_negative",
+      "path": "C:/inetpub_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "microsoft_office_local_installation_source_positive",
+      "path": "C:/MSOCache",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "microsoft-office.local-installation-source"
+    },
+    {
+      "name": "microsoft_office_local_installation_source_negative",
+      "path": "C:/MSOCache_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "windows_locallow_microsoft_positive",
+      "path": "C:/Users/TestUser/AppData/LocalLow/Microsoft",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "windows.locallow-microsoft"
+    },
+    {
+      "name": "windows_locallow_microsoft_negative",
+      "path": "C:/Users/TestUser/AppData/LocalLow/Microsoft_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "7_zip_program_positive_1",
+      "path": "C:/Program Files/7-Zip",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "7-zip.program"
+    },
+    {
+      "name": "7_zip_program_positive_2",
+      "path": "C:/Program Files (x86)/7-Zip",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "7-zip.program"
+    },
+    {
+      "name": "7_zip_program_negative",
+      "path": "C:/Program Files/7-Zip_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "git_program_positive_1",
+      "path": "C:/Program Files/Git",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "git.program"
+    },
+    {
+      "name": "git_program_positive_2",
+      "path": "C:/Program Files (x86)/Git",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "git.program"
+    },
+    {
+      "name": "git_program_negative",
+      "path": "C:/Program Files/Git_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "github_cli_program_positive",
+      "path": "C:/Program Files/GitHub CLI",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "github.cli-program"
+    },
+    {
+      "name": "github_cli_program_negative",
+      "path": "C:/Program Files/GitHub CLI_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "nodejs_program_positive",
+      "path": "C:/Program Files/nodejs",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "nodejs.program"
+    },
+    {
+      "name": "nodejs_program_negative",
+      "path": "C:/Program Files/nodejs_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "tightvnc_program_positive",
+      "path": "C:/Program Files/TightVNC",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "tightvnc.program"
+    },
+    {
+      "name": "tightvnc_program_negative",
+      "path": "C:/Program Files/TightVNC_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "withsecure_program_positive",
+      "path": "C:/Program Files (x86)/F-Secure",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "withsecure.program"
+    },
+    {
+      "name": "withsecure_program_negative",
+      "path": "C:/Program Files (x86)/F-Secure_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "amd_program_files_positive",
+      "path": "C:/Program Files/AMD",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "amd.program-files"
+    },
+    {
+      "name": "amd_program_files_negative",
+      "path": "C:/Program Files/AMD_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "amd_chipset_program_files_positive",
+      "path": "C:/Program Files (x86)/AMD",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "amd.chipset-program-files"
+    },
+    {
+      "name": "amd_chipset_program_files_negative",
+      "path": "C:/Program Files (x86)/AMD_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "amd_local_low_data_positive",
+      "path": "C:/Users/TestUser/AppData/LocalLow/AMD",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "amd.local-low-data"
+    },
+    {
+      "name": "amd_local_low_data_negative",
+      "path": "C:/Users/TestUser/AppData/LocalLow/AMD_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "oracle_program_files_positive_1",
+      "path": "C:/Program Files/Oracle",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "oracle.program-files"
+    },
+    {
+      "name": "oracle_program_files_positive_2",
+      "path": "C:/Program Files (x86)/Oracle",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "oracle.program-files"
+    },
+    {
+      "name": "oracle_program_files_negative",
+      "path": "C:/Program Files/Oracle_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "docker_desktop_program_positive",
+      "path": "C:/Program Files/Docker",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "docker.desktop-program"
+    },
+    {
+      "name": "docker_desktop_program_negative",
+      "path": "C:/Program Files/Docker_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "notepad_plus_plus_program_positive_1",
+      "path": "C:/Program Files/Notepad++",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "notepad-plus-plus.program"
+    },
+    {
+      "name": "notepad_plus_plus_program_positive_2",
+      "path": "C:/Program Files (x86)/Notepad++",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "notepad-plus-plus.program"
+    },
+    {
+      "name": "notepad_plus_plus_program_negative",
+      "path": "C:/Program Files/Notepad++_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "powershell_program_positive",
+      "path": "C:/Program Files/PowerShell",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "powershell.program"
+    },
+    {
+      "name": "powershell_program_negative",
+      "path": "C:/Program Files/PowerShell_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "microsoft_powertoys_program_positive",
+      "path": "C:/Program Files/PowerToys",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "microsoft-powertoys.program"
+    },
+    {
+      "name": "microsoft_powertoys_program_negative",
+      "path": "C:/Program Files/PowerToys_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "putty_program_positive_1",
+      "path": "C:/Program Files/PuTTY",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "putty.program"
+    },
+    {
+      "name": "putty_program_positive_2",
+      "path": "C:/Program Files (x86)/PuTTY",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "putty.program"
+    },
+    {
+      "name": "putty_program_negative",
+      "path": "C:/Program Files/PuTTY_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "wireshark_program_positive",
+      "path": "C:/Program Files/Wireshark",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "wireshark.program"
+    },
+    {
+      "name": "wireshark_program_negative",
+      "path": "C:/Program Files/Wireshark_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "openvpn_program_positive",
+      "path": "C:/Program Files/OpenVPN",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "openvpn.program"
+    },
+    {
+      "name": "openvpn_program_negative",
+      "path": "C:/Program Files/OpenVPN_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "tailscale_program_positive",
+      "path": "C:/Program Files/Tailscale",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "tailscale.program"
+    },
+    {
+      "name": "tailscale_program_negative",
+      "path": "C:/Program Files/Tailscale_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "winscp_program_positive_1",
+      "path": "C:/Program Files (x86)/WinSCP",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "winscp.program"
+    },
+    {
+      "name": "winscp_program_positive_2",
+      "path": "C:/Program Files/WinSCP",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "winscp.program"
+    },
+    {
+      "name": "winscp_program_negative",
+      "path": "C:/Program Files (x86)/WinSCP_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "filezilla_client_program_positive_1",
+      "path": "C:/Program Files/FileZilla FTP Client",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "filezilla-client.program"
+    },
+    {
+      "name": "filezilla_client_program_positive_2",
+      "path": "C:/Program Files (x86)/FileZilla FTP Client",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "filezilla-client.program"
+    },
+    {
+      "name": "filezilla_client_program_negative",
+      "path": "C:/Program Files/FileZilla FTP Client_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "voidtools_everything_program_positive",
+      "path": "C:/Program Files/Everything",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "voidtools-everything.program"
+    },
+    {
+      "name": "voidtools_everything_program_negative",
+      "path": "C:/Program Files/Everything_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "keepassxc_program_positive",
+      "path": "C:/Program Files/KeePassXC",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "keepassxc.program"
+    },
+    {
+      "name": "keepassxc_program_negative",
+      "path": "C:/Program Files/KeePassXC_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "cmake_program_positive",
+      "path": "C:/Program Files/CMake",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "cmake.program"
+    },
+    {
+      "name": "cmake_program_negative",
+      "path": "C:/Program Files/CMake_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "llvm_program_positive",
+      "path": "C:/Program Files/LLVM",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "llvm.program"
+    },
+    {
+      "name": "llvm_program_negative",
+      "path": "C:/Program Files/LLVM_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "go_program_positive",
+      "path": "C:/Program Files/Go",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "go.program"
+    },
+    {
+      "name": "go_program_negative",
+      "path": "C:/Program Files/Go_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "java_program_positive_1",
+      "path": "C:/Program Files/Java",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "java.program"
+    },
+    {
+      "name": "java_program_positive_2",
+      "path": "C:/Program Files (x86)/Java",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "java.program"
+    },
+    {
+      "name": "java_program_negative",
+      "path": "C:/Program Files/Java_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "mysql_program_positive",
+      "path": "C:/Program Files/MySQL",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "mysql.program"
+    },
+    {
+      "name": "mysql_program_negative",
+      "path": "C:/Program Files/MySQL_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "google_program_positive_1",
+      "path": "C:/Program Files/Google",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "google.program"
+    },
+    {
+      "name": "google_program_positive_2",
+      "path": "C:/Program Files (x86)/Google",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "google.program"
+    },
+    {
+      "name": "google_program_negative",
+      "path": "C:/Program Files/Google_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "onlyoffice_program_positive",
+      "path": "C:/Program Files/ONLYOFFICE",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "onlyoffice.program"
+    },
+    {
+      "name": "onlyoffice_program_negative",
+      "path": "C:/Program Files/ONLYOFFICE_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "mpc_hc_program_positive_1",
+      "path": "C:/Program Files/MPC-HC",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "mpc-hc.program"
+    },
+    {
+      "name": "mpc_hc_program_positive_2",
+      "path": "C:/Program Files (x86)/MPC-HC",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "mpc-hc.program"
+    },
+    {
+      "name": "mpc_hc_program_negative",
+      "path": "C:/Program Files/MPC-HC_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "adobe_program_positive_1",
+      "path": "C:/Program Files/Adobe",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "adobe.program"
+    },
+    {
+      "name": "adobe_program_positive_2",
+      "path": "C:/Program Files (x86)/Adobe",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "adobe.program"
+    },
+    {
+      "name": "adobe_program_negative",
+      "path": "C:/Program Files/Adobe_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "mozilla_firefox_program_positive_1",
+      "path": "C:/Program Files/Mozilla Firefox",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "mozilla-firefox.program"
+    },
+    {
+      "name": "mozilla_firefox_program_positive_2",
+      "path": "C:/Program Files (x86)/Mozilla Firefox",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "mozilla-firefox.program"
+    },
+    {
+      "name": "mozilla_firefox_program_negative",
+      "path": "C:/Program Files/Mozilla Firefox_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "mozilla_thunderbird_program_positive_1",
+      "path": "C:/Program Files/Mozilla Thunderbird",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "mozilla-thunderbird.program"
+    },
+    {
+      "name": "mozilla_thunderbird_program_positive_2",
+      "path": "C:/Program Files (x86)/Mozilla Thunderbird",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "mozilla-thunderbird.program"
+    },
+    {
+      "name": "mozilla_thunderbird_program_negative",
+      "path": "C:/Program Files/Mozilla Thunderbird_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "brave_program_positive_1",
+      "path": "C:/Program Files/BraveSoftware",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "brave.program"
+    },
+    {
+      "name": "brave_program_positive_2",
+      "path": "C:/Program Files (x86)/BraveSoftware",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "brave.program"
+    },
+    {
+      "name": "brave_program_negative",
+      "path": "C:/Program Files/BraveSoftware_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "vlc_program_positive_1",
+      "path": "C:/Program Files/VideoLAN",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "vlc.program"
+    },
+    {
+      "name": "vlc_program_positive_2",
+      "path": "C:/Program Files (x86)/VideoLAN",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "vlc.program"
+    },
+    {
+      "name": "vlc_program_negative",
+      "path": "C:/Program Files/VideoLAN_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "obs_program_positive",
+      "path": "C:/Program Files/obs-studio",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "obs.program"
+    },
+    {
+      "name": "obs_program_negative",
+      "path": "C:/Program Files/obs-studio_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "blender_program_positive",
+      "path": "C:/Program Files/Blender Foundation",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "blender.program"
+    },
+    {
+      "name": "blender_program_negative",
+      "path": "C:/Program Files/Blender Foundation_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "libreoffice_program_positive",
+      "path": "C:/Program Files/LibreOffice",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "libreoffice.program"
+    },
+    {
+      "name": "libreoffice_program_negative",
+      "path": "C:/Program Files/LibreOffice_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "calibre_program_positive",
+      "path": "C:/Program Files/Calibre2",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "calibre.program"
+    },
+    {
+      "name": "calibre_program_negative",
+      "path": "C:/Program Files/Calibre2_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "gimp_program_positive_1",
+      "path": "C:/Program Files/GIMP 2",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "gimp.program"
+    },
+    {
+      "name": "gimp_program_positive_2",
+      "path": "C:/Program Files/GIMP 3",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "gimp.program"
+    },
+    {
+      "name": "gimp_program_negative",
+      "path": "C:/Program Files/GIMP 2_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "inkscape_program_positive",
+      "path": "C:/Program Files/Inkscape",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "inkscape.program"
+    },
+    {
+      "name": "inkscape_program_negative",
+      "path": "C:/Program Files/Inkscape_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "audacity_program_positive",
+      "path": "C:/Program Files/Audacity",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "audacity.program"
+    },
+    {
+      "name": "audacity_program_negative",
+      "path": "C:/Program Files/Audacity_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "handbrake_program_positive",
+      "path": "C:/Program Files/HandBrake",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "handbrake.program"
+    },
+    {
+      "name": "handbrake_program_negative",
+      "path": "C:/Program Files/HandBrake_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "krita_program_positive",
+      "path": "C:/Program Files/Krita (x64)",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "krita.program"
+    },
+    {
+      "name": "krita_program_negative",
+      "path": "C:/Program Files/Krita (x64)_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "irfanview_program_positive_1",
+      "path": "C:/Program Files/IrfanView",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "irfanview.program"
+    },
+    {
+      "name": "irfanview_program_positive_2",
+      "path": "C:/Program Files (x86)/IrfanView",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "irfanview.program"
+    },
+    {
+      "name": "irfanview_program_negative",
+      "path": "C:/Program Files/IrfanView_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "foxit_program_positive_1",
+      "path": "C:/Program Files/Foxit Software",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "foxit.program"
+    },
+    {
+      "name": "foxit_program_positive_2",
+      "path": "C:/Program Files (x86)/Foxit Software",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "foxit.program"
+    },
+    {
+      "name": "foxit_program_negative",
+      "path": "C:/Program Files/Foxit Software_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "zoom_program_positive_1",
+      "path": "C:/Program Files/Zoom",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "zoom.program"
+    },
+    {
+      "name": "zoom_program_positive_2",
+      "path": "C:/Program Files (x86)/Zoom",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "zoom.program"
+    },
+    {
+      "name": "zoom_program_negative",
+      "path": "C:/Program Files/Zoom_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "sublime_text_program_positive_1",
+      "path": "C:/Program Files/Sublime Text",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "sublime-text.program"
+    },
+    {
+      "name": "sublime_text_program_positive_2",
+      "path": "C:/Program Files (x86)/Sublime Text",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "sublime-text.program"
+    },
+    {
+      "name": "sublime_text_program_negative",
+      "path": "C:/Program Files/Sublime Text_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "jetbrains_program_positive",
+      "path": "C:/Program Files/JetBrains",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "jetbrains.program"
+    },
+    {
+      "name": "jetbrains_program_negative",
+      "path": "C:/Program Files/JetBrains_unrelated",
+      "expected_light": "white",
+      "expected_reason_code": "NO_RULE",
+      "expected_rule_id": null
+    },
+    {
+      "name": "wave10_visual_studio_installer_child_over_parent",
+      "path": "C:/Program Files (x86)/Microsoft Visual Studio/Installer",
+      "expected_light": "red",
+      "expected_reason_code": "REQUIRED_PROGRAM",
+      "expected_rule_id": "visual-studio.installer"
+    },
+    {
+      "name": "wave10_cryptnet_url_cache_child_over_locallow_microsoft",
+      "path": "C:/Users/TestUser/AppData/LocalLow/Microsoft/CryptnetUrlCache",
+      "expected_light": "white",
+      "expected_reason_code": "INSUFFICIENT_FACTS",
+      "expected_rule_id": "windows.cryptnet-url-cache"
     }
   ],
   "fail_closed_cases": [

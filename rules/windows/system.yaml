@@ -2592,3 +2592,603 @@ rules:
         accessed: "2026-12-29"
       - url: "https://learn.microsoft.com/en-us/previous-versions/dotnet/netframework-4.0/0dc3609b(v=vs.100)"
         accessed: "2026-12-29"
+
+  - id: windows.defender-program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Windows Defender"
+        - "{ProgramFilesX86}/Windows Defender"
+    facts:
+      required_by: system
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft Defender 防毒程式資料夾（Windows Defender）
+        purpose: 存放隨 Windows 提供的 Microsoft Defender 防毒程式檔案，是作業系統內建的版本。後續更新的平台版本（防毒程式本體的新版）另外放在 ProgramData 底下。
+        if_deleted: 防毒功能可能受到影響。若需要將防毒程式還原到 Windows 隨附的版本，缺少內建程式檔案可能使還原失敗。
+        advice: 64 位元 Windows 可能有兩個同名資料夾，Program Files (x86) 中的供 32 位元程式使用。
+      en:
+        name: Microsoft Defender Antivirus Program Files (Windows Defender)
+        purpose: Holds the Microsoft Defender Antivirus program files supplied with Windows, which are the version built into the operating system. Later platform versions (newer releases of the antivirus program itself) are kept separately under ProgramData.
+        if_deleted: Antivirus protection may be affected. If the antivirus platform needs to be reset to the version supplied with Windows, missing built-in files may prevent that reset.
+        advice: 64-bit Windows may have two folders with this name, with the one in Program Files (x86) serving 32-bit programs.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-antivirus-updates"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/winprog64/wow64-implementation-details"
+        accessed: "2026-12-30"
+
+  - id: windows.defender-endpoint-sensor
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Windows Defender Advanced Threat Protection"
+    facts:
+      required_by: system
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 適用於端點的 Microsoft Defender 感應器（Windows Defender Advanced Threat Protection）
+        purpose: 存放「適用於端點的 Microsoft Defender」的感應器程式，這是企業用來偵測與調查電腦攻擊行為的安全服務。這裡放的是 Windows 內建的版本，主程式為 MsSense.exe。
+        if_deleted: 由公司或學校納管的電腦可能失去攻擊偵測與回報能力。感應器更新後若需要退回內建版本，也會缺少可用的檔案。
+        advice: 資料夾名稱沿用產品的舊名。電腦要先由組織加入這項服務，感應器才會回報資料，所以個人電腦上有這個資料夾，不代表正受到組織監控。較新的感應器版本可能改放在 ProgramData 底下。
+      en:
+        name: Microsoft Defender for Endpoint Sensor (Windows Defender Advanced Threat Protection)
+        purpose: Holds the sensor program for Microsoft Defender for Endpoint, a security service that organizations use to detect and investigate attacks on computers. The copy here is the version built into Windows, and its main program is MsSense.exe.
+        if_deleted: Computers managed by a company or school may lose the ability to detect and report attacks. Files needed to return the sensor to its built-in version after an update would also be missing.
+        advice: The folder keeps the product's former name. The sensor reports data only after an organization enrolls the computer in the service, so the presence of this folder on a personal computer does not mean an organization is monitoring it. Newer sensor versions may be stored under ProgramData instead.
+    sources:
+      - url: "https://support.microsoft.com/en-us/servicing/management-tools/microsoft-defender/update/microsoft-defender-for-endpoint-update-for-edr-sensor"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/defender-endpoint/command-line-arguments-microsoft-defender-antivirus"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/defender-endpoint/switch-to-mde-phase-2"
+        accessed: "2026-12-30"
+
+  - id: windows.powershell-program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/WindowsPowerShell"
+        - "{ProgramFilesX86}/WindowsPowerShell"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows PowerShell 共用模組資料夾（WindowsPowerShell）
+        purpose: 存放供所有帳號使用的 Windows PowerShell 模組，也就是額外提供指令的檔案（放在 Modules 子資料夾）。Windows PowerShell 隨附的模組通常另放在 Windows 資料夾中。
+        if_deleted: 依賴這些模組的指令、自動化腳本或管理工具可能無法執行。自行安裝的模組需要重新取得。
+        advice: Windows PowerShell 程式本身位於 Windows 資料夾底下，不在這裡。只供單一帳號使用的模組放在「文件」中的 WindowsPowerShell，較新的 PowerShell 7 則使用 Program Files 中的 PowerShell 資料夾。
+      en:
+        name: Windows PowerShell Shared Modules (WindowsPowerShell)
+        purpose: Holds Windows PowerShell modules shared by all accounts, which provide additional commands (in the Modules subfolder). Modules shipped with Windows PowerShell are normally kept separately under the Windows folder.
+        if_deleted: Commands, automation scripts, or management tools that rely on these modules may not run. Modules you installed yourself would have to be obtained again.
+        advice: The Windows PowerShell program itself is inside the Windows folder, not here. Modules for a single account are kept in WindowsPowerShell under Documents, and the newer PowerShell 7 uses the PowerShell folder in Program Files.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/winprog64/wow64-implementation-details"
+        accessed: "2026-12-30"
+
+  - id: windows.internet-explorer-program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Internet Explorer"
+        - "{ProgramFilesX86}/Internet Explorer"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Internet Explorer 程式元件資料夾（Internet Explorer）
+        purpose: 在仍提供 Internet Explorer 的 Windows 版本中，這裡存放其程式檔案（包含 iexplore.exe）。部分舊式網站與應用程式（例如 Microsoft Edge 的 IE 模式）也可能依賴相關元件。
+        if_deleted: Internet Explorer 可能無法啟動，Edge 的 IE 模式與依賴舊元件的程式也可能受影響。
+        advice: 即使平常不再使用 Internet Explorer，Windows 仍可能保留這個資料夾。以 Windows 功能停用 Internet Explorer 後，部分資料夾與網頁顯示引擎也會留在系統中，而且 Edge 的 IE 模式會一併無法使用。
+      en:
+        name: Internet Explorer Program Components (Internet Explorer)
+        purpose: On Windows versions that still provide Internet Explorer, this folder holds its program files (including iexplore.exe). Some legacy websites and applications, such as IE mode in Microsoft Edge, may also depend on related components.
+        if_deleted: Internet Explorer may fail to start, and IE mode in Edge and programs that rely on the older components may also be affected.
+        advice: Windows may keep this folder even if you no longer use Internet Explorer. When Internet Explorer is turned off as a Windows feature, some folders and the page display engine remain on the system, and IE mode in Edge also becomes unavailable.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/previous-versions/troubleshoot/browsers/installation/disable-internet-explorer-windows"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/deployedge/edge-ie-mode"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows-server/get-started/server-core-app-compatibility-feature-on-demand"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/powershell/module/applocker/get-applockerfileinformation?view=windowsserver2025-ps"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/winprog64/wow64-implementation-details"
+        accessed: "2026-12-30"
+
+  - id: windows.media-player-program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Windows Media Player"
+        - "{ProgramFilesX86}/Windows Media Player"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows Media Player 程式資料夾（Windows Media Player）
+        purpose: 在已安裝舊版 Windows Media Player 的電腦上，這裡存放播放器與相關元件。Skins 子資料夾是佈景（改變播放程式外觀的檔案）的預設位置。
+        if_deleted: Windows Media Player 可能無法啟動，使用它播放影音的其他程式也可能受影響。自行加入的佈景會一併消失。
+        advice: 這裡是程式檔案，不是個人音樂或影片的預設存放位置。Windows 的 N 版本預設不含這個播放程式，需要另外安裝媒體功能套件才會提供。
+      en:
+        name: Windows Media Player Program Files (Windows Media Player)
+        purpose: On computers with Windows Media Player Legacy installed, this folder holds the player and related components. The Skins subfolder is the default location for skins, which are files that change the player's appearance.
+        if_deleted: Windows Media Player may fail to start, and other programs that use it to play media may be affected. Skins you added yourself would also be lost.
+        advice: These are program files, not the default location for personal music or videos. N editions of Windows do not include this player by default and provide it only after the Media Feature Pack is installed.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2006/ms06-005"
+        accessed: "2026-12-30"
+      - url: "https://support.microsoft.com/en-us/windows/experience/platform-variants/media-feature-pack-for-windows-n"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/winprog64/wow64-implementation-details"
+        accessed: "2026-12-30"
+
+  - id: windows.mail-program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Windows Mail"
+        - "{ProgramFilesX86}/Windows Mail"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows Mail 資料夾
+        purpose: 名稱來自舊版 Windows 的郵件程式。在一台 Windows 11 電腦上，唯讀觀察只看到 wab.exe、wabmig.exe 與 wabimp.dll 三個檔案，名稱與 Windows 通訊錄（儲存聯絡人資訊的功能）及其匯入工具相符。微軟文件沒有說明這個資料夾目前的用途。
+        if_deleted: 影響尚未確認。使用 Windows 通訊錄功能的程式可能受影響，也不清楚檔案是否會自動復原。
+        advice: 觀察時沒有看到郵件內容。這個資料夾與從 Microsoft Store 安裝的郵件應用程式不是同一個位置。
+      en:
+        name: Windows Mail Folder
+        purpose: Named after the mail program in older versions of Windows. On one Windows 11 computer, read-only observation found only three files, wab.exe, wabmig.exe, and wabimp.dll, whose names match the Windows Address Book (a feature that stores contact information) and its import tool. Microsoft's documentation does not describe the folder's current purpose.
+        if_deleted: The effect has not been confirmed. Programs that use the Windows Address Book may be affected, and it is unclear whether the files are restored automatically.
+        advice: No mail content was seen during observation. This folder is not the same location as mail apps installed from the Microsoft Store.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-096"
+        accessed: "2026-12-30"
+      - url: "https://www.microsoft.com/en-us/security/blog/2021/09/15/analyzing-attacks-that-exploit-the-mshtml-cve-2021-40444-vulnerability/"
+        accessed: "2026-12-30"
+
+  - id: windows.windows-nt-accessories
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Windows NT"
+        - "{ProgramFilesX86}/Windows NT"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 內建附屬程式資料夾（Windows NT）
+        purpose: 部分 Windows 版本會在這裡存放內建附屬程式。仍提供 WordPad 的版本，其程式及文件轉換元件（讓程式讀取其他文件格式的檔案）可能位於 Accessories 子資料夾。
+        if_deleted: 放在這裡的內建程式或元件可能無法使用。在仍附有 WordPad 的 Windows 版本中，WordPad 可能無法啟動。
+        advice: 名稱中的 Windows NT 是 Windows 的系統名稱，不代表電腦裝了另一套舊系統。Windows 11 24H2 起已移除 WordPad，因此新版系統的這個資料夾裡可能找不到它。
+      en:
+        name: Built-in Windows Accessories (Windows NT)
+        purpose: Some Windows versions keep built-in accessories here. On versions that include WordPad, its program files and document converters (which let the program read other document formats) may be in the Accessories subfolder.
+        if_deleted: Built-in programs or components stored here may stop working. On Windows versions that still include WordPad, it may fail to start.
+        advice: Windows NT in the name refers to the Windows system itself and does not mean a second, older system is installed. WordPad was removed starting with Windows 11 version 24H2, so it may be absent from this folder on newer systems.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/information-protection/windows-information-protection/create-wip-policy-using-intune-azure"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/security-updates/securitybulletins/2010/ms10-067"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/whats-new/removed-features"
+        accessed: "2026-12-30"
+
+  - id: windows.photo-viewer-program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Windows Photo Viewer"
+        - "{ProgramFilesX86}/Windows Photo Viewer"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 相片檢視器資料夾（Windows Photo Viewer）
+        purpose: 從名稱與檔案判斷，存放舊版看圖程式「Windows 相片檢視器」的元件。在一台 Windows 11 電腦上，唯讀觀察可看到 PhotoViewer.dll 等檔案。微軟文件提到這個程式與檔案名稱，但沒有說明這個資料夾位置。
+        if_deleted: 影響尚未確認。使用 Windows 相片檢視器開啟圖片的功能可能無法使用，也不清楚檔案是否會自動復原。
+        advice: 觀察時只看到程式檔案與語言資料，沒有看到個人相片。它與「相片」應用程式是不同的程式。
+      en:
+        name: Windows Photo Viewer Folder
+        purpose: Judging by its name and files, this holds components of Windows Photo Viewer, an older picture viewing program. On one Windows 11 computer, read-only observation found files such as PhotoViewer.dll. Microsoft's documentation mentions the program and that file name but does not describe this folder location.
+        if_deleted: The effect has not been confirmed. Opening pictures with Windows Photo Viewer may stop working, and it is unclear whether the files are restored automatically.
+        advice: Only program files and language data were seen during observation, not personal photos. This is a different program from the Photos app.
+    sources:
+      - url: "https://support.microsoft.com/en-us/servicing/os/windows/2017/01/issues-when-you-try-to-display-a-large-tiff-file-that-contains-multiple-pages-by-using-windows-photo"
+        accessed: "2026-12-30"
+
+  - id: windows.sidebar-program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Windows Sidebar"
+        - "{ProgramFilesX86}/Windows Sidebar"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Windows 資訊看板與桌面小工具資料夾（Windows Sidebar）
+        purpose: 舊版 Windows（如 Vista 與 Windows 7）的桌面小工具（顯示時鐘、天氣等資訊的小程式）會使用這個資料夾，其中 Gadgets 放內建小工具，Shared Gadgets 放共用小工具。新版 Windows 上若仍有同名資料夾，其內容及用途需要另外確認。
+        if_deleted: 在使用桌面小工具的舊版 Windows 上，內建與共用的小工具可能無法使用。較新的 Windows 缺少這個資料夾時會有什麼影響，微軟文件沒有說明。
+        advice: 只供單一帳號使用的小工具放在另一個位置。微軟曾因小工具的安全性風險，提供停用這項功能的工具。
+      en:
+        name: Windows Sidebar and Desktop Gadgets (Windows Sidebar)
+        purpose: Desktop gadgets (small programs that show information such as the time or weather) on older Windows versions such as Vista and Windows 7 use this folder, with Gadgets holding built-in gadgets and Shared Gadgets holding shared ones. On newer versions, the contents and purpose of a remaining folder with this name may vary.
+        if_deleted: On older Windows versions that use desktop gadgets, the built-in and shared gadgets may stop working. Microsoft's documentation does not describe the effect of a missing folder on newer Windows versions.
+        advice: Gadgets for a single account are kept in a different location. Because of security risks in gadgets, Microsoft once provided a tool to turn the feature off.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/previous-versions/windows/desktop/gadgetplatform/introduction-to-the-gadget-platform"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/security-updates/securityadvisories/2013/2719662"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/windows/win32/winprog64/wow64-implementation-details"
+        accessed: "2026-12-30"
+
+  - id: windows.modifiable-windows-apps
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/ModifiableWindowsApps"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 可修改的 Windows 應用程式資料夾（ModifiableWindowsApps）
+        purpose: 讓部分電腦遊戲開放玩家修改安裝檔案的位置，例如加入模組（玩家製作的擴充或修改內容）。支援的遊戲會在這裡有自己的子資料夾，並顯示該遊戲安裝資料夾的內容。
+        if_deleted: 相關遊戲可能無法正常執行，自行加入的模組與改過的檔案也可能消失。
+        advice: 只有部分由微軟及其合作夥伴發行的電腦遊戲會使用這項功能。一般的 Microsoft Store 應用程式安裝在另一個受保護的 WindowsApps 資料夾。
+      en:
+        name: Modifiable Windows Apps (ModifiableWindowsApps)
+        purpose: A location where certain PC games let players change installed files, for example to add mods (extra or altered content made by players). Each supported game has its own subfolder here that presents the contents of the game's installation folder.
+        if_deleted: The related games may not run properly, and mods you added or files you changed may be lost.
+        advice: Only certain PC games published by Microsoft and its partners use this feature. Ordinary Microsoft Store apps are installed in the separate, protected WindowsApps folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/uwp/schemas/appxpackage/uapmanifestschema/element-desktop6-mutablepackagedirectory"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/uwp/api/windows.applicationmodel.package.effectivelocation?view=winrt-26100"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/uwp/api/windows.applicationmodel.package.mutablelocation?view=winrt-26100"
+        accessed: "2026-12-30"
+
+  - id: windows.uninstall-information
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Uninstall Information"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: 解除安裝資訊資料夾（Uninstall Information）
+        purpose: 從名稱推測，可能用來存放解除安裝時需要的資料。在一台 Windows 11 電腦上，唯讀觀察時是空的。微軟文件沒有說明這個資料夾的用途，也沒有說明由哪個元件建立。
+        if_deleted: 影響尚未確認。資料夾裡若有檔案，相關軟體之後可能無法正常解除安裝。
+        advice: 微軟文件記載的程式解除安裝資訊，是寫在登錄檔（Windows 儲存設定的資料庫）中，與這個資料夾是不同的位置。
+      en:
+        name: Uninstall Information Folder
+        purpose: Judging by its name, this may hold data needed to uninstall software. It was empty during read-only observation on one Windows 11 computer. Microsoft's documentation does not describe its purpose or which component creates it.
+        if_deleted: The effect has not been confirmed. If the folder contains files, related software might not uninstall properly later.
+        advice: The program uninstall information described in Microsoft's documentation is written to the registry (the database where Windows stores settings), which is a different location from this folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key"
+        accessed: "2026-12-30"
+
+  - id: microsoft-office.installation
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Microsoft Office"
+        - "{ProgramFilesX86}/Microsoft Office"
+    facts:
+      required_by: program
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft Office 程式資料夾（Microsoft Office）
+        purpose: 存放 Word、Excel、PowerPoint 等 Office 應用程式的程式檔案，也包含供應用程式使用的範本、增益集（擴充功能）與啟動資料夾（如 Excel 的 XLStart）中自動載入的活頁簿與檔案。
+        if_deleted: Office 應用程式可能無法啟動，需要修復或重新安裝。自行放進啟動資料夾的活頁簿、範本與增益集，也可能無法找回。
+        advice: 在 64 位元 Windows 上，32 位元版 Office 位於 Program Files (x86)，64 位元版位於 Program Files。個人範本另外放在使用者資料夾中。
+      en:
+        name: Microsoft Office Program Files (Microsoft Office)
+        purpose: Holds program files for Office applications such as Word, Excel, and PowerPoint, along with templates, add-ins (extra features), and workbooks or files loaded from startup folders such as Excel's XLStart.
+        if_deleted: Office applications may fail to start and require repair or reinstallation. Workbooks, templates, and add-ins placed in startup folders may also be lost.
+        advice: On 64-bit Windows, 32-bit Office is located in Program Files (x86) and 64-bit Office in Program Files. Personal templates are kept separately in the user folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/microsoft-365-apps/security/trusted-locations"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/office/volume-license-activation/activate-office-by-using-kms"
+        accessed: "2026-12-30"
+      - url: "https://support.microsoft.com/en-us/office/lifecycle/repair-an-office-application"
+        accessed: "2026-12-30"
+      - url: "https://support.microsoft.com/en-us/excel/customize-how-excel-starts"
+        accessed: "2026-12-30"
+      - url: "https://support.microsoft.com/en-gb/excel/description-of-workbook-link-management-and-storage-in-excel"
+        accessed: "2026-12-30"
+
+  - id: visual-studio.installation
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/Microsoft Visual Studio"
+        - "{ProgramFilesX86}/Microsoft Visual Studio"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: Visual Studio 程式資料夾（Microsoft Visual Studio）
+        purpose: 存放微軟程式開發工具 Visual Studio 的安裝檔案，通常依版本與版次分成不同子資料夾。Shared 子資料夾放不同版本共用的開發元件，Program Files (x86) 中另有安裝與更新 Visual Studio 用的 Installer。
+        if_deleted: Visual Studio 與依賴它的開發工具可能無法使用，需要修復或重新安裝。
+        advice: 同一台電腦可以並存多個 Visual Studio 版本，各子資料夾可能屬於不同版本。修復 Visual Studio 會重設部分個人化設定與擴充功能。
+      en:
+        name: Visual Studio Program Files (Microsoft Visual Studio)
+        purpose: Holds the installation files of Visual Studio, Microsoft's software development tool, usually in separate subfolders by version and edition. The Shared subfolder holds development components used by different versions, and Program Files (x86) also has the Installer used to install and update Visual Studio.
+        if_deleted: Visual Studio and development tools that depend on it may stop working and need to be repaired or reinstalled.
+        advice: Several Visual Studio versions can exist on one computer, so subfolders may belong to different versions. Repairing Visual Studio resets some personal settings and extensions.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/visualstudio/install/use-command-line-parameters-to-install-visual-studio"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/visualstudio/vsto/office-primary-interop-assemblies"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/visualstudio/install/repair-visual-studio"
+        accessed: "2026-12-30"
+
+  - id: dotnet.program-files-x86-microsoft-net
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFilesX86}/Microsoft.NET"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Program Files (x86) 中的 Microsoft.NET 資料夾
+        purpose: 在一台 Windows 11 電腦上，唯讀觀察可看到 Primary Interop Assemblies 與 RedistList 兩個子資料夾。前者的名稱是指主要 Interop 組件，也就是讓 .NET 程式使用舊式 Windows 元件的轉接檔案。微軟文件說明了這類檔案，但沒有說明這個資料夾位置。
+        if_deleted: 影響尚未確認。用到這些轉接檔案的程式或開發工具可能無法正常運作，也不清楚是否會自動重建。
+        advice: 這裡不是 .NET 執行環境的主要位置。.NET Framework 位於 Windows 資料夾底下，較新的 .NET 則預設安裝在 Program Files 中的 dotnet 資料夾。
+      en:
+        name: Microsoft.NET Folder in Program Files (x86)
+        purpose: On one Windows 11 computer, read-only observation found two subfolders named Primary Interop Assemblies and RedistList. Primary interop assemblies are adapter files that let .NET programs use older Windows components. Microsoft's documentation describes such files but not this folder location.
+        if_deleted: The effect has not been confirmed. Programs or development tools that use these adapter files may not work properly, and it is unclear whether the folder is re-created automatically.
+        advice: This is not the main location of the .NET runtime. The .NET Framework is inside the Windows folder, and newer .NET versions are installed by default in the dotnet folder in Program Files.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dotnet/framework/interop/how-to-register-primary-interop-assemblies"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/dotnet/core/install/windows"
+        accessed: "2026-12-30"
+
+  - id: dotnet.installation
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFiles}/dotnet"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: manual
+    text:
+      zh-TW:
+        name: .NET 執行環境與開發工具資料夾（dotnet）
+        purpose: .NET 的預設安裝位置。.NET 是許多應用程式執行時需要的共用元件，shared 子資料夾放執行環境，sdk 子資料夾放開發程式用的工具，可同時存在多個版本。
+        if_deleted: 依賴 .NET 的應用程式可能無法啟動，開發工具也無法建置程式，需要用 .NET 安裝程式修復或重新安裝。
+        advice: 不同應用程式可能需要不同版本，版本較舊不代表沒有程式使用。部分應用程式自帶 .NET，不使用這個資料夾。
+      en:
+        name: .NET Runtime and Development Tools (dotnet)
+        purpose: The default installation location of .NET, a set of shared components that many applications need to run. The shared subfolder holds the runtimes and the sdk subfolder holds tools for building software. Several versions can exist side by side.
+        if_deleted: Applications that depend on .NET may fail to start, and development tools cannot build programs, until .NET is repaired or reinstalled with its installer.
+        advice: Different applications may need different versions, so an older version may still be in use. Some applications include their own copy of .NET and do not use this folder.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/dotnet/core/install/windows"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/dotnet/core/install/how-to-detect-installed-versions"
+        accessed: "2026-12-30"
+
+  - id: microsoft-edge.program-files-x86-microsoft
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFilesX86}/Microsoft"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft Edge 與 WebView2 程式資料夾（Microsoft）
+        purpose: 存放微軟部分應用程式的上層資料夾。Edge 子資料夾是 Microsoft Edge 瀏覽器的安裝位置，EdgeWebView 子資料夾是 WebView2 執行環境，讓其他應用程式能在自己的視窗中顯示網頁內容。
+        if_deleted: Microsoft Edge 可能無法啟動，許多用 WebView2 顯示畫面的應用程式也可能出現空白畫面或無法開啟。
+        advice: 即使平常不使用 Edge 瀏覽器，其他應用程式仍可能需要 WebView2。Edge 的書籤與密碼等個人資料，預設另存於使用者資料夾中，實際位置可能因管理設定而不同。
+      en:
+        name: Microsoft Edge and WebView2 Program Files (Microsoft)
+        purpose: A parent folder for some Microsoft applications. The Edge subfolder is where the Microsoft Edge browser is installed, and the EdgeWebView subfolder holds the WebView2 Runtime, which lets other applications show web content in their own windows.
+        if_deleted: Microsoft Edge may fail to start, and many applications that use WebView2 for their display may show blank windows or fail to open.
+        advice: Other applications may still need WebView2 even if you do not use the Edge browser. Edge normally stores personal data such as bookmarks and passwords under the user profile. Management policies can change that location.
+    sources:
+      - url: "https://support.microsoft.com/en-us/edge/troubleshooting-tips-for-downloading-installing-and-updating-microsoft-edge"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/deployedge/webview2-security-tools"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/deployedge/edge-learnmore-create-user-directory-vars"
+        accessed: "2026-12-30"
+
+  - id: microsoft-works.program-files
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{ProgramFilesX86}/Microsoft Works"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft Works 資料夾
+        purpose: 從名稱判斷，與微軟早期的文書處理套裝軟體 Microsoft Works 有關。在一台 Windows 11 電腦上，唯讀觀察到一些從檔名看來可能與圖片處理有關的元件，沒有看到 Works 主程式。微軟文件沒有說明這個資料夾的內容。
+        if_deleted: 影響尚未確認。若仍有軟體使用這些元件，相關功能可能無法運作，也不清楚是否會自動重建。
+        advice: Microsoft Works 已停止支援，最後一批版本的支援在 2013 年 1 月結束。沒有自行安裝過 Works 的電腦也可能出現這個資料夾，來源尚未確認。
+      en:
+        name: Microsoft Works Folder
+        purpose: Judging by its name, this relates to Microsoft Works, an early Microsoft productivity suite. On one Windows 11 computer, read-only observation found components whose names suggest image processing, but no main Works program. Microsoft's documentation does not describe the folder's contents.
+        if_deleted: The effect has not been confirmed. If any software still uses these components, related features may stop working, and it is unclear whether the folder is re-created automatically.
+        advice: Microsoft Works is no longer supported, and support for its last releases ended in January 2013. The folder may appear on computers where Works was never knowingly installed, and its origin has not been confirmed.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/lifecycle/products/microsoft-works"
+        accessed: "2026-12-30"
+
+  - id: windows.inetpub
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SystemDrive}/inetpub"
+    facts:
+      required_by: system
+      user_data: true
+      recovery: unknown
+    text:
+      zh-TW:
+        name: IIS 網站與系統安全防護資料夾（inetpub）
+        purpose: Windows 內建網站伺服器 IIS（讓電腦對外提供網頁的功能）的預設資料夾，wwwroot 放網站內容，logs 放連線紀錄。2025 年 4 月起的 Windows 安全性更新也會建立這個資料夾，作為修補系統漏洞的一部分，與是否使用 IIS 無關。
+        if_deleted: 可能失去這項安全修補提供的部分保護。若網站內容或連線紀錄存放在這裡，這些資料也會消失，相關網站可能無法運作。
+        advice: 微軟明確表示，無論是否啟用 IIS 都不應刪除這個資料夾。沒有架設網站的電腦上，它可能是空的，這是正常現象。若已被刪除，微軟的漏洞說明頁提供了重建資料夾並恢復正確權限的方法。
+      en:
+        name: IIS Websites and System Protection Folder (inetpub)
+        purpose: The default folder for IIS, the web server built into Windows that lets a computer serve web pages. The wwwroot subfolder holds website content and logs holds connection records. Windows security updates from April 2025 onward also create this folder as part of a fix for a system vulnerability, whether or not IIS is used.
+        if_deleted: Part of the protection provided by this security fix may be lost. Website content or connection logs stored here are also lost, and affected websites may stop working.
+        advice: Microsoft states that this folder should not be deleted regardless of whether IIS is enabled. It may be empty on computers that do not host websites, which is normal. If it has been deleted, Microsoft's page about the vulnerability explains how to re-create it with the correct permissions.
+    sources:
+      - url: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-21204"
+        accessed: "2026-12-30"
+      - url: "https://support.microsoft.com/en-us/servicing/os/windows-server/2025/04/april-8-2025-kb5055523-os-build-26100-3775"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/iis/get-started/getting-started-with-iis/create-a-web-site"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/sites/sitedefaults/logfile/"
+        accessed: "2026-12-30"
+
+  - id: microsoft-office.local-installation-source
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{SystemDrive}/MSOCache"
+    facts:
+      required_by: program
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Office 本機安裝來源（MSOCache）
+        purpose: 較舊版本的 Office 從光碟等來源安裝時，會把安裝檔案複製一份到這個隱藏資料夾。之後修復、重新安裝、更新 Office 或加裝功能時，可以直接使用這份檔案。
+        if_deleted: 已安裝的 Office 之後需要修復、更新或加裝功能時，可能會要求提供原始安裝光碟或安裝檔，沒有的話作業可能失敗。
+        advice: 這個資料夾主要存放 Office 的安裝來源。不同 Office 產品可能各有自己的安裝檔案，其他內容則需依實際情況確認。
+      en:
+        name: Office Local Installation Source (MSOCache)
+        purpose: When older versions of Office are installed from a source such as a CD, Setup copies the installation files to this hidden folder. They can then be used directly to repair, reinstall, or update Office or to add features.
+        if_deleted: When the installed Office later needs to be repaired, updated, or given extra features, it may ask for the original installation disc or files, and the operation may fail without them.
+        advice: This folder primarily stores Office installation sources. Different Office products may have their own installation files here. Other contents depend on the actual installation.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/previous-versions/troubleshoot/microsoft-365/microsoft-365-apps/installation/office-setup-issues"
+        accessed: "2026-12-30"
+
+  - id: windows.locallow-microsoft
+    platform: [windows]
+    status: active
+    applies_to: self
+    match:
+      paths:
+        - "{LocalAppDataLow}/Microsoft"
+    facts:
+      required_by: unknown
+      user_data: unknown
+      recovery: unknown
+    text:
+      zh-TW:
+        name: Microsoft 低權限應用程式資料（LocalLow 中的 Microsoft）
+        purpose: 存放微軟元件在低權限狀態下寫入的資料。LocalLow 是 Windows 開放給低權限程式寫入的位置，這類程式為了降低安全風險，被限制不能更動電腦的多數地方。其中的 CryptnetUrlCache 會暫存檢查數位憑證（用來證明網站或軟體身分的電子文件）所需的資料。
+        if_deleted: 影響因子資料夾而異。下次檢查數位憑證時，Windows 可能需要重新連線下載相關快取；其他內容是否會重建、是否含有個人設定，微軟文件沒有完整說明。
+        advice: 各子資料夾屬於不同的微軟元件，無法只憑這個上層資料夾判斷重要性。
+      en:
+        name: Microsoft Low-Permission App Data (Microsoft in LocalLow)
+        purpose: Holds data written by Microsoft components running with low permissions. LocalLow is a location Windows leaves open to such programs, which are prevented from changing most of the computer to reduce security risks. Its CryptnetUrlCache subfolder temporarily stores data used to check digital certificates, which help establish the identity of websites or software.
+        if_deleted: The effect depends on the subfolder. Windows may need to download certificate-check cache data again during a later check, while Microsoft's documentation does not fully describe whether other contents are re-created or include personal settings.
+        advice: Subfolders belong to different Microsoft components, so their importance cannot be judged from this parent folder alone.
+    sources:
+      - url: "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/previous-versions/dotnet/articles/bb625960(v=msdn.10)"
+        accessed: "2026-12-30"
+      - url: "https://learn.microsoft.com/en-us/troubleshoot/windows-server/certificates-and-public-key-infrastructure-pki/event-id-4107-or-event-id-11-is-logged"
+        accessed: "2026-12-30"
